@@ -810,7 +810,7 @@ main{flex:1;padding-bottom:84px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;margin:12px 0}
 .stats b{display:block;font-size:16px}.stats span{font-size:12px;color:var(--muted)}
 .prof{width:100%;height:110px;display:block}
-.fmedia{position:relative;height:clamp(220px,34vh,300px);background:#12354D;overflow:hidden}.fpane{position:absolute;inset:0;height:auto}.fpane[hidden]{display:none}#fmap{background:var(--map)}
+.fmedia{position:relative;height:clamp(300px,50vh,480px);background:#12354D;overflow:hidden}.fpane{position:absolute;inset:0;height:auto}.fpane[hidden]{display:none}#fmap{background:var(--map)}
 .fseg{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:1000;display:grid;grid-template-columns:1fr 1fr;background:rgba(14,46,68,.88);border-radius:999px;padding:3px;box-shadow:0 1px 6px rgba(0,0,0,.35)}.fseg button{position:relative;z-index:1;border:0;background:none;color:#fff;font-weight:700;font-size:14px;min-height:36px;min-width:84px;border-radius:999px}.fsegi{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:var(--mint);border-radius:999px;transition:transform .25s ease}.fmedia.vid .fsegi{transform:translateX(100%)}.fseg button[aria-selected=true]{color:var(--navy)}
 .fbig{position:absolute;right:10px;bottom:22px;z-index:1000;background:var(--card);color:var(--ink);border-radius:10px;padding:7px 10px;font-weight:700;font-size:13px;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.3)}.fmedia.vid .fbig{display:none}
 .video{height:190px;background:#12354D;color:#D5E2EA;display:grid;place-items:center;text-align:center;font-size:14px}
@@ -1430,7 +1430,7 @@ const FM={m:null,g:null,mk:null,t:null,vid:'',mode:'map'};
 const fmSet=(m,quiet)=>{FM.mode=m;const box=$('#fmedia');box.classList.toggle('vid',m==='vid');box.querySelectorAll('[data-fm]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.fm===m)));
 $('#fmap').hidden=m!=='map';const v=$('#video');v.hidden=m!=='vid';if(m==='vid'){if(v.dataset.src!==FM.vid){v.innerHTML=FM.vid;v.dataset.src=FM.vid}}else if(!quiet||v.dataset.src!==FM.vid){v.innerHTML='';v.dataset.src=''}
 if(m==='map'&&FM.m)setTimeout(()=>{FM.m.invalidateSize();if(FM.g)FM.m.fitBounds(FM.g.getBounds(),{padding:[30,30],paddingTopLeft:[30,56]})},60)};
-const fmDraw=t=>{if(!window.L)return;if(!FM.m){FM.m=L.map('fmap',{zoomControl:false,attributionControl:true,scrollWheelZoom:false,tap:true});
+const fmDraw=t=>{if(!window.L)return;if(!FM.m){FM.m=L.map('fmap',{zoomControl:false,attributionControl:true,scrollWheelZoom:false,tap:true});FM.m.attributionControl.setPrefix(false);
 L.tileLayer(navigator.onLine?'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png':IGN_MTN,{maxNativeZoom:17,maxZoom:18,attribution:navigator.onLine?'© OSM · OpenTopoMap':'© IGN'}).addTo(FM.m);FM.ctx=L.layerGroup().addTo(FM.m)}
 if(FM.g)FM.m.removeLayer(FM.g);if(FM.mk){FM.m.removeLayer(FM.mk);FM.mk=null}FM.ctx.clearLayers();
 TD(t.dest).filter(o=>o.id!==t.id).forEach(o=>L.polyline(o.c.map(p=>[p[0],p[1]]),{color:COL[o.dificultad],weight:3,opacity:.45}).bindTooltip(o.nombre,{sticky:true}).on('click',()=>{location.hash='trail-'+o.id}).addTo(FM.ctx));
