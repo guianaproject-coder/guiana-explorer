@@ -1,0 +1,1334 @@
+[
+ {
+  "id": "reentrada-atmosferica",
+  "nombre": "Reentrada Atmosférica",
+  "dest": "puerta-de-ancares",
+  "zona": "galaxy-oeste",
+  "dificultad": "azul",
+  "tipo": "flow trail en descenso",
+  "sentido": "bajada",
+  "distancia_km": 0.2,
+  "desnivel_positivo_m": 0,
+  "desnivel_negativo_m": 5,
+  "tiempo_medio": "00:00:21",
+  "elementos": [],
+  "descripcion": "Sendero mayoritariamente en descenso, con buen flow, peraltes y saltos, con algún tramo puntual de pedaleo.",
+  "aviso": "",
+  "acceso": "",
+  "trailforks_id": 921742,
+  "trailforks_url": "https://www.trailforks.com/trails/reentrada-atmosferica/",
+  "perfil_aproximado": true,
+  "c": [
+   [
+    42.63218,
+    -6.64775,
+    577
+   ],
+   [
+    42.63212,
+    -6.64784,
+    577
+   ],
+   [
+    42.63209,
+    -6.64796,
+    577
+   ],
+   [
+    42.63199,
+    -6.64817,
+    577
+   ],
+   [
+    42.6318,
+    -6.6484,
+    574
+   ],
+   [
+    42.63165,
+    -6.64865,
+    577
+   ],
+   [
+    42.63163,
+    -6.64879,
+    577
+   ],
+   [
+    42.63164,
+    -6.64891,
+    577
+   ],
+   [
+    42.63158,
+    -6.64908,
+    577
+   ],
+   [
+    42.63159,
+    -6.64917,
+    577
+   ],
+   [
+    42.63148,
+    -6.6494,
+    573
+   ],
+   [
+    42.63147,
+    -6.64947,
+    573
+   ],
+   [
+    42.63154,
+    -6.6495,
+    573
+   ],
+   [
+    42.63163,
+    -6.64948,
+    573
+   ],
+   [
+    42.63175,
+    -6.64948,
+    573
+   ]
+  ]
+ },
+ {
+  "id": "cinturon-de-los-asteroides",
+  "nombre": "Cinturón de los Asteroides",
+  "dest": "puerta-de-ancares",
+  "zona": "galaxy-oeste",
+  "dificultad": "verde",
+  "tipo": "flow trail de subida",
+  "sentido": "solo subida",
+  "distancia_km": 0.358,
+  "desnivel_positivo_m": 2,
+  "desnivel_negativo_m": 1,
+  "tiempo_medio": "00:01:00",
+  "elementos": [],
+  "descripcion": "Sendero de flow en subida, con numerosos rollers y peraltes pequeños, que conecta con un trail azul de flow en descenso.",
+  "aviso": "",
+  "acceso": "",
+  "trailforks_id": 921737,
+  "trailforks_url": "https://www.trailforks.com/trails/cinturon-de-los-asteroides/",
+  "perfil_aproximado": true,
+  "c": [
+   [
+    42.63218,
+    -6.64776,
+    577
+   ],
+   [
+    42.63224,
+    -6.64765,
+    577
+   ],
+   [
+    42.63225,
+    -6.64752,
+    577
+   ],
+   [
+    42.63233,
+    -6.6473,
+    580
+   ],
+   [
+    42.63239,
+    -6.64707,
+    580
+   ],
+   [
+    42.63253,
+    -6.64669,
+    576
+   ],
+   [
+    42.63259,
+    -6.64661,
+    578
+   ],
+   [
+    42.63261,
+    -6.64648,
+    578
+   ],
+   [
+    42.63273,
+    -6.64612,
+    578
+   ],
+   [
+    42.63284,
+    -6.64597,
+    578
+   ],
+   [
+    42.63287,
+    -6.64573,
+    580
+   ],
+   [
+    42.63299,
+    -6.64541,
+    580
+   ],
+   [
+    42.63304,
+    -6.64532,
+    580
+   ],
+   [
+    42.63323,
+    -6.64512,
+    580
+   ],
+   [
+    42.63334,
+    -6.64472,
+    581
+   ],
+   [
+    42.63353,
+    -6.64428,
+    581
+   ],
+   [
+    42.63355,
+    -6.64403,
+    582
+   ],
+   [
+    42.6336,
+    -6.64389,
+    582
+   ]
+  ]
+ },
+ {
+  "id": "agujero-negro",
+  "nombre": "Agujero Negro",
+  "dest": "puerta-de-ancares",
+  "zona": "galaxy-oeste",
+  "dificultad": "verde",
+  "tipo": "flow trail de subida",
+  "sentido": "solo subida",
+  "distancia_km": 0.144,
+  "desnivel_positivo_m": 2,
+  "desnivel_negativo_m": 0,
+  "tiempo_medio": "00:00:21",
+  "elementos": [],
+  "descripcion": "Sendero de flow en subida, con numerosos rollers y peraltes pequeños, que conecta con un trail azul de flow en descenso.",
+  "aviso": "",
+  "acceso": "",
+  "trailforks_id": 921738,
+  "trailforks_url": "https://www.trailforks.com/trails/agujero-negro/",
+  "perfil_aproximado": true,
+  "c": [
+   [
+    42.6336,
+    -6.64389,
+    582
+   ],
+   [
+    42.63364,
+    -6.64376,
+    582
+   ],
+   [
+    42.63385,
+    -6.64338,
+    582
+   ],
+   [
+    42.63384,
+    -6.64296,
+    586
+   ],
+   [
+    42.63403,
+    -6.64239,
+    588
+   ],
+   [
+    42.63409,
+    -6.64234,
+    588
+   ]
+  ]
+ },
+ {
+  "id": "tunel-de-gusano",
+  "nombre": "Túnel de Gusano",
+  "dest": "puerta-de-ancares",
+  "zona": "galaxy-oeste",
+  "dificultad": "azul",
+  "tipo": "flow trail en descenso",
+  "sentido": "bajada",
+  "distancia_km": 0.156,
+  "desnivel_positivo_m": 0,
+  "desnivel_negativo_m": 3,
+  "tiempo_medio": "00:00:15",
+  "elementos": [],
+  "descripcion": "Sendero mayoritariamente en descenso, con buen flow, peraltes y saltos, con algún tramo puntual de pedaleo.",
+  "aviso": "",
+  "acceso": "",
+  "trailforks_id": 921740,
+  "trailforks_url": "https://www.trailforks.com/trails/tunel-de-gusano/",
+  "perfil_aproximado": true,
+  "c": [
+   [
+    42.63409,
+    -6.64234,
+    588
+   ],
+   [
+    42.63409,
+    -6.6425,
+    588
+   ],
+   [
+    42.63401,
+    -6.64279,
+    586
+   ],
+   [
+    42.634,
+    -6.64298,
+    586
+   ],
+   [
+    42.63405,
+    -6.64332,
+    586
+   ],
+   [
+    42.63401,
+    -6.64349,
+    582
+   ],
+   [
+    42.6336,
+    -6.64389,
+    582
+   ]
+  ]
+ },
+ {
+  "id": "acelerador-de-particulas",
+  "nombre": "Acelerador de Partículas",
+  "dest": "puerta-de-ancares",
+  "zona": "galaxy-oeste",
+  "dificultad": "azul",
+  "tipo": "flow trail en descenso",
+  "sentido": "bajada",
+  "distancia_km": 0.364,
+  "desnivel_positivo_m": 0,
+  "desnivel_negativo_m": 2,
+  "tiempo_medio": "00:00:49",
+  "elementos": [],
+  "descripcion": "Sendero mayoritariamente en descenso, con buen flow, peraltes y saltos, con algún tramo puntual de pedaleo.",
+  "aviso": "",
+  "acceso": "",
+  "trailforks_id": 921741,
+  "trailforks_url": "https://www.trailforks.com/trails/acelerador-de-particulas/",
+  "perfil_aproximado": true,
+  "c": [
+   [
+    42.6336,
+    -6.64389,
+    582
+   ],
+   [
+    42.63369,
+    -6.6443,
+    581
+   ],
+   [
+    42.63366,
+    -6.64441,
+    581
+   ],
+   [
+    42.63359,
+    -6.64456,
+    581
+   ],
+   [
+    42.63349,
+    -6.6447,
+    581
+   ],
+   [
+    42.63342,
+    -6.64495,
+    581
+   ],
+   [
+    42.63336,
+    -6.6451,
+    580
+   ],
+   [
+    42.63328,
+    -6.64524,
+    580
+   ],
+   [
+    42.63309,
+    -6.64545,
+    580
+   ],
+   [
+    42.63303,
+    -6.64556,
+    580
+   ],
+   [
+    42.63293,
+    -6.64589,
+    578
+   ],
+   [
+    42.63291,
+    -6.64602,
+    578
+   ],
+   [
+    42.63279,
+    -6.64628,
+    578
+   ],
+   [
+    42.6327,
+    -6.64659,
+    578
+   ],
+   [
+    42.63263,
+    -6.6467,
+    576
+   ],
+   [
+    42.63257,
+    -6.64684,
+    576
+   ],
+   [
+    42.63248,
+    -6.64717,
+    580
+   ],
+   [
+    42.63243,
+    -6.64745,
+    580
+   ],
+   [
+    42.63239,
+    -6.64757,
+    577
+   ],
+   [
+    42.6323,
+    -6.64769,
+    577
+   ],
+   [
+    42.63218,
+    -6.64776,
+    577
+   ]
+  ]
+ },
+ {
+  "id": "la-lanzadera",
+  "nombre": "La Lanzadera",
+  "dest": "puerta-de-ancares",
+  "zona": "galaxy-oeste",
+  "dificultad": "verde",
+  "tipo": "flow trail de subida",
+  "sentido": "solo subida",
+  "distancia_km": 0.198,
+  "desnivel_positivo_m": 5,
+  "desnivel_negativo_m": 0,
+  "tiempo_medio": "00:00:59",
+  "elementos": [],
+  "descripcion": "Sendero de flow en subida, con numerosos rollers y peraltes pequeños, que conecta con un trail azul de flow en descenso.",
+  "aviso": "",
+  "acceso": "",
+  "trailforks_id": 921736,
+  "trailforks_url": "https://www.trailforks.com/trails/la-lanzadera/",
+  "perfil_aproximado": true,
+  "c": [
+   [
+    42.63176,
+    -6.64979,
+    573
+   ],
+   [
+    42.63174,
+    -6.6497,
+    573
+   ],
+   [
+    42.6318,
+    -6.64956,
+    573
+   ],
+   [
+    42.63168,
+    -6.64939,
+    573
+   ],
+   [
+    42.63166,
+    -6.64931,
+    573
+   ],
+   [
+    42.63167,
+    -6.64918,
+    573
+   ],
+   [
+    42.63172,
+    -6.64904,
+    574
+   ],
+   [
+    42.6318,
+    -6.64862,
+    574
+   ],
+   [
+    42.63191,
+    -6.64848,
+    574
+   ],
+   [
+    42.63212,
+    -6.64826,
+    577
+   ],
+   [
+    42.63222,
+    -6.64803,
+    577
+   ],
+   [
+    42.63224,
+    -6.64792,
+    577
+   ],
+   [
+    42.63218,
+    -6.64776,
+    577
+   ]
+  ]
+ },
+ {
+  "id": "tierra-plana",
+  "nombre": "Tierra Plana",
+  "dest": "puerta-de-ancares",
+  "zona": "galaxy-oeste",
+  "dificultad": "verde",
+  "tipo": "conector",
+  "sentido": "ambos sentidos",
+  "distancia_km": 0.35,
+  "desnivel_positivo_m": 0,
+  "desnivel_negativo_m": 3,
+  "tiempo_medio": "00:01:08",
+  "elementos": [],
+  "descripcion": "Sendero que conecta los bucles del lado este de la LE-711 con los trails del lado oeste, y viceversa. El nombre viene de una broma de uno de los builders.",
+  "aviso": "",
+  "acceso": "",
+  "trailforks_id": 921739,
+  "trailforks_url": "https://www.trailforks.com/trails/tierra-plana/",
+  "perfil_aproximado": true,
+  "c": [
+   [
+    42.63563,
+    -6.63986,
+    590
+   ],
+   [
+    42.63581,
+    -6.63985,
+    590
+   ],
+   [
+    42.63593,
+    -6.63988,
+    592
+   ],
+   [
+    42.63593,
+    -6.63991,
+    592
+   ],
+   [
+    42.63571,
+    -6.63993,
+    590
+   ],
+   [
+    42.63563,
+    -6.64,
+    590
+   ],
+   [
+    42.63525,
+    -6.6405,
+    587
+   ],
+   [
+    42.63478,
+    -6.64079,
+    589
+   ],
+   [
+    42.63469,
+    -6.64091,
+    586
+   ],
+   [
+    42.63468,
+    -6.641,
+    586
+   ],
+   [
+    42.63473,
+    -6.6412,
+    586
+   ],
+   [
+    42.63473,
+    -6.64126,
+    586
+   ],
+   [
+    42.6346,
+    -6.64148,
+    586
+   ],
+   [
+    42.63439,
+    -6.64157,
+    586
+   ],
+   [
+    42.63431,
+    -6.64169,
+    584
+   ],
+   [
+    42.63414,
+    -6.64223,
+    588
+   ],
+   [
+    42.63409,
+    -6.64234,
+    588
+   ]
+  ]
+ },
+ {
+  "id": "fase-de-ascenso",
+  "nombre": "Fase de Ascenso",
+  "dest": "puerta-de-ancares",
+  "zona": "galaxy-este",
+  "dificultad": "acceso",
+  "tipo": "pista de acceso",
+  "sentido": "ambos sentidos",
+  "distancia_km": 1.8,
+  "desnivel_positivo_m": 62,
+  "desnivel_negativo_m": 0,
+  "tiempo_medio": "00:04:39",
+  "elementos": [],
+  "descripcion": "Acceso por pista de tierra a la línea de saltos y a los flow trails.",
+  "aviso": "",
+  "acceso": "",
+  "trailforks_id": 921746,
+  "trailforks_url": "https://www.trailforks.com/trails/fase-de-ascenso/",
+  "perfil_aproximado": true,
+  "c": [
+   [
+    42.63567,
+    -6.63974,
+    590
+   ],
+   [
+    42.63576,
+    -6.63947,
+    590
+   ],
+   [
+    42.6358,
+    -6.63912,
+    594
+   ],
+   [
+    42.63581,
+    -6.63879,
+    594
+   ],
+   [
+    42.63586,
+    -6.63856,
+    590
+   ],
+   [
+    42.63591,
+    -6.63842,
+    590
+   ],
+   [
+    42.63589,
+    -6.63789,
+    593
+   ],
+   [
+    42.63585,
+    -6.63773,
+    593
+   ],
+   [
+    42.63574,
+    -6.63752,
+    595
+   ],
+   [
+    42.63622,
+    -6.63668,
+    597
+   ],
+   [
+    42.63697,
+    -6.6353,
+    599
+   ],
+   [
+    42.63734,
+    -6.63461,
+    601
+   ],
+   [
+    42.6374,
+    -6.63444,
+    601
+   ],
+   [
+    42.63766,
+    -6.63422,
+    603
+   ],
+   [
+    42.63807,
+    -6.6338,
+    604
+   ],
+   [
+    42.63886,
+    -6.6328,
+    607
+   ],
+   [
+    42.63939,
+    -6.63202,
+    611
+   ],
+   [
+    42.63998,
+    -6.63119,
+    610
+   ],
+   [
+    42.64019,
+    -6.63084,
+    618
+   ],
+   [
+    42.64035,
+    -6.63047,
+    614
+   ],
+   [
+    42.64052,
+    -6.63015,
+    614
+   ],
+   [
+    42.64116,
+    -6.6293,
+    618
+   ],
+   [
+    42.64145,
+    -6.62898,
+    617
+   ],
+   [
+    42.64184,
+    -6.62844,
+    619
+   ],
+   [
+    42.64229,
+    -6.62776,
+    619
+   ],
+   [
+    42.6425,
+    -6.62736,
+    622
+   ],
+   [
+    42.6425,
+    -6.62725,
+    622
+   ],
+   [
+    42.64213,
+    -6.62664,
+    636
+   ],
+   [
+    42.6419,
+    -6.62619,
+    636
+   ],
+   [
+    42.64186,
+    -6.62604,
+    636
+   ],
+   [
+    42.64179,
+    -6.62591,
+    636
+   ],
+   [
+    42.6425,
+    -6.62441,
+    646
+   ],
+   [
+    42.64306,
+    -6.62239,
+    667
+   ],
+   [
+    42.64331,
+    -6.62177,
+    667
+   ]
+  ]
+ },
+ {
+  "id": "desfase-lunar",
+  "nombre": "Desfase Lunar",
+  "dest": "puerta-de-ancares",
+  "zona": "galaxy-este",
+  "dificultad": "rojo",
+  "tipo": "línea de saltos",
+  "sentido": "bajada",
+  "distancia_km": 0.418,
+  "desnivel_positivo_m": 0,
+  "desnivel_negativo_m": 34,
+  "tiempo_medio": "00:01:03",
+  "elementos": [],
+  "descripcion": "La joya de la zona de Cueto. Línea de saltos de nivel intermedio-avanzado con peraltes, shark fins, step-ups, mesetas y más. Inspecciona antes de lanzarte.",
+  "aviso": "",
+  "acceso": "",
+  "trailforks_id": 921745,
+  "trailforks_url": "https://www.trailforks.com/trails/desfase-lunar/",
+  "perfil_aproximado": true,
+  "c": [
+   [
+    42.64366,
+    -6.62177,
+    666
+   ],
+   [
+    42.64371,
+    -6.62178,
+    666
+   ],
+   [
+    42.64381,
+    -6.62184,
+    666
+   ],
+   [
+    42.64386,
+    -6.62191,
+    666
+   ],
+   [
+    42.64387,
+    -6.62201,
+    666
+   ],
+   [
+    42.64377,
+    -6.62209,
+    666
+   ],
+   [
+    42.64353,
+    -6.62222,
+    666
+   ],
+   [
+    42.64333,
+    -6.62253,
+    659
+   ],
+   [
+    42.64327,
+    -6.62277,
+    659
+   ],
+   [
+    42.64306,
+    -6.62328,
+    659
+   ],
+   [
+    42.64295,
+    -6.62346,
+    651
+   ],
+   [
+    42.6429,
+    -6.62397,
+    651
+   ],
+   [
+    42.64285,
+    -6.62415,
+    651
+   ],
+   [
+    42.64275,
+    -6.62473,
+    646
+   ],
+   [
+    42.64263,
+    -6.62517,
+    644
+   ],
+   [
+    42.64264,
+    -6.62529,
+    644
+   ],
+   [
+    42.64262,
+    -6.62551,
+    644
+   ],
+   [
+    42.64259,
+    -6.62561,
+    644
+   ],
+   [
+    42.64253,
+    -6.62569,
+    644
+   ],
+   [
+    42.64246,
+    -6.62575,
+    644
+   ],
+   [
+    42.64238,
+    -6.62577,
+    644
+   ],
+   [
+    42.64229,
+    -6.62585,
+    636
+   ]
+  ]
+ },
+ {
+  "id": "flujo-interestelar",
+  "nombre": "Flujo Interestelar",
+  "dest": "puerta-de-ancares",
+  "zona": "galaxy-este",
+  "dificultad": "azul",
+  "tipo": "flow trail",
+  "sentido": "bajada",
+  "distancia_km": 0.266,
+  "desnivel_positivo_m": 0,
+  "desnivel_negativo_m": 16,
+  "tiempo_medio": "00:00:58",
+  "elementos": [],
+  "descripcion": "Sendero corto pero muy divertido, que enlaza peraltes moldeados y algunos saltos.",
+  "aviso": "",
+  "acceso": "",
+  "trailforks_id": 921744,
+  "trailforks_url": "https://www.trailforks.com/trails/flujo-interestelar/",
+  "perfil_aproximado": true,
+  "c": [
+   [
+    42.64229,
+    -6.62585,
+    636
+   ],
+   [
+    42.64224,
+    -6.62587,
+    636
+   ],
+   [
+    42.64224,
+    -6.62594,
+    636
+   ],
+   [
+    42.64226,
+    -6.62596,
+    636
+   ],
+   [
+    42.64228,
+    -6.62603,
+    636
+   ],
+   [
+    42.64236,
+    -6.62613,
+    636
+   ],
+   [
+    42.64256,
+    -6.6262,
+    636
+   ],
+   [
+    42.64263,
+    -6.62626,
+    636
+   ],
+   [
+    42.64293,
+    -6.62639,
+    636
+   ],
+   [
+    42.64298,
+    -6.62647,
+    636
+   ],
+   [
+    42.64296,
+    -6.62653,
+    636
+   ],
+   [
+    42.64295,
+    -6.6267,
+    622
+   ],
+   [
+    42.64286,
+    -6.62682,
+    622
+   ],
+   [
+    42.64272,
+    -6.62679,
+    622
+   ],
+   [
+    42.64261,
+    -6.6269,
+    622
+   ],
+   [
+    42.64267,
+    -6.62704,
+    622
+   ],
+   [
+    42.64272,
+    -6.62706,
+    622
+   ],
+   [
+    42.64272,
+    -6.62711,
+    622
+   ],
+   [
+    42.64268,
+    -6.62711,
+    622
+   ],
+   [
+    42.64264,
+    -6.62717,
+    622
+   ],
+   [
+    42.6426,
+    -6.62746,
+    622
+   ],
+   [
+    42.64246,
+    -6.62768,
+    619
+   ],
+   [
+    42.64242,
+    -6.62773,
+    619
+   ],
+   [
+    42.64237,
+    -6.62775,
+    619
+   ]
+  ]
+ },
+ {
+  "id": "orbita-baja",
+  "nombre": "Órbita Baja",
+  "dest": "puerta-de-ancares",
+  "zona": "galaxy-este",
+  "dificultad": "verde",
+  "tipo": "flow trail por bosque",
+  "sentido": "bajada",
+  "distancia_km": 1.2,
+  "desnivel_positivo_m": 0,
+  "desnivel_negativo_m": 24,
+  "tiempo_medio": "00:02:52",
+  "elementos": [],
+  "descripcion": "Sendero con flow que atraviesa el bosque y requiere algunos tramos de pedaleo. Cuenta con pequeños rollers, peraltes e incluso una zona de rocas. Apto para todos los niveles.",
+  "aviso": "",
+  "acceso": "",
+  "trailforks_id": 921743,
+  "trailforks_url": "https://www.trailforks.com/trails/orbita-baja/",
+  "perfil_aproximado": true,
+  "c": [
+   [
+    42.64237,
+    -6.62775,
+    619
+   ],
+   [
+    42.64224,
+    -6.62804,
+    619
+   ],
+   [
+    42.64219,
+    -6.6282,
+    619
+   ],
+   [
+    42.64183,
+    -6.62879,
+    619
+   ],
+   [
+    42.64155,
+    -6.62911,
+    617
+   ],
+   [
+    42.64116,
+    -6.6295,
+    618
+   ],
+   [
+    42.64095,
+    -6.62979,
+    618
+   ],
+   [
+    42.6408,
+    -6.63004,
+    614
+   ],
+   [
+    42.64056,
+    -6.63031,
+    614
+   ],
+   [
+    42.64045,
+    -6.63046,
+    614
+   ],
+   [
+    42.6404,
+    -6.63086,
+    618
+   ],
+   [
+    42.64035,
+    -6.63104,
+    618
+   ],
+   [
+    42.6403,
+    -6.63113,
+    618
+   ],
+   [
+    42.64013,
+    -6.63136,
+    618
+   ],
+   [
+    42.64007,
+    -6.63141,
+    618
+   ],
+   [
+    42.63998,
+    -6.63155,
+    610
+   ],
+   [
+    42.63985,
+    -6.63178,
+    611
+   ],
+   [
+    42.63974,
+    -6.6321,
+    611
+   ],
+   [
+    42.6397,
+    -6.63217,
+    611
+   ],
+   [
+    42.63925,
+    -6.63263,
+    618
+   ],
+   [
+    42.63905,
+    -6.633,
+    607
+   ],
+   [
+    42.63893,
+    -6.63312,
+    607
+   ],
+   [
+    42.63879,
+    -6.6332,
+    607
+   ],
+   [
+    42.63872,
+    -6.63333,
+    607
+   ],
+   [
+    42.6387,
+    -6.63352,
+    613
+   ],
+   [
+    42.63855,
+    -6.63378,
+    613
+   ],
+   [
+    42.63823,
+    -6.63401,
+    604
+   ],
+   [
+    42.63796,
+    -6.63413,
+    604
+   ],
+   [
+    42.6375,
+    -6.63463,
+    603
+   ],
+   [
+    42.63747,
+    -6.6347,
+    601
+   ],
+   [
+    42.63744,
+    -6.63489,
+    601
+   ],
+   [
+    42.63741,
+    -6.63497,
+    601
+   ],
+   [
+    42.63694,
+    -6.63589,
+    600
+   ],
+   [
+    42.63682,
+    -6.63603,
+    600
+   ],
+   [
+    42.63649,
+    -6.63649,
+    597
+   ],
+   [
+    42.63636,
+    -6.63677,
+    594
+   ],
+   [
+    42.63614,
+    -6.63718,
+    594
+   ],
+   [
+    42.63606,
+    -6.6374,
+    594
+   ],
+   [
+    42.63607,
+    -6.63779,
+    593
+   ],
+   [
+    42.63594,
+    -6.63805,
+    593
+   ],
+   [
+    42.63596,
+    -6.63818,
+    593
+   ]
+  ]
+ }
+]
