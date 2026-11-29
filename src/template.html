@@ -52,7 +52,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-off
 .gcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .vbtn{position:absolute;right:10px;z-index:900;min-width:52px;min-height:44px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.3)}
-.exag{position:absolute;left:10px;top:calc(var(--hh) + 10px);z-index:900;display:flex;align-items:center;gap:4px;background:var(--card);border-radius:12px;padding:4px;box-shadow:0 1px 4px rgba(0,0,0,.3);font-weight:700;font-size:14px}
+.exag{position:absolute;left:10px;top:calc(var(--hh) + var(--ab,0px) + 10px);z-index:900;display:flex;align-items:center;gap:4px;background:var(--card);border-radius:12px;padding:4px;box-shadow:0 1px 4px rgba(0,0,0,.3);font-weight:700;font-size:14px}
 .exag button{width:44px;height:40px;border:0;border-radius:9px;background:var(--navy);color:#fff;font-size:20px;font-weight:700}
 .exag span{min-width:96px;text-align:center}
 .medot{width:16px;height:16px;border-radius:50%;background:#1F6FD1;border:3px solid #fff;box-shadow:0 0 0 2px rgba(31,111,209,.35)}
@@ -64,11 +64,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-off
 .navprof svg{width:100%;height:120px;display:block}
 .npl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
 .chips.zchips button{border-color:var(--line);color:var(--ink);background:var(--card)}.chips.zchips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.zonebar{position:absolute;left:10px;right:70px;top:calc(var(--hh) + 64px);z-index:900;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.zonebar{position:absolute;left:10px;right:70px;top:calc(var(--hh) + var(--ab,0px) + 64px);z-index:900;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .zonebar button{flex:none;min-height:36px;padding:0 12px;border-radius:18px;border:0;background:var(--card);color:var(--ink);font-weight:700;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .zonebar button.on{background:var(--navy);color:#fff}
 .zhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:22px}
-.cotochip{position:absolute;left:10px;right:70px;top:calc(var(--hh) + 112px);z-index:900;background:var(--card);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.cotochip.open{white-space:normal}
+.cotochip{position:absolute;left:10px;right:70px;top:calc(var(--hh) + var(--ab,0px) + 112px);z-index:900;background:var(--card);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.25);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}.cotochip.open{white-space:normal}
 .cotochip.alert{background:#B3261E;color:#fff}
 .sheet{max-height:64vh;overflow:auto}
 .pw{display:flex;flex-direction:column;gap:6px;background:light-dark(#F3F5F2,#14232d);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:10px;user-select:none;-webkit-user-select:none}
@@ -97,7 +97,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-off
 .rbrow .cell{border:2px solid #24485E;border-radius:14px;padding:8px 10px;text-align:center}.rbrow .cell b{display:block;font:700 22px "Space Grotesk",sans-serif}.rbrow .cell span{font-size:11px;color:#B8CCD8}
 #rbrose{transition:transform .25s linear;transform-origin:50px 50px}#rbtrk{transition:transform .25s;transform-origin:50px 50px}
 .rbprof .pw{background:#102C40;border-color:#24485E;color:#fff;margin:0}.rbprof .pwleg,.rbprof .pws,.rbprof .pwh{display:none}.rbprof .pwc{height:90px}.rbprof .pwy,.rbprof .pwx{color:#B8CCD8}.rbprof .pwr{color:#fff}
-#map3d{height:calc(100vh - var(--hh) - 76px);height:calc(100dvh - var(--hh) - 76px);min-height:420px;background:#0b1620}
+#map3d{height:calc(100vh - var(--hh) - var(--ab,0px) - 76px);height:calc(100dvh - var(--hh) - var(--ab,0px) - 76px);min-height:420px;background:#0b1620}
 .video iframe{width:100%;height:100%;border:0;display:block}
 .swipehint{position:fixed;top:50%;z-index:1200;width:44px;height:44px;margin-top:-22px;border-radius:22px;background:var(--navy);color:#fff;display:none;place-items:center;font-size:22px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .compass{display:flex;flex-direction:column;align-items:center;font-size:11px;color:#CFE0EA;gap:2px}
@@ -127,10 +127,10 @@ main{flex:1;padding-bottom:84px}
 .tip{background:light-dark(#E7F3E9,#123426);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px}
 .warn{background:light-dark(#FFF4E5,#3a2a12);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px}
 /* mapa */
-#map{height:calc(100vh - var(--hh) - 76px);height:calc(100dvh - var(--hh) - 76px);min-height:420px;background:var(--map)}
+#map{height:calc(100vh - var(--hh) - var(--ab,0px) - 76px);height:calc(100dvh - var(--hh) - var(--ab,0px) - 76px);min-height:420px;background:var(--map)}
 .leaflet-container{background:var(--map);font:inherit}
 .leaflet-control-layers-toggle{background-image:none!important;width:auto!important;height:36px!important;padding:0 12px;display:flex!important;align-items:center;text-decoration:none;color:#18232B!important;font-weight:700;font-size:13px}.leaflet-control-layers-toggle::before{content:"Capas"}
-.mapbar{position:absolute;left:10px;right:10px;top:calc(var(--hh) + 10px);z-index:900;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--card);border-radius:12px;padding:4px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.mapbar{position:absolute;left:10px;right:10px;top:calc(var(--hh) + var(--ab,0px) + 10px);z-index:900;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--card);border-radius:12px;padding:4px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 .mapbar button{height:40px;border:0;border-radius:9px;background:none;color:var(--ink);font-weight:700}
 .mapbar button.on{background:var(--navy);color:#fff}
 .sheet{position:fixed;left:50%;transform:translateX(-50%);width:min(480px,100%);bottom:76px;z-index:950;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -3px 12px rgba(0,0,0,.18);padding:12px 16px 14px;display:none;flex-direction:column;gap:10px}
@@ -153,7 +153,7 @@ main{flex:1;padding-bottom:84px}
 .gal div,.gal img{aspect-ratio:1;border-radius:10px;background:var(--map);object-fit:cover;width:100%;display:grid;place-items:center;font-size:12px;color:var(--muted);text-align:center;padding:4px}
 .add{display:flex;align-items:center;justify-content:center;min-height:44px;border:1.5px dashed var(--muted);border-radius:12px;margin-top:8px;font-weight:600;font-size:14px;cursor:pointer}
 .add input{position:absolute;opacity:0;width:1px;height:1px}
-.navbanner{position:absolute;left:10px;right:10px;top:calc(var(--hh) + 10px);z-index:960;background:var(--green);color:#fff;border-radius:12px;padding:8px 8px 8px 14px;display:none;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.navbanner{position:absolute;left:10px;right:10px;top:calc(var(--hh) + var(--ab,0px) + 10px);z-index:960;background:var(--green);color:#fff;border-radius:12px;padding:8px 8px 8px 14px;display:none;align-items:center;gap:8px;font-size:14px;font-weight:600}
 .navbanner.on{display:flex}.navbanner span{flex:1}
 .navbanner button{min-height:40px;border:0;border-radius:9px;background:#fff;color:var(--green);font-weight:700;padding:0 12px}
 .search{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:12px;background:#fff;color:#52606B;font-size:15px;border:0;width:100%;text-align:left}
@@ -313,16 +313,16 @@ main{flex:1;padding-bottom:84px}
 <section class="view" id="v-mapa">
   <div class="mapbar" role="group" aria-label="Ver trails o rutas"><button type="button" id="mT" class="on">Trails</button><button type="button" id="mR">Rutas sugeridas</button></div>
   <div class="navbanner" id="navb" role="status"><span id="navt">Navegación simulada</span><button type="button" id="navgo" hidden>Empezar navegación</button><button type="button" id="navrb" hidden>Roadbook</button><button type="button" id="navx">Salir</button></div>
-  <button type="button" class="vbtn" id="to3d" style="top:calc(var(--hh) + 64px)" aria-label="Ver en 3D">3D</button>
-  <button type="button" class="vbtn" id="locme" style="top:calc(var(--hh) + 116px);font-size:20px" aria-label="Centrar en mi posición">◎</button>
+  <button type="button" class="vbtn" id="to3d" style="top:calc(var(--hh) + var(--ab,0px) + 64px)" aria-label="Ver en 3D">3D</button>
+  <button type="button" class="vbtn" id="locme" style="top:calc(var(--hh) + var(--ab,0px) + 116px);font-size:20px" aria-label="Centrar en mi posición">◎</button>
   <div class="zonebar" id="zonebar" role="group" aria-label="Zonas del destino"></div>
   <div class="cotochip" id="cotochip" role="status" hidden onclick="this.classList.toggle('open')"></div>
   <div id="map" aria-label="Mapa del destino"></div>
 </section>
 
 <section class="view" id="v-mapa3d">
-  <button type="button" class="vbtn" id="to2d" style="top:calc(var(--hh) + 10px)" aria-label="Volver al mapa 2D">2D</button>
-  <button type="button" class="vbtn" id="locme3" style="top:calc(var(--hh) + 62px);font-size:20px" aria-label="Centrar en mi posición">◎</button>
+  <button type="button" class="vbtn" id="to2d" style="top:calc(var(--hh) + var(--ab,0px) + 10px)" aria-label="Volver al mapa 2D">2D</button>
+  <button type="button" class="vbtn" id="locme3" style="top:calc(var(--hh) + var(--ab,0px) + 62px);font-size:20px" aria-label="Centrar en mi posición">◎</button>
   <div class="exag" role="group" aria-label="Escala del relieve"><button type="button" id="exm" aria-label="Menos relieve">−</button><span id="exv">Relieve ×2,5</span><button type="button" id="exp" aria-label="Más relieve">+</button></div>
   <div id="map3d" aria-label="Mapa 3D de Gran Corta"></div>
 </section>
@@ -479,7 +479,8 @@ else h=`<p style="margin:6px 0 0"><span class="stc abierto">● ${esc(fmtF(f))}:
 card.querySelector('[data-pr]').innerHTML=h};
 document.addEventListener('change',e=>{const c=e.target.closest('[data-plan]');if(c)planRender(c)});
 const renderAlerts=()=>{const hunts=Object.entries(DEST).map(([id,D])=>{const c=cazaHoy(id);return c?'Hoy hay cacería colectiva en '+D.corto+' ('+c.caza_zona+'): prohibido el acceso a esa zona.':''}).filter(Boolean);
-const msgs=[huntInside?'⛔ Estás dentro del coto '+huntInside+', con cacería hoy. Sal de la zona.':'',E.aviso_general,...hunts].filter(Boolean);const ab=$('#alertbar');ab.classList.toggle('on',msgs.length>0);ab.style.background=huntInside?'#B3261E':'';ab.style.color=huntInside?'#fff':'';ab.textContent=msgs.map(m=>m.startsWith('⛔')?m:'⚠ '+m).join('  ')};
+const msgs=[huntInside?'⛔ Estás dentro del coto '+huntInside+', con cacería hoy. Sal de la zona.':'',E.aviso_general,...hunts].filter(Boolean);const ab=$('#alertbar');ab.classList.toggle('on',msgs.length>0);ab.style.background=huntInside?'#B3261E':'';ab.style.color=huntInside?'#fff':'';ab.textContent=msgs.map(m=>m.startsWith('⛔')?m:'⚠ '+m).join('  ');abFit()};
+const abFit=()=>{const h=$('#alertbar').offsetHeight||0;document.documentElement.style.setProperty('--ab',h+'px');setTimeout(()=>{try{map&&map.invalidateSize()}catch(e){}},60)};addEventListener('resize',()=>abFit());
 const applyE=()=>{document.querySelectorAll('[data-plan]').forEach(planRender);document.querySelectorAll('[data-off]').forEach(offPaint);renderLists();[['gran-corta','gc'],['puerta-de-ancares','pda']].forEach(([id,k])=>{const d=sD(id);$('#'+k+'st').innerHTML=stH(d.estado);$('#'+k+'upd').textContent=fmtUpd(E.actualizado);
 const n=$('#'+k+'nota');n.style.display=d.nota?'block':'none';n.textContent=d.nota||''});
 renderAlerts();
