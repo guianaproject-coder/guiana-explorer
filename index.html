@@ -810,6 +810,9 @@ main{flex:1;padding-bottom:84px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;margin:12px 0}
 .stats b{display:block;font-size:16px}.stats span{font-size:12px;color:var(--muted)}
 .prof{width:100%;height:110px;display:block}
+.fmedia{position:relative;height:clamp(220px,34vh,300px);background:#12354D;overflow:hidden}.fpane{position:absolute;inset:0;height:auto}.fpane[hidden]{display:none}#fmap{background:var(--map)}
+.fseg{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:1000;display:grid;grid-template-columns:1fr 1fr;background:rgba(14,46,68,.88);border-radius:999px;padding:3px;box-shadow:0 1px 6px rgba(0,0,0,.35)}.fseg button{position:relative;z-index:1;border:0;background:none;color:#fff;font-weight:700;font-size:14px;min-height:36px;min-width:84px;border-radius:999px}.fsegi{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:var(--mint);border-radius:999px;transition:transform .25s ease}.fmedia.vid .fsegi{transform:translateX(100%)}.fseg button[aria-selected=true]{color:var(--navy)}
+.fbig{position:absolute;right:10px;bottom:22px;z-index:1000;background:var(--card);color:var(--ink);border-radius:10px;padding:7px 10px;font-weight:700;font-size:13px;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.3)}.fmedia.vid .fbig{display:none}
 .video{height:190px;background:#12354D;color:#D5E2EA;display:grid;place-items:center;text-align:center;font-size:14px}
 /* barra inferior */
 .tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);height:76px;z-index:1000;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -1021,7 +1024,12 @@ main{flex:1;padding-bottom:84px}
 </section>
 
 <section class="view" id="v-trail">
-  <div class="video" id="video"><div>▶<br>Vídeo onboard · próximamente</div></div>
+  <div class="fmedia" id="fmedia">
+    <div class="fseg" role="tablist" aria-label="Mapa o vídeo"><span class="fsegi"></span><button type="button" role="tab" data-fm="map" aria-selected="true">Mapa</button><button type="button" role="tab" data-fm="vid" aria-selected="false">Vídeo</button></div>
+    <div id="fmap" class="fpane"></div>
+    <div class="video fpane" id="video" hidden><div>▶<br>Vídeo onboard · próximamente</div></div>
+    <a class="fbig" id="fbig" href="#mapa">Mapa grande ›</a>
+  </div>
   <div class="pad" id="ficha"></div>
 </section>
 </main>
@@ -1214,11 +1222,11 @@ const profile=t=>{const c=t.c;let d=[0];for(let i=1;i<c.length;i++)d.push(d[i-1]
 const pts=c.map((p,i)=>[(d[i]/L*W).toFixed(1),(8+(hi-p[2])/((hi-lo)||1)*(H-24)).toFixed(1)]);const line=pts.map(p=>p.join(' ')).join(' L');
 return `<svg class="prof" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Perfil de ${esc(t.nombre)}: de ${hi} a ${lo} m"><path d="M${line} L${W} ${H} L0 ${H}Z" fill="${COL[t.dificultad]}" fill-opacity=".15"/><path d="M${line}" fill="none" stroke="${COL[t.dificultad]}" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div class="small" style="display:flex;justify-content:space-between"><span>${e[0]} m</span><span>${Math.round(L)} m recorridos</span><span>${e[e.length-1]} m</span></div>`};
 
-const ficha=t=>{curDest=t.dest;curZona=ZOF[t.zona]&&DEST[t.dest].zonas.length>1?ZOF[t.zona]:null;const vv=sT(t.id).video,yt=ytId(vv),vm=vimeoId(vv);$('#video').innerHTML=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="Vídeo de ${esc(t.nombre)}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:vm?`<iframe src="https://player.vimeo.com/video/${vm}" title="Vídeo de ${esc(t.nombre)}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:'<div>▶<br>Vídeo onboard · próximamente</div>';$('#ficha').innerHTML=`<p class="small" style="margin:0">${esc(DEST[t.dest].nombre)}${ZONA[t.zona]&&DEST[t.dest].zonas.length>1?' · '+esc(ZONA[t.zona]):''}</p><h1>${esc(t.nombre)}</h1>
+const ficha=t=>{curDest=t.dest;curZona=ZOF[t.zona]&&DEST[t.dest].zonas.length>1?ZOF[t.zona]:null;const vv=sT(t.id).video,yt=ytId(vv),vm=vimeoId(vv);FM.t=t;FM.vid=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="Vídeo de ${esc(t.nombre)}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:vm?`<iframe src="https://player.vimeo.com/video/${vm}" title="Vídeo de ${esc(t.nombre)}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:'<div>▶<br>Vídeo onboard · próximamente</div>';fmSet(FM.mode,true);fmDraw(t);$('#fbig').dataset.focus=t.id;$('#ficha').innerHTML=`<p class="small" style="margin:0">${esc(DEST[t.dest].nombre)}${ZONA[t.zona]&&DEST[t.dest].zonas.length>1?' · '+esc(ZONA[t.zona]):''}</p><h1>${esc(t.nombre)}</h1>
 <p style="margin:8px 0 0"><span class="tag" style="background:${COL[t.dificultad]}">${t.dificultad.toUpperCase()}</span> <span class="tag" style="background:#5B6670">ITRS: ${esc(sT(t.id).itrs||'pendiente')}</span> ${stH(sT(t.id).estado)}</p>
 ${sT(t.id).aviso?`<div class="warn"><b>Aviso del gestor:</b> ${esc(sT(t.id).aviso)}</div>`:''}
 <div class="stats"><div><b>${km(t.distancia_km)}</b><span>Longitud</span></div><div><b>${desn(t)}</b><span>Desnivel</span></div><div><b>${min(t.tiempo_medio)}</b><span>Tiempo medio</span></div><div><b>${isUp(t)?'Subida':t.sentido==='ambos sentidos'?'Doble':'Bajada'}</b><span>Sentido</span></div></div>
-${pwHTML([t],t.nombre)}${t.perfil_aproximado?'<p class="small" style="margin:4px 0 0">Perfil de altitud aproximado.</p>':''}
+${pwHTML([t],t.nombre,{fmap:1})}${t.perfil_aproximado?'<p class="small" style="margin:4px 0 0">Perfil de altitud aproximado.</p>':''}
 ${t.aviso?`<div class="warn"><b>Aviso:</b> ${esc(t.aviso)}</div>`:''}
 <h2 style="margin-top:18px">Descripción</h2><p>${esc(t.descripcion||'Sin descripción todavía.')}</p>
 ${(()=>{const cs=t.cotos||[];if(!cs.length)return '';const se=cazaSeason(),hoy=trailCazas(t,todayISO()),ch=hoy.length?{caza_zona:hoy.map(x=>x.coto||'todo el destino').join(', ')}:null;
@@ -1417,6 +1425,20 @@ if(P[iMaxU].s>=6)marks.push({i:iMaxU,t:'▲'+Math.round(P[iMaxU].s)+'%',c:grCol(
 marks.push({i:P.length-1,t:'F',c:'#0E2E44',n:'Llegada'});marks.sort((a,b)=>a.i-b.i);
 const secs0=ts.reduce((a,t)=>a+secs(t.tiempo_medio),0);
 return{P,L,lo,hi,up,dn,marks,secs:secs0,name,ts,mode:'des',cur:null,pos:null,mi:-1}};
+/* mapa / vídeo en la ficha del sendero */
+const FM={m:null,g:null,mk:null,t:null,vid:'',mode:'map'};
+const fmSet=(m,quiet)=>{FM.mode=m;const box=$('#fmedia');box.classList.toggle('vid',m==='vid');box.querySelectorAll('[data-fm]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.fm===m)));
+$('#fmap').hidden=m!=='map';const v=$('#video');v.hidden=m!=='vid';if(m==='vid'){if(v.dataset.src!==FM.vid){v.innerHTML=FM.vid;v.dataset.src=FM.vid}}else if(!quiet||v.dataset.src!==FM.vid){v.innerHTML='';v.dataset.src=''}
+if(m==='map'&&FM.m)setTimeout(()=>{FM.m.invalidateSize();if(FM.g)FM.m.fitBounds(FM.g.getBounds(),{padding:[30,30],paddingTopLeft:[30,56]})},60)};
+const fmDraw=t=>{if(!window.L)return;if(!FM.m){FM.m=L.map('fmap',{zoomControl:false,attributionControl:true,scrollWheelZoom:false,tap:true});
+L.tileLayer(navigator.onLine?'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png':IGN_MTN,{maxNativeZoom:17,maxZoom:18,attribution:navigator.onLine?'© OSM · OpenTopoMap':'© IGN'}).addTo(FM.m);FM.ctx=L.layerGroup().addTo(FM.m)}
+if(FM.g)FM.m.removeLayer(FM.g);if(FM.mk){FM.m.removeLayer(FM.mk);FM.mk=null}FM.ctx.clearLayers();
+TD(t.dest).filter(o=>o.id!==t.id).forEach(o=>L.polyline(o.c.map(p=>[p[0],p[1]]),{color:COL[o.dificultad],weight:3,opacity:.45}).bindTooltip(o.nombre,{sticky:true}).on('click',()=>{location.hash='trail-'+o.id}).addTo(FM.ctx));
+const ll=t.c.map(p=>[p[0],p[1]]);FM.g=L.featureGroup([L.polyline(ll,{color:'#fff',weight:9,opacity:.95}),L.polyline(ll,{color:COL[t.dificultad],weight:5}),
+L.circleMarker(ll[0],{radius:7,color:'#fff',weight:3,fillColor:'#17714A',fillOpacity:1}).bindTooltip('Salida'),L.circleMarker(ll[ll.length-1],{radius:7,color:'#fff',weight:3,fillColor:'#D23B2E',fillOpacity:1}).bindTooltip('Llegada')]).addTo(FM.m);
+setTimeout(()=>{FM.m.invalidateSize();FM.m.fitBounds(FM.g.getBounds(),{paddingTopLeft:[30,56],paddingBottomRight:[30,30]})},80)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fm]');if(b)fmSet(b.dataset.fm)});
+{let sx=null;document.addEventListener('touchstart',e=>{sx=e.target.closest('.fseg')?e.touches[0].clientX:null},{passive:true});document.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>30)fmSet(dx<0?'vid':'map')},{passive:true})}
 const pwHTML=(ts,name,opt={})=>{const id='pw'+(++pwSeq);const d=pwData(ts,name);d.opt=opt;PW.set(id,d);
 const smax=Math.max(...d.P.map(p=>Math.abs(p.s)));const tt=d.secs>=3600?Math.floor(d.secs/3600)+' h '+Math.round(d.secs%3600/60)+' min':Math.max(1,Math.round(d.secs/60))+' min';
 return `<div class="pw" data-pw="${id}"><div class="pwh"><select data-pwm aria-label="Tipo de perfil"><option value="des">Desnivel</option><option value="pen">Pendiente</option></select><span style="display:flex;gap:6px"><button type="button" data-pwj="-1" aria-label="Punto anterior">‹</button><button type="button" data-pwj="1" aria-label="Punto siguiente">›</button></span></div>
@@ -1424,7 +1446,7 @@ return `<div class="pw" data-pw="${id}"><div class="pwh"><select data-pwm aria-l
 <div class="pwi">${d.marks.map(m=>`<span style="left:${(d.P[m.i].d/d.L*100).toFixed(1)}%;background:${m.c}" title="${esc(m.n)}">${esc(m.t)}</span>`).join('')}</div>
 <div class="pwc" data-pwc></div>
 <div class="pwx">${[0,.25,.5,.75,1].map(f=>`<span>${fmtD(d.L*f)}</span>`).join('')}</div>
-<div class="pwr" data-pwr role="status">Desliza el dedo por el perfil para ver cada punto${opt.map?' en el mapa':''}.</div>
+<div class="pwr" data-pwr role="status">Desliza el dedo por el perfil para ver cada punto${opt.map||opt.fmap?' en el mapa':''}.</div>
 <div class="pwleg">${GR.map(g=>`<span><i style="background:${g[1]}"></i>${g[2]}</span>`).join('')}</div></div>`};
 const pwDraw=el=>{const id=el.dataset.pw,d=PW.get(id);if(!d)return;const W=1000,H=130,P=d.P,X=v=>v/d.L*W;let body='',yl='';
 if(d.mode==='des'){const pad=(d.hi-d.lo)*.12||5,lo=d.lo-pad,hi=d.hi+pad,Y=e=>(hi-e)/(hi-lo)*H;d.Y=Y;
@@ -1441,6 +1463,7 @@ const pwY=(d,i)=>d.mode==='des'?d.Y(d.P[i].e):130/2-d.P[i].s/Math.max(10,...d.P.
 const pwCursor=(el,i,quiet)=>{const d=PW.get(el.dataset.pw);d.cur=i;const l=el.querySelector('[data-pcl]'),dot=el.querySelector('[data-pcd]');if(i==null){l.setAttribute('x1',-10);l.setAttribute('x2',-10);dot.style.display='none';return}
 const p=d.P[i],x=p.d/d.L*1000;l.setAttribute('x1',x);l.setAttribute('x2',x);dot.style.display='block';dot.style.left=(x/10)+'%';dot.style.top=(pwY(d,i)/130*100)+'%';
 const t=d.ts[p.k];el.querySelector('[data-pwr]').innerHTML=`<b>${fmtD(p.d)}</b> · ${Math.round(p.e)} m · <span style="color:${grCol(p.s)};font-weight:700">${p.s>0?'+':''}${Math.round(p.s)} %</span>${d.ts.length>1?' · '+esc(t.nombre):''}`;
+if(!quiet&&d.opt.fmap&&FM.m){if(!FM.mk)FM.mk=L.circleMarker(p.ll,{radius:8,color:'#fff',weight:3,fillColor:'#D9D24A',fillOpacity:1,interactive:false}).addTo(FM.m);else FM.mk.setLatLng(p.ll)}
 if(!quiet&&d.opt.map&&map){if(!scrubMk)scrubMk=L.circleMarker(p.ll,{radius:8,color:'#fff',weight:3,fillColor:'#D9D24A',fillOpacity:1,interactive:false}).addTo(map);else{scrubMk.setLatLng(p.ll);if(!map.hasLayer(scrubMk))scrubMk.addTo(map)}}};
 const pwPos=(el,i)=>{const d=PW.get(el.dataset.pw);d.pos=i;const l=el.querySelector('[data-ppl]'),dot=el.querySelector('[data-ppd]'),dn=el.querySelector('[data-pdone]');if(i==null||!l){if(dot)dot.style.display='none';return}
 const p=d.P[i],x=p.d/d.L*1000;l.setAttribute('x1',x);l.setAttribute('x2',x);dot.style.display='block';dot.style.left=(x/10)+'%';dot.style.top=(pwY(d,i)/130*100)+'%';
@@ -1537,7 +1560,7 @@ const goH=dir=>{const n=H.p+dir;if(n<0||n>=H.st.length)return false;H.p=n;H.nav=
 const hint=(dir)=>{const e=$('#swh');e.textContent=dir<0?'←':'→';e.style.left=dir<0?'12px':'';e.style.right=dir<0?'':'12px';e.style.display='grid';clearTimeout(hint.t);hint.t=setTimeout(()=>e.style.display='none',350)};
 let sw=null;const mainEl=document.querySelector('main');
 const swReset=()=>{mainEl.style.transition='transform .18s ease-out';mainEl.style.transform='';sw=null};
-document.addEventListener('touchstart',e=>{if(e.touches.length>1||e.target.closest('#map,#map3d,.chips,.terr,input,textarea,select,iframe,.sheet,.leaflet-control,.pwc,.navprof,.rb'))return sw=null;
+document.addEventListener('touchstart',e=>{if(e.touches.length>1||e.target.closest('#map,#map3d,.fmedia,.chips,.terr,input,textarea,select,iframe,.sheet,.leaflet-control,.pwc,.navprof,.rb'))return sw=null;
 const t=e.touches[0];sw={x:t.clientX,y:t.clientY,t:Date.now(),lock:null}},{passive:true});
 document.addEventListener('touchmove',e=>{if(!sw)return;const t=e.touches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;
 if(sw.lock===null&&(Math.abs(dx)>10||Math.abs(dy)>10))sw.lock=Math.abs(dx)>Math.abs(dy)*1.2?'h':'v';
