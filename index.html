@@ -797,7 +797,7 @@ main{flex:1;padding-bottom:84px}
 .sheet{position:fixed;left:50%;transform:translateX(-50%);width:min(480px,100%);bottom:76px;z-index:950;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -3px 12px rgba(0,0,0,.18);padding:12px 16px 14px;display:none;flex-direction:column;gap:10px}
 .sheet.on{display:flex}
 .leaflet-top.leaflet-right{top:168px}.leaflet-top.leaflet-right .leaflet-control{margin-right:10px}
-.svpill{position:absolute;left:10px;bottom:22px;z-index:900;max-width:calc(100% - 170px);display:flex;align-items:center;gap:6px;background:var(--card);color:var(--ink);border:0;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:40px}
+.svpill{position:fixed;left:calc(50% - min(240px,50%) + 10px);bottom:98px;z-index:900;max-width:calc(min(480px,100%) - 170px);display:flex;align-items:center;gap:6px;background:var(--card);color:var(--ink);border:0;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:40px}
 .svpill[hidden],.app.navmode .svpill{display:none}
 .svchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0}.svchips button{flex:none;border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px;color:inherit;min-height:36px}.svchips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .svlist{display:flex;flex-direction:column;gap:6px;overflow:auto}.svit{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}.svit small{display:block;color:var(--muted);font-size:12px}.svit a{font-weight:700;font-size:13px;text-decoration:none;color:var(--blue)}
@@ -1256,7 +1256,7 @@ const orto=L.tileLayer(IGN_ORTO,{maxNativeZoom:19,maxZoom:19,attribution:'PNOA �
 const cotosWms=L.tileLayer.wms('https://idecyl.jcyl.es/geoserver/caza/wms',{layers:'caza:caza_cyl_cotos_tc',format:'image/png',transparent:true,version:'1.3.0',opacity:.55,attribution:'Cotos © JCyL (informativo)'});
 if(!coarse)L.control.zoom({position:'bottomright'}).addTo(map);
 L.control.layers({'Topográfico':topo,'Mapa IGN (sin conexión)':ignmap,'Ortofoto':orto},{'Cotos de caza':cotosWms},{position:'topright'}).addTo(map);
-cotoInit();svInit();
+cotoInit(cotosWms);svInit();
 const all=T.flatMap(t=>t.c.map(p=>[p[0],p[1]]));map.fitBounds(all,{padding:[30,30]});
 T.forEach(t=>{const ll=t.c.map(p=>[p[0],p[1]]);const g=L.layerGroup([L.polyline(ll,{color:'#fff',weight:10,opacity:.9}),L.polyline(ll,{color:COL[t.dificultad],weight:5,opacity:sT(t.id).estado==='cerrado'?.3:1,dashArray:isUp(t)?'8 6':null})]).addTo(map);
 g.eachLayer(l=>l.on('click',()=>{trailHit=Date.now();setMode('trails');showTrail(t.id)}));layers[t.id]=g;
@@ -1289,7 +1289,7 @@ Object.keys(DEST).forEach(did=>cazasDia(did,hoy).filter(c=>c.coto).forEach(c=>Ob
 Object.keys(huntDrawn).forEach(m=>{if(!want.has(m)){huntHL.removeLayer(huntDrawn[m]);delete huntDrawn[m]}});
 want.forEach(m=>{if(huntDrawn[m])return;huntDrawn[m]=L.layerGroup().addTo(huntHL);fetch(WFS+"&CQL_FILTER=matricula='"+encodeURIComponent(m)+"'").then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(!huntDrawn[m])return;
 L.geoJSON(j,{style:{color:'#D23B2E',weight:3,fillColor:'#D23B2E',fillOpacity:.18,dashArray:'10 5'}}).bindTooltip('⛔ Cacería hoy · '+esc((COTOS[m]||{}).nombre||m),{sticky:true}).addTo(huntDrawn[m])}).catch(()=>{delete huntDrawn[m]})})};
-const cotoInit=()=>{cotoHL=L.layerGroup().addTo(map);huntHL=L.layerGroup().addTo(map);huntDraw();
+const cotoInit=cotosWms=>{cotoHL=L.layerGroup().addTo(map);huntHL=L.layerGroup().addTo(map);huntDraw();
 map.on('click',e=>{if(Date.now()-trailHit<400||!map.hasLayer(cotosWms))return;cotoTap(e.latlng)});
 map.on('overlayadd',e=>{if(e.layer===cotosWms)toast('Toca dentro de un coto para ver cuál es')});map.on('overlayremove',e=>{if(e.layer===cotosWms){cotoHL.clearLayers();if(cotoFs.length)sheet.classList.remove('on');cotoFs=[]}})};
 
