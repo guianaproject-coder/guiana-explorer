@@ -1,0 +1,38 @@
+{
+ "_fuente": "IDECyL - Caza CyL: terrenos cinegéticos (WFS caza:caza_cyl_cotos_tc), consulta 27/11/2026. Información exclusivamente informativa, sin valor legal.",
+ "cotos": {
+  "LE-10858": {"nombre": "TIEMBRA", "municipio": "Fabero"},
+  "LE-10342": {"nombre": "VARÓN Y TIEMBRA", "municipio": "Fabero"},
+  "LE-10256": {"nombre": "SANTANA", "municipio": "Cabañas Raras"},
+  "LE-10362": {"nombre": "VALDEPICOS", "municipio": "Sancedo"},
+  "LE-10361": {"nombre": "SANTO TIRSO", "municipio": "Sancedo"},
+  "LE-10851": {"nombre": "ESPANILLO Y SAN VICENTE", "municipio": "Arganza"},
+  "LE-10752": {"nombre": "TRABADILLO", "municipio": "Vega de Espinareda"}
+ },
+ "trails": {
+  "el-aprendiz": [["LE-10858",100]],
+  "el-crisol": [["LE-10858",60],["LE-10342",40]],
+  "next-level": [["LE-10858",100]],
+  "trilobite": [["LE-10342",100]],
+  "el-alquimista": [["LE-10342",100]],
+  "reentrada-atmosferica": [["LE-10256",100]],
+  "cinturon-de-los-asteroides": [["LE-10256",100]],
+  "agujero-negro": [["LE-10256",100]],
+  "tunel-de-gusano": [["LE-10256",100]],
+  "acelerador-de-particulas": [["LE-10256",100]],
+  "la-lanzadera": [["LE-10256",100]],
+  "tierra-plana": [["LE-10256",100]],
+  "fase-de-ascenso": [["LE-10256",100]],
+  "desfase-lunar": [["LE-10256",100]],
+  "flujo-interestelar": [["LE-10256",100]],
+  "orbita-baja": [["LE-10256",100]],
+  "pena-del-carbon": [["LE-10361",55],["LE-10362",45]],
+  "los-zoalas": [["LE-10362",96],["LE-10851",4]],
+  "los-cortines": [["LE-10362",100]],
+  "el-picon": [["LE-10362",99],["LE-10752",1]],
+  "el-hierro-2": [["LE-10851",62],["LE-10362",33],["LE-10361",5]],
+  "el-hierro-1": [["LE-10362",100]],
+  "el-abejorro-inicial": [["LE-10362",94],["LE-10752",6]],
+  "el-abejorro": [["LE-10362",95],["LE-10752",5]]
+ }
+}
