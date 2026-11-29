@@ -135,6 +135,15 @@ main{flex:1;padding-bottom:84px}
 .mapbar button.on{background:var(--navy);color:#fff}
 .sheet{position:fixed;left:50%;transform:translateX(-50%);width:min(480px,100%);bottom:76px;z-index:950;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -3px 12px rgba(0,0,0,.18);padding:12px 16px 14px;display:none;flex-direction:column;gap:10px}
 .sheet.on{display:flex}
+.sheet{z-index:1001}.sheet.short{max-height:40vh}.cotolist button{padding:6px 10px;font-size:13px;line-height:1.35}
+.leaflet-top.leaflet-right{top:168px}.leaflet-top.leaflet-right .leaflet-control{margin-right:10px}
+.svpill{position:fixed;left:calc(50% - min(240px,50%) + 10px);bottom:98px;z-index:900;max-width:calc(min(480px,100%) - 170px);display:flex;align-items:center;gap:6px;background:var(--card);color:var(--ink);border:0;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:40px}
+.svpill[hidden],.app.navmode .svpill{display:none}
+.svchips{flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0}.svchips button{flex:none;border:1px solid var(--line);background:none;border-radius:999px;padding:6px 12px;font-weight:600;font-size:13px;color:inherit;min-height:36px}.svchips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.svlist{display:flex;flex-direction:column;gap:6px;overflow:auto}.svit{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}.svit small{display:block;color:var(--muted);font-size:12px}.svit a{font-weight:700;font-size:13px;text-decoration:none;color:var(--blue)}
+.rbsv{display:flex;align-items:center;gap:10px;border:2px solid #24485E;border-radius:14px;padding:8px 12px;font-size:15px;background:none;color:#fff;text-align:left;width:100%;min-height:44px}.rbsv span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rbsv[hidden]{display:none}
+.cotolist button{display:block;width:100%;text-align:left;background:none;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:6px;color:inherit;font-size:14px}.cotolist button.on{border:2px solid #E9922C}.cotolist .hoy{color:#B3261E;font-weight:700}
+
 .tag{display:inline-block;padding:2px 8px;border-radius:6px;color:#fff;font-size:11px;font-weight:700}
 /* ficha */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;margin:12px 0}
@@ -314,6 +323,7 @@ main{flex:1;padding-bottom:84px}
   <div class="mapbar" role="group" aria-label="Ver trails o rutas"><button type="button" id="mT" class="on">Trails</button><button type="button" id="mR">Rutas sugeridas</button></div>
   <div class="navbanner" id="navb" role="status"><span id="navt">Navegación simulada</span><button type="button" id="navgo" hidden>Empezar navegación</button><button type="button" id="navrb" hidden>Roadbook</button><button type="button" id="navx">Salir</button></div>
   <button type="button" class="vbtn" id="to3d" style="top:calc(var(--hh) + var(--ab,0px) + 64px)" aria-label="Ver en 3D">3D</button>
+  <button type="button" class="svpill" id="svpill" hidden aria-label="Servicios cercanos"></button>
   <button type="button" class="vbtn" id="locme" style="top:calc(var(--hh) + var(--ab,0px) + 116px);font-size:20px" aria-label="Centrar en mi posición">◎</button>
   <div class="zonebar" id="zonebar" role="group" aria-label="Zonas del destino"></div>
   <div class="cotochip" id="cotochip" role="status" hidden onclick="this.classList.toggle('open')"></div>
@@ -366,6 +376,7 @@ main{flex:1;padding-bottom:84px}
     <div class="cell"><b id="rbalt">—</b><span id="rbaltt">altitud</span></div>
     <div class="cell"><b id="rbspd">—</b><span>km/h</span></div>
   </div>
+  <button type="button" class="rbsv" id="rbsv" hidden aria-label="Servicios cercanos"></button>
   <div class="rbprof" id="rbprof"></div>
 </div>
 <div class="navprof" id="navprof"><button type="button" class="np" id="npt" aria-expanded="false" aria-controls="npb"><span id="nps">Perfil</span><span id="npa">▲ Ver perfil</span></button><div class="npb" id="npb"><div id="npw"></div><div class="npl"><span id="npl0"></span><span id="npl1"></span><span id="npl2"></span></div></div></div>
@@ -479,7 +490,7 @@ else h=`<p style="margin:6px 0 0"><span class="stc abierto">● ${esc(fmtF(f))}:
 card.querySelector('[data-pr]').innerHTML=h};
 document.addEventListener('change',e=>{const c=e.target.closest('[data-plan]');if(c)planRender(c)});
 const renderAlerts=()=>{const hunts=Object.entries(DEST).map(([id,D])=>{const c=cazaHoy(id);return c?'Hoy hay cacería colectiva en '+D.corto+' ('+c.caza_zona+'): prohibido el acceso a esa zona.':''}).filter(Boolean);
-const msgs=[huntInside?'⛔ Estás dentro del coto '+huntInside+', con cacería hoy. Sal de la zona.':'',E.aviso_general,...hunts].filter(Boolean);const ab=$('#alertbar');ab.classList.toggle('on',msgs.length>0);ab.style.background=huntInside?'#B3261E':'';ab.style.color=huntInside?'#fff':'';ab.textContent=msgs.map(m=>m.startsWith('⛔')?m:'⚠ '+m).join('  ');abFit()};
+const msgs=[huntInside?'⛔ Estás dentro del coto '+huntInside+', con cacería hoy. Sal de la zona.':'',E.aviso_general,...hunts].filter(Boolean);const ab=$('#alertbar');ab.classList.toggle('on',msgs.length>0);ab.style.background=huntInside?'#B3261E':'';ab.style.color=huntInside?'#fff':'';ab.textContent=msgs.map(m=>m.startsWith('⛔')?m:'⚠ '+m).join('  ');abFit();try{huntDraw()}catch(e){}};
 const abFit=()=>{const h=$('#alertbar').offsetHeight||0;document.documentElement.style.setProperty('--ab',h+'px');setTimeout(()=>{try{map&&map.invalidateSize()}catch(e){}},60)};addEventListener('resize',()=>abFit());
 const applyE=()=>{document.querySelectorAll('[data-plan]').forEach(planRender);document.querySelectorAll('[data-off]').forEach(offPaint);renderLists();[['gran-corta','gc'],['puerta-de-ancares','pda']].forEach(([id,k])=>{const d=sD(id);$('#'+k+'st').innerHTML=stH(d.estado);$('#'+k+'upd').textContent=fmtUpd(E.actualizado);
 const n=$('#'+k+'nota');n.style.display=d.nota?'block':'none';n.textContent=d.nota||''});
@@ -571,8 +582,8 @@ setAlt(t.c[0][2],isUp(t)?'en el inicio':'en la salida')};
 /* mapa */
 let map,layers={},halo=null,focusId=null;
 const sheet=$('#sheet');
-const showTrail=id=>{const t=byId[id];sheet.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><span><span class="tag" style="background:${COL[t.dificultad]}">${t.dificultad.toUpperCase()}</span> ${stH(sT(id).estado)}</span><button type="button" class="b ol" style="flex:none;min-height:36px" aria-label="Cerrar" id="xs">✕</button></div><h2>${esc(t.nombre)}</h2><span class="meta">${km(t.distancia_km)} · ${desn(t)} · ${min(t.tiempo_medio)} · ${esc(t.tipo)}</span>${ROUTE.trails.includes(id)?`<span class="small">Rutas que pasan por aquí: <a href="#" id="gor">${esc(ROUTE.nombre)}</a></span>`:''}<div class="btns"><a class="b ol" href="#trail-${id}">Ver ficha</a><button class="b gr" type="button" data-gps="${id}">Navegar con GPS</button></div><button class="b ol" type="button" style="min-height:36px;font-size:13px" data-nav="${id}">Simular llegada (sin GPS)</button>${pwHTML([t],t.nombre,{map:1})}`;sheet.classList.add('on');pwMount(sheet);setAlt(t.c[0][2],'en la salida');$('#xs').onclick=()=>{sheet.classList.remove('on');clearScrub()};const g=$('#gor');if(g)g.onclick=e=>{e.preventDefault();setMode('rutas')}};
-const showRoute=()=>{const ts=ROUTE.trails.map(i=>byId[i]);const L=ts.reduce((a,t)=>a+t.distancia_km,0),up=ts.reduce((a,t)=>a+(t.desnivel_positivo_m||0),0),dn=ts.reduce((a,t)=>a+(t.desnivel_negativo_m||0),0);
+const showTrail=id=>{sheet.classList.remove('short');const t=byId[id];sheet.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><span><span class="tag" style="background:${COL[t.dificultad]}">${t.dificultad.toUpperCase()}</span> ${stH(sT(id).estado)}</span><button type="button" class="b ol" style="flex:none;min-height:36px" aria-label="Cerrar" id="xs">✕</button></div><h2>${esc(t.nombre)}</h2><span class="meta">${km(t.distancia_km)} · ${desn(t)} · ${min(t.tiempo_medio)} · ${esc(t.tipo)}</span>${ROUTE.trails.includes(id)?`<span class="small">Rutas que pasan por aquí: <a href="#" id="gor">${esc(ROUTE.nombre)}</a></span>`:''}<div class="btns"><a class="b ol" href="#trail-${id}">Ver ficha</a><button class="b gr" type="button" data-gps="${id}">Navegar con GPS</button></div><button class="b ol" type="button" style="min-height:36px;font-size:13px" data-nav="${id}">Simular llegada (sin GPS)</button>${pwHTML([t],t.nombre,{map:1})}`;sheet.classList.add('on');pwMount(sheet);setAlt(t.c[0][2],'en la salida');$('#xs').onclick=()=>{sheet.classList.remove('on');clearScrub()};const g=$('#gor');if(g)g.onclick=e=>{e.preventDefault();setMode('rutas')}};
+const showRoute=()=>{sheet.classList.remove("short");const ts=ROUTE.trails.map(i=>byId[i]);const L=ts.reduce((a,t)=>a+t.distancia_km,0),up=ts.reduce((a,t)=>a+(t.desnivel_positivo_m||0),0),dn=ts.reduce((a,t)=>a+(t.desnivel_negativo_m||0),0);
 sheet.innerHTML=`<span><span class="tag" style="background:#C99A00">RUTA SUGERIDA</span> <span class="small">Lineal</span></span><h2>${esc(ROUTE.nombre)}</h2><span class="meta">${L.toFixed(1).replace('.',',')} km · +${up} m / −${dn} m · MTB</span><b style="font-size:13px">Senderos que la componen</b>${ts.map(t=>`<a class="card" style="padding:8px" href="#trail-${t.id}"><span class="bar" style="background:${stripe(t)}"></span><span style="flex:1">${esc(t.nombre)}</span><span class="small">${isUp(t)?'subida':'▶ vídeo'}</span></a>`).join('')}<div class="btns"><a class="b ol" href="https://www.google.com/maps/dir/?api=1&destination=${ts[0].c[0][0]},${ts[0].c[0][1]}" target="_blank" rel="noopener">Ir a la salida</a><button class="b gr" type="button" data-gps="${ROUTE.trails.join(',')}">Navegar con GPS</button></div><button class="b ol" type="button" style="min-height:36px;font-size:13px" data-nav="${ROUTE.trails.join(',')}">Simular llegada (sin GPS)</button><button class="b ol" type="button" style="min-height:36px;font-size:13px" data-gpx="${ROUTE.trails.join(',')}" data-gpxname="${esc(ROUTE.nombre)}">⬇ Descargar ruta (GPX)</button>${pwHTML(ts,ROUTE.nombre,{map:1})}`;sheet.classList.add('on');pwMount(sheet)};
 const setMode=m=>{$('#mT').classList.toggle('on',m==='trails');$('#mR').classList.toggle('on',m==='rutas');if(halo){map.removeLayer(halo);halo=null}
 if(m==='rutas'){halo=L.layerGroup(ROUTE.trails.map(i=>L.polyline(byId[i].c.map(p=>[p[0],p[1]]),{color:'#F2B705',weight:16,opacity:.55,lineCap:'round'}))).addTo(map);halo.eachLayer(l=>l.bringToBack());showRoute()}else sheet.classList.remove('on')};
@@ -583,13 +594,13 @@ const ignmap=L.tileLayer(IGN_MTN,{maxNativeZoom:17,maxZoom:19,attribution:'Mapa 
 L.control.scale({imperial:false,position:'bottomright',maxWidth:140}).addTo(map);
 const orto=L.tileLayer(IGN_ORTO,{maxNativeZoom:19,maxZoom:19,attribution:'PNOA © IGN España'});
 const cotosWms=L.tileLayer.wms('https://idecyl.jcyl.es/geoserver/caza/wms',{layers:'caza:caza_cyl_cotos_tc',format:'image/png',transparent:true,version:'1.3.0',opacity:.55,attribution:'Cotos © JCyL (informativo)'});
-if(cazaSeason())cotosWms.addTo(map);
 if(!coarse)L.control.zoom({position:'bottomright'}).addTo(map);
-L.control.layers({'Topográfico':topo,'Mapa IGN (sin conexión)':ignmap,'Ortofoto':orto},{'Cotos de caza':cotosWms},{position:'bottomleft'}).addTo(map);
+L.control.layers({'Topográfico':topo,'Mapa IGN (sin conexión)':ignmap,'Ortofoto':orto},{'Cotos de caza':cotosWms},{position:'topright'}).addTo(map);
+cotoInit(cotosWms);svInit();
 const all=T.flatMap(t=>t.c.map(p=>[p[0],p[1]]));map.fitBounds(all,{padding:[30,30]});
 T.forEach(t=>{const ll=t.c.map(p=>[p[0],p[1]]);const g=L.layerGroup([L.polyline(ll,{color:'#fff',weight:10,opacity:.9}),L.polyline(ll,{color:COL[t.dificultad],weight:5,opacity:sT(t.id).estado==='cerrado'?.3:1,dashArray:isUp(t)?'8 6':null})]).addTo(map);
-g.eachLayer(l=>l.on('click',()=>{setMode('trails');showTrail(t.id)}));layers[t.id]=g;
-L.circleMarker(ll[0],{radius:5,color:'#fff',weight:2,fillColor:COL[t.dificultad],fillOpacity:1}).bindTooltip(t.nombre,{direction:'top'}).addTo(map).on('click',()=>{setMode('trails');showTrail(t.id)})});};
+g.eachLayer(l=>l.on('click',()=>{trailHit=Date.now();setMode('trails');showTrail(t.id)}));layers[t.id]=g;
+L.circleMarker(ll[0],{radius:5,color:'#fff',weight:2,fillColor:COL[t.dificultad],fillOpacity:1}).bindTooltip(t.nombre,{direction:'top'}).addTo(map).on('click',()=>{trailHit=Date.now();setMode('trails');showTrail(t.id)})});};
 $('#mT').onclick=()=>setMode('trails');$('#mR').onclick=()=>{if(curDest!=='gran-corta'){toast('Aún no hay rutas sugeridas en '+DEST[curDest].corto);return}setMode('rutas')};
 let lastFit=null;
 const zonebar=()=>{const zs=DEST[curDest].zonas.filter(z=>TZ(z.id).length);const zb=$('#zonebar');if(zs.length<2){zb.innerHTML='';return}
@@ -598,6 +609,53 @@ const fitDest=()=>{if(!map)return;const key=curDest+'|'+(curZona||'');zonebar();
 const src=curZona?TZ(curZona):TD();const pts=src.flatMap(t=>t.c.map(p=>[p[0],p[1]]));if(pts.length)map.fitBounds(pts,{padding:[40,40]})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-zb]');if(!b)return;curZona=b.dataset.zb||null;fitDest()});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-focus]');if(a)focusId=a.dataset.focus});
+
+
+/* cotos: consulta al tocar (con la capa activada) y cacerías de hoy dibujadas en rojo */
+let trailHit=0,cotoHL=null,cotoFs=[],huntHL=null;const huntDrawn={};
+const WFS='https://idecyl.jcyl.es/geoserver/caza/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=caza:caza_cyl_cotos_tc&outputFormat=application/json&srsName=EPSG:4326';
+const cotoCazas=(nombre,mat)=>Object.keys(DEST).flatMap(did=>cacerias(did).filter(c=>c.coto&&cotoMatch(c,nombre,mat)).map(c=>c.fecha)).filter(f=>f>=todayISO()).sort();
+const cotoPick=k=>{cotoHL.clearLayers();cotoFs.forEach((f,j)=>{const g=L.geoJSON(f,{interactive:false,style:j===k?{color:'#E9922C',weight:4,fillColor:'#E9922C',fillOpacity:.22}:{color:'#E9922C',weight:2,dashArray:'6 6',fillOpacity:0}}).addTo(cotoHL);if(j===k){const h=sheet.offsetHeight||0;map.fitBounds(g.getBounds(),{paddingTopLeft:[20,70],paddingBottomRight:[20,h+20],maxZoom:15})}});
+document.querySelectorAll('[data-cpk]').forEach(b=>b.classList.toggle('on',+b.dataset.cpk===k))};
+const cotoTap=ll=>{const x=ll.lng,y=ll.lat,d=0.00005;toast('Consultando coto…');
+fetch(WFS+'&bbox='+(x-d)+','+(y-d)+','+(x+d)+','+(y+d)+',EPSG:4326').then(r=>r.ok?r.json():Promise.reject()).then(j=>{
+cotoFs=j.features.sort((a,b)=>(a.properties.hectareas||0)-(b.properties.hectareas||0));if(!cotoFs.length){cotoHL.clearLayers();sheet.classList.remove('on');toast('Aquí no hay coto de caza');return}
+const hoy=todayISO();sheet.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><span class="tag" style="background:#E9922C">COTO DE CAZA</span><button type="button" class="b ol" style="flex:none;min-height:36px" data-cclose aria-label="Cerrar">✕</button></div><div class="cotolist">${cotoFs.map((f,k)=>{const p=f.properties,fs=cotoCazas(p.nombre,p.matricula);
+return `<button type="button" data-cpk="${k}"><b>${esc(p.nombre)}</b> · ${esc(p.matricula||'')}<br><span class="small">${esc(p.term_munic||'')}${p.hectareas?' · '+Math.round(p.hectareas)+' ha':''}${p.titular?' · '+esc(p.titular):''}</span><br>${fs[0]===hoy?'<span class="hoy">⛔ Cacería colectiva hoy</span>':fs.length?'Próximas cacerías: '+fs.slice(0,3).map(f=>fmtDM(new Date(f+'T12:00'))).join(', '):'<span class="small">Sin cacerías anunciadas en Guiana</span>'}</button>`}).join('')}</div><p class="small" style="margin:8px 0 0">${cotoFs.length>1?'Aquí se solapan '+cotoFs.length+' terrenos: toca uno para resaltarlo. ':''}Límites informativos y sin valor legal (Junta de Castilla y León).</p>`;
+sheet.classList.add('on','short');cotoPick(0)}).catch(()=>toast('No se pudo consultar el coto (sin conexión)'))};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cpk]');if(b)cotoPick(+b.dataset.cpk);if(e.target.closest('[data-cclose]')){sheet.classList.remove('on');cotoHL&&cotoHL.clearLayers()}});
+const huntDraw=()=>{if(!map||!huntHL)return;const hoy=todayISO(),want=new Set();
+Object.keys(DEST).forEach(did=>cazasDia(did,hoy).filter(c=>c.coto).forEach(c=>Object.entries(COTOS).forEach(([m,v])=>{if(cotoMatch(c,v.nombre,m))want.add(m)})));
+Object.keys(huntDrawn).forEach(m=>{if(!want.has(m)){huntHL.removeLayer(huntDrawn[m]);delete huntDrawn[m]}});
+want.forEach(m=>{if(huntDrawn[m])return;huntDrawn[m]=L.layerGroup().addTo(huntHL);fetch(WFS+"&CQL_FILTER=matricula='"+encodeURIComponent(m)+"'").then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(!huntDrawn[m])return;
+L.geoJSON(j,{style:{color:'#D23B2E',weight:3,fillColor:'#D23B2E',fillOpacity:.18,dashArray:'10 5'}}).bindTooltip('⛔ Cacería hoy · '+esc((COTOS[m]||{}).nombre||m),{sticky:true}).addTo(huntDrawn[m])}).catch(()=>{delete huntDrawn[m]})})};
+const cotoInit=cotosWms=>{cotoHL=L.layerGroup().addTo(map);huntHL=L.layerGroup().addTo(map);huntDraw();
+map.on('click',e=>{if(Date.now()-trailHit<400||!map.hasLayer(cotosWms))return;cotoTap(e.latlng)});
+map.on('overlayadd',e=>{if(e.layer===cotosWms)toast('Toca dentro de un coto para ver cuál es')});map.on('overlayremove',e=>{if(e.layer===cotosWms){cotoHL.clearLayers();if(cotoFs.length)sheet.classList.remove('on');cotoFs=[]}})};
+
+/* servicios cercanos (OpenStreetMap; los prestadores con contrato Guiana irán primero) */
+const SVC={comer:{n:'Comer y beber',i:'☕',m:t=>/^(bar|cafe|restaurant|pub|fast_food|biergarten)$/.test(t.amenity)},tienda:{n:'Tiendas',i:'🛒',m:t=>/^(supermarket|convenience|bakery|general|greengrocer|butcher)$/.test(t.shop)||t.amenity==='fuel'},
+bici:{n:'Bici',i:'🔧',m:t=>t.shop==='bicycle'||t.amenity==='bicycle_repair_station'},agua:{n:'Agua',i:'💧',m:t=>t.amenity==='drinking_water'},dormir:{n:'Alojamiento',i:'🛏',m:t=>/^(hotel|guest_house|hostel|apartment|camp_site|chalet|motel)$/.test(t.tourism)}};
+const SV={items:{},load:{},on:null,last:0};
+const svCat=t=>Object.keys(SVC).find(k=>SVC[k].m(t));
+const svFetch=did=>{if(SV.items[did]||SV.load[did])return;try{const c=JSON.parse(localStorage.getItem('ge-sv-'+did)||'null');if(c&&Date.now()-c.t<7*864e5){SV.items[did]=c.it;svPaint();return}}catch(e){}
+const pts=TD(did).flatMap(t=>t.c);if(!pts.length)return;const la=pts.map(p=>p[0]),lo=pts.map(p=>p[1]),B=.05,bb=[Math.min(...la)-B,Math.min(...lo)-B*1.4,Math.max(...la)+B,Math.max(...lo)+B*1.4].map(v=>v.toFixed(4)).join(',');
+const q=`[out:json][timeout:25];(nwr[amenity~"^(bar|cafe|restaurant|pub|fast_food|biergarten|drinking_water|fuel|bicycle_repair_station)$"](${bb});nwr[shop~"^(supermarket|convenience|bakery|general|greengrocer|butcher|bicycle)$"](${bb});nwr[tourism~"^(hotel|guest_house|hostel|apartment|camp_site|chalet|motel)$"](${bb}););out center tags 400;`;
+SV.load[did]=1;fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(q)}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
+const it=j.elements.map(e=>{const t=e.tags||{},k=svCat(t);return k?{k,n:t.name||(k==='agua'?'Fuente':SVC[k].n),ll:[e.lat??e.center.lat,e.lon??e.center.lon],h:t.opening_hours||'',tel:t.phone||t['contact:phone']||'',web:t.website||t['contact:website']||''}:null}).filter(x=>x&&(x.k==='agua'||x.n!==SVC[x.k].n));
+SV.items[did]=it;try{localStorage.setItem('ge-sv-'+did,JSON.stringify({t:Date.now(),it}))}catch(e){}svPaint()}).catch(()=>{}).finally(()=>{SV.load[did]=0})};
+const svWhere=()=>ME.ll||(map?[map.getCenter().lat,map.getCenter().lng]:null);
+const svDef=()=>nav&&nav.stage==='run'?['comer','tienda','bici','agua']:['comer','tienda','bici','agua','dormir'];
+const svNear=(cats,n)=>{const w=svWhere(),it=SV.items[curDest]||[];if(!w)return[];return it.filter(x=>cats.includes(x.k)).map(x=>({...x,d:hav(w,x.ll)})).sort((a,b)=>a.d-b.d).slice(0,n)};
+const svPaint=()=>{const nn=svNear(nav&&nav.stage==='run'?['comer','tienda','bici']:svDef().filter(k=>k!=='agua'),1)[0];const p=$('#svpill'),r=$('#rbsv');
+if(!nn){p.hidden=true;r.hidden=true;return}const txt=`${SVC[nn.k].i} ${esc(nn.n)} · ${fmtD(nn.d)}`;p.hidden=false;p.innerHTML=txt+' <b style="color:var(--blue)">›</b>';r.hidden=false;r.innerHTML=`<span>${txt}</span><b>Servicios ›</b>`};
+const svSheet=()=>{sheet.classList.remove('short');if(!SV.on)SV.on=svDef();const it=svNear(SV.on,25);sheet.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Servicios cerca</h2><button type="button" class="b ol" style="flex:none;min-height:36px" data-svx aria-label="Cerrar">✕</button></div>
+<div class="svchips">${Object.entries(SVC).map(([k,v])=>`<button type="button" data-svk="${k}"${SV.on.includes(k)?' class="on"':''}>${v.i} ${v.n}</button>`).join('')}</div>
+<div class="svlist">${it.length?it.map(x=>`<div class="svit"><span style="font-size:20px">${SVC[x.k].i}</span><div><b>${esc(x.n)}</b><small>${fmtD(x.d)} en línea recta${x.h?' · '+esc(x.h):''}</small></div><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">${x.tel?`<a href="tel:${esc(x.tel.replace(/\s/g,''))}">Llamar</a>`:''}<a href="https://www.google.com/maps/dir/?api=1&destination=${x.ll[0]},${x.ll[1]}" target="_blank" rel="noopener">Cómo llegar</a></div></div>`).join(''):'<p class="small">No hay servicios de este tipo cerca.</p>'}</div>
+<p class="small" style="margin:8px 0 0">Datos de OpenStreetMap. Pronto, los establecimientos colaboradores de Guiana con reembolso en tu consumo.</p>`;sheet.classList.add('on')};
+document.addEventListener('click',e=>{const k=e.target.closest('[data-svk]');if(k){const c=k.dataset.svk;SV.on=SV.on.includes(c)?SV.on.filter(x=>x!==c):[...SV.on,c];svSheet();return}
+if(e.target.closest('[data-svx]'))sheet.classList.remove('on');if(e.target.closest('#svpill')){SV.on=null;svSheet()}if(e.target.closest('#rbsv')){SV.on=null;rbShow(false);svSheet()}});
+const svInit=()=>{svFetch(curDest);map.on('moveend',()=>{if(!ME.ll)svPaint()});setInterval(()=>{if(Date.now()-SV.last>15000){SV.last=Date.now();svFetch(curDest);svPaint()}},5000)};
 
 /* mi posición en el mapa (siempre que el mapa esté abierto y la app visible) */
 const ME={w:null,ll:null,acc:null,mk:null,ring:null,circ:null,m3:null,warned:false,want:false};
