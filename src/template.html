@@ -838,11 +838,14 @@ if(Math.abs(a)>35){out.push({t:'turn',a:Math.max(-135,Math.min(135,a)),dist:D[k]
 if(out.length<n)out.push({t:'end',dist:L-D[i]});return out.slice(0,n)};
 const mTxt=m=>m.t==='end'?'Final de la ruta':m.t==='trail'?'Enlaza con '+m.name:(Math.abs(m.a)>90?'Curva muy cerrada a la ':Math.abs(m.a)>65?'Curva cerrada a la ':'Curva a la ')+(m.a>0?'derecha':'izquierda');
 const mRot=m=>m.t==='turn'?m.a:0;const fmtM=d=>d<1000?Math.round(d/5)*5+' m':fmtD(d);
-const turnInfo=()=>{const i=nav.i,ms=manv(i,2),m=ms[0],near=m.dist<=180||m.t!=='turn';
-const main=near?m:{t:'straight',dist:m.dist};const rot=mRot(main);
-$('#tarr').style.transform='rotate('+Math.round(rot)+'deg)';$('#tdist').textContent=main.t==='straight'?'Recto':fmtM(main.dist);$('#ttxt').textContent=main.t==='straight'?'Sin curvas en '+fmtM(m.dist):mTxt(main);
-$('#rbarr').style.transform='rotate('+Math.round(rot)+'deg)';$('#rbdist').textContent=main.t==='straight'?fmtM(m.dist):fmtM(main.dist);$('#rbtxt').textContent=main.t==='straight'?'Sigue recto · luego '+mTxt(m).toLowerCase():mTxt(main);
-const nx=ms[1];if(nx){$('#rbnarr').style.transform='rotate('+Math.round(mRot(nx))+'deg)';$('#rbntxt').textContent='Después: '+mTxt(nx).toLowerCase()+' · a '+fmtM(nx.dist)}
+const jn=(i,n=2)=>{const P=nav.pts,D=nav.d,L=D[D.length-1],out=[];for(let b=i+1;b<P.length&&out.length<n;b++)if(P[b].k!==P[b-1].k){const sd=agSide(nav,b);out.push({t:'trail',a:Math.max(-135,Math.min(135,sd.an)),dist:D[b]-D[i],name:nav.ts[P[b].k].nombre})}if(out.length<n)out.push({t:'end',dist:L-D[i]});return out};
+const jTxt=m=>m.t==='end'?(nav.ts.length>1?'Final de la ruta':'Final del sendero'):(Math.abs(m.a)<30?'Recto por ':'A la '+(m.a>0?'derecha':'izquierda')+' por ')+m.name;
+const turnInfo=()=>{const i=nav.i,ms=jn(i,2),m=ms[0],rot=m.t==='trail'?m.a:0,single=nav.ts.length===1;
+$('#tarr').style.transform='rotate('+Math.round(rot)+'deg)';$('#tdist').textContent=fmtM(m.dist);$('#ttxt').textContent=m.t==='end'&&single?'Sigue el sendero hasta el final':jTxt(m);
+$('#rbarr').style.transform='rotate('+Math.round(rot)+'deg)';$('#rbdist').textContent=fmtM(m.dist);$('#rbtxt').textContent=m.t==='end'&&single?'Sigue el sendero · '+nav.ts[0].nombre:(m.t==='trail'?'Próximo cruce: ':'')+jTxt(m);
+const nx=ms[1],na=(AG.msgs||[]).find(x=>!x.done&&agLvlOk(x)&&x.t!=='brf'&&x.at>=nav.d[i]);
+if(nx&&nx.t==='trail'){$('#rbnarr').style.transform='rotate('+Math.round(nx.a)+'deg)';$('#rbntxt').textContent='Después: '+lc1(jTxt(nx))+' · a '+fmtM(nx.dist)}
+else{$('#rbnarr').style.transform='rotate(0deg)';$('#rbntxt').textContent=na?'Próximo aviso: '+lc1(na.txt.split('.')[0])+' · a '+fmtM(Math.max(0,na.at-nav.d[i])):'Sin más avisos hasta el final'}
 const P=nav.pts,D=nav.d;let q=i;while(q<P.length-1&&D[q]-D[i]<30)q++;const tb=q>i?brg(P[i].ll,P[q].ll):0,h=(typeof hdg==='number'&&hdg!==null)?hdg:0;
 $('#rbrose').style.transform='rotate('+(-h).toFixed(1)+'deg)';$('#rbtrk').style.transform='rotate('+((tb-h+360)%360).toFixed(1)+'deg)'};
 let nav=null,gpsW=null;
@@ -904,7 +907,7 @@ const AGT={seg:{n:'Seguridad',p:1,c:'#D23B2E',i:'⛔',lead:9,tone:[[880,.12],[0,
 pil:{n:'Pilotaje',p:2,c:'#E9922C',i:'⚠',lead:7,tone:[[660,.1],[0,.05],[990,.16]]},
 dir:{n:'Dirección',p:3,c:'#17714A',i:'➜',lead:6,tone:[[740,.2]]},
 ser:{n:'Servicio',p:4,c:'#1F6FD1',i:'☕',lead:10,tone:[[523,.12],[0,.04],[659,.12]]},
-his:{n:'Historia',p:5,c:'#7A4FB5',i:'✦',lead:0,tone:[[392,.18],[0,.05],[523,.25]]},
+his:{n:'Punto de interés',p:5,c:'#7A4FB5',i:'✦',lead:0,tone:[[392,.18],[0,.05],[523,.25]]},
 brf:{n:'Briefing',p:5,c:'#0E2E44',i:'📋',lead:0,tone:[[523,.12],[659,.12],[784,.22]]}};
 const AGL=['Solo seguridad','Guía','Guía + historias'];
 const AG={msgs:[],q:[],cur:null,last:null,lvl:2,voice:true,mult:3,pause:false,hold:false,v:0,acc:10,st:0,offW:0,hunt:null,ac:null,vo:null,tt:null,sf:null};
@@ -915,6 +918,7 @@ if(window.speechSynthesis){agPick();speechSynthesis.onvoiceschanged=agPick}
 const agUnlock=()=>{try{if(!AG.ac){const C=window.AudioContext||window.webkitAudioContext;if(C)AG.ac=new C()}AG.ac&&AG.ac.resume&&AG.ac.resume()}catch(e){}
 try{if(window.speechSynthesis&&!AG.unl){AG.unl=1;const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}};
 const agTone=t=>{const ac=AG.ac;if(!ac)return;let tt=ac.currentTime+.02;AGT[t].tone.forEach(([f,d])=>{if(f){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.35,tt+.01);g.gain.setValueAtTime(.35,tt+d-.02);g.gain.linearRampToValueAtTime(0,tt+d);o.connect(g).connect(ac.destination);o.start(tt);o.stop(tt+d+.02)}tt+=d})};
+const lc1=x=>x?x[0].toLowerCase()+x.slice(1):x;
 const agSp=d=>d<1000?(Math.max(50,Math.round(d/50)*50))+' metros':(d/1000).toFixed(1).replace('.',',').replace(',0','')+' kilómetros';
 const agLvlOk=m=>AG.lvl===0?m.t==='seg':AG.lvl===1?m.t!=='his':true;
 
@@ -923,6 +927,8 @@ const mkR=ids=>{const ts=ids.map(i=>byId[i]);const pts=[];ts.forEach((t,k)=>t.c.
 const agAhead=(R,i,m)=>{let q=i;while(q<R.pts.length-1&&R.d[q]-R.d[i]<m)q++;return q};
 const agGrade=(R,i)=>{const q=agAhead(R,i,40);return q>i?(R.pts[q].e-R.pts[i].e)/Math.max(1,R.d[q]-R.d[i])*100:0};
 const agUD=(R,a,b)=>{let up=0,dn=0,r=R.pts[a].e;for(let i=a+1;i<=b;i++){const x=R.pts[i].e-r;if(x>=4){up+=x;r=R.pts[i].e}else if(x<=-4){dn-=x;r=R.pts[i].e}}return[Math.round(up),Math.round(dn)]};
+const agSide=(R,a)=>{let x=a;while(x>0&&R.d[a]-R.d[x]<25)x--;const y=agAhead(R,a,30);const an=x<a&&y>a?dAng(brg(R.pts[x].ll,R.pts[a].ll),brg(R.pts[a].ll,R.pts[y].ll)):0;
+return Math.abs(an)<30?{pre:', recto',now:'Sigue recto por ',an}:{pre:', a la '+(an>0?'derecha':'izquierda'),now:'A la '+(an>0?'derecha':'izquierda')+': ',an}};
 const agGuia=tid=>{try{return JSON.parse(localStorage.getItem('ge-ag-'+tid)||'[]')}catch(e){return[]}};
 
 /* primera versión automática (la "IA interna" de la demo: reglas sobre trazado, desnivel, dificultad, caza y servicios) */
@@ -931,9 +937,14 @@ const add=(t,at,txt,x={})=>M.push(Object.assign({t,at:Math.max(0,at),txt,src:'au
 const near=(t,at,r)=>M.some(m=>m.t===t&&Math.abs(m.at-at)<r);
 R.ts.forEach((t,k)=>{const a=P.findIndex(p=>p.k===k);let b=a;while(b<P.length-1&&P[b+1].k===k)b++;const[up,dn]=agUD(R,a,b),it=sT(t.id).itrs;
 const lv='Nivel '+t.dificultad+(it?', ITRS '+it:'');
-add('dir',D[a],(k===0?'Empiezas ':'Enlazas con ')+t.nombre+'. '+lv+'. '+agSp(D[b]-D[a])+(dn>up?', bajada de '+dn+' metros.':', subida de '+up+' metros.'),{tramo:1});
+const info=lv+'. '+agSp(D[b]-D[a])+(dn>up?', bajada de '+dn+' metros.':', subida de '+up+' metros.');
+if(k===0)add('dir',0,'Empiezas '+t.nombre+'. '+info,{tramo:1});
+else{const sd=agSide(R,a),pv=R.ts[k-1].nombre;if(D[a]-D[P.findIndex(p=>p.k===k-1)]>250)add('dir',D[a]-150,'Atento: en 150 metros termina '+pv+' y sigues por '+t.nombre+sd.pre+'.',{cruce:1});add('dir',D[a],'Cruce. '+sd.now+t.nombre+'. '+info,{cruce:1,tramo:1})}
 const cz=trailCazas(t,hoy);if(cz.length)add('seg',D[a]-60,'Atención: hoy hay cacería colectiva en '+cz.map(c=>c.coto||'todo el destino').join(' y ')+'. No entres en la zona de caza.')});
-/* curvas muy cerradas */
+/* cruces con otros senderos que no son de la ruta (alternativas que no hay que coger) */
+if(R.ts.length>1){const ids=R.ts.map(t=>t.id);TD(R.ts[0].dest).filter(o=>!ids.includes(o.id)).forEach(o=>[o.c[0],o.c[o.c.length-1]].forEach(e=>{let bi=-1,bd=1e9;for(let i=0;i<P.length;i++){const dd=hav([e[0],e[1]],P[i].ll);if(dd<bd){bd=dd;bi=i}}
+if(bd<25&&!M.some(m=>m.cruce&&Math.abs(m.at-D[bi])<60))add('dir',D[bi],'Cruce con '+o.nombre+'. No lo cojas: tú sigues por '+R.ts[P[bi].k].nombre+'.',{cruce:1,alt:1})}))}
+/* curvas muy cerradas (peligro, no navegación) */
 {const T=[];for(let i=1;i<P.length-1;i++){let a=i;while(a>0&&D[i]-D[a]<15)a--;const b=agAhead(R,i,15);if(a===i||b===i)continue;const an=dAng(brg(P[a].ll,P[i].ll),brg(P[i].ll,P[b].ll));
 if(Math.abs(an)>100){T.push({at:D[i],an});i=agAhead(R,i,30)}}
 for(let n=0;n<T.length;){let m=n;while(m+1<T.length&&T[m+1].at-T[m].at<130)m++;const c=m-n+1;
@@ -950,7 +961,7 @@ if(cm&&cm.dd<2500)add('ser',L-150,'Al terminar, a '+agSp(cm.dd)+' tienes '+cm.n+
 /* mensajes del guía (editor) */
 const gs=[];R.ts.forEach((t,k)=>agGuia(t.id).forEach(g=>{let bi=-1,bd=1e9;P.forEach((p,i)=>{if(p.k!==k)return;const dd=hav(g.ll,p.ll);if(dd<bd){bd=dd;bi=i}});if(bi>=0&&bd<120)gs.push(Object.assign({},g,{at:D[bi],src:'guia',tid:t.id}))}));
 gs.forEach(g=>{M.push(g)});
-if(!gs.some(g=>g.t==='his'))add('his',Math.min(300,L/3),'Historia de ejemplo: aquí el guía local contará la historia de este lugar. Este mensaje solo suena cuando estás parado.',{ex:1});
+if(!gs.some(g=>g.t==='his'))add('his',Math.min(300,L/3),'Punto de interés de ejemplo: aquí el guía local contará la historia o lo que merece la pena ver. Solo suena cuando estás parado.',{ex:1});
 /* briefings intermedios en rutas largas: en los cambios de sendero, cada 5 km como mínimo, si la ruta supera 10 km */
 if(L>10000){let lb=0;const st=R.ts.map((t,k)=>P.findIndex(p=>p.k===k));st.slice(1).forEach((ix,n)=>{if(D[ix]-lb>=5000){lb=D[ix];M.push({t:'brf',at:D[ix],mid:1,from:ix,src:'auto'})}})}
 M.sort((a,b)=>a.at-b.at);return M};
@@ -961,7 +972,8 @@ const inR=m=>m.at>=D[from]-60&&m.at<=D[to];const lvls=[...new Set(ts.map(t=>t.di
 if(AG.lvl===0){const sg=M.filter(m=>m.t==='seg'&&inR(m));return sg.length?'Briefing de seguridad. '+sg.map(m=>m.txt).join(' '):''}
 let s=(initial?'Briefing de la ruta. ':'Briefing del siguiente tramo. ')+'Vamos a hacer '+ts.map(t=>t.nombre).join(', ')+': '+agSp(len)+', unos '+mins+' minutos. Subida de '+up+' metros y bajada de '+dn+'. Nivel '+lvls.join(' y ')+'. ';
 const sg=M.filter(m=>m.t==='seg'&&inR(m));if(sg.length)s+='Seguridad: '+sg.map(m=>m.txt).join(' ')+' ';
-const pk=M.filter(m=>m.t==='pil'&&inR(m)).slice(0,4);if(pk.length)s+='Puntos clave: '+pk.map(m=>'a '+agSp(m.at-D[from])+', '+m.txt.split('.')[0].toLowerCase()).join('; ')+'. ';
+const pk=M.filter(m=>m.t==='pil'&&inR(m)).slice(0,4);if(pk.length)s+='Puntos clave: '+pk.map(m=>'a '+agSp(m.at-D[from])+', '+lc1(m.txt.split('.')[0])).join('; ')+'. ';
+const cr=M.filter(m=>m.cruce&&m.tramo&&inR(m)&&m.at>D[from]+20);if(cr.length)s+='Cruces: '+cr.map(m=>'a '+agSp(m.at-D[from])+', '+lc1(m.txt.replace('Cruce. ','').split('.')[0])).join('; ')+'. ';
 const ag=M.filter(m=>m.agua&&inR(m));if(ag.length)s+=(ag.length>1?'Hay '+ag.length+' fuentes':'Hay una fuente')+' en el recorrido. ';
 if(initial&&SUNSET&&/\d/.test(SUNSET))s+='La puesta de sol es a las '+SUNSET+'. ';
 return s+(initial?'Te avisaré antes de cada punto clave. Buena ruta.':'Adelante.')};
@@ -990,7 +1002,7 @@ if(AG.hold||AG.cur&&AG.cur.brief)AG.st=0;else if(v<2){if(!AG.st)AG.st=now}else A
 const g=agGrade(nav,nav.i),fast=v>25||g<-8;
 if(off>35&&!AG.offW){AG.offW=1;agSay({t:'seg',txt:'Te has salido de la ruta. Vuelve al trazado.'})}else if(off<15)AG.offW=0;
 if(huntInside&&AG.hunt!==huntInside){AG.hunt=huntInside;agSay({t:'seg',txt:'Atención: estás dentro del coto '+huntInside+' y hoy hay cacería. Sal de la zona.'})}
-for(const m of AG.msgs){if(m.done)continue;if(!agLvlOk(m)){continue}const ah=m.at-s;
+const inBrief=AG.cur&&AG.cur.brief;for(const m of AG.msgs){if(m.done)continue;if(inBrief&&m.t!=='seg')continue;if(!agLvlOk(m)){continue}const ah=m.at-s;
 if(m.t==='his'||m.t==='brf'){if(stopped&&Math.abs(ah)<400&&!AG.cur){m.done=1;agSay(m)}else if(ah<-600)m.done=1;continue}
 if(ah<-30){m.done=1;continue}
 if(ah<=Math.max(20,ve/3.6*AGT[m.t].lead)){if(m.t==='ser'&&fast)continue;if(m.t==='pil'&&nav.gps&&AG.acc>25){m.done=1;continue}m.done=1;agSay(m)}}
