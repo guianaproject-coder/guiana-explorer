@@ -135,6 +135,12 @@ main{flex:1;padding-bottom:84px}
 .mapbar button.on{background:var(--navy);color:#fff}
 .sheet{position:fixed;left:50%;transform:translateX(-50%);width:min(480px,100%);bottom:76px;z-index:950;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -3px 12px rgba(0,0,0,.18);padding:12px 16px 14px;display:none;flex-direction:column;gap:10px}
 .sheet.on{display:flex}
+.agfl{position:fixed;left:50%;transform:translateX(-50%);top:0;width:min(520px,100%);height:44vh;z-index:1400;background:var(--agc);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 16px) 22px 16px;text-align:center;border-radius:0 0 24px 24px;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.agfl[hidden]{display:none}.agfl b{font:700 clamp(26px,8vw,40px)/1.1 "Space Grotesk",sans-serif}.agfl span{font-size:clamp(18px,5vw,23px);font-weight:600;line-height:1.3}.agfl small{opacity:.75;font-size:12px}
+.agfl.go{animation:agf .9s ease-out}@keyframes agf{0%{filter:brightness(2.6)}15%{filter:brightness(1)}30%{filter:brightness(2.6)}45%,100%{filter:brightness(1)}}
+.agbar{display:grid;grid-template-columns:1.3fr 1fr 1fr .8fr;gap:6px}.agbar button,.agsim button{min-height:40px;border-radius:12px;border:1px solid #24485E;background:#102C40;color:#fff;font-weight:700;font-size:13px;padding:0 6px}
+.agsim{display:flex;gap:6px;align-items:center;font-size:13px;color:#B8CCD8}.agsim span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.agsim .sb{display:flex;gap:6px}.agsim .sb[hidden]{display:none}
+.agrow{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}.agdot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px}.agbt{display:flex;gap:4px}.agbt .b{min-height:34px;padding:0 10px}
 .sheet{z-index:1001}.sheet.short{max-height:40vh}.cotolist button{padding:6px 10px;font-size:13px;line-height:1.35}
 .leaflet-top.leaflet-right{top:168px}.leaflet-top.leaflet-right .leaflet-control{margin-right:10px}
 .svpill{position:fixed;left:calc(50% - min(240px,50%) + 10px);bottom:98px;z-index:900;max-width:calc(min(480px,100%) - 170px);display:flex;align-items:center;gap:6px;background:var(--card);color:var(--ink);border:0;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:40px}
@@ -374,11 +380,14 @@ main{flex:1;padding-bottom:84px}
 </main>
 
 <div class="sheet" id="sheet" role="dialog" aria-label="Detalle"></div>
+<div class="agfl" id="agfl" hidden role="alert" aria-live="assertive"></div>
 <div class="rb" id="rb" hidden role="region" aria-label="Roadbook de navegación">
   <div class="rbtop"><div><b id="rbname">—</b><span id="rbrem"></span></div><button type="button" id="rbmap">Mapa</button><button type="button" class="x" id="rbx">Salir</button></div>
   <div class="rbal" id="rbal" hidden role="alert"></div>
   <div class="rbmain" role="status" aria-live="polite"><svg id="rbarr" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 L56 30 H41 V60 H23 V30 H8 Z" fill="#79FCB0"/></svg><b id="rbdist">—</b><span id="rbtxt">Sigue el trazado</span></div>
   <div class="rbnext" id="rbnext"><svg id="rbnarr" width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 L56 30 H41 V60 H23 V30 H8 Z" fill="#B8CCD8"/></svg><span id="rbntxt">Después: —</span></div>
+  <div class="agbar" id="agbar"><button type="button" data-ag="lvl" id="aglvl">Guía</button><button type="button" data-ag="rep">↻ Repite</button><button type="button" data-ag="brf">📋 Briefing</button><button type="button" data-ag="voz" id="agvoz">🔊</button></div>
+  <div class="agsim"><span id="agnx">—</span><span class="sb" id="agsim"><button type="button" data-ag="pau" id="agpau">⏸ Parada</button><button type="button" data-ag="x" id="agx">×3</button></span></div>
   <div class="rbrow">
     <div class="cell" style="padding:4px"><svg width="92" height="92" viewBox="0 0 100 100" aria-label="Brújula"><circle cx="50" cy="50" r="46" fill="none" stroke="#24485E" stroke-width="3"/><g id="rbrose"><text x="50" y="18" text-anchor="middle" font-size="14" font-weight="700" fill="#E9922C">N</text><text x="85" y="55" text-anchor="middle" font-size="11" fill="#B8CCD8">E</text><text x="50" y="92" text-anchor="middle" font-size="11" fill="#B8CCD8">S</text><text x="15" y="55" text-anchor="middle" font-size="11" fill="#B8CCD8">O</text></g><g id="rbtrk"><path d="M50 20 L58 52 L50 46 L42 52Z" fill="#79FCB0"/></g><circle cx="50" cy="50" r="3" fill="#fff"/></svg></div>
     <div class="cell"><b id="rbalt">—</b><span id="rbaltt">altitud</span></div>
@@ -578,6 +587,7 @@ ${t.acceso?`<p class="small"><b>Acceso:</b> ${esc(t.acceso)}</p>`:''}
 <div class="btns"><a class="b ol" href="https://www.google.com/maps/dir/?api=1&destination=${t.c[0][0]},${t.c[0][1]}" target="_blank" rel="noopener">Ir a la salida</a><button class="b gr" type="button" data-gps="${t.id}">Navegar con mi GPS</button></div><button class="b ol" type="button" style="margin-top:8px;width:100%;min-height:40px;font-size:14px" data-nav="${t.id}">Simular llegada (sin GPS)</button>
 <button class="b ol" type="button" style="margin-top:8px;width:100%;min-height:40px;font-size:14px" data-gpx="${t.id}">⬇ Descargar track (GPX)</button>
 <p class="small" style="margin:6px 0 0">Con el GPS, la app te lleva a la salida y al llegar aparece "Empezar navegación". Fuera del parque, usa la simulación.</p>
+<h2 style="margin-top:18px">Audioguía</h2><p class="small" id="agsum" style="margin:0"></p><div class="btns"><button class="b gr" type="button" data-agbrief="${t.id}">🔊 Escuchar briefing</button><button class="b ol" type="button" data-agedit="${t.id}">✎ Editar audioguía</button></div><div id="agedit" hidden></div>
 <h2 style="margin-top:18px">Rutas que usan este sendero</h2>
 ${ROUTES.filter(r=>r.trails.includes(t.id)).map(r=>`<a class="card" href="#mapa" data-route="${r.id}" style="margin-top:8px"><span class="bar" style="background:#F2B705"></span><span style="flex:1"><h3>${esc(r.nombre)}</h3><span class="meta">${r.trails.map(i=>esc(byId[i].nombre)).join(' → ')}</span></span><span class="small">ver ›</span></a>`).join('')||'<p class="small">Aún no hay rutas sugeridas con este sendero.</p>'}
 <h2 style="margin-top:18px">Fotos</h2>
@@ -585,7 +595,7 @@ ${ROUTES.filter(r=>r.trails.includes(t.id)).map(r=>`<a class="card" href="#mapa"
 <label class="add">+ Añadir fotos<input type="file" accept="image/*" multiple data-gal="galtrail"></label>
 <div class="btns" style="margin-top:14px"><a class="b ol" href="#mapa" data-focus="${t.id}">Ver en el mapa</a><a class="b ol" href="${esc(t.trailforks_url)}" target="_blank" rel="noopener">Abrir en Trailforks</a></div>
 <div class="card" style="margin-top:16px;flex-direction:column;align-items:stretch"><b>¿Cómo estaba el trail?</b><div class="btns"><button class="b gr" type="button" data-toast="Gracias. En la versión real llegará al gestor del destino.">Todo bien</button><button class="b ol" type="button" style="color:var(--red)" data-toast="Demo: aquí podrás añadir foto y la posición se guarda sola.">Hay un problema</button></div></div>`;
-setAlt(t.c[0][2],isUp(t)?'en el inicio':'en la salida')};
+setAlt(t.c[0][2],isUp(t)?'en el inicio':'en la salida');agFicha(t)};
 
 /* mapa */
 let map,layers={},halo=null,focusId=null;
@@ -846,7 +856,7 @@ nav={ts,pts,d,i:0,gps:!!gps,stage:gps?'approach':'ready',total:ts.reduce((a,t)=>
 if(gps){if(!navigator.geolocation){nav=null;toast('Este navegador no da acceso al GPS. Usa "Simular llegada".');return}
 gpsW=navigator.geolocation.watchPosition(onPos,err=>{const n=nav;stopNav(true);toast(err.code===1?'Permiso de ubicación denegado. Actívalo o usa "Simular llegada".':'No llega la señal GPS. Prueba al aire libre o usa "Simular llegada".')},{enableHighAccuracy:true,maximumAge:2000,timeout:20000})}
 location.hash='#mapa'};
-const stopNav=quiet=>{if(gpsW!==null){navigator.geolocation.clearWatch(gpsW);gpsW=null}$('#navprof').classList.remove('on');$('#rb').hidden=true;$('#navrb').hidden=true;wake(false);if(!nav)return;clearInterval(nav.tm);if(nav.mk&&map)map.removeLayer(nav.mk);if(nav.acc&&map)map.removeLayer(nav.acc);nav=null;slides=BASE.map(x=>x.slice());$('#navb').classList.remove('on','ready');appEl.classList.remove('navmode');map&&setTimeout(()=>map.invalidateSize(),300);$('#navgo').hidden=true;slide=0;paintCar();if(!quiet)toast('Navegación terminada')};
+const stopNav=quiet=>{agStop();if(gpsW!==null){navigator.geolocation.clearWatch(gpsW);gpsW=null}$('#navprof').classList.remove('on');$('#rb').hidden=true;$('#navrb').hidden=true;wake(false);if(!nav)return;clearInterval(nav.tm);if(nav.mk&&map)map.removeLayer(nav.mk);if(nav.acc&&map)map.removeLayer(nav.acc);nav=null;slides=BASE.map(x=>x.slice());$('#navb').classList.remove('on','ready');appEl.classList.remove('navmode');map&&setTimeout(()=>map.invalidateSize(),300);$('#navgo').hidden=true;slide=0;paintCar();if(!quiet)toast('Navegación terminada')};
 /* perfil durante la navegación */
 let npOpen=false;
 const npBuild=()=>{const P=nav.pts;$('#npw').innerHTML=pwHTML(nav.ts,nav.ts.map(t=>t.nombre).join(' → '),{map:1});nav.np=$('#npw [data-pw]');pwDraw(nav.np);$('#npl0').textContent='Salida '+Math.round(P[0].e)+' m';$('#npl2').textContent='Llegada '+Math.round(P[P.length-1].e)+' m';$('#navprof').classList.add('on')};
@@ -862,10 +872,10 @@ const end=nav.pts[nav.pts.length-1].e,eta=new Date(Date.now()+nav.total*1000*rem
 slides[0]=off>35?['⚠ Fuera del trazado','A '+fmtD(off)+' de '+esc(t.nombre)]:['▲ '+esc(t.nombre),'Quedan '+fmtD(rem)];
 slides[1]=['Puesta de sol '+SUNSET,'Llegada estimada '+fmtH(eta)];slides[2]=['Después',nx?esc(nx.nombre):'Fin de la ruta'];paintCar();
 setAlt(e,(e>end?'↓ ':'↑ ')+Math.abs(Math.round(e-end))+' m al final');$('#navt').textContent=(nav.gps?'Navegando con GPS: ':'Navegando (simulado): ')+t.nombre;
-npPaint(alt);turnInfo();if(rem<15){const id=t.id;stopNav(true);toast('Has llegado. ¿Cómo estaba la ruta?');location.hash='#trail-'+id;return true}};
-const stepNav=()=>{if(!nav)return;const p=nav.pts[nav.i];if(paintNav(p.ll,null,0))return;nav.i++;if(nav!==null&&nav.i>=nav.pts.length)nav.i=nav.pts.length-1};
+npPaint(alt);turnInfo();agTick(off);if(rem<15){const id=t.id;stopNav(true);agSay({t:'dir',txt:'Has llegado al final de la ruta.'});toast('Has llegado. ¿Cómo estaba la ruta?');location.hash='#trail-'+id;return true}};
+const stepNav=()=>{if(!nav)return;const D=nav.d,P=nav.pts;if(nav.sd==null)nav.sd=D[nav.i];let v=0;if(!AG.hold&&!AG.pause){const g=agGrade(nav,nav.i);v=g<-8?24:g<-3?20:g>8?8:g>3?11:15}AG.v=v;$('#rbspd').textContent=Math.round(v);nav.sd+=v/3.6*.25*AG.mult;while(nav.i<P.length-1&&D[nav.i+1]<=nav.sd)nav.i++;paintNav(P[nav.i].ll,null,0)};
 const nearest=(ll,from,to)=>{let bi=from,bd=1e9;for(let i=Math.max(0,from);i<=Math.min(nav.pts.length-1,to);i++){const dd=hav(ll,nav.pts[i].ll);if(dd<bd){bd=dd;bi=i}}return[bi,bd]};
-function onPos(pos){if(!nav||!map)return;const ll=[pos.coords.latitude,pos.coords.longitude],acc=pos.coords.accuracy,alt=pos.coords.altitude;ME.ll=ll;ME.acc=acc;cotoLookup();if(typeof pos.coords.speed==='number'&&pos.coords.speed>=0)$('#rbspd').textContent=Math.round(pos.coords.speed*3.6);
+function onPos(pos){if(!nav||!map)return;const ll=[pos.coords.latitude,pos.coords.longitude],acc=pos.coords.accuracy,alt=pos.coords.altitude;ME.ll=ll;ME.acc=acc;cotoLookup();AG.acc=acc;{const now=Date.now();let v=null;if(typeof pos.coords.speed==='number'&&pos.coords.speed>=0)v=pos.coords.speed*3.6;else if(AG.lp&&now>AG.lp.t){v=hav(AG.lp.ll,ll)/((now-AG.lp.t)/1000)*3.6}AG.lp={ll,t:now};if(v!=null){AG.v=v;$('#rbspd').textContent=Math.round(v)}}
 if(!nav.mk)nav.mk=L.circleMarker(ll,{radius:9,color:'#fff',weight:3,fillColor:'#1F6FD1',fillOpacity:1}).addTo(map);
 if(!nav.acc)nav.acc=L.circle(ll,{radius:acc,color:'#1F6FD1',weight:1,fillOpacity:.1}).addTo(map);nav.acc.setLatLng(ll).setRadius(acc);
 if(nav.stage==='approach'){const dS=hav(ll,nav.pts[0].ll);nav.mk.setLatLng(ll);$('#navb').classList.add('on');
@@ -888,7 +898,130 @@ if(nav.gps){map.setView(nav.mk.getLatLng(),18);return}
 map.fitBounds(L.latLngBounds(nav.pts.map(p=>p.ll)),{padding:[60,60]});nav.tm=setInterval(stepNav,250)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nav],[data-gps]');if(b){e.preventDefault();b.dataset.gps?startNav(b.dataset.gps.split(','),true):startNav(b.dataset.nav.split(','))}});
 $('#navx').onclick=()=>stopNav();
-$('#navgo').onclick=()=>{if(!nav)return;nav.stage='run';runNav()};
+$('#navgo').onclick=()=>{if(!nav)return;agUnlock();nav.stage='run';runNav();agStart()};
+/* ===== audioguía (demo) ===== */
+const AGT={seg:{n:'Seguridad',p:1,c:'#D23B2E',i:'⛔',lead:9,tone:[[880,.12],[0,.06],[880,.12],[0,.06],[880,.12]]},
+pil:{n:'Pilotaje',p:2,c:'#E9922C',i:'⚠',lead:7,tone:[[660,.1],[0,.05],[990,.16]]},
+dir:{n:'Dirección',p:3,c:'#17714A',i:'➜',lead:6,tone:[[740,.2]]},
+ser:{n:'Servicio',p:4,c:'#1F6FD1',i:'☕',lead:10,tone:[[523,.12],[0,.04],[659,.12]]},
+his:{n:'Historia',p:5,c:'#7A4FB5',i:'✦',lead:0,tone:[[392,.18],[0,.05],[523,.25]]},
+brf:{n:'Briefing',p:5,c:'#0E2E44',i:'📋',lead:0,tone:[[523,.12],[659,.12],[784,.22]]}};
+const AGL=['Solo seguridad','Guía','Guía + historias'];
+const AG={msgs:[],q:[],cur:null,last:null,lvl:2,voice:true,mult:3,pause:false,hold:false,v:0,acc:10,st:0,offW:0,hunt:null,ac:null,vo:null,tt:null,sf:null};
+try{const s=JSON.parse(localStorage.getItem('ge-ag-cfg')||'{}');if(s.lvl!=null)AG.lvl=s.lvl;if(s.voice!=null)AG.voice=s.voice}catch(e){}
+const agSave=()=>{try{localStorage.setItem('ge-ag-cfg',JSON.stringify({lvl:AG.lvl,voice:AG.voice}))}catch(e){}};
+const agPick=()=>{if(!window.speechSynthesis)return;const vs=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));AG.vo=vs.find(v=>/es[-_]ES/i.test(v.lang)&&/m[oó]nica|google|paulina|lucia|luc[ií]a|elvira/i.test(v.name))||vs.find(v=>/es[-_]ES/i.test(v.lang))||vs[0]||null};
+if(window.speechSynthesis){agPick();speechSynthesis.onvoiceschanged=agPick}
+const agUnlock=()=>{try{if(!AG.ac){const C=window.AudioContext||window.webkitAudioContext;if(C)AG.ac=new C()}AG.ac&&AG.ac.resume&&AG.ac.resume()}catch(e){}
+try{if(window.speechSynthesis&&!AG.unl){AG.unl=1;const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}};
+const agTone=t=>{const ac=AG.ac;if(!ac)return;let tt=ac.currentTime+.02;AGT[t].tone.forEach(([f,d])=>{if(f){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.35,tt+.01);g.gain.setValueAtTime(.35,tt+d-.02);g.gain.linearRampToValueAtTime(0,tt+d);o.connect(g).connect(ac.destination);o.start(tt);o.stop(tt+d+.02)}tt+=d})};
+const agSp=d=>d<1000?(Math.max(50,Math.round(d/50)*50))+' metros':(d/1000).toFixed(1).replace('.',',').replace(',0','')+' kilómetros';
+const agLvlOk=m=>AG.lvl===0?m.t==='seg':AG.lvl===1?m.t!=='his':true;
+
+/* ruta a partir de senderos */
+const mkR=ids=>{const ts=ids.map(i=>byId[i]);const pts=[];ts.forEach((t,k)=>t.c.forEach(p=>pts.push({ll:[p[0],p[1]],e:p[2],k})));const d=[0];for(let i=1;i<pts.length;i++)d.push(d[i-1]+hav(pts[i-1].ll,pts[i].ll));return{ts,pts,d,total:ts.reduce((a,t)=>a+secs(t.tiempo_medio),0)}};
+const agAhead=(R,i,m)=>{let q=i;while(q<R.pts.length-1&&R.d[q]-R.d[i]<m)q++;return q};
+const agGrade=(R,i)=>{const q=agAhead(R,i,40);return q>i?(R.pts[q].e-R.pts[i].e)/Math.max(1,R.d[q]-R.d[i])*100:0};
+const agUD=(R,a,b)=>{let up=0,dn=0,r=R.pts[a].e;for(let i=a+1;i<=b;i++){const x=R.pts[i].e-r;if(x>=4){up+=x;r=R.pts[i].e}else if(x<=-4){dn-=x;r=R.pts[i].e}}return[Math.round(up),Math.round(dn)]};
+const agGuia=tid=>{try{return JSON.parse(localStorage.getItem('ge-ag-'+tid)||'[]')}catch(e){return[]}};
+
+/* primera versión automática (la "IA interna" de la demo: reglas sobre trazado, desnivel, dificultad, caza y servicios) */
+const agBuild=R=>{const P=R.pts,D=R.d,L=D[D.length-1],M=[],hoy=todayISO();
+const add=(t,at,txt,x={})=>M.push(Object.assign({t,at:Math.max(0,at),txt,src:'auto'},x));
+const near=(t,at,r)=>M.some(m=>m.t===t&&Math.abs(m.at-at)<r);
+R.ts.forEach((t,k)=>{const a=P.findIndex(p=>p.k===k);let b=a;while(b<P.length-1&&P[b+1].k===k)b++;const[up,dn]=agUD(R,a,b),it=sT(t.id).itrs;
+const lv='Nivel '+t.dificultad+(it?', ITRS '+it:'');
+add('dir',D[a],(k===0?'Empiezas ':'Enlazas con ')+t.nombre+'. '+lv+'. '+agSp(D[b]-D[a])+(dn>up?', bajada de '+dn+' metros.':', subida de '+up+' metros.'),{tramo:1});
+const cz=trailCazas(t,hoy);if(cz.length)add('seg',D[a]-60,'Atención: hoy hay cacería colectiva en '+cz.map(c=>c.coto||'todo el destino').join(' y ')+'. No entres en la zona de caza.')});
+/* curvas muy cerradas */
+{const T=[];for(let i=1;i<P.length-1;i++){let a=i;while(a>0&&D[i]-D[a]<15)a--;const b=agAhead(R,i,15);if(a===i||b===i)continue;const an=dAng(brg(P[a].ll,P[i].ll),brg(P[i].ll,P[b].ll));
+if(Math.abs(an)>100){T.push({at:D[i],an});i=agAhead(R,i,30)}}
+for(let n=0;n<T.length;){let m=n;while(m+1<T.length&&T[m+1].at-T[m].at<130)m++;const c=m-n+1;
+if(c>=3)add('pil',T[n].at,'Zona de '+c+' curvas muy cerradas en '+agSp(T[m].at-T[n].at+30)+'. Controla la velocidad.');
+else for(let q=n;q<=m;q++)add('pil',T[q].at,'Curva muy cerrada a la '+(T[q].an>0?'derecha':'izquierda')+'.');n=m+1}}
+/* bajadas fuertes y subidas duras */
+for(let i=0;i<P.length-1;i++){const g=agGrade(R,i);
+if(g<-18){let j=i,mx=g;while(j<P.length-1&&agGrade(R,j)<-12){mx=Math.min(mx,agGrade(R,j));j++}const len=D[j]-D[i];if(len>=30&&!near('pil',D[i],40))add('pil',D[i],'Bajada fuerte de '+agSp(len)+', hasta el '+Math.round(-mx)+' por ciento. Controla la velocidad.');i=j;continue}
+if(g>12){let j=i,s=0,n=0;while(j<P.length-1&&agGrade(R,j)>8){s+=agGrade(R,j);n++;j++}const len=D[j]-D[i];if(len>=120&&!near('pil',D[i],60))add('pil',D[i],'Subida dura: '+agSp(len)+' al '+Math.round(s/Math.max(1,n))+' por ciento. Coge un desarrollo suave.');i=j}}
+/* servicios: agua en el recorrido y uno al final */
+const sv=(SV.items[R.ts[0].dest]||[]);let nw=0;sv.filter(x=>x.k==='agua').forEach(x=>{if(nw>=3)return;let bi=0,bd=1e9;for(let i=0;i<P.length;i+=2){const dd=hav(x.ll,P[i].ll);if(dd<bd){bd=dd;bi=i}}if(bd<120&&!near('ser',D[bi],300)){nw++;add('ser',D[bi],(x.n&&x.n!=='Fuente'?x.n:'Fuente')+' junto al camino.',{agua:1})}});
+const end=P[P.length-1].ll,cm=sv.filter(x=>x.k==='comer').map(x=>({...x,dd:hav(end,x.ll)})).sort((a,b)=>a.dd-b.dd)[0];
+if(cm&&cm.dd<2500)add('ser',L-150,'Al terminar, a '+agSp(cm.dd)+' tienes '+cm.n+'.');
+/* mensajes del guía (editor) */
+const gs=[];R.ts.forEach((t,k)=>agGuia(t.id).forEach(g=>{let bi=-1,bd=1e9;P.forEach((p,i)=>{if(p.k!==k)return;const dd=hav(g.ll,p.ll);if(dd<bd){bd=dd;bi=i}});if(bi>=0&&bd<120)gs.push(Object.assign({},g,{at:D[bi],src:'guia',tid:t.id}))}));
+gs.forEach(g=>{M.push(g)});
+if(!gs.some(g=>g.t==='his'))add('his',Math.min(300,L/3),'Historia de ejemplo: aquí el guía local contará la historia de este lugar. Este mensaje solo suena cuando estás parado.',{ex:1});
+/* briefings intermedios en rutas largas: en los cambios de sendero, cada 5 km como mínimo, si la ruta supera 10 km */
+if(L>10000){let lb=0;const st=R.ts.map((t,k)=>P.findIndex(p=>p.k===k));st.slice(1).forEach((ix,n)=>{if(D[ix]-lb>=5000){lb=D[ix];M.push({t:'brf',at:D[ix],mid:1,from:ix,src:'auto'})}})}
+M.sort((a,b)=>a.at-b.at);return M};
+
+const agBriefTxt=(R,M,from,initial)=>{const P=R.pts,D=R.d,L=D[D.length-1];const nb=M.find(m=>m.t==='brf'&&m.mid&&m.at>D[from]+50);const to=nb?nb.from:P.length-1;
+const ks=[...new Set(P.slice(from,to+1).map(p=>p.k))],ts=ks.map(k=>R.ts[k]);const len=D[to]-D[from],[up,dn]=agUD(R,from,to),mins=Math.max(1,Math.round(R.total*len/L/60));
+const inR=m=>m.at>=D[from]-60&&m.at<=D[to];const lvls=[...new Set(ts.map(t=>t.dificultad))];
+if(AG.lvl===0){const sg=M.filter(m=>m.t==='seg'&&inR(m));return sg.length?'Briefing de seguridad. '+sg.map(m=>m.txt).join(' '):''}
+let s=(initial?'Briefing de la ruta. ':'Briefing del siguiente tramo. ')+'Vamos a hacer '+ts.map(t=>t.nombre).join(', ')+': '+agSp(len)+', unos '+mins+' minutos. Subida de '+up+' metros y bajada de '+dn+'. Nivel '+lvls.join(' y ')+'. ';
+const sg=M.filter(m=>m.t==='seg'&&inR(m));if(sg.length)s+='Seguridad: '+sg.map(m=>m.txt).join(' ')+' ';
+const pk=M.filter(m=>m.t==='pil'&&inR(m)).slice(0,4);if(pk.length)s+='Puntos clave: '+pk.map(m=>'a '+agSp(m.at-D[from])+', '+m.txt.split('.')[0].toLowerCase()).join('; ')+'. ';
+const ag=M.filter(m=>m.agua&&inR(m));if(ag.length)s+=(ag.length>1?'Hay '+ag.length+' fuentes':'Hay una fuente')+' en el recorrido. ';
+if(initial&&SUNSET&&/\d/.test(SUNSET))s+='La puesta de sol es a las '+SUNSET+'. ';
+return s+(initial?'Te avisaré antes de cada punto clave. Buena ruta.':'Adelante.')};
+
+/* motor: prioridad, destello, pitido y voz */
+const agFl=()=>$('#agfl');
+const agShow=m=>{const T=AGT[m.t],f=agFl();f.style.setProperty('--agc',T.c);f.innerHTML=`<b>${T.i} ${T.n}</b><span>${esc(m.txt)}</span><small>Toca para ${AG.cur===m?'cortar':'cerrar'}</small>`;f.hidden=false;f.classList.remove('go');void f.offsetWidth;f.classList.add('go');try{if(navigator.vibrate)navigator.vibrate(m.t==='seg'?[300,120,300,120,300]:m.t==='pil'?[150,80,150]:120)}catch(e){}};
+const agHide=()=>{clearTimeout(AG.hf);AG.hf=setTimeout(()=>{if(!AG.cur)agFl().hidden=true},1600)};
+const agPlay=m=>{AG.cur=m;AG.last=m;if(!m.txt&&m.t==='brf')m.txt=agBriefTxt(AG.R,AG.msgs,m.from??0,false);agShow(m);agTone(m.t);
+const dt=AGT[m.t].tone.reduce((a,x)=>a+x[1],0)*1000+180;clearTimeout(AG.tt);
+AG.tt=setTimeout(()=>{if(AG.cur!==m)return;const w=m.txt.split(/\s+/).length;
+if(!AG.voice||!window.speechSynthesis){agDone(m,Math.min(6000,1500+w*120));return}
+const u=new SpeechSynthesisUtterance(m.txt);u.lang='es-ES';if(AG.vo)u.voice=AG.vo;u.rate=1.05;u.onend=u.onerror=()=>agDone(m,0);try{speechSynthesis.cancel()}catch(e){}speechSynthesis.speak(u);
+clearTimeout(AG.sf);AG.sf=setTimeout(()=>agDone(m,0),2500+w*520)},dt)};
+const agDone=(m,delay)=>setTimeout(()=>{if(AG.cur!==m)return;AG.cur=null;clearTimeout(AG.sf);if(m.brief)AG.hold=false;agHide();
+while(AG.q.length){const n=AG.q.shift();if(nav&&n.at!=null&&/dir|pil|ser/.test(n.t)&&n.at<nav.d[nav.i]-30)continue;agPlay(n);return}},delay);
+const agSay=m=>{if(AG.cur){if(AGT[m.t].p<AGT[AG.cur.t].p){const c=AG.cur;AG.cur=null;clearTimeout(AG.tt);clearTimeout(AG.sf);try{speechSynthesis.cancel()}catch(e){}if(c.brief)AG.hold=false;if(c.t==='his'||c.t==='brf')AG.q.push(c)}else{AG.q.push(m);AG.q.sort((a,b)=>AGT[a.t].p-AGT[b.t].p);return}}agPlay(m)};
+const agCut=()=>{const c=AG.cur;if(!c){agFl().hidden=true;return}AG.cur=null;clearTimeout(AG.tt);clearTimeout(AG.sf);try{speechSynthesis.cancel()}catch(e){}if(c.brief)AG.hold=false;agFl().hidden=true;const n=AG.q.shift();if(n)agPlay(n)};
+const agStop=()=>{AG.q=[];AG.msgs=[];AG.hold=false;AG.pause=false;const c=AG.cur;AG.cur=null;clearTimeout(AG.tt);clearTimeout(AG.sf);try{speechSynthesis.cancel()}catch(e){}if(agFl())agFl().hidden=true;if(c)void 0};
+
+/* en ruta */
+const agStart=()=>{agUnlock();AG.R=nav;AG.msgs=agBuild(nav);AG.q=[];AG.offW=0;AG.hunt=null;AG.st=0;AG.pause=false;agBar();
+const b=agBriefTxt(nav,AG.msgs,0,true);if(b){AG.hold=!nav.gps;agSay({t:'brf',txt:b,brief:1})}};
+const agTick=off=>{if(!nav||nav.stage!=='run'||!AG.msgs)return;const s=nav.d[nav.i],now=Date.now(),v=AG.v||0,ve=v*(nav.gps?1:AG.mult);
+if(AG.hold||AG.cur&&AG.cur.brief)AG.st=0;else if(v<2){if(!AG.st)AG.st=now}else AG.st=0;const stopped=AG.st&&(now-AG.st)>(nav.gps?5000:1200);
+const g=agGrade(nav,nav.i),fast=v>25||g<-8;
+if(off>35&&!AG.offW){AG.offW=1;agSay({t:'seg',txt:'Te has salido de la ruta. Vuelve al trazado.'})}else if(off<15)AG.offW=0;
+if(huntInside&&AG.hunt!==huntInside){AG.hunt=huntInside;agSay({t:'seg',txt:'Atención: estás dentro del coto '+huntInside+' y hoy hay cacería. Sal de la zona.'})}
+for(const m of AG.msgs){if(m.done)continue;if(!agLvlOk(m)){continue}const ah=m.at-s;
+if(m.t==='his'||m.t==='brf'){if(stopped&&Math.abs(ah)<400&&!AG.cur){m.done=1;agSay(m)}else if(ah<-600)m.done=1;continue}
+if(ah<-30){m.done=1;continue}
+if(ah<=Math.max(20,ve/3.6*AGT[m.t].lead)){if(m.t==='ser'&&fast)continue;if(m.t==='pil'&&nav.gps&&AG.acc>25){m.done=1;continue}m.done=1;agSay(m)}}
+const nx=AG.msgs.find(m=>!m.done&&agLvlOk(m)&&m.t!=='his'&&m.t!=='brf');const e=$('#agnx');if(e)e.textContent=nx?AGT[nx.t].i+' '+agSp(Math.max(0,nx.at-s))+': '+nx.txt.split('.')[0]:'Sin más avisos'};
+const agBar=()=>{const b=$('#agbar');if(!b)return;$('#aglvl').textContent=AGL[AG.lvl];$('#agvoz').textContent=AG.voice?'🔊 Voz':'🔇 Sin voz';$('#agsim').hidden=!!(nav&&nav.gps);$('#agpau').textContent=AG.pause?'▶ Seguir':'⏸ Parada';$('#agx').textContent='×'+AG.mult};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ag]');if(!b){if(e.target.closest('#agfl'))agCut();return}const a=b.dataset.ag;agUnlock();
+if(a==='lvl'){AG.lvl=(AG.lvl+1)%3;agSave();toast('Nivel de la audioguía: '+AGL[AG.lvl])}
+else if(a==='voz'){AG.voice=!AG.voice;agSave();toast(AG.voice?'Voz activada':'Solo destello y pitido')}
+else if(a==='rep'){if(AG.last)agSay(Object.assign({},AG.last,{brief:0}));else toast('Aún no ha sonado ningún aviso')}
+else if(a==='brf'){if(nav&&AG.R)agSay({t:'brf',txt:agBriefTxt(nav,AG.msgs,nav.i,nav.i===0)})}
+else if(a==='pau'){AG.pause=!AG.pause}
+else if(a==='x'){AG.mult=AG.mult===1?3:AG.mult===3?6:1}
+agBar()});
+
+/* en la ficha: escuchar el briefing en casa y editor del guía */
+const agFicha=t=>{if(FM.edit&&FM.edit!==t.id){FM.edit=null;if(FM.agl){FM.m.removeLayer(FM.agl);FM.agl=null}}const R=mkR([t.id]),M=agBuild(R),c={};M.forEach(m=>c[m.t]=(c[m.t]||0)+1);const e=$('#agsum');if(!e)return;
+e.innerHTML=`${M.length} avisos en la primera versión: `+Object.keys(AGT).filter(k=>c[k]).map(k=>AGT[k].i+' '+c[k]+' '+AGT[k].n.toLowerCase()).join(' · ')+`. ${M.filter(m=>m.src==='guia').length} del guía.`;if(FM.edit===t.id)agEdList(t)};
+const agEdList=t=>{const R=mkR([t.id]),M=agBuild(R),box=$('#agedit');if(!box)return;box.hidden=false;
+box.innerHTML=`<p class="small" style="margin:8px 0">Toca el mapa de arriba sobre el sendero para añadir un aviso. Los automáticos salen del trazado, el desnivel, la dificultad, la caza y los servicios.</p>`+M.map((m,n)=>`<div class="agrow"><span class="agdot" style="background:${AGT[m.t].c}">${AGT[m.t].i}</span><span><b>${fmtD(m.at)}</b> · ${AGT[m.t].n}${m.src==='guia'?' · <i>guía</i>':m.ex?' · <i>ejemplo</i>':''}<br><span class="small">${esc(m.txt||'Briefing intermedio')}</span></span><span class="agbt"><button type="button" class="b ol" data-agp="${n}" aria-label="Probar">▶</button>${m.src==='guia'?`<button type="button" class="b ol" data-agdel="${esc(m.id)}" aria-label="Borrar">✕</button>`:''}</span></div>`).join('');
+box._M=M;box._R=R;
+if(FM.agl)FM.m.removeLayer(FM.agl);FM.agl=L.layerGroup(M.map(m=>{let i=0;while(i<R.d.length-1&&R.d[i]<m.at)i++;return L.circleMarker(R.pts[i].ll,{radius:m.src==='guia'?8:6,color:'#fff',weight:2,fillColor:AGT[m.t].c,fillOpacity:m.src==='guia'?1:.75}).bindTooltip(AGT[m.t].n+': '+(m.txt||'briefing'))})).addTo(FM.m)};
+document.addEventListener('click',e=>{const p=e.target.closest('[data-agp]');if(p){const box=$('#agedit');agUnlock();const m=box._M[+p.dataset.agp];agSay(Object.assign({},m,{txt:m.txt||agBriefTxt(box._R,box._M,m.from||0,false)}));return}
+const d=e.target.closest('[data-agdel]');if(d&&FM.t){const k='ge-ag-'+FM.t.id;const a=agGuia(FM.t.id).filter(g=>g.id!==d.dataset.agdel);localStorage.setItem(k,JSON.stringify(a));agFicha(FM.t);toast('Aviso borrado');return}
+const b=e.target.closest('[data-agbrief]');if(b){agUnlock();const t=byId[b.dataset.agbrief],R=mkR([t.id]),M=agBuild(R);agSay({t:'brf',txt:agBriefTxt(R,M,0,true)});return}
+const ed=e.target.closest('[data-agedit]');if(ed){const t=byId[ed.dataset.agedit];if(FM.edit===t.id){FM.edit=null;$('#agedit').hidden=true;if(FM.agl){FM.m.removeLayer(FM.agl);FM.agl=null}ed.textContent='✎ Editar audioguía';return}
+FM.edit=t.id;ed.textContent='✓ Cerrar editor';fmSet('map');agEdList(t);
+if(!FM.agClick){FM.agClick=1;FM.m.on('click',ev=>{if(!FM.edit)return;const t=byId[FM.edit];let bi=0,bd=1e9;t.c.forEach((p,i)=>{const dd=hav([ev.latlng.lat,ev.latlng.lng],[p[0],p[1]]);if(dd<bd){bd=dd;bi=i}});if(bd>80){toast('Toca más cerca del sendero');return}
+const ll=[t.c[bi][0],t.c[bi][1]];FM.newLL=ll;sheet.classList.remove('short');sheet.innerHTML=`<h2 style="margin:0 0 8px">Nuevo aviso del guía</h2><label class="fld">Tipo<select id="agnt">${['seg','pil','dir','ser','his'].map(k=>`<option value="${k}">${AGT[k].i} ${AGT[k].n}</option>`).join('')}</select></label><label class="fld" style="margin-top:8px">Texto (la app genera la voz)<textarea id="agntx" rows="3" placeholder="Ej.: Drop en 50 metros, línea por la derecha."></textarea></label><div class="btns"><button type="button" class="b gr" id="agok">Guardar</button><button type="button" class="b ol" id="agtry">▶ Probar</button><button type="button" class="b ol" id="agno">Cancelar</button></div>`;sheet.classList.add('on');
+$('#agno').onclick=()=>sheet.classList.remove('on');$('#agtry').onclick=()=>{agUnlock();const x=$('#agntx').value.trim();if(x)agSay({t:$('#agnt').value,txt:x})};
+$('#agok').onclick=()=>{const x=$('#agntx').value.trim();if(!x){toast('Escribe el texto del aviso');return}const a=agGuia(t.id);a.push({id:'g'+Date.now(),ll:FM.newLL,t:$('#agnt').value,txt:x});localStorage.setItem('ge-ag-'+t.id,JSON.stringify(a));sheet.classList.remove('on');agFicha(t);toast('Aviso guardado')}})}}});
+
 
 /* rutas por hash */
 const H={st:[],p:-1,nav:0};
