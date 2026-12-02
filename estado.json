@@ -45,7 +45,28 @@
   "aviso_general": "",
   "trails": {
     "el-aprendiz": {
-      "estado": "abierto"
+      "estado": "abierto",
+      "video": "assets/muestras/el-aprendiz.mp4",
+      "fotos": [
+        {
+          "url": "assets/muestras/el-aprendiz-1.jpg",
+          "pie": "Ejemplo: la línea de saltos con luz de mañana",
+          "credito": "Imagen de muestra generada para la demo",
+          "muestra": true
+        },
+        {
+          "url": "assets/muestras/el-aprendiz-2.jpg",
+          "pie": "Ejemplo: vista del valle desde la salida",
+          "credito": "Imagen de muestra generada para la demo",
+          "muestra": true
+        },
+        {
+          "url": "assets/muestras/el-aprendiz-3.jpg",
+          "pie": "Ejemplo: última bajada de la tarde",
+          "credito": "Imagen de muestra generada para la demo",
+          "muestra": true
+        }
+      ]
     },
     "el-crisol": {
       "estado": "abierto"
@@ -54,7 +75,21 @@
       "estado": "cerrado"
     },
     "trilobite": {
-      "estado": "abierto"
+      "estado": "abierto",
+      "fotos": [
+        {
+          "url": "assets/muestras/trilobite-1.jpg",
+          "pie": "Ejemplo: sección de peraltes encadenados",
+          "credito": "Imagen de muestra generada para la demo",
+          "muestra": true
+        },
+        {
+          "url": "assets/muestras/trilobite-2.jpg",
+          "pie": "Ejemplo: zona media del trail",
+          "credito": "Imagen de muestra generada para la demo",
+          "muestra": true
+        }
+      ]
     },
     "el-alquimista": {
       "estado": "abierto"
@@ -99,7 +134,28 @@
       "estado": "abierto"
     },
     "el-picon": {
-      "estado": "abierto"
+      "estado": "abierto",
+      "video": "assets/muestras/el-picon.mp4",
+      "fotos": [
+        {
+          "url": "assets/muestras/el-picon-1.jpg",
+          "pie": "Ejemplo: singletrack entre brezo y piorno",
+          "credito": "Imagen de muestra generada para la demo",
+          "muestra": true
+        },
+        {
+          "url": "assets/muestras/el-picon-2.jpg",
+          "pie": "Ejemplo: panorámica desde la parte alta",
+          "credito": "Imagen de muestra generada para la demo",
+          "muestra": true
+        },
+        {
+          "url": "assets/muestras/el-picon-3.jpg",
+          "pie": "Ejemplo: tramo técnico de la mitad del trail",
+          "credito": "Imagen de muestra generada para la demo",
+          "muestra": true
+        }
+      ]
     },
     "los-zoalas": {
       "estado": "abierto"

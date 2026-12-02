@@ -759,7 +759,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-off
 #rbrose{transition:transform .25s linear;transform-origin:50px 50px}#rbtrk{transition:transform .25s;transform-origin:50px 50px}
 .rbprof .pw{background:#102C40;border-color:#24485E;color:#fff;margin:0}.rbprof .pwleg,.rbprof .pws,.rbprof .pwh{display:none}.rbprof .pwc{height:90px}.rbprof .pwy,.rbprof .pwx{color:#B8CCD8}.rbprof .pwr{color:#fff}
 #map3d{height:calc(100vh - var(--hh) - var(--ab,0px) - 76px);height:calc(100dvh - var(--hh) - var(--ab,0px) - 76px);min-height:420px;background:#0b1620}
-.video iframe{width:100%;height:100%;border:0;display:block}
+.video iframe,.video video{width:100%;height:100%;border:0;display:block;background:#000}
+.galeria{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:0 -2px}
+.galeria figure{margin:0;flex:0 0 78%;max-width:340px;scroll-snap-align:start}
+.galeria img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;display:block;background:#12354D}
+.galeria figcaption{font-size:13px;margin-top:4px}
+.galeria figcaption span{display:block;font-size:11px;opacity:.7}
 .swipehint{position:fixed;top:50%;z-index:1200;width:44px;height:44px;margin-top:-22px;border-radius:22px;background:var(--navy);color:#fff;display:none;place-items:center;font-size:22px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .compass{display:flex;flex-direction:column;align-items:center;font-size:11px;color:#CFE0EA;gap:2px}
 .car{background:none;border:0;color:#fff;height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
@@ -1231,12 +1236,14 @@ const profile=t=>{const c=t.c;let d=[0];for(let i=1;i<c.length;i++)d.push(d[i-1]
 const pts=c.map((p,i)=>[(d[i]/L*W).toFixed(1),(8+(hi-p[2])/((hi-lo)||1)*(H-24)).toFixed(1)]);const line=pts.map(p=>p.join(' ')).join(' L');
 return `<svg class="prof" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Perfil de ${esc(t.nombre)}: de ${hi} a ${lo} m"><path d="M${line} L${W} ${H} L0 ${H}Z" fill="${COL[t.dificultad]}" fill-opacity=".15"/><path d="M${line}" fill="none" stroke="${COL[t.dificultad]}" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div class="small" style="display:flex;justify-content:space-between"><span>${e[0]} m</span><span>${Math.round(L)} m recorridos</span><span>${e[e.length-1]} m</span></div>`};
 
-const ficha=t=>{curDest=t.dest;curZona=ZOF[t.zona]&&DEST[t.dest].zonas.length>1?ZOF[t.zona]:null;const vv=sT(t.id).video,yt=ytId(vv),vm=vimeoId(vv);FM.t=t;FM.vid=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="Vídeo de ${esc(t.nombre)}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:vm?`<iframe src="https://player.vimeo.com/video/${vm}" title="Vídeo de ${esc(t.nombre)}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:'<div>▶<br>Vídeo onboard · próximamente</div>';fmSet(FM.mode,true);fmDraw(t);$('#fbig').dataset.focus=t.id;$('#ficha').innerHTML=`<p class="small" style="margin:0">${esc(DEST[t.dest].nombre)}${ZONA[t.zona]&&DEST[t.dest].zonas.length>1?' · '+esc(ZONA[t.zona]):''}</p><h1>${esc(t.nombre)}</h1>
+const galeria=(fs,nom)=>{fs=(fs||[]).filter(f=>f&&f.url);if(!fs.length)return '';return `<h2 style="margin-top:18px">Fotos</h2><div class="galeria">${fs.map(f=>`<figure><a href="${esc(f.url)}" target="_blank" rel="noopener"><img src="${esc(f.url)}" alt="${esc(f.pie||'Foto de '+nom)}" loading="lazy"></a>${f.pie||f.credito?`<figcaption>${esc(f.pie||'')}${f.credito?`<span>${esc(f.credito)}</span>`:''}</figcaption>`:''}</figure>`).join('')}</div>`};
+const ficha=t=>{curDest=t.dest;curZona=ZOF[t.zona]&&DEST[t.dest].zonas.length>1?ZOF[t.zona]:null;const vv=sT(t.id).video,yt=ytId(vv),vm=vimeoId(vv);const mp4=/\.(mp4|webm|m4v)(\?|$)/i.test(vv||'');FM.t=t;FM.vid=mp4?`<video src="${esc(vv)}" controls playsinline preload="metadata"${/^assets\/muestras\//.test(vv)?` poster="${esc(vv.replace(/\.\w+$/,'-poster.jpg'))}"`:''} title="Vídeo de ${esc(t.nombre)}"></video>`:yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="Vídeo de ${esc(t.nombre)}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:vm?`<iframe src="https://player.vimeo.com/video/${vm}" title="Vídeo de ${esc(t.nombre)}" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:'<div>▶<br>Vídeo onboard · próximamente</div>';fmSet(FM.mode,true);fmDraw(t);$('#fbig').dataset.focus=t.id;$('#ficha').innerHTML=`<p class="small" style="margin:0">${esc(DEST[t.dest].nombre)}${ZONA[t.zona]&&DEST[t.dest].zonas.length>1?' · '+esc(ZONA[t.zona]):''}</p><h1>${esc(t.nombre)}</h1>
 <p style="margin:8px 0 0"><span class="tag" style="background:${COL[t.dificultad]}">${t.dificultad.toUpperCase()}</span> <span class="tag" style="background:#5B6670">ITRS: ${esc(sT(t.id).itrs||'pendiente')}</span> ${stH(sT(t.id).estado)}</p>
 ${sT(t.id).aviso?`<div class="warn"><b>Aviso del gestor:</b> ${esc(sT(t.id).aviso)}</div>`:''}
 <div class="stats"><div><b>${km(t.distancia_km)}</b><span>Longitud</span></div><div><b>${desn(t)}</b><span>Desnivel</span></div><div><b>${min(t.tiempo_medio)}</b><span>Tiempo medio</span></div><div><b>${isUp(t)?'Subida':t.sentido==='ambos sentidos'?'Doble':'Bajada'}</b><span>Sentido</span></div></div>
 ${pwHTML([t],t.nombre,{fmap:1})}${t.perfil_aproximado?'<p class="small" style="margin:4px 0 0">Perfil de altitud aproximado.</p>':''}
 ${t.aviso?`<div class="warn"><b>Aviso:</b> ${esc(t.aviso)}</div>`:''}
+${galeria(sT(t.id).fotos,t.nombre)}
 <h2 style="margin-top:18px">Descripción</h2><p>${esc(t.descripcion||'Sin descripción todavía.')}</p>
 ${(()=>{const cs=t.cotos||[];if(!cs.length)return '';const se=cazaSeason(),hoy=trailCazas(t,todayISO()),ch=hoy.length?{caza_zona:hoy.map(x=>x.coto||'todo el destino').join(', ')}:null;
 const prox=[];for(let i=1;i<=14;i++){const d=new Date();d.setDate(d.getDate()+i);const f=isoOf(d);trailCazas(t,f).forEach(c=>prox.push(fmtF(f)+(c.coto?' ('+c.coto+')':'')))}
@@ -1396,7 +1403,7 @@ TD(did).map((t,i,a)=>{const x=sT(t.id),zh=DEST[did].zonas.length>1&&(i===0||ZOF[
 <div class="g2"><label class="fld">Estado<select data-k="estado">${SEL(x.estado)}</select></label><label class="fld">ITRS<input data-k="itrs" value="${esc(x.itrs)}" placeholder="pendiente"></label></div>
 <label class="fld">Aviso (opcional)<input data-k="aviso" value="${esc(x.aviso)}" placeholder="Ej.: salto 3 en obras"></label>
 <label class="fld">Vídeo (enlace de YouTube o Vimeo)<input data-k="video" value="${esc(x.video)}" inputmode="url" placeholder="https://youtu.be/..."></label></div>`}).join('')}).join('')};
-const gRead=()=>{const tr={},ds={};document.querySelectorAll('[data-gt]').forEach(c=>{const o={};c.querySelectorAll('[data-k]').forEach(i=>{const v=i.value.trim();if(v)o[i.dataset.k]=v});tr[c.dataset.gt]=o});
+const gRead=()=>{const tr={},ds={};document.querySelectorAll('[data-gt]').forEach(c=>{const o={};c.querySelectorAll('[data-k]').forEach(i=>{const v=i.value.trim();if(v)o[i.dataset.k]=v});const prev=E.trails[c.dataset.gt]||{};if(prev.fotos&&prev.fotos.length)o.fotos=prev.fotos;tr[c.dataset.gt]=o});
 document.querySelectorAll('[data-gd]').forEach(c=>{ds[c.dataset.gd]={estado:c.querySelector('[data-k=estado]').value,nota:c.querySelector('[data-k=nota]').value.trim(),cacerias:[...c.querySelectorAll('[data-crow]')].map(r=>({fecha:r.querySelector('[data-cf]').value,coto:r.querySelector('[data-cc]').value})).filter(x=>x.fecha)}});
 return{destino:ds['gran-corta'],destinos:ds,aviso_general:$('#g-aviso').value.trim(),trails:tr,actualizado:new Date().toISOString()}};
 const gShow=()=>{const t=tok();$('#glogin').hidden=!!t;$('#gform').hidden=!t;if(t)gFill()};
