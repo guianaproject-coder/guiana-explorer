@@ -1,0 +1,94 @@
+# Panel de editores de Guiana Explorer
+
+El panel es la herramienta con la que los guías locales, los coordinadores y la administración gestionan **todo el contenido de la app sin programar y sin depender de nadie**: destinos, trails, avisos del audioguiado, comercios, cotos y cacerías.
+
+- **Dirección:** `/editor/` dentro de la web (con GitHub Pages: `https://guianaproject-coder.github.io/guiana-explorer/editor/`).
+- **Funciona en PC, tablet y móvil.** La pantalla «Estado de hoy» está pensada para usarla en el monte desde el móvil.
+- **Funciona entero sin IA.** Claude es solo un ayudante opcional (botones ✨).
+
+## Cómo encaja en la plataforma
+
+```
+                 ┌──────────── Base de datos (Supabase) ────────────┐
+                 │ destinos · trails · avisos · comercios · caza    │
+                 │ usuarios y roles · historial · audios e imágenes │
+                 └───────▲──────────────────▲──────────────────▲────┘
+                         │ escribe          │ lee              │ lee
+                ┌────────┴───────┐  ┌───────┴────────┐  ┌──────┴───────┐
+                │ Web: /editor/  │  │ Web: la app    │  │ App móvil    │
+                │ panel editores │  │ (planificar    │  │ (navegar y   │
+                │ con login      │  │  desde el PC)  │  │  audioguiado)│
+                └────────────────┘  └────────────────┘  └──────────────┘
+```
+
+Una sola web aloja el panel (con usuario y contraseña) y la versión web de la app. La app móvil usa la misma base de datos. Por eso **un trail o un comercio nuevo aparece en la app al momento, sin publicar versión en las tiendas.**
+
+## Quién puede hacer qué
+
+| Rol | Qué puede hacer |
+|---|---|
+| **Editor local** | Todo el contenido de los destinos que tiene asignados: estado, trails, audioguiado, comercios, caza. |
+| **Coordinador** | Lo mismo en varios destinos, editar la ficha de sus destinos y asignarles editores. |
+| **Administración** | Crear destinos, dar roles, ver y editar todo. |
+| **Pendiente** | Se ha registrado pero aún no tiene permisos. |
+
+Las reglas están en la propia base de datos (`supabase/schema.sql`), no solo en la pantalla: aunque alguien manipulara la web, no podría tocar un destino que no es suyo. Cada cambio queda en el **Historial** con su autor, y se puede ver qué había antes.
+
+## Qué hay en cada sección
+
+- **Resumen:** cifras del destino, qué falta por hacer y mapa general.
+- **Estado de hoy:** abrir, poner en precaución o cerrar el destino y cada trail, con una nota. Se guarda al tocar.
+- **Trails y rutas:** importar uno o varios GPX/KML/GeoJSON (calcula distancia, desniveles y sentido), completar la ficha, traducciones, cotos que atraviesa, publicar o dejar en borrador. Descarga del GPX.
+- **Audioguiado:** las frases que la app dirá en cada punto. Se añaden tocando el mapa sobre el trazado. Tipos: seguridad, pilotaje, dirección, servicio y punto de interés. Se puede subir un audio grabado; si no, la app usa voz sintética.
+- **Comercios:** ficha, oferta, descuento y comisión, estado (en conversación, adherido, pausado, baja), ubicación y **cartel con QR para imprimir**. El botón «Buscar negocios cercanos» trae candidatos de OpenStreetMap para empezar a contactarlos.
+- **Caza:** anunciar cacerías por fecha y coto. El panel muestra a qué trails afecta cada coto.
+- **Destinos y Equipo:** para coordinadores y administración.
+- **Datos:** copia de seguridad, importar contenido preparado (por una persona o por Claude) y exportar los archivos que usa la demo actual.
+
+## Borrador y publicado
+
+Todo lo nuevo nace como **borrador** y solo lo ve el equipo. Se marca «Publicado» cuando está revisado. La app pública solo lee lo publicado de destinos publicados. Así se cuida el estándar de calidad de cada destino.
+
+## Claude, siempre opcional
+
+Los botones ✨ ayudan a redactar descripciones, convertir una nota en un aviso hablado corto o traducir. Hay dos modos:
+
+1. **Sin configurar nada (por defecto):** el botón prepara el encargo, lo copias en Claude y pegas la respuesta.
+2. **Automático:** si se despliega la función `supabase/functions/asistente` con una clave de la API de Claude, la respuesta aparece directamente en el panel. Usa Claude Opus 5.5 con esfuerzo bajo; cada texto cuesta una fracción de céntimo.
+
+En los dos casos el editor revisa el texto antes de guardar. Si Claude no está disponible, el panel sigue funcionando igual.
+
+Para cargas grandes (por ejemplo, un destino nuevo con 30 trails), se puede pedir a Claude en el proyecto que prepare un archivo JSON con el formato de importación y subirlo en **Datos → Importar**.
+
+## Modo demo
+
+Mientras `editor/config.js` no tenga los datos de Supabase, el panel arranca en **modo demo**: se elige un perfil (administración, coordinadora o guía local) y los cambios se guardan solo en ese navegador. Sirve para probarlo y enseñarlo. Trae precargados los 24 trails, los 7 cotos y las cacerías del piloto de Ride Bierzo.
+
+## Pasar a producción (unos 15 minutos)
+
+1. Crea una cuenta y un proyecto en [supabase.com](https://supabase.com). El plan gratuito basta para el piloto. Elige una región europea (por ejemplo, Frankfurt o París).
+2. En el proyecto, abre **SQL Editor**, pega el contenido de `supabase/schema.sql` y pulsa **Run**.
+3. En **Settings → API**, copia la *Project URL* y la clave *anon public* en `editor/config.js`. **Nunca** pongas ahí la clave *service_role*.
+4. En **Authentication → URL Configuration**, añade la dirección del panel como *Site URL* y en *Redirect URLs*.
+5. Abre el panel, pulsa «Crear cuenta de editor» con tu email y confírmalo.
+6. Hazte administrador: en el SQL Editor ejecuta `update public.perfiles set rol = 'admin' where email = 'tu@email.com';`
+7. En el panel, ve a **Datos → Cargar datos iniciales** para subir los trails de Ride Bierzo.
+8. Invita a los guías: que se registren en el panel y asígnales rol y destino en **Equipo**.
+
+Opcional, para el asistente automático: instala la [CLI de Supabase](https://supabase.com/docs/guides/cli), ejecuta `supabase functions deploy asistente` y `supabase secrets set ANTHROPIC_API_KEY=...`, y pon `ASISTENTE_IA: true` en `editor/config.js`.
+
+## Archivos
+
+| Archivo | Qué es |
+|---|---|
+| `editor/index.html`, `app.js`, `styles.css` | El panel. HTML y JavaScript sin compilación: se edita y se publica tal cual. |
+| `editor/store.js` | Lectura y escritura de datos (modo demo o Supabase). |
+| `editor/geo.js` | Lectura de GPX/KML/GeoJSON, distancias, desniveles y perfil. |
+| `editor/config.js` | Configuración: conexión a Supabase y asistente. |
+| `editor/semilla.json` | Datos iniciales de Ride Bierzo. Se regenera con `python3 tools/generar-semilla.py`. |
+| `supabase/schema.sql` | Tablas, permisos por rol, historial y almacenamiento. |
+| `supabase/functions/asistente/` | Asistente de redacción opcional con Claude. |
+
+## Siguiente paso
+
+Hacer que la app (web y móvil) lea de Supabase en lugar de los archivos `data/` y `estado.json`. Hasta entonces, **Datos → Exportar para la app actual** genera esos archivos desde el panel.
