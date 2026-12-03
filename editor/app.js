@@ -18,14 +18,25 @@
   const AVT = { seg: ['Seguridad', '#D23B2E', '⛔'], pil: ['Pilotaje', '#E9922C', '⚠'], dir: ['Dirección', '#17714A', '➜'], ser: ['Servicio', '#1F6FD1', '☕'], his: ['Punto de interés', '#7A4FB5', '✦'] };
   const CAT = { comer: '☕ Comer y beber', dormir: '🛏 Alojamiento', taller: '🔧 Taller de bicis', tienda: '🛒 Tienda', alquiler: '🚲 Alquiler', guia: '🧭 Guías y actividades', otro: '• Otro' };
   const EST_COM = { contacto: 'En conversación', activo: 'Adherido', pausado: 'Pausado', baja: 'Baja' };
-  const ROLES = { pendiente: 'Pendiente', editor: 'Editor local', coordinador: 'Coordinador', admin: 'Administrador' };
+  const ROLES = { pendiente: 'Pendiente', editor: 'Editor local', coordinador: 'Coordinador', admin: 'Administrador', institucion: 'Administración pública (solo monitorización)' };
   const IDIOMAS = { en: 'Inglés', fr: 'Francés', de: 'Alemán', pt: 'Portugués', it: 'Italiano', ro: 'Rumano' };
   const idiomas = (CFG.IDIOMAS || Object.keys(IDIOMAS)).filter(k => IDIOMAS[k]);
 
-  const st = { destinos: [], destino: store.get('ge-ed-destino', null), mapas: [] };
+  const st = { destinos: [], destino: store.get('ge-ed-destino', null), mapas: [], timers: [] };
   const rol = () => (S.profile && S.profile.rol) || 'pendiente';
   const esAdmin = () => rol() === 'admin';
   const esCoord = () => rol() === 'coordinador' || esAdmin();
+  const esInst = () => rol() === 'institucion';
+  // Fotos y vídeos: las rutas relativas son relativas a la raíz del sitio (la app), no a /editor/
+  const videoHTML = (u, nombre) => {
+    if (!u) return '';
+    const yt = (u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [])[1], vm = (u.match(/vimeo\.com\/(?:video\/)?(\d+)/) || [])[1];
+    if (yt) return `<div class="video-prev"><iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="Vídeo de ${esc(nombre)}" allowfullscreen loading="lazy"></iframe></div>`;
+    if (vm) return `<div class="video-prev"><iframe src="https://player.vimeo.com/video/${vm}" title="Vídeo de ${esc(nombre)}" allowfullscreen loading="lazy"></iframe></div>`;
+    if (/\.(mp4|webm|m4v)(\?|$)/i.test(u) || /^data:video/.test(u)) return `<div class="video-prev"><video src="${esc(urlMedio(u))}" controls playsinline preload="metadata"${/^assets\/muestras\//.test(u) ? ` poster="${esc(urlMedio(u.replace(/\.\w+$/, '-poster.jpg')))}"` : ''}></video></div>`;
+    return '<p class="small muted">No se reconoce el enlace: usa YouTube, Vimeo o un archivo .mp4.</p>';
+  };
+  const urlMedio = u => !u ? '' : /^(https?:|data:|blob:|\/)/.test(u) ? u : '../' + u;
   const D = () => st.destinos.find(d => d.id === st.destino) || null;
   const slug = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
   const fmtFecha = s => s ? new Date(s).toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' }) : '';
@@ -62,7 +73,8 @@
   }
 
   // ------------------------------------------------------------------ mapas
-  function limpiarMapas() { st.mapas.forEach(m => { try { m.stop(); m.off(); m.remove(); } catch (e) { } }); st.mapas = []; }
+  function limpiarMapas() { pararTimers(); st.mapas.forEach(m => { try { m.stop(); m.off(); m.remove(); } catch (e) { } }); st.mapas = []; }
+  function pararTimers() { st.timers.forEach(clearInterval); st.timers = []; }
   function mapa(el, centro) {
     const m = L.map(el, { zoomControl: true, scrollWheelZoom: true });
     const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' });
@@ -134,6 +146,7 @@
           <button type="button" data-demo="demo-admin"><b>Marcos · Administrador</b><span class="small muted">Ve todos los destinos, crea destinos y gestiona el equipo</span></button>
           <button type="button" data-demo="demo-coord"><b>Coordinadora España</b><span class="small muted">Gestiona sus destinos y asigna editores</span></button>
           <button type="button" data-demo="demo-editor"><b>Guía local de Gran Corta</b><span class="small muted">Edita solo su destino: trails, avisos, comercios y caza</span></button>
+          <button type="button" data-demo="demo-inst"><b>Administración pública del territorio</b><span class="small muted">Solo ve la monitorización: flujos, aforo, zonas y cashback</span></button>
         </div>` : `
         <form class="form" id="f-login">
           <label class="fld">Email<input type="email" name="email" required autocomplete="username"></label>
@@ -143,7 +156,7 @@
           <div class="row small"><a href="#" id="a-registro">Crear cuenta de editor</a><span class="spacer"></span><a href="#" id="a-olvido">He olvidado mi contraseña</a></div>
         </form>`}
     </div></div>`;
-    if (demo) { $$('[data-demo]').forEach(b => b.onclick = async () => { await S.loginDemo(b.dataset.demo); location.hash = '#/resumen'; pintar(); }); return; }
+    if (demo) { $$('[data-demo]').forEach(b => b.onclick = async () => { await S.loginDemo(b.dataset.demo); location.hash = b.dataset.demo === 'demo-inst' ? '#/monitor' : '#/resumen'; pintar(); }); return; }
     let registro = false; const f = $('#f-login');
     $('#a-registro').onclick = e => { e.preventDefault(); registro = !registro; $('#l-nombre').hidden = !registro; $('#b-entrar').textContent = registro ? 'Crear cuenta' : 'Entrar'; e.target.textContent = registro ? 'Ya tengo cuenta' : 'Crear cuenta de editor'; };
     $('#a-olvido').onclick = async e => { e.preventDefault(); const em = f.email.value.trim(); if (!em) return toast('Escribe tu email arriba', true); await intentar(() => S.recuperar(em), 'Te hemos enviado un email para cambiar la contraseña'); };
@@ -166,7 +179,7 @@
 
   // ------------------------------------------------------------------ esqueleto
   const MENU = [
-    ['resumen', '◧', 'Resumen'], ['estado', '◉', 'Estado de hoy'], ['trails', '〰', 'Trails y rutas'], ['audioguiado', '🔊', 'Audioguiado'],
+    ['resumen', '◧', 'Resumen'], ['estado', '◉', 'Estado de hoy'], ['monitor', '📈', 'Monitorización', 'mon'], ['trails', '〰', 'Trails y rutas'], ['audioguiado', '🔊', 'Audioguiado'],
     ['comercios', '🏪', 'Comercios'], ['caza', '🦌', 'Caza'], '-', ['destinos', '📍', 'Destinos', 'coord'], ['equipo', '👥', 'Equipo', 'coord'],
     ['historial', '🕘', 'Historial'], ['datos', '⇅', 'Datos'], ['ayuda', '?', 'Ayuda'],
   ];
@@ -174,7 +187,7 @@
     const d = D();
     return `<div class="shell"><nav class="side" id="side" aria-label="Secciones">
       <div class="brand"><img src="../icon-192.png" alt=""><div>Guiana<small>Editores</small></div></div>
-      ${MENU.map(m => m === '-' ? '<hr>' : (m[3] === 'coord' && !esCoord()) ? '' : `<a href="#/${m[0]}" class="${seccion === m[0] ? 'on' : ''}"><span class="ico" aria-hidden="true">${m[1]}</span>${m[2]}</a>`).join('')}
+      ${MENU.filter(m => !esInst() || (m !== '-' && ['monitor', 'ayuda'].includes(m[0]))).map(m => m === '-' ? '<hr>' : (m[3] === 'coord' && !esCoord()) ? '' : `<a href="#/${m[0]}" class="${seccion === m[0] ? 'on' : ''}"><span class="ico" aria-hidden="true">${m[1]}</span>${m[2]}</a>`).join('')}
       <div class="who"><b>${esc(S.profile.nombre || S.profile.email)}</b>${esc(ROLES[rol()])}<br><button type="button" id="salir">Cerrar sesión</button></div>
     </nav><div class="main">
       <header class="top"><button type="button" class="b ol sm menu-btn" id="menu" aria-label="Abrir menú">☰</button>
@@ -189,7 +202,8 @@
     if (!S.profile) return pantallaLogin();
     if (rol() === 'pendiente') return pantallaPendiente();
     await cargarDestinos();
-    const [, seccion = 'resumen', p1] = (location.hash || '#/resumen').split('/');
+    let [, seccion = 'resumen', p1] = (location.hash || '#/resumen').split('/');
+    if (esInst() && !['monitor', 'ayuda'].includes(seccion)) { seccion = 'monitor'; p1 = undefined; }
     if (st.ultimaRuta !== location.hash) { window.scrollTo(0, 0); st.ultimaRuta = location.hash; }
     $('#app').innerHTML = esqueleto(seccion);
     $('#salir').onclick = async () => { await S.logout(); location.hash = ''; pintar(); };
@@ -199,7 +213,7 @@
     const v = $('#vista');
     const sinDestino = !D() && !['destinos', 'equipo', 'ayuda', 'datos', 'historial'].includes(seccion);
     if (sinDestino) { v.innerHTML = `<div class="card empty"><h2>No tienes destinos todavía</h2><p>${esAdmin() ? 'Crea el primero en <a href="#/destinos">Destinos</a> o carga los datos iniciales en <a href="#/datos">Datos</a>.' : 'Pide a tu coordinador que te asigne un destino.'}</p></div>`; return; }
-    const VISTAS = { resumen: vResumen, estado: vEstado, trails: vTrails, trail: vTrail, audioguiado: vAudio, comercios: vComercios, comercio: vComercio, caza: vCaza, destinos: vDestinos, destino: vDestino, equipo: vEquipo, historial: vHistorial, datos: vDatos, ayuda: vAyuda };
+    const VISTAS = { monitor: vMonitor, resumen: vResumen, estado: vEstado, trails: vTrails, trail: vTrail, audioguiado: vAudio, comercios: vComercios, comercio: vComercio, caza: vCaza, destinos: vDestinos, destino: vDestino, equipo: vEquipo, historial: vHistorial, datos: vDatos, ayuda: vAyuda };
     await (VISTAS[seccion] || vResumen)(v, p1 && decodeURIComponent(p1));
     v.addEventListener('click', manejarIA);
   }
@@ -220,6 +234,11 @@
   }
 
   // ------------------------------------------------------------------ RESUMEN
+  async function vMonitor(v, sub) {
+    if (!window.GEMonitor || !window.L || !L.heatLayer) { v.innerHTML = '<div class="card empty">No se ha podido cargar el módulo de monitorización.</div>'; return; }
+    await GEMonitor.vista(v, { S, st, D, mapa, toast, modal, intentar, esCoord, esAdmin, sub, repintar: pintar, pararTimers, timer: id => st.timers.push(id) });
+  }
+
   async function vResumen(v) {
     const d = D();
     const [trails, avisos, comercios, cacerias, hist] = await Promise.all([S.list('trails', { destino_id: d.id }), S.list('avisos', { destino_id: d.id }), S.list('comercios', { destino_id: d.id }), S.list('cacerias', { destino_id: d.id }), S.historial(d.id)]);
@@ -349,7 +368,14 @@
         <label class="fld">Descripción<textarea name="descripcion" rows="4">${esc(t.descripcion)}</textarea></label><div>${botonIA('mejorar', 'descripcion')}</div>
         <label class="fld">Aviso de seguridad permanente<textarea name="aviso" rows="2">${esc(t.aviso)}</textarea></label>
         <label class="fld">Cómo se llega / acceso<input name="acceso" value="${esc(t.acceso)}"></label>
-        <div class="grid g2"><label class="fld">Enlace Trailforks<input name="trailforks_url" type="url" value="${esc(t.trailforks_url)}"></label><label class="fld">Vídeo<input name="video_url" type="url" value="${esc(t.video_url)}"></label></div>
+        <label class="fld">Enlace Trailforks<input name="trailforks_url" type="url" value="${esc(t.trailforks_url)}"></label>
+        <fieldset class="card" style="margin:0"><legend class="small muted">Fotos y vídeo</legend>
+          <div id="fotos" class="fotos-ed"></div>
+          <div class="row" style="margin-top:8px"><button type="button" class="b ol sm" id="foto-subir">⤒ Subir fotos</button><button type="button" class="b ol sm" id="foto-url">＋ Foto desde enlace</button></div>
+          <label class="fld" style="margin-top:14px">Vídeo<input name="video_url" value="${esc(t.video_url)}" placeholder="Enlace de YouTube, Vimeo o archivo .mp4" inputmode="url"><span class="h">Lo verá el usuario en la pestaña «Vídeo» de la ficha del trail.</span></label>
+          <div class="row" style="margin-top:8px"><button type="button" class="b ol sm" id="video-subir">⤒ Subir vídeo</button></div>
+          <div id="video-prev" style="margin-top:10px"></div>
+        </fieldset>
         <fieldset class="card" style="margin:0"><legend class="small muted">Estado actual</legend>${segEstado(t.estado, 'id="seg-t"')}<label class="fld" style="margin-top:10px">Nota del estado<input name="estado_nota" value="${esc(t.estado_nota)}"></label></fieldset>
         <details><summary><b>Traducciones</b> <span class="small muted">(la app usa el español si falta un idioma)</span></summary><div style="margin-top:10px">${traduccionesHTML(t.traducciones, ['nombre', 'descripcion', 'aviso'])}</div></details>
         <details ${tc.length ? 'open' : ''}><summary><b>Cotos de caza que atraviesa</b> (${tc.length})</summary><div id="tc" style="margin-top:10px"></div></details>
@@ -378,6 +404,38 @@
     pintarTC();
     $('#tc').addEventListener('input', e => { if (e.target.dataset.tci) tc[+e.target.dataset.tci].porcentaje = +e.target.value; });
     $('#tc').addEventListener('click', e => { const b = e.target.closest('[data-tcd]'); if (b) { tc.splice(+b.dataset.tcd, 1); pintarTC(); } });
+
+    // fotos y vídeo
+    let fotos = (t.fotos || []).map(x => Object.assign({}, x));
+    const leerFotos = () => $$('#fotos [data-fi]').forEach(el => { const x = fotos[+el.dataset.fi]; x.pie = $('[data-k=pie]', el).value.trim(); x.credito = $('[data-k=credito]', el).value.trim(); });
+    const pintarFotos = () => {
+      $('#fotos').innerHTML = fotos.length ? fotos.map((x, i) => `<div class="foto-ed" data-fi="${i}"><div class="foto-img"><img src="${esc(urlMedio(x.url))}" alt="" loading="lazy">${x.muestra ? '<span class="badge demo">Muestra</span>' : ''}${i === 0 ? '<span class="badge">Portada</span>' : ''}</div>
+        <input data-k="pie" value="${esc(x.pie)}" placeholder="Pie de foto" aria-label="Pie de la foto ${i + 1}"><input data-k="credito" value="${esc(x.credito)}" placeholder="Autor / créditos" aria-label="Créditos de la foto ${i + 1}">
+        <div class="row"><button type="button" class="b ol sm" data-fm="-1" ${i ? '' : 'disabled'} aria-label="Mover a la izquierda">←</button><button type="button" class="b ol sm" data-fm="1" ${i < fotos.length - 1 ? '' : 'disabled'} aria-label="Mover a la derecha">→</button><span class="spacer"></span><button type="button" class="b rojo sm" data-fd aria-label="Quitar foto">Quitar</button></div></div>`).join('')
+        : '<p class="small muted" style="margin:0">Sin fotos. La primera será la portada del trail en la app.</p>';
+    };
+    pintarFotos();
+    $('#fotos').addEventListener('click', e => {
+      const el = e.target.closest('[data-fi]'); if (!el || !e.target.closest('button')) return; const i = +el.dataset.fi; leerFotos();
+      if (e.target.closest('[data-fd]')) fotos.splice(i, 1);
+      const mv = e.target.closest('[data-fm]'); if (mv) { const j = i + +mv.dataset.fm; [fotos[i], fotos[j]] = [fotos[j], fotos[i]]; }
+      pintarFotos();
+    });
+    $('#foto-subir').onclick = async () => {
+      const files = await leerArchivos('image/*', true); if (!files.length) return; leerFotos();
+      for (const fl of files) { const url = await intentar(() => S.subirArchivo(fl, 'fotos')); if (url) fotos.push({ url, pie: '', credito: '' }); }
+      pintarFotos(); toast('Fotos añadidas. Pulsa Guardar.');
+    };
+    $('#foto-url').onclick = async () => {
+      const r = await modal('Foto desde enlace', '<label class="fld">Enlace de la imagen<input id="f-url" type="url" placeholder="https://…"></label>', [{ t: 'Cancelar', cls: 'ol', v: null }, { t: 'Añadir', fn: async dl => $('#f-url', dl).value.trim() || false }]);
+      if (r) { leerFotos(); fotos.push({ url: r, pie: '', credito: '' }); pintarFotos(); }
+    };
+    const pintarVideo = () => { $('#video-prev').innerHTML = videoHTML(f.video_url.value.trim(), t.nombre); };
+    f.video_url.addEventListener('change', pintarVideo); pintarVideo();
+    $('#video-subir').onclick = async () => {
+      const [fl] = await leerArchivos('video/mp4,video/webm'); if (!fl) return;
+      const url = await intentar(() => S.subirArchivo(fl, 'videos')); if (url) { f.video_url.value = url; pintarVideo(); toast('Vídeo subido. Pulsa Guardar.'); }
+    };
 
     // mapa
     const m = mapa($('#m-trail')); let capa = L.layerGroup().addTo(m), capaAv = L.layerGroup().addTo(m);
@@ -438,7 +496,7 @@
         id: idv, nombre: f.nombre.value.trim(), actividad: f.actividad.value, dificultad: f.dificultad.value, zona: f.zona.value.trim(), tipo: f.tipo.value.trim(), sentido: f.sentido.value,
         distancia_km: num(f.distancia_km.value), desnivel_positivo_m: num(f.desnivel_positivo_m.value), desnivel_negativo_m: num(f.desnivel_negativo_m.value), tiempo_medio: f.tiempo_medio.value.trim(),
         elementos: f.elementos.value.split(',').map(s => s.trim()).filter(Boolean), itrs: f.itrs.value.trim(), descripcion: f.descripcion.value.trim(), aviso: f.aviso.value.trim(), acceso: f.acceso.value.trim(),
-        trailforks_url: f.trailforks_url.value.trim(), video_url: f.video_url.value.trim(), estado, estado_nota: f.estado_nota.value.trim(), publicado: f.publicado.checked,
+        trailforks_url: f.trailforks_url.value.trim(), video_url: f.video_url.value.trim(), fotos: (leerFotos(), fotos), estado, estado_nota: f.estado_nota.value.trim(), publicado: f.publicado.checked,
         traducciones: leerTraducciones(f, ['nombre', 'descripcion', 'aviso'], t.traducciones),
       });
       const ok = await intentar(async () => { await S.save('trails', row); await S.setTrailCotos(row.id, tc); return true; }, 'Trail guardado');
@@ -713,7 +771,7 @@
         const [ts, cs] = await Promise.all([S.list('trails', { destino_id: x.id }), S.list('cacerias', { destino_id: x.id })]);
         o.destinos[x.id] = { estado: x.estado, nota: x.nota || '', cacerias: cs.filter(c => c.fecha >= hoy()).map(c => ({ fecha: c.fecha, coto: c.coto || '' })) };
         if (x.aviso && !o.aviso_general) o.aviso_general = x.aviso;
-        ts.forEach(t => { o.trails[t.id] = { estado: t.estado, aviso: t.estado_nota || '', itrs: t.itrs || '', video: t.video_url || '' }; });
+        ts.forEach(t => { o.trails[t.id] = { estado: t.estado, aviso: t.estado_nota || '', itrs: t.itrs || '', video: t.video_url || '' }; if (t.fotos && t.fotos.length) o.trails[t.id].fotos = t.fotos; });
       }
       if (o.destinos['gran-corta']) o.destino = o.destinos['gran-corta'];
       descargar('estado.json', JSON.stringify(o, null, 2) + '\n');
@@ -745,7 +803,8 @@
         <div class="card"><h2>Quién puede hacer qué</h2><ul>
           <li><b>Editor local:</b> todo el contenido de sus destinos.</li>
           <li><b>Coordinador:</b> lo mismo en varios destinos, y asigna editores.</li>
-          <li><b>Administración:</b> crea destinos, da roles y ve todo.</li></ul>
+          <li><b>Administración:</b> crea destinos, da roles y ve todo.</li>
+          <li><b>Administración pública:</b> solo lectura de la monitorización de su territorio.</li></ul>
           <p class="small muted">Cada cambio queda en el Historial con su autor.</p></div>
         <div class="card"><h2>¿Y Claude?</h2><p>El panel funciona entero sin inteligencia artificial. Los botones <span class="badge" style="color:var(--purple)">✨</span> son una ayuda opcional para redactar, convertir notas en avisos hablados o traducir.</p>
           <p class="small muted">${CFG.ASISTENTE_IA && S.mode === 'supabase' ? 'El asistente automático está activado: Claude responde dentro del panel.' : 'Ahora mismo el botón prepara el encargo para pegarlo en Claude. Si se activa el asistente automático, responderá dentro del panel.'} Revisa siempre el texto antes de guardar.</p></div>

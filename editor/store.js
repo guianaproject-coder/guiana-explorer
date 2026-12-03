@@ -22,8 +22,17 @@
       mode: 'demo', profile: null, destinosAsignados: [],
       async init() {
         try { db = JSON.parse(localStorage.getItem(DEMO_KEY) || 'null'); } catch (e) { db = null; }
-        if (!db) { db = await fetch('semilla.json').then(r => r.json()); db.historial = []; db.perfiles = DEMO_USERS(); save(); }
+        if (!db) { db = await fetch('semilla.json').then(r => r.json()); db.historial = []; db.perfiles = DEMO_USERS(); db.version = 2; save(); }
         db.historial = db.historial || []; db.perfiles = db.perfiles || DEMO_USERS(); db.perfil_destinos = db.perfil_destinos || DEMO_ASIG();
+        // Actualiza demos guardadas antes de la versión 2: perfil de administración pública y fotos/vídeos de muestra
+        if ((db.version || 1) < 2) {
+          if (!db.perfiles.some(p => p.id === 'demo-inst')) { db.perfiles.push(DEMO_USERS().find(p => p.id === 'demo-inst')); db.perfil_destinos.push(...DEMO_ASIG().filter(a => a.perfil_id === 'demo-inst')); }
+          try {
+            const sem = await fetch('semilla.json').then(r => r.json());
+            for (const t of sem.trails) { const x = (db.trails || []).find(y => y.id === t.id); if (x && t.fotos && t.fotos.length && !(x.fotos && x.fotos.length)) { x.fotos = t.fotos; if (!x.video_url) x.video_url = t.video_url; } }
+          } catch (e) { }
+          db.version = 2; save();
+        }
         try { const u = JSON.parse(sessionStorage.getItem('ge-demo-user') || 'null'); if (u) this._setUser(u); } catch (e) { }
       },
       _setUser(id) {
@@ -77,11 +86,13 @@
     { id: 'demo-admin', email: 'marcos@demo', nombre: 'Marcos (admin)', rol: 'admin', activo: true },
     { id: 'demo-coord', email: 'coordinacion.es@demo', nombre: 'Coordinadora España', rol: 'coordinador', activo: true },
     { id: 'demo-editor', email: 'guia.bierzo@demo', nombre: 'Guía local Gran Corta', rol: 'editor', activo: true },
+    { id: 'demo-inst', email: 'turismo.territorio@demo', nombre: 'Técnico de turismo del territorio', rol: 'institucion', activo: true },
     { id: 'demo-pend', email: 'nuevo.guia@demo', nombre: 'Guía nuevo (pendiente)', rol: 'pendiente', activo: true },
   ];
   const DEMO_ASIG = () => [
     { perfil_id: 'demo-coord', destino_id: 'gran-corta' }, { perfil_id: 'demo-coord', destino_id: 'puerta-de-ancares' },
     { perfil_id: 'demo-editor', destino_id: 'gran-corta' },
+    { perfil_id: 'demo-inst', destino_id: 'gran-corta' }, { perfil_id: 'demo-inst', destino_id: 'puerta-de-ancares' },
   ];
 
   // -------------------------------------------------------------- supabase

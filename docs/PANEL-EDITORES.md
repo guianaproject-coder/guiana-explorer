@@ -30,6 +30,7 @@ Una sola web aloja el panel (con usuario y contraseña) y la versión web de la 
 | **Editor local** | Todo el contenido de los destinos que tiene asignados: estado, trails, audioguiado, comercios, caza. |
 | **Coordinador** | Lo mismo en varios destinos, editar la ficha de sus destinos y asignarles editores. |
 | **Administración** | Crear destinos, dar roles, ver y editar todo. |
+| **Administración pública** | Solo lectura de la monitorización de los destinos que tiene asignados (flujos, aforo, zonas, cashback). Pensado para ayuntamientos, comarcas o diputaciones. |
 | **Pendiente** | Se ha registrado pero aún no tiene permisos. |
 
 Las reglas están en la propia base de datos (`supabase/schema.sql`), no solo en la pantalla: aunque alguien manipulara la web, no podría tocar un destino que no es suyo. Cada cambio queda en el **Historial** con su autor, y se puede ver qué había antes.
@@ -38,12 +39,28 @@ Las reglas están en la propia base de datos (`supabase/schema.sql`), no solo en
 
 - **Resumen:** cifras del destino, qué falta por hacer y mapa general.
 - **Estado de hoy:** abrir, poner en precaución o cerrar el destino y cada trail, con una nota. Se guarda al tocar.
-- **Trails y rutas:** importar uno o varios GPX/KML/GeoJSON (calcula distancia, desniveles y sentido), completar la ficha, traducciones, cotos que atraviesa, publicar o dejar en borrador. Descarga del GPX.
+- **Monitorización:** ver más abajo.
+- **Trails y rutas:** importar uno o varios GPX/KML/GeoJSON (calcula distancia, desniveles y sentido), completar la ficha, **fotos (la primera es la portada) y vídeo** (YouTube, Vimeo o archivo .mp4), traducciones, cotos que atraviesa, publicar o dejar en borrador. Descarga del GPX.
 - **Audioguiado:** las frases que la app dirá en cada punto. Se añaden tocando el mapa sobre el trazado. Tipos: seguridad, pilotaje, dirección, servicio y punto de interés. Se puede subir un audio grabado; si no, la app usa voz sintética.
 - **Comercios:** ficha, oferta, descuento y comisión, estado (en conversación, adherido, pausado, baja), ubicación y **cartel con QR para imprimir**. El botón «Buscar negocios cercanos» trae candidatos de OpenStreetMap para empezar a contactarlos.
 - **Caza:** anunciar cacerías por fecha y coto. El panel muestra a qué trails afecta cada coto.
 - **Destinos y Equipo:** para coordinadores y administración.
 - **Datos:** copia de seguridad, importar contenido preparado (por una persona o por Claude) y exportar los archivos que usa la demo actual.
+
+## Monitorización del destino
+
+Trabaja por territorio (todos los destinos de la misma región). **Hoy los datos son simulados**: salen de un modelo con temporada, día de la semana, festivos, lluvia y el atractivo de cada zona. Cuando la app registre recorridos (anónimos y agregados por trail y hora, tabla `metricas_trail`), las mismas pantallas mostrarán datos reales.
+
+- **Flujos y aforo:** visitantes y su evolución frente al periodo anterior, mapa de calor, carga por trail y vista «en directo», cuándo hay más gente (día y hora), reparto por zonas y procedencia. **Control de flujo**: aforo por hora de cada trail (lo ajustan coordinadores y administración) y la alternativa que la app propone cuando un trail se satura.
+- **Calentar zonas:** contraste entre la zona saturada y la fría, y planificador de operaciones con palancas (recomendación en la app, promociones de comercios, puntos del juego, cashback extra, duración). Da la **previsión de cambio de flujos** semana a semana con su margen de error, el gasto nuevo en la zona fría y el coste de los incentivos.
+- **Flujos de cashback:** adónde va la comisión de cada compra (usuarios, expertos locales, coordinadores, **mantenimiento de instalaciones**, plataforma) a 5 mil, 25 mil, 100 mil, 500 mil y 2 millones de visitantes al año, y cuántos km de trail mantiene el fondo.
+- **Red de destinos** (solo administración): todos los destinos de la red de un vistazo.
+
+Todos los supuestos (visitantes, gasto, comisión, efecto de cada palanca, coste de mantener un km…) están en **Parámetros del modelo** y se pueden cambiar en directo durante una presentación. Son aproximados: con la app en uso se recalibran comparando lo previsto con lo medido.
+
+## Fotos y vídeos de muestra
+
+Algunos trails del Bierzo (El Aprendiz, El Picón, Trilobite) llevan fotos y vídeos **de muestra generados** en `assets/muestras/`, marcados como «MUESTRA». No son imágenes reales del destino: sustitúyelos por material real desde la ficha del trail. Se regeneran con `python3 tools/generar-muestras.py`.
 
 ## Borrador y publicado
 
@@ -83,6 +100,8 @@ Opcional, para el asistente automático: instala la [CLI de Supabase](https://su
 |---|---|
 | `editor/index.html`, `app.js`, `styles.css` | El panel. HTML y JavaScript sin compilación: se edita y se publica tal cual. |
 | `editor/store.js` | Lectura y escritura de datos (modo demo o Supabase). |
+| `editor/monitor.js` | Monitorización: modelo de datos simulados, gráficos y simuladores. |
+| `editor/vendor/leaflet-heat.js` | Mapa de calor (leaflet.heat 0.2.0, licencia BSD-2, incluida en `vendor/`). |
 | `editor/geo.js` | Lectura de GPX/KML/GeoJSON, distancias, desniveles y perfil. |
 | `editor/config.js` | Configuración: conexión a Supabase y asistente. |
 | `editor/semilla.json` | Datos iniciales de Ride Bierzo. Se regenera con `python3 tools/generar-semilla.py`. |

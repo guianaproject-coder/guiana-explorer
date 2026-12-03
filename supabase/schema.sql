@@ -23,8 +23,9 @@ create table if not exists public.perfiles (
   -- editor: experto local, edita sus destinos
   -- coordinador: coordina varios destinos y a sus editores
   -- admin: acceso total
+  -- institucion: administración pública del territorio, solo ve la monitorización
   rol         text not null default 'pendiente'
-              check (rol in ('pendiente','editor','coordinador','admin')),
+              check (rol in ('pendiente','editor','coordinador','admin','institucion')),
   telefono    text,
   activo      boolean not null default true,
   creado      timestamptz not null default now()
@@ -97,7 +98,9 @@ create table if not exists public.trails (
   acceso        text,
   trailforks_url text,
   itrs          text,                            -- clasificación ITRS
-  video_url     text,
+  video_url     text,                            -- YouTube, Vimeo o .mp4
+  fotos         jsonb not null default '[]',     -- [{url, pie, credito}], la primera es la portada
+  aforo_hora    int,                             -- usuarios por hora antes de considerarlo saturado
   -- trazado: [[lat,lng,alt], ...]
   trazado       jsonb not null default '[]',
   estado        text not null default 'abierto' check (estado in ('abierto','precaucion','cerrado')),
@@ -245,6 +248,30 @@ begin
   end loop;
 end $$;
 
+-- Actualización de bases creadas con versiones anteriores de este archivo
+alter table public.trails add column if not exists fotos jsonb not null default '[]';
+alter table public.trails add column if not exists aforo_hora int;
+alter table public.perfiles drop constraint if exists perfiles_rol_check;
+alter table public.perfiles add constraint perfiles_rol_check
+  check (rol in ('pendiente','editor','coordinador','admin','institucion'));
+
+-- ---------------------------------------------------------------------
+-- Métricas de uso (monitorización). Las escribe la app o un proceso del
+-- servidor con la clave de servicio; aquí solo se definen y se protegen.
+-- Agregadas por trail y hora: nunca se guardan recorridos individuales.
+-- Mientras esté vacía, el panel muestra datos simulados.
+-- ---------------------------------------------------------------------
+create table if not exists public.metricas_trail (
+  trail_id    text not null references public.trails(id) on delete cascade,
+  destino_id  text not null references public.destinos(id) on delete cascade,
+  fecha       date not null,
+  hora        smallint not null check (hora between 0 and 23),
+  pasos       int not null default 0,      -- usuarios que recorren el trail en esa hora
+  visitantes  int not null default 0,      -- usuarios distintos
+  primary key (trail_id, fecha, hora)
+);
+create index if not exists metricas_destino_fecha on public.metricas_trail(destino_id, fecha);
+
 -- ---------------------------------------------------------------------
 -- Funciones de permisos
 -- ---------------------------------------------------------------------
@@ -257,6 +284,15 @@ create or replace function public.puedo_editar(destino text) returns boolean
 language sql stable security definer set search_path = public as $$
   select public.mi_rol() = 'admin'
       or (public.mi_rol() in ('editor','coordinador')
+          and exists (select 1 from public.perfil_destinos
+                      where perfil_id = auth.uid() and destino_id = destino))
+$$;
+
+-- Puede ver la monitorización: el equipo del destino y la administración pública asignada
+create or replace function public.puedo_ver_metricas(destino text) returns boolean
+language sql stable security definer set search_path = public as $$
+  select public.puedo_editar(destino)
+      or (public.mi_rol() = 'institucion'
           and exists (select 1 from public.perfil_destinos
                       where perfil_id = auth.uid() and destino_id = destino))
 $$;
@@ -274,6 +310,7 @@ alter table public.cotos           enable row level security;
 alter table public.trail_cotos     enable row level security;
 alter table public.cacerias        enable row level security;
 alter table public.historial       enable row level security;
+alter table public.metricas_trail  enable row level security;
 
 -- Borra políticas anteriores para poder re-ejecutar el archivo
 do $$
@@ -336,6 +373,9 @@ create policy tc_leer on public.trail_cotos for select using (true);
 create policy tc_editar on public.trail_cotos for all
   using (exists (select 1 from public.trails t where t.id = trail_id and public.puedo_editar(t.destino_id)))
   with check (exists (select 1 from public.trails t where t.id = trail_id and public.puedo_editar(t.destino_id)));
+
+create policy metricas_leer on public.metricas_trail for select
+  using (public.puedo_ver_metricas(destino_id));
 
 create policy historial_leer on public.historial for select
   using (public.mi_rol() = 'admin' or (destino_id is not null and public.puedo_editar(destino_id)));

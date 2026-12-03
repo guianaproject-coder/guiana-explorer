@@ -39,7 +39,7 @@ for i, t in enumerate(trails):
         'desnivel_negativo_m': t.get('desnivel_negativo_m'), 'tiempo_medio': t.get('tiempo_medio'),
         'elementos': t.get('elementos') or [], 'descripcion': t.get('descripcion') or '',
         'aviso': t.get('aviso') or '', 'acceso': t.get('acceso') or '', 'trailforks_url': t.get('trailforks_url') or '',
-        'itrs': st.get('itrs', ''), 'video_url': st.get('video', ''),
+        'itrs': st.get('itrs', ''), 'video_url': st.get('video', ''), 'fotos': st.get('fotos', []), 'aforo_hora': None,
         'trazado': t['c'], 'estado': st.get('estado', 'abierto'), 'estado_nota': st.get('aviso', ''),
         'orden': i, 'publicado': True, 'traducciones': {},
     })
