@@ -108,6 +108,11 @@ Opcional, para el asistente automático: instala la [CLI de Supabase](https://su
 | `supabase/schema.sql` | Tablas, permisos por rol, historial y almacenamiento. |
 | `supabase/functions/asistente/` | Asistente de redacción opcional con Claude. |
 
-## Siguiente paso
+## Cómo llega a la app
 
-Hacer que la app (web y móvil) lea de Supabase en lugar de los archivos `data/` y `estado.json`. Hasta entonces, **Datos → Exportar para la app actual** genera esos archivos desde el panel.
+La app pública lee en directo de Supabase lo publicado: estado de destinos y trails, avisos generales, trails nuevos o editados (nombre, ficha, trazado, fotos y vídeo), cotos, cacerías y avisos del audioguiado. No hace falta publicar versión ni exportar archivos.
+
+- Si no hay conexión, o la base de datos aún no tiene destinos publicados, la app sigue con los datos incluidos (`data/`) y `estado.json`.
+- Un trail nuevo solo aparece si su **zona** existe ya en la app (Gran Corta, Galaxy oeste/este, La Colmena). Añadir zonas o destinos nuevos todavía requiere tocar `src/template.html`.
+- Si un destino ya tiene trails en el panel, los trails que el panel no publica dejan de mostrarse en la app.
+- **Datos → Exportar para la app actual** sigue disponible como copia de seguridad.
