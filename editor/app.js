@@ -147,14 +147,15 @@
           <button type="button" data-demo="demo-coord"><b>Coordinadora España</b><span class="small muted">Gestiona sus destinos y asigna editores</span></button>
           <button type="button" data-demo="demo-editor"><b>Guía local de Gran Corta</b><span class="small muted">Edita solo su destino: trails, avisos, comercios y caza</span></button>
           <button type="button" data-demo="demo-inst"><b>Administración pública del territorio</b><span class="small muted">Solo ve la monitorización: flujos, aforo, zonas y cashback</span></button>
-        </div>` : `
+        </div>${window.GEStore.hayServidor() ? `<p class="small" style="margin-top:14px"><a href="./">Entrar con mi cuenta (datos reales)</a></p>` : ''}` : `
         <form class="form" id="f-login">
           <label class="fld">Email<input type="email" name="email" required autocomplete="username"></label>
           <label class="fld">Contraseña<input type="password" name="password" required autocomplete="current-password" minlength="6"></label>
           <label class="fld" id="l-nombre" hidden>Tu nombre<input name="nombre" autocomplete="name"></label>
           <button class="b" type="submit" id="b-entrar">Entrar</button>
           <div class="row small"><a href="#" id="a-registro">Crear cuenta de editor</a><span class="spacer"></span><a href="#" id="a-olvido">He olvidado mi contraseña</a></div>
-        </form>`}
+        </form>
+        <p class="small muted" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">¿Solo quieres enseñarlo? <a href="?demo">Ver la demo</a> con datos de ejemplo, sin cuenta.</p>`}
     </div></div>`;
     if (demo) { $$('[data-demo]').forEach(b => b.onclick = async () => { await S.loginDemo(b.dataset.demo); location.hash = b.dataset.demo === 'demo-inst' ? '#/monitor' : '#/resumen'; pintar(); }); return; }
     let registro = false; const f = $('#f-login');

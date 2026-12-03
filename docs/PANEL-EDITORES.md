@@ -79,13 +79,13 @@ Para cargas grandes (por ejemplo, un destino nuevo con 30 trails), se puede pedi
 
 ## Modo demo
 
-Mientras `editor/config.js` no tenga los datos de Supabase, el panel arranca en **modo demo**: se elige un perfil (administración, coordinadora o guía local) y los cambios se guardan solo en ese navegador. Sirve para probarlo y enseñarlo. Trae precargados los 24 trails, los 7 cotos y las cacerías del piloto de Ride Bierzo.
+El panel está conectado a la base de datos real. El **modo demo** sigue disponible en `editor/?demo` (o con el enlace «Ver la demo» de la pantalla de entrada): se elige un perfil (administración, coordinadora o guía local) y los cambios se guardan solo en ese navegador. Sirve para probarlo y enseñarlo en presentaciones sin tocar los datos reales. Trae precargados los 24 trails, los 7 cotos y las cacerías del piloto de Ride Bierzo.
 
 ## Pasar a producción (unos 15 minutos)
 
 1. Crea una cuenta y un proyecto en [supabase.com](https://supabase.com). El plan gratuito basta para el piloto. Elige una región europea (por ejemplo, Frankfurt o París).
 2. En el proyecto, abre **SQL Editor**, pega el contenido de `supabase/schema.sql` y pulsa **Run**.
-3. En **Settings → API**, copia la *Project URL* y la clave *anon public* en `editor/config.js`. **Nunca** pongas ahí la clave *service_role*.
+3. En **Settings → API**, copia la *Project URL* y la clave publicable (`sb_publishable_…`) en `editor/config.js`. **Nunca** pongas ahí la clave secreta (`sb_secret_…` o *service_role*).
 4. En **Authentication → URL Configuration**, añade la dirección del panel como *Site URL* y en *Redirect URLs*.
 5. Abre el panel, pulsa «Crear cuenta de editor» con tu email y confírmalo.
 6. Hazte administrador: en el SQL Editor ejecuta `update public.perfiles set rol = 'admin' where email = 'tu@email.com';`

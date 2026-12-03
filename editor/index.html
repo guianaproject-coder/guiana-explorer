@@ -23,7 +23,7 @@
 <script src="config.js"></script>
 <script>
   // Solo carga Supabase si está configurado: el modo demo no depende de nada externo.
-  if (window.GE_CONFIG && window.GE_CONFIG.SUPABASE_URL) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"><\/script>');
+  if (window.GE_CONFIG && window.GE_CONFIG.SUPABASE_URL && !/[?&]demo\b/.test(location.search)) document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"><\/script>');
 </script>
 <script src="store.js"></script>
 <script src="geo.js"></script>

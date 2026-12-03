@@ -179,7 +179,10 @@
   }
 
   window.GEStore = {
-    crear() { return CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && window.supabase ? supaStore() : demoStore(); },
+    crear() { return CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && window.supabase && !this.pideDemo() ? supaStore() : demoStore(); },
+    // editor/?demo fuerza el modo demo aunque haya base de datos configurada
+    pideDemo() { return new URLSearchParams(location.search).has('demo'); },
+    hayServidor() { return !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY); },
     uuid, isUuid,
   };
 })();

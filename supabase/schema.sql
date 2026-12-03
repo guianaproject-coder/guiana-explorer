@@ -405,6 +405,16 @@ create policy medios_borrar on storage.objects for delete to authenticated
   using (bucket_id = 'medios' and public.mi_rol() in ('coordinador','admin'));
 
 -- ---------------------------------------------------------------------
+-- Acceso de la API a las tablas. Los proyectos nuevos de Supabase ya no
+-- siempre lo conceden solos; lo que cada usuario puede ver o cambiar lo
+-- deciden las reglas RLS de arriba, no estos permisos.
+-- ---------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to anon, authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+grant execute on all functions in schema public to anon, authenticated;
+
+-- ---------------------------------------------------------------------
 -- Primer administrador
 -- ---------------------------------------------------------------------
 -- Después de registrarte en el panel con tu email, ejecuta (cambiando el email):
