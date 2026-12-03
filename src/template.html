@@ -235,7 +235,7 @@ main{flex:1;padding-bottom:84px}
     <div class="vals"><div><b>Senderos clasificados</b>Dificultad real, escala ITRS</div><div><b>Navegación guiada</b>Avisos solo cuando importan</div><div><b>Apoyas el territorio</b>Tu visita mantiene los senderos</div></div>
     <div class="btns" style="margin-top:14px"><a class="b ol" href="#guia">Guía de uso de la app</a></div>
     <div class="card" style="margin-top:18px;flex-direction:column;align-items:stretch;background:light-dark(#FFF4E6,#3a2a12)"><b>Apoya los senderos</b><span class="small">Las donaciones se destinan al mantenimiento de los senderos de cada territorio.</span><button class="b or" type="button" style="flex:none;align-self:flex-start;min-height:40px" data-toast="Demo: el pago se activará en modo prueba">Donar</button><span class="small" style="font-size:11px">Una iniciativa de Guiana Project</span></div>
-    <p class="small" style="text-align:center;margin-top:18px"><a href="#gestor">Acceso gestor</a></p>
+    <p class="small" style="text-align:center;margin-top:18px"><a href="editor/">Acceso editores</a></p>
   </div>
 </section>
 
@@ -413,6 +413,7 @@ main{flex:1;padding-bottom:84px}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" crossorigin="anonymous"></script>
+<script src="editor/config.js"></script>
 <script>
 {
 const T=__DATA__;
@@ -520,7 +521,46 @@ renderAlerts();
 BASE[0][1]='Ride Bierzo · '+DEST[curDest].corto+' · '+(ST[sD(curDest).estado]||'Abierto');if(!nav){slides[0]=BASE[0].slice();paintCar()}
 if(map)T.forEach(t=>layers[t.id]&&layers[t.id].eachLayer(l=>l.setStyle&&l.setStyle({opacity:sT(t.id).estado==='cerrado'?.3:(l.options.color==='#fff'?.9:1)})));
 const h=location.hash.slice(1);if(h.startsWith('trail-')&&byId[h.slice(6)])ficha(byId[h.slice(6)])};
-const loadE=()=>fetch('estado.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){E=Object.assign(E,j);applyE()}}).catch(()=>{});
+const loadEstado=()=>fetch('estado.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j){E=Object.assign(E,j);applyE()}}).catch(()=>{});
+
+/* datos en directo: lo que el equipo publica en el panel de editores (Supabase) llega a la app sin publicar versión.
+   Si no hay conexión o la base de datos aún está vacía, la app sigue con los datos incluidos y estado.json. */
+const LIVE={on:false,ag:{}};
+const SB=(window.GE_CONFIG&&GE_CONFIG.SUPABASE_URL&&GE_CONFIG.SUPABASE_ANON_KEY)?{u:GE_CONFIG.SUPABASE_URL.replace(/\/+$/,''),k:GE_CONFIG.SUPABASE_ANON_KEY}:null;
+const sbGet=q=>{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),8000);return fetch(SB.u+'/rest/v1/'+q,{headers:{apikey:SB.k,Accept:'application/json'},cache:'no-store',signal:ac.signal}).then(r=>{clearTimeout(to);if(!r.ok)throw new Error('supabase '+r.status);return r.json()})};
+const TF=['nombre','dificultad','tipo','sentido','distancia_km','desnivel_negativo_m','desnivel_positivo_m','tiempo_medio','elementos','descripcion','aviso','acceso','trailforks_url'];
+const loadLive=()=>{if(!SB)return Promise.reject(new Error('sin configurar'));const ayer=new Date(Date.now()-864e5).toISOString().slice(0,10);
+return Promise.all([
+ sbGet('destinos?select=id,estado,nota,aviso,actualizado'),
+ sbGet('trails?select=id,destino_id,zona,'+TF.join(',')+',itrs,video_url,fotos,trazado,estado,estado_nota,actualizado&order=orden,nombre'),
+ sbGet('trail_cotos?select=trail_id,coto,porcentaje'),
+ sbGet('cotos?select=codigo,nombre,municipio'),
+ sbGet('cacerias?select=destino_id,coto,fecha&fecha=gte.'+ayer+'&order=fecha'),
+ sbGet('avisos?select=id,trail_id,tipo,lat,lng,texto&trail_id=not.is.null')
+]).then(([ds,ts,tc,cs,cz,av])=>{
+ ds=ds.filter(d=>DEST[d.id]);if(!ds.length)throw new Error('sin destinos publicados');
+ cs.forEach(c=>{COTOS[c.codigo]=Object.assign({},COTOS[c.codigo],{nombre:c.nombre,municipio:c.municipio})});
+ const ct={};tc.forEach(x=>(ct[x.trail_id]=ct[x.trail_id]||[]).push([x.coto,Number(x.porcentaje)]));
+ const vivos=new Set(ds.map(d=>d.id)),conTrails=new Set(ts.map(t=>t.destino_id)),cambiados=[];
+ /* un trail que el equipo ha quitado o despublicado desaparece (solo si ese destino ya tiene trails en el panel) */
+ for(let i=T.length-1;i>=0;i--){const t=T[i];if(vivos.has(t.dest)&&conTrails.has(t.dest)&&!ts.some(x=>x.id===t.id)){T.splice(i,1);delete byId[t.id];if(map&&layers[t.id]){map.removeLayer(layers[t.id]);delete layers[t.id]}}}
+ let upd=0;const est={destinos:{},trails:{},aviso_general:''};
+ ts.forEach(r=>{if(!DEST[r.destino_id]||!SECT[r.zona])return;const c=Array.isArray(r.trazado)&&r.trazado.length>1?r.trazado:null;let t=byId[r.id];
+  if(!t){if(!c)return;t={id:r.id};T.push(t);byId[r.id]=t}
+  const antes=JSON.stringify(t.c||null);TF.forEach(k=>{if(r[k]!==undefined)t[k]=r[k]});t.elementos=t.elementos||[];t.dest=r.destino_id;t.zona=r.zona;if(c)t.c=c;t.cotos=ct[r.id]||[];
+  if(antes!==JSON.stringify(t.c))cambiados.push(t);
+  const s={estado:r.estado||'abierto',aviso:r.estado_nota||'',itrs:r.itrs||'',video:r.video_url||''};if(Array.isArray(r.fotos)&&r.fotos.length)s.fotos=r.fotos;est.trails[r.id]=s;
+  if(r.actualizado>(upd||''))upd=r.actualizado});
+ /* trails incluidos que el panel aún no tiene: conservan su estado de estado.json */
+ ds.forEach(d=>{est.destinos[d.id]={estado:d.estado||'abierto',nota:d.nota||'',cacerias:cz.filter(c=>c.destino_id===d.id).map(c=>({fecha:c.fecha,coto:c.coto||''}))};if(d.actualizado>(upd||''))upd=d.actualizado});
+ est.aviso_general=ds.map(d=>d.aviso).filter(Boolean).join(' · ');
+ const ag={};av.forEach(a=>{if(a.lat==null||a.lng==null||!a.texto)return;(ag[a.trail_id]=ag[a.trail_id]||[]).push({id:'p'+a.id,ll:[a.lat,a.lng],t:AGT[a.tipo]?a.tipo:'his',txt:a.texto,panel:true})});
+ LIVE.ag=ag;LIVE.on=true;return {est,upd,cambiados}})};
+const loadE=()=>loadLive().then(({est,upd,cambiados})=>loadEstado().then(()=>{
+ /* el panel manda; estado.json solo completa lo que el panel no tiene */
+ E.destinos=Object.assign({},E.destinos,est.destinos);E.trails=Object.assign({},E.trails,est.trails);E.aviso_general=est.aviso_general;E.actualizado=upd||E.actualizado;
+ cambiados.forEach(drawT);applyE()})).catch(()=>loadEstado());
+window.GE_DEBUG=()=>({T,byId,E,LIVE,sT,sD,agGuia,layers,trailCazas,todayISO});
 
 /* listas */
 const row=t=>`<a class="card" href="#trail-${t.id}"><span class="bar" style="background:${stripe(t)}"></span><span style="flex:1"><h3>${esc(t.nombre)}</h3><span class="meta">${km(t.distancia_km)} · ${desn(t)} · ${esc(t.tipo)}</span></span>${stH(sT(t.id).estado)}</a>`;
@@ -623,9 +663,11 @@ if(!coarse)L.control.zoom({position:'bottomright'}).addTo(map);
 L.control.layers({'Topográfico':topo,'Mapa IGN (sin conexión)':ignmap,'Ortofoto':orto},{'Cotos de caza':cotosWms},{position:'topright'}).addTo(map);
 cotoInit(cotosWms);svInit();
 const all=T.flatMap(t=>t.c.map(p=>[p[0],p[1]]));map.fitBounds(all,{padding:[30,30]});
-T.forEach(t=>{const ll=t.c.map(p=>[p[0],p[1]]);const g=L.layerGroup([L.polyline(ll,{color:'#fff',weight:10,opacity:.9}),L.polyline(ll,{color:COL[t.dificultad],weight:5,opacity:sT(t.id).estado==='cerrado'?.3:1,dashArray:isUp(t)?'8 6':null})]).addTo(map);
+T.forEach(drawT)};
+/* dibuja (o vuelve a dibujar) un trail en el mapa; la marca de salida va en su grupo para poder quitarlo entero */
+const drawT=t=>{if(!map)return;if(layers[t.id])map.removeLayer(layers[t.id]);if(!t.c||t.c.length<2){delete layers[t.id];return}const ll=t.c.map(p=>[p[0],p[1]]);const g=L.layerGroup([L.polyline(ll,{color:'#fff',weight:10,opacity:.9}),L.polyline(ll,{color:COL[t.dificultad],weight:5,opacity:sT(t.id).estado==='cerrado'?.3:1,dashArray:isUp(t)?'8 6':null})]).addTo(map);
 g.eachLayer(l=>l.on('click',()=>{trailHit=Date.now();setMode('trails');showTrail(t.id)}));layers[t.id]=g;
-L.circleMarker(ll[0],{radius:5,color:'#fff',weight:2,fillColor:COL[t.dificultad],fillOpacity:1}).bindTooltip(t.nombre,{direction:'top'}).addTo(map).on('click',()=>{trailHit=Date.now();setMode('trails');showTrail(t.id)})});};
+L.circleMarker(ll[0],{radius:5,color:'#fff',weight:2,fillColor:COL[t.dificultad],fillOpacity:1}).bindTooltip(t.nombre,{direction:'top'}).addTo(g).on('click',()=>{trailHit=Date.now();setMode('trails');showTrail(t.id)})};
 $('#mT').onclick=()=>setMode('trails');$('#mR').onclick=()=>{if(curDest!=='gran-corta'){toast('Aún no hay rutas sugeridas en '+DEST[curDest].corto);return}setMode('rutas')};
 let lastFit=null;
 const zonebar=()=>{const zs=DEST[curDest].zonas.filter(z=>TZ(z.id).length);const zb=$('#zonebar');if(zs.length<2){zb.innerHTML='';return}
@@ -936,7 +978,9 @@ const agGrade=(R,i)=>{const q=agAhead(R,i,40);return q>i?(R.pts[q].e-R.pts[i].e)
 const agUD=(R,a,b)=>{let up=0,dn=0,r=R.pts[a].e;for(let i=a+1;i<=b;i++){const x=R.pts[i].e-r;if(x>=4){up+=x;r=R.pts[i].e}else if(x<=-4){dn-=x;r=R.pts[i].e}}return[Math.round(up),Math.round(dn)]};
 const agSide=(R,a)=>{let x=a;while(x>0&&R.d[a]-R.d[x]<25)x--;const y=agAhead(R,a,30);const an=x<a&&y>a?dAng(brg(R.pts[x].ll,R.pts[a].ll),brg(R.pts[a].ll,R.pts[y].ll)):0;
 return Math.abs(an)<30?{pre:', recto',now:'Sigue recto por ',an}:{pre:', a la '+(an>0?'derecha':'izquierda'),now:'A la '+(an>0?'derecha':'izquierda')+': ',an}};
-const agGuia=tid=>{try{return JSON.parse(localStorage.getItem('ge-ag-'+tid)||'[]')}catch(e){return[]}};
+const agLocal=tid=>{try{return JSON.parse(localStorage.getItem('ge-ag-'+tid)||'[]')}catch(e){return[]}};
+/* avisos del guía: los publicados en el panel de editores (LIVE.ag) más los que se añaden en este móvil */
+const agGuia=tid=>(LIVE.ag[tid]||[]).concat(agLocal(tid));
 
 /* primera versión automática (la "IA interna" de la demo: reglas sobre trazado, desnivel, dificultad, caza y servicios) */
 const agBuild=R=>{const P=R.pts,D=R.d,L=D[D.length-1],M=[],hoy=todayISO();
@@ -1028,18 +1072,18 @@ agBar()});
 const agFicha=t=>{if(FM.edit&&FM.edit!==t.id){FM.edit=null;if(FM.agl){FM.m.removeLayer(FM.agl);FM.agl=null}}const R=mkR([t.id]),M=agBuild(R),c={};M.forEach(m=>c[m.t]=(c[m.t]||0)+1);const e=$('#agsum');if(!e)return;
 e.innerHTML=`${M.length} avisos en la primera versión: `+Object.keys(AGT).filter(k=>c[k]).map(k=>AGT[k].i+' '+c[k]+' '+AGT[k].n.toLowerCase()).join(' · ')+`. ${M.filter(m=>m.src==='guia').length} del guía.`;if(FM.edit===t.id)agEdList(t)};
 const agEdList=t=>{const R=mkR([t.id]),M=agBuild(R),box=$('#agedit');if(!box)return;box.hidden=false;
-box.innerHTML=`<p class="small" style="margin:8px 0">Toca el mapa de arriba sobre el sendero para añadir un aviso. Los automáticos salen del trazado, el desnivel, la dificultad, la caza y los servicios.</p>`+M.map((m,n)=>`<div class="agrow"><span class="agdot" style="background:${AGT[m.t].c}">${AGT[m.t].i}</span><span><b>${fmtD(m.at)}</b> · ${AGT[m.t].n}${m.src==='guia'?' · <i>guía</i>':m.ex?' · <i>ejemplo</i>':''}<br><span class="small">${esc(m.txt||'Briefing intermedio')}</span></span><span class="agbt"><button type="button" class="b ol" data-agp="${n}" aria-label="Probar">▶</button>${m.src==='guia'?`<button type="button" class="b ol" data-agdel="${esc(m.id)}" aria-label="Borrar">✕</button>`:''}</span></div>`).join('');
+box.innerHTML=`<p class="small" style="margin:8px 0">Toca el mapa de arriba sobre el sendero para añadir un aviso. Los automáticos salen del trazado, el desnivel, la dificultad, la caza y los servicios.</p>`+M.map((m,n)=>`<div class="agrow"><span class="agdot" style="background:${AGT[m.t].c}">${AGT[m.t].i}</span><span><b>${fmtD(m.at)}</b> · ${AGT[m.t].n}${m.src==='guia'?(m.panel?' · <i>guía (panel)</i>':' · <i>guía</i>'):m.ex?' · <i>ejemplo</i>':''}<br><span class="small">${esc(m.txt||'Briefing intermedio')}</span></span><span class="agbt"><button type="button" class="b ol" data-agp="${n}" aria-label="Probar">▶</button>${m.src==='guia'&&!m.panel?`<button type="button" class="b ol" data-agdel="${esc(m.id)}" aria-label="Borrar">✕</button>`:''}</span></div>`).join('');
 box._M=M;box._R=R;
 if(FM.agl)FM.m.removeLayer(FM.agl);FM.agl=L.layerGroup(M.map(m=>{let i=0;while(i<R.d.length-1&&R.d[i]<m.at)i++;return L.circleMarker(R.pts[i].ll,{radius:m.src==='guia'?8:6,color:'#fff',weight:2,fillColor:AGT[m.t].c,fillOpacity:m.src==='guia'?1:.75}).bindTooltip(AGT[m.t].n+': '+(m.txt||'briefing'))})).addTo(FM.m)};
 document.addEventListener('click',e=>{const p=e.target.closest('[data-agp]');if(p){const box=$('#agedit');agUnlock();const m=box._M[+p.dataset.agp];agSay(Object.assign({},m,{txt:m.txt||agBriefTxt(box._R,box._M,m.from||0,false)}));return}
-const d=e.target.closest('[data-agdel]');if(d&&FM.t){const k='ge-ag-'+FM.t.id;const a=agGuia(FM.t.id).filter(g=>g.id!==d.dataset.agdel);localStorage.setItem(k,JSON.stringify(a));agFicha(FM.t);toast('Aviso borrado');return}
+const d=e.target.closest('[data-agdel]');if(d&&FM.t){const k='ge-ag-'+FM.t.id;const a=agLocal(FM.t.id).filter(g=>g.id!==d.dataset.agdel);localStorage.setItem(k,JSON.stringify(a));agFicha(FM.t);toast('Aviso borrado');return}
 const b=e.target.closest('[data-agbrief]');if(b){agUnlock();const t=byId[b.dataset.agbrief],R=mkR([t.id]),M=agBuild(R);agSay({t:'brf',txt:agBriefTxt(R,M,0,true)});return}
 const ed=e.target.closest('[data-agedit]');if(ed){const t=byId[ed.dataset.agedit];if(FM.edit===t.id){FM.edit=null;$('#agedit').hidden=true;if(FM.agl){FM.m.removeLayer(FM.agl);FM.agl=null}ed.textContent='✎ Editar audioguía';return}
 FM.edit=t.id;ed.textContent='✓ Cerrar editor';fmSet('map');agEdList(t);
 if(!FM.agClick){FM.agClick=1;FM.m.on('click',ev=>{if(!FM.edit)return;const t=byId[FM.edit];let bi=0,bd=1e9;t.c.forEach((p,i)=>{const dd=hav([ev.latlng.lat,ev.latlng.lng],[p[0],p[1]]);if(dd<bd){bd=dd;bi=i}});if(bd>80){toast('Toca más cerca del sendero');return}
 const ll=[t.c[bi][0],t.c[bi][1]];FM.newLL=ll;sheet.classList.remove('short');sheet.innerHTML=`<h2 style="margin:0 0 8px">Nuevo aviso del guía</h2><label class="fld">Tipo<select id="agnt">${['seg','pil','dir','ser','his'].map(k=>`<option value="${k}">${AGT[k].i} ${AGT[k].n}</option>`).join('')}</select></label><label class="fld" style="margin-top:8px">Texto (la app genera la voz)<textarea id="agntx" rows="3" placeholder="Ej.: Drop en 50 metros, línea por la derecha."></textarea></label><div class="btns"><button type="button" class="b gr" id="agok">Guardar</button><button type="button" class="b ol" id="agtry">▶ Probar</button><button type="button" class="b ol" id="agno">Cancelar</button></div>`;sheet.classList.add('on');
 $('#agno').onclick=()=>sheet.classList.remove('on');$('#agtry').onclick=()=>{agUnlock();const x=$('#agntx').value.trim();if(x)agSay({t:$('#agnt').value,txt:x})};
-$('#agok').onclick=()=>{const x=$('#agntx').value.trim();if(!x){toast('Escribe el texto del aviso');return}const a=agGuia(t.id);a.push({id:'g'+Date.now(),ll:FM.newLL,t:$('#agnt').value,txt:x});localStorage.setItem('ge-ag-'+t.id,JSON.stringify(a));sheet.classList.remove('on');agFicha(t);toast('Aviso guardado')}})}}});
+$('#agok').onclick=()=>{const x=$('#agntx').value.trim();if(!x){toast('Escribe el texto del aviso');return}const a=agLocal(t.id);a.push({id:'g'+Date.now(),ll:FM.newLL,t:$('#agnt').value,txt:x});localStorage.setItem('ge-ag-'+t.id,JSON.stringify(a));sheet.classList.remove('on');agFicha(t);toast('Aviso guardado')}})}}});
 
 
 /* rutas por hash */
