@@ -9,11 +9,11 @@
 
 Montar: desde `src/`, ejecutar `python3 build.py` y copiar el `index.html` resultante a la raíz del repositorio (que es lo que publica GitHub Pages).
 
-## Pestaña Ahorro (calculadora de descuentos)
+## Cashback (pestaña Ahorro)
 
-Demo sin servidor: los datos se guardan solo en el móvil (localStorage, clave `ge_ahorro_v1`). Está en `src/template.html`, bloque «Ahorro: calculadora de descuentos».
+Sistema base: QR del ciclista, modo prestador, confirmación y liquidación mensual. Todo explicado en `docs/CASHBACK.md`.
 
-- `#ahorro`, `#premios`, `#confirmar?...`: lado cliente.
-- `#comercio`, `#comercio-mes`, `#comercio-especie`: lado comercio.
-- El QR contiene un enlace `#confirmar?c=comercio&i=importe&d=descuento&k=tipo&id=operacion&t=hora`. Caduca a los 15 minutos y cada `id` solo se confirma una vez en cada móvil.
-- Al no haber servidor, el comercio no ve la confirmación y el enlace se puede manipular. Para producción hay que validar y guardar cada operación en la base de datos.
+- `src/cashback.js`: motor compartido por la app (se incrusta donde está `__CASHBACK__`) y el panel (`editor/index.html` lo carga). Modo servidor (Supabase, `supabase/cashback.sql`) y modo prueba (este navegador, prestadores ficticios; `?prueba` en la app, `?demo` en el panel).
+- `src/jsqr.min.js`: lector de QR (jsQR, Apache 2.0) que la app descarga solo si el navegador no trae lector propio.
+- Vistas de la app: `#ahorro`, `#miqr`, `#confirmar?op=…` (ciclista); `#cobrar`, `#cobrar-mes` (prestador). Bloque «Cashback: sistema base» en `src/template.html`.
+- Panel: sección «Liquidación cashback» y tarjeta «Modo prestador» en la ficha del comercio (`editor/app.js`).
