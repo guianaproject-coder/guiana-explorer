@@ -226,3 +226,4 @@ svg .fill-s1 { fill: var(--s1); } svg .fill-s2 { fill: var(--s2); } svg .fill-s3
 svg [hidden] { display: none; }
 .leaflet-tooltip.zona-tt { font-size: 13px; border-width: 2px; }
 .leaflet-tooltip.zona-tt.crit { border-color: #dc3c3d; } .leaflet-tooltip.zona-tt.warn { border-color: #e0a000; } .leaflet-tooltip.zona-tt.good { border-color: #0aac23; }
+.grow{flex:1;min-width:0}

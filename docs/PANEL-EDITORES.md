@@ -42,7 +42,7 @@ Las reglas están en la propia base de datos (`supabase/schema.sql`), no solo en
 - **Monitorización:** ver más abajo.
 - **Trails y rutas:** importar uno o varios GPX/KML/GeoJSON (calcula distancia, desniveles y sentido), completar la ficha, **fotos (la primera es la portada) y vídeo** (YouTube, Vimeo o archivo .mp4), traducciones, cotos que atraviesa, publicar o dejar en borrador. Descarga del GPX.
 - **Audioguiado:** las frases que la app dirá en cada punto. Se añaden tocando el mapa sobre el trazado. Tipos: seguridad, pilotaje, dirección, servicio y punto de interés. Se puede subir un audio grabado; si no, la app usa voz sintética.
-- **Comercios:** ficha, oferta, descuento y comisión, estado (en conversación, adherido, pausado, baja), ubicación y **cartel con QR para imprimir**. El botón «Buscar negocios cercanos» trae candidatos de OpenStreetMap para empezar a contactarlos.
+- **Comercios:** ficha, oferta, descuento y comisión, **año gratis** (fecha hasta la que no se cobra comisión), **acceso del comercio a la calculadora** (su email), estado (en conversación, adherido, pausado, baja), ubicación y **cartel con QR para imprimir**. El botón «Buscar negocios cercanos» trae candidatos de OpenStreetMap para empezar a contactarlos.
 - **Caza:** anunciar cacerías por fecha y coto. El panel muestra a qué trails afecta cada coto.
 - **Destinos y Equipo:** para coordinadores y administración.
 - **Datos:** copia de seguridad, importar contenido preparado (por una persona o por Claude) y exportar los archivos que usa la demo actual.

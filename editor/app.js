@@ -606,6 +606,7 @@
         <div class="grid g2"><label class="fld">Estado<select name="estado">${Object.entries(EST_COM).map(([k, l]) => `<option value="${k}" ${c.estado === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label><label class="fld">Horario<input name="horario" value="${esc(c.horario)}" placeholder="Ej.: Mo-Su 09:00-22:00"></label></div>
         <label class="fld">Oferta para usuarios de la app<input name="oferta" value="${esc(c.oferta)}" placeholder="Ej.: 10 % en el menú del día"></label>
         <div class="grid g2"><label class="fld">Descuento al usuario (%)<input name="descuento_pct" inputmode="decimal" value="${esc(c.descuento_pct)}"></label><label class="fld">Comisión a la plataforma (%)<input name="comision_pct" inputmode="decimal" value="${esc(c.comision_pct)}"><span class="h">No se muestra en la app</span></label></div>
+        <label class="fld">Año gratis hasta<input type="date" name="gratis_hasta" value="${esc(c.gratis_hasta || '')}"><span class="h">Hasta esa fecha no se le cobra comisión (se sigue calculando para el informe). Necesita el ahorro activado (supabase/ahorro.sql).</span></label>
         <label class="fld">Descripción en la app<textarea name="descripcion" rows="3">${esc((c.traducciones && c.traducciones.es && c.traducciones.es.descripcion) || '')}</textarea></label><div>${botonIA('comercio', 'descripcion')}</div>
         <div class="grid g2"><label class="fld">Dirección<input name="direccion" value="${esc(c.direccion)}"></label><label class="fld">Teléfono<input name="telefono" type="tel" value="${esc(c.telefono)}"></label></div>
         <div class="grid g2"><label class="fld">Email<input name="email" type="email" value="${esc(c.email)}"></label><label class="fld">Web<input name="web" type="url" value="${esc(c.web)}"></label></div>
@@ -615,6 +616,7 @@
       </form>
       <div class="pegado"><div class="card"><h2>Ubicación</h2><p class="small muted">Toca el mapa para situar el comercio.</p><div class="map" id="m-com"></div></div>
         ${nuevo ? '' : `<div class="card ficha-qr" id="ficha-qr"><h2>Código QR del comercio</h2><div class="qr" id="qr"></div><p><b>${esc(c.nombre)}</b><br><span class="small muted">Código ${esc(c.codigo || '')}</span></p><p class="small">${esc(c.oferta || '')}</p><button class="b ol no-print" type="button" id="imprimir">🖨 Imprimir cartel</button></div>`}
+        ${nuevo ? '' : `<div class="card"><h2>Acceso a la calculadora</h2><p class="small muted">La persona del comercio entra en la app (Ahorro → Modo comercio) con su email y contraseña. Primero debe tener cuenta: que pulse «Crear cuenta» en este panel, o créala tú en Supabase (Authentication → Users). Después escribe aquí su email.</p><form class="row" id="f-acc"><input class="grow" type="email" name="email" placeholder="email@delcomercio.es" required><button class="b ol" type="submit">Dar acceso</button></form></div>`}
       </div></div>`;
     const f = $('#f-com');
     const m = mapa($('#m-com'), c.lat ? [c.lat, c.lng] : null); let mk = c.lat ? pinComercio(c).addTo(m) : null;
@@ -626,11 +628,19 @@
       $('#imprimir').onclick = () => { const w = window.open('', '_blank'); w.document.write(`<!doctype html><title>${esc(c.nombre)}</title><body style="font-family:sans-serif;text-align:center;padding:40px"><h1>Guiana Explorer</h1><p style="font-size:20px">Enseña tu app y ahorra</p>${$('#qr').innerHTML}<h2>${esc(c.nombre)}</h2><p style="font-size:22px">${esc(c.oferta || '')}</p><p>Código ${esc(c.codigo)}</p><script>setTimeout(()=>print(),300)<\/script></body>`); w.document.close(); };
       $('#borrar').onclick = async () => { if (await confirmar('Borrar comercio', `Se borrará «${c.nombre}». Si solo deja de colaborar, mejor cambia su estado a «Baja».`)) { await intentar(() => S.remove('comercios', c.id), 'Comercio borrado'); location.hash = '#/comercios'; } };
     }
+    if (!nuevo) $('#f-acc').onsubmit = async e => {
+      e.preventDefault(); const em = e.target.email.value.trim();
+      try {
+        const r = await S.vincularUsuario(c.id, em);
+        if (r && r.ok) { toast('Acceso dado a ' + em); e.target.reset(); }
+        else toast({ demo: 'En el modo demo no se puede dar acceso', permiso: 'No tienes permiso para dar acceso en este destino', sin_usuario: 'Esa persona aún no tiene cuenta: debe crearla primero', comercio: 'Comercio no encontrado' }[r && r.error] || 'No se pudo dar acceso', true);
+      } catch (x) { toast(x.message || 'No se pudo dar acceso. ¿Está activado el ahorro (supabase/ahorro.sql)?', true); }
+    };
     f.onsubmit = async e => {
       e.preventDefault();
       if (f.publicado.checked && f.estado.value === 'activo' && !c.lat) return toast('Sitúa el comercio en el mapa antes de publicarlo', true);
       const tr = Object.assign({}, c.traducciones || {}); tr.es = Object.assign({}, tr.es || {}, { descripcion: f.descripcion.value.trim() }); if (!tr.es.descripcion) delete tr.es;
-      const row = Object.assign({}, c, { nombre: f.nombre.value.trim(), categoria: f.categoria.value, estado: f.estado.value, horario: f.horario.value.trim(), oferta: f.oferta.value.trim(), descuento_pct: num(f.descuento_pct.value), comision_pct: num(f.comision_pct.value), direccion: f.direccion.value.trim(), telefono: f.telefono.value.trim(), email: f.email.value.trim(), web: f.web.value.trim(), notas_internas: f.notas_internas.value.trim(), publicado: f.publicado.checked, traducciones: tr });
+      const row = Object.assign({}, c, { nombre: f.nombre.value.trim(), categoria: f.categoria.value, estado: f.estado.value, horario: f.horario.value.trim(), oferta: f.oferta.value.trim(), descuento_pct: num(f.descuento_pct.value), comision_pct: num(f.comision_pct.value), gratis_hasta: f.gratis_hasta.value || (c.gratis_hasta ? null : undefined), direccion: f.direccion.value.trim(), telefono: f.telefono.value.trim(), email: f.email.value.trim(), web: f.web.value.trim(), notas_internas: f.notas_internas.value.trim(), publicado: f.publicado.checked, traducciones: tr });
       const r = await intentar(() => S.save('comercios', row), 'Comercio guardado');
       if (r) { if (nuevo) location.hash = '#/comercio/' + r.id; else pintar(); }
     };
