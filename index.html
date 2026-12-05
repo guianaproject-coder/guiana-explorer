@@ -792,7 +792,12 @@ main{flex:1;padding-bottom:84px}
 .counts div{border-radius:10px;padding:8px 0;background:var(--card);border:1px solid var(--line);font-size:12px}.counts b{display:block;font-size:19px}
 .tip{background:light-dark(#E7F3E9,#123426);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px}
 .warn{background:light-dark(#FFF4E5,#3a2a12);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px}
-/* ahorro: calculadora de descuentos (demo) */
+/* cashback (sistema base) */
+.pv-cam{position:relative;margin-top:10px;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:1/1;max-width:340px;margin-inline:auto}
+.pv-cam video{width:100%;height:100%;object-fit:cover;display:block}
+.pv-cam i{position:absolute;inset:18%;border:3px solid var(--mint);border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.ah details summary{cursor:pointer;padding:6px 0;font-weight:600;color:light-dark(var(--green),#8FD19E)}
+.ah-nav{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px}.ah-nav:disabled{opacity:.35}
 .ah [hidden]{display:none!important}
 .ah .b{flex:none;width:100%}
 .ah .b:disabled{opacity:.45;cursor:not-allowed}
@@ -1083,144 +1088,168 @@ button.ah-pill{min-height:44px;padding:0 14px;font-family:inherit}
   <div class="pad" id="ficha"></div>
 </section>
 
-<!-- ===== Ahorro: calculadora de descuentos (demo) ===== -->
+<!-- ===== Cashback: sistema base (QR del ciclista, modo prestador, confirmación) ===== -->
 <section class="view" id="v-ahorro">
   <div class="pad ah">
-    <div class="ah-row"><div><p class="small" style="margin:0">Guiana Explorer</p><h1>Tu ahorro</h1></div><span class="ah-pill" id="ah-demo">Datos de ejemplo</span></div>
-    <div class="ah-ok" id="ah-fresh" role="status" hidden><b id="ah-fresh-t"></b><span class="small" id="ah-fresh-s"></span></div>
-    <div class="ah-hero"><small>Llevas ahorrados</small><div class="ah-big" id="ah-total">0,00 €</div><small>esta temporada</small></div>
+    <div class="ah-row"><div><p class="small" style="margin:0">Guiana Explorer</p><h1>Tu cashback</h1></div><span class="ah-pill" id="cb-modo">Modo prueba</span></div>
+    <div class="warn" id="cb-aviso" hidden></div>
+    <div id="cb-pend"></div>
+    <a class="b gr" href="#miqr" style="margin-top:14px">Enseñar mi QR</a>
+    <p class="small" style="margin:6px 0 0;text-align:center">Enséñalo antes de pagar en un local adherido. Funciona sin cobertura.</p>
+    <div class="ah-hero"><small>Has ahorrado</small><div class="ah-big" id="cb-ahorro">0,00 €</div><small id="cb-compras">Aún no has registrado compras</small></div>
     <div class="gcard">
-      <div class="ah-row"><b>Siguiente premio</b><span class="ah-pill" id="ah-pts">0 puntos</span></div>
-      <div class="ah-prog" id="ah-pb" role="progressbar" aria-label="Progreso hacia el siguiente premio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="ah-pbi" style="width:0"></i></div>
-      <span class="small" id="ah-next"></span>
-      <a class="b gr" href="#premios">Ver premios</a>
+      <div class="ah-row"><b>Tus tokens para los senderos</b><span class="ah-pill g" id="cb-tok">0 tokens</span></div>
+      <span id="cb-aport" class="small">Cada compra en la red aporta al mantenimiento de los senderos.</span>
+      <span id="cb-vence" class="small"></span>
+      <details class="small"><summary>Qué son los tokens</summary><p style="margin:6px 0 0">Son el registro de lo que has aportado a los senderos con tus compras: 1 token por cada céntimo. No son dinero, no se cambian por dinero ni se pueden pasar a otra persona. Valen un año y se prorrogan otro año cada vez que vuelves a comprar en la red.</p></details>
     </div>
-    <h2 style="margin-top:20px">Últimos ahorros</h2>
-    <div class="list" id="ah-list"></div>
-    <div class="ah-inv">
-      <div class="ah-row"><b>Por cada amigo que invites</b><span class="ah-pill" style="background:var(--orange);color:#10202B">+100 puntos</span></div>
-      <button class="b gr" type="button" id="ah-inv">Invitar a un amigo</button>
-    </div>
-    <p class="small" style="text-align:center;margin-top:14px"><a href="#comercio">Modo comercio</a> · <button class="ah-link" type="button" id="ah-reset">Borrar los datos de ejemplo</button></p>
+    <h2 style="margin-top:20px">Últimas compras</h2>
+    <div class="list" id="cb-list"></div>
+    <details class="gcard small" style="margin-top:18px"><summary><b>Cómo funciona</b></summary>
+      <ol style="margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px">
+        <li>Al pagar, enseña <b>Mi QR</b>. El prestador lo escanea y teclea el importe del ticket.</li>
+        <li>Tu móvil te enseña el importe y tu descuento. Si es correcto, lo confirmas.</li>
+        <li>Pagas al prestador ya con el descuento, como siempre: tarjeta, efectivo o Bizum. Guiana no toca tu dinero.</li>
+        <li>Ganas tokens: lo que ese local aporta al mantenimiento de los senderos.</li>
+      </ol>
+    </details>
+    <p class="small" style="text-align:center;margin-top:14px"><a href="#cobrar">Modo prestador</a><span id="cb-cambio-w"> · <button class="ah-link" type="button" id="cb-cambio">Usar modo prueba</button></span></p>
+  </div>
+</section>
+
+<section class="view" id="v-miqr">
+  <div class="pad ah">
+    <p class="small" style="margin:0"><a href="#ahorro">‹ Tu cashback</a></p>
+    <h1>Mi QR</h1>
+    <p class="small" style="margin:6px 0 0">Enséñaselo al prestador antes de pagar.</p>
+    <div class="ah-qr" id="mq-box" aria-live="off"></div>
+    <div class="ah-row"><span>Código</span><b class="ah-n" id="mq-cod">—</b></div>
+    <div class="ah-prog" style="margin-top:8px" aria-hidden="true"><i id="mq-bar" style="width:100%"></i></div>
+    <span class="small" id="mq-t">Se renueva cada minuto</span>
+    <div class="warn" style="margin-top:14px" id="mq-wait" role="status"><b>Esperando al prestador…</b><br>Cuando registre el importe, te pediremos aquí que lo confirmes.</div>
+    <a class="b ol" id="mq-try" href="#cobrar" style="margin-top:14px" hidden>Probar como prestador en este móvil</a>
   </div>
 </section>
 
 <section class="view" id="v-confirmar">
   <div class="pad ah">
-    <p class="small" style="margin:0" id="cf-c">Guiana Explorer</p>
-    <h1>Confirma tu ahorro</h1>
+    <p class="small" style="margin:0" id="cf-p">Guiana Explorer</p>
+    <h1 id="cf-h">Confirma la compra</h1>
     <div id="cf-ok">
       <div class="gcard">
-        <div class="ah-row"><span>Ticket</span><b id="cf-i">—</b></div>
-        <div class="ah-row"><span id="cf-dl">Descuento</span><b id="cf-d" style="color:var(--green)">—</b></div>
+        <div class="ah-row"><span>Importe del ticket</span><b id="cf-i">—</b></div>
+        <div class="ah-row"><span id="cf-dl">Tu descuento</span><b id="cf-d" style="color:var(--green)">—</b></div>
         <hr>
         <div class="ah-row"><b>Pagas</b><span class="ah-big" style="font-size:34px" id="cf-pay">—</span></div>
       </div>
-      <div class="ah-ok"><div class="ah-row"><b id="cf-save">—</b><span class="ah-pill" id="cf-pts">+50 puntos</span></div></div>
-      <p class="small">Comprueba que el importe coincide con tu ticket y paga al comercio como siempre: efectivo, tarjeta o Bizum.</p>
-      <button class="b gr" type="button" id="cf-yes">Confirmar</button>
-      <button class="b ol" type="button" id="cf-no" style="margin-top:10px">El importe no es correcto</button>
+      <div class="ah-ok"><div class="ah-row"><b>Para los senderos</b><span class="ah-pill g" id="cf-tok">+0 tokens</span></div><span class="small" id="cf-sen"></span></div>
+      <p class="small">Comprueba que el importe coincide con tu ticket. Después paga al prestador como siempre: tarjeta, efectivo o Bizum.</p>
+      <button class="b gr" type="button" id="cf-yes">Es correcto, confirmar</button>
+      <button class="b ol" type="button" id="cf-no" style="margin-top:10px">No es correcto</button>
+      <div id="cf-why" hidden style="margin-top:10px">
+        <p class="small" style="margin:0 0 6px"><b>¿Qué pasa?</b></p>
+        <button class="b ol" type="button" data-motivo="importe">El importe no coincide con mi ticket</button>
+        <button class="b ol" type="button" data-motivo="no_compra" style="margin-top:8px">No he hecho esta compra</button>
+      </div>
     </div>
-    <div id="cf-bad" hidden>
-      <div class="warn" style="margin-top:14px"><b id="cf-bad-t"></b><br><span id="cf-bad-s"></span></div>
-      <a class="b gr" href="#ahorro" style="margin-top:14px">Ir a mi ahorro</a>
+    <div id="cf-res" hidden>
+      <div class="ah-ok" id="cf-res-ok"><b id="cf-res-t"></b><span id="cf-res-s"></span></div>
+      <a class="b gr" href="#ahorro" style="margin-top:14px">Ir a mi cashback</a>
     </div>
   </div>
 </section>
 
-<section class="view" id="v-premios">
+<section class="view" id="v-cobrar">
   <div class="pad ah">
-    <p class="small" style="margin:0"><a href="#ahorro">‹ Tu ahorro</a></p>
-    <h1>Premios</h1>
-    <p class="small" style="margin:6px 0 0">Cámbialos por tus puntos, sin dinero.</p>
-    <div class="ah-inv" style="margin-top:14px"><div class="ah-row"><div><span class="small">Tus puntos</span><div class="ah-big" id="pr-pts">0</div></div><span class="ah-pill" style="background:var(--orange);color:#10202B">Se canjean en el local</span></div></div>
-    <div class="ah-ok" id="pr-vale" role="status" hidden><b id="pr-vale-t"></b><span class="small" id="pr-vale-s"></span></div>
-    <div class="list" id="pr-list"></div>
-    <h2 style="margin-top:20px" id="pr-vh" hidden>Mis vales</h2>
-    <div class="list" id="pr-vales"></div>
+    <div id="pv-login">
+      <p class="small" style="margin:0">Guiana Explorer</p>
+      <h1>Modo prestador</h1>
+      <p class="small">Para registrar las compras de los ciclistas con descuento. Guiana no cobra: tú cobras con tu TPV, efectivo o Bizum, como siempre.</p>
+      <form id="pv-form" class="gcard" autocomplete="on">
+        <label class="fld">Email<input name="email" type="email" autocomplete="username" required></label>
+        <label class="fld">Contraseña<input name="clave" type="password" autocomplete="current-password" required></label>
+        <button class="b gr" type="submit">Entrar</button>
+        <span class="small">¿No tienes acceso? Pídeselo al equipo de Guiana.</span>
+      </form>
+      <div id="pv-ficticios" hidden>
+        <p class="small"><b>Modo prueba:</b> elige un prestador ficticio. Todo se guarda solo en este móvil.</p>
+        <div class="list" id="pv-flist"></div>
+      </div>
+      <p class="small" style="text-align:center;margin-top:14px"><a href="#ahorro">Modo ciclista</a></p>
+    </div>
+    <div id="pv-main" hidden>
+      <div class="ah-row"><div><p class="small" style="margin:0" id="pv-nom">—</p><h1 id="pv-h">Nueva venta</h1></div><span class="ah-pill g" id="pv-fase">Pruebas</span></div>
+      <p class="small" style="margin:4px 0 0" id="pv-acu"></p>
+      <div id="pv-s1">
+        <h2 style="margin-top:16px">1. Escanea el QR del ciclista</h2>
+        <div class="pv-cam" id="pv-camw" hidden><video id="pv-video" playsinline muted></video><i aria-hidden="true"></i></div>
+        <button class="b gr" type="button" id="pv-cam" style="margin-top:10px">Abrir la cámara</button>
+        <span class="small" id="pv-camerr" role="alert"></span>
+        <form class="gcard" id="pv-man" autocomplete="off">
+          <label class="fld">O teclea el código que sale debajo de su QR<input name="c" inputmode="text" placeholder="Ej.: 1ab19a64 060 288" autocapitalize="off" spellcheck="false"></label>
+          <button class="b ol" type="submit">Usar este código</button>
+        </form>
+      </div>
+      <div id="pv-s2" hidden>
+        <div class="ah-ok"><div class="ah-row"><span>Ciclista <b id="pv-ref"></b></span><button class="ah-link" type="button" id="pv-otro">Cambiar</button></div></div>
+        <h2 style="margin-top:16px">2. Importe del ticket</h2>
+        <div class="ah-amt"><div id="pv-amt" aria-live="polite">0 €</div></div>
+        <div class="ah-keys" id="pv-keys">
+          <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+          <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+          <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+          <button type="button" data-k=",">,</button><button type="button" data-k="0">0</button><button type="button" data-k="b" aria-label="Borrar">⌫</button>
+        </div>
+        <div class="gcard">
+          <div class="ah-row"><span>Descuento al ciclista</span><span class="ah-stp"><button type="button" id="pv-m" aria-label="Bajar el descuento">−</button><b id="pv-pv">2 %</b><button type="button" id="pv-pp" aria-label="Subir el descuento">+</button></span></div>
+          <div class="ah-row"><span id="pv-dl">Descuento</span><b id="pv-d">−0,00 €</b></div>
+          <hr>
+          <div class="ah-row"><b>Cobra al ciclista</b><b class="ah-n" id="pv-pay">0,00 €</b></div>
+          <span class="small" id="pv-apo"></span>
+        </div>
+        <button class="b gr" type="button" id="pv-go" style="margin-top:12px" disabled>Registrar y pedir confirmación</button>
+      </div>
+      <div id="pv-s3" hidden>
+        <div class="gcard" style="margin-top:14px">
+          <div class="ah-row"><span>Ticket</span><b id="pv-wi">—</b></div>
+          <div class="ah-row"><span id="pv-wdl">Descuento</span><b id="pv-wd">—</b></div>
+          <hr>
+          <div class="ah-row"><b>Cobra</b><span class="ah-big" style="font-size:34px" id="pv-wpay">—</span></div>
+          <span class="small" id="pv-wcod"></span>
+        </div>
+        <div class="warn" id="pv-st" role="status" style="margin-top:12px"></div>
+        <a class="b ol" id="pv-try" href="#confirmar" style="margin-top:12px" hidden>Probar como ciclista en este móvil</a>
+        <button class="b ol" type="button" id="pv-fix" style="margin-top:10px" hidden>Corregir el importe</button>
+        <button class="b ol" type="button" id="pv-anular" style="margin-top:10px">Anular</button>
+        <button class="b gr" type="button" id="pv-nueva" style="margin-top:10px" hidden>Nueva venta</button>
+      </div>
+      <p class="small" style="text-align:center;margin-top:16px"><a href="#cobrar-mes">Tu mes</a> · <button class="ah-link" type="button" id="pv-salir">Salir</button> · <a href="#ahorro">Modo ciclista</a></p>
+    </div>
   </div>
 </section>
 
-<section class="view" id="v-comercio">
+<section class="view" id="v-cobrar-mes">
   <div class="pad ah">
-    <div id="cm-venta">
-      <div class="ah-row"><div><p class="small" style="margin:0">Mesón Ejemplo</p><h1>Nueva venta</h1></div><button type="button" class="ah-pill g" id="cm-acu" aria-expanded="false" aria-controls="cm-step">Acuerdo 3 %</button></div>
-      <div class="gcard" id="cm-step" hidden><div class="ah-row"><span>Descuento de esta venta</span><span class="ah-stp"><button type="button" id="cm-m" aria-label="Bajar el descuento">−</button><b id="cm-pv">3 %</b><button type="button" id="cm-pp" aria-label="Subir el descuento">+</button></span></div></div>
-      <div class="ah-amt"><span class="small">Importe del ticket</span><div id="cm-amt" aria-live="polite">0 €</div></div>
-      <div class="gcard">
-        <div class="ah-row"><span id="cm-dl">Descuento al cliente (3 %)</span><b id="cm-d">−0,00 €</b></div>
-        <div class="ah-row"><b>Cobra al cliente</b><b class="ah-n" id="cm-pay">0,00 €</b></div>
-      </div>
-      <button class="b gr" type="button" id="cm-go" style="margin-top:12px" disabled>Mostrar QR al cliente</button>
-      <div class="ah-keys" id="cm-keys">
-        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
-        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
-        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
-        <button type="button" data-k=",">,</button><button type="button" data-k="0">0</button><button type="button" data-k="b" aria-label="Borrar">⌫</button>
-      </div>
-      <span class="small">Tipo de producto (opcional)</span>
-      <div class="ah-seg" id="cm-tipo" role="group" aria-label="Tipo de producto">
-        <button type="button" aria-pressed="true">Menús</button><button type="button" aria-pressed="false">Bebidas</button><button type="button" aria-pressed="false">Otros</button>
-      </div>
-      <p class="small" style="text-align:center"><a href="#comercio-mes">Resumen del mes</a> · <a href="#comercio-especie">Pagar la comisión en especie</a> · <a href="#ahorro">Modo cliente</a></p>
-    </div>
-    <div id="cm-qr" hidden>
-      <p class="small" style="margin:0">Mesón Ejemplo</p>
-      <h1>Que el cliente escanee</h1>
-      <div class="ah-qr" id="cm-qrbox"></div>
-      <div class="ah-row"><span>Ticket</span><b id="cm-qt">—</b></div>
-      <div class="ah-row" style="margin-top:6px"><span>El cliente te paga</span><b class="ah-n" id="cm-qpay">—</b></div>
-      <div class="warn" style="margin-top:14px"><b>Esperando que el cliente confirme</b><br>Cobra ese importe fuera de la app: efectivo, tarjeta o Bizum.</div>
-      <a class="b ol" id="cm-try" href="#confirmar" style="margin-top:14px">Probar como cliente en este móvil</a>
-      <button class="b ol" type="button" id="cm-cancel" style="margin-top:10px">Cancelar venta</button>
-    </div>
-  </div>
-</section>
-
-<section class="view" id="v-comercio-mes">
-  <div class="pad ah">
-    <p class="small" style="margin:0"><a href="#comercio">‹ Nueva venta</a></p>
-    <div class="ah-row"><h1>Tu mes</h1><span class="ah-pill g">Año de prueba</span></div>
-    <div class="ah-hero"><small>La app te trajo</small><div class="ah-big">38 clientes</div><small>24 de ellos, nuevos en tu local</small></div>
+    <p class="small" style="margin:0"><a href="#cobrar">‹ Nueva venta</a></p>
+    <h1>Tu mes</h1>
+    <p class="small" style="margin:0" id="pm-nom"></p>
+    <div class="ah-row" style="margin-top:10px"><button type="button" class="ah-nav" id="pm-prev" aria-label="Mes anterior">‹</button><b id="pm-mes" style="text-transform:capitalize">—</b><button type="button" class="ah-nav" id="pm-next" aria-label="Mes siguiente">›</button></div>
+    <div class="ah-hero"><small>Compras con la app</small><div class="ah-big" id="pm-n">0</div><small id="pm-cl"></small></div>
     <div class="g2">
-      <div class="gcard"><span class="small">Ventas con descuento</span><b class="ah-n">4.120 €</b></div>
-      <div class="gcard"><span class="small">Comisión de este mes</span><b class="ah-n">0,00 €</b></div>
-    </div>
-    <div class="tip"><b>Por cada 1 € de comisión, 50 € en ventas.</b><br>Con la tarifa normal (2 %), tu comisión de este mes serían 82,40 €.</div>
-    <h2 style="margin-top:20px">Ventas por semana</h2>
-    <div class="ah-bars" role="img" aria-label="Ventas por semana: 880, 1.240, 910 y 1.090 euros">
-      <div><span>880 €</span><i style="height:64px"></i><span>Sem 1</span></div>
-      <div><span>1.240 €</span><i style="height:90px"></i><span>Sem 2</span></div>
-      <div><span>910 €</span><i style="height:66px"></i><span>Sem 3</span></div>
-      <div><span>1.090 €</span><i style="height:79px"></i><span>Sem 4</span></div>
-    </div>
-    <div class="gcard" style="margin-top:18px"><b>Próxima factura</b><span class="small">1 de enero. Cargo por domiciliación el día 5.</span><a class="b ol" href="#comercio-especie">Cómo pagas la comisión</a></div>
-    <p class="small">Datos de ejemplo, ficticios.</p>
-  </div>
-</section>
-
-<section class="view" id="v-comercio-especie">
-  <div class="pad ah">
-    <p class="small" style="margin:0"><a href="#comercio">‹ Nueva venta</a></p>
-    <h1>Cómo pagas tu comisión</h1>
-    <div class="gcard"><div class="ah-row"><span class="small">Comisión del mes, tarifa normal (2 %)</span><span class="ah-pill">Ejemplo</span></div><div class="ah-big" style="font-size:32px">82,40 €</div></div>
-    <div class="ah-seg" id="es-seg" role="group" aria-label="Forma de pago de la comisión">
-      <button type="button" data-m="dinero" aria-pressed="false">Dinero</button><button type="button" data-m="especie" aria-pressed="false">En especie</button><button type="button" data-m="mixto" aria-pressed="true">Mixto</button>
-    </div>
-    <div class="gcard" id="es-gifts">
-      <span class="small">Regalos que aportas</span>
-      <div class="ah-row"><div><b>Menú del día</b><br><span class="small">Valor 12,00 € cada uno</span></div><span class="ah-stp"><button type="button" id="es-m" aria-label="Quitar un regalo">−</button><b id="es-n">3</b><button type="button" id="es-p" aria-label="Añadir un regalo">+</button></span></div>
-      <hr>
-      <div class="ah-row"><span class="small">Cubren de tu comisión</span><b id="es-cub">36,00 €</b></div>
+      <div class="gcard"><span class="small">Ventas registradas</span><b class="ah-n" id="pm-imp">0,00 €</b></div>
+      <div class="gcard"><span class="small">Descuento a ciclistas</span><b class="ah-n" id="pm-des">0,00 €</b></div>
     </div>
     <div class="ah-sum">
-      <div class="ah-row"><span>En regalos</span><span id="es-reg">36,00 €</span></div>
-      <div class="ah-row"><span>En dinero (domiciliación)</span><span id="es-din">46,40 €</span></div>
+      <div class="ah-row"><span>Aportación a senderos</span><span id="pm-sen">0,00 €</span></div>
+      <div class="ah-row"><span>Aportación a la plataforma</span><span id="pm-pla">0,00 €</span></div>
+      <div class="ah-row"><span id="pm-ival">IVA</span><span id="pm-iva">0,00 €</span></div>
       <hr>
-      <div class="ah-row"><b>Total de la comisión</b><b>82,40 €</b></div>
+      <div class="ah-row"><b>Factura del mes</b><b id="pm-tot">0,00 €</b></div>
+      <span class="small" id="pm-liq"></span>
     </div>
-    <p class="small">Los regalos pasan a la plataforma y los clientes los canjean con sus puntos en tu local. También sirven para pagar promociones en la app.</p>
-    <button class="b gr" type="button" id="es-save">Guardar</button>
+    <div class="warn" id="pm-dis" hidden></div>
+    <h2 style="margin-top:20px">Compras</h2>
+    <div class="list" id="pm-list"></div>
   </div>
 </section>
 </main>
@@ -1258,6 +1287,283 @@ button.ah-pill{min-height:44px;padding:0 14px;font-family:inherit}
 <script>// Copyright (c) 2009 Kazuhiko Arase
 // Licensed under the MIT license:
 var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(o*r,n*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});</script>
+<script>/* Guiana Explorer · motor del cashback (sistema base)
+   La misma interfaz funciona en dos modos:
+   - servidor: Supabase (supabase/cashback.sql). Ciclista y prestador en móviles distintos.
+   - prueba:   todo en este navegador (localStorage), con prestadores ficticios. Sirve para
+               probar el circuito completo en un solo móvil o en el panel con ?demo.
+   La lógica del modo prueba copia la del servidor: mismos cálculos, mismos errores.
+   La usan la app (se incrusta al montar) y el panel de gestores (editor/, carga ../src/cashback.js). */
+(function (g) {
+  'use strict';
+  const enc = s => new TextEncoder().encode(s);
+  const hex = b => Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join('');
+  const r2 = n => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+  const r1 = n => Math.round((Number(n) + Number.EPSILON) * 10) / 10;
+  const uuid = () => crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = crypto.getRandomValues(new Uint8Array(1))[0] % 16; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+  const cod = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => 'abcdefghjkmnpqrstuvwxyz23456789'[b % 31]).join('');
+  const ventana = (t = Date.now()) => Math.floor(t / 60000);
+  const lsGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+
+  /* ---------- QR del ciclista: "ref-código", el código cambia cada minuto ---------- */
+  async function refDe(secreto) { return hex(await crypto.subtle.digest('SHA-256', enc(String(secreto).toLowerCase()))).slice(0, 8); }
+  async function codigoQR(secreto, ref, w) {
+    const k = await crypto.subtle.importKey('raw', enc(String(secreto).toLowerCase()), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+    const h = new Uint8Array(await crypto.subtle.sign('HMAC', k, enc(ref + ':' + w)));
+    return String((h[0] * 16777216 + h[1] * 65536 + h[2] * 256 + h[3]) % 1000000).padStart(6, '0');
+  }
+  // Acepta el enlace completo del QR, "ref-código" o lo que teclee el prestador ("1ab19a64 060 288").
+  function leerQR(txt) {
+    let s = String(txt || '');
+    const m0 = s.match(/[?&#]c=([^&#\s]*)/); if (m0) s = decodeURIComponent(m0[1]);
+    const m = s.toLowerCase().match(/([0-9a-f]{8})[^0-9a-f]*([0-9]{3})[^0-9]?([0-9]{3})/);
+    return m ? { ref: m[1], codigo: m[2] + m[3], texto: m[1] + '-' + m[2] + m[3] } : null;
+  }
+
+  /* ---------- identidad del ciclista en este móvil (sin cuenta) ---------- */
+  const ID_KEY = 'ge_cb_id';
+  async function yo() {
+    let id = lsGet(ID_KEY, null);
+    if (!id || !id.s) { const s = uuid(); id = { s, ref: await refDe(s) }; lsSet(ID_KEY, id); }
+    return id;
+  }
+  async function miQR(base) {
+    const id = await yo(), w = ventana(), c = await codigoQR(id.s, id.ref, w);
+    const texto = id.ref + '-' + c;
+    return { ref: id.ref, codigo: c, texto, url: (base || '') + '#cobrar?c=' + texto, renueva: (w + 1) * 60000 };
+  }
+
+  /* ---------- parámetros (iguales a cb_config) ---------- */
+  const CFG = { fase: 'pruebas', qr_validez_min: 10, confirmar_min: 15, max_importe: 1000, max_pct_usuario: 10, max_ops_dia: 6, max_ops_prestador_dia: 3, max_fallos_hora: 30, tokens_por_euro: 100, vigencia_dias: 365, iva_pct: 21 };
+
+  /* ================================================================ modo prueba */
+  const LOCAL_KEY = 'ge_cb_local_v1';
+  const PRESTADORES_FICTICIOS = () => [
+    { id: 'p-meson', nombre: 'Mesón La Corta (ficticio)', destino_id: 'gran-corta', estado: 'activo', pct_usuario: 2, pct_senderos: 1, pct_plataforma: 1 },
+    { id: 'p-albergue', nombre: 'Albergue Fabero (ficticio)', destino_id: 'gran-corta', estado: 'activo', pct_usuario: 3, pct_senderos: 1, pct_plataforma: 1 },
+    { id: 'p-taller', nombre: 'Taller Bici Bierzo (ficticio)', destino_id: 'gran-corta', estado: 'activo', pct_usuario: 2, pct_senderos: 1.5, pct_plataforma: 1 },
+  ];
+  function local() {
+    let db = null;
+    const cargar = () => {
+      db = lsGet(LOCAL_KEY, null);
+      if (!db || !Array.isArray(db.ops)) db = { v: 1, prestadores: PRESTADORES_FICTICIOS(), ciclistas: {}, ops: [], liq: {}, fallos: [], yo: null };
+      return db;
+    };
+    const guardar = () => lsSet(LOCAL_KEY, db);
+    const P = id => db.prestadores.find(p => p.id === id);
+    const opJson = o => Object.assign({}, o, { prestador: (P(o.prestador_id) || {}).nombre || '—', pagar: r2(o.importe - o.descuento), caduca: new Date(Date.parse(o.creada) + CFG.confirmar_min * 60000).toISOString() });
+    const caducar = () => { const lim = Date.now() - CFG.confirmar_min * 60000; db.ops.forEach(o => { if (o.estado === 'pendiente' && Date.parse(o.creada) < lim) { o.estado = 'caducada'; o.resuelta = new Date().toISOString(); } }); };
+    const mesDe = m => { const d = m ? new Date(m + (m.length === 7 ? '-01' : '') + 'T12:00') : new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-01'; };
+    const mesLocal = iso => { const d = new Date(iso); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-01'; };
+    const cifras = (pid, mes) => {
+      const os = db.ops.filter(o => o.prestador_id === pid && mesLocal(o.creada) === mes), ok = os.filter(o => o.estado === 'confirmada');
+      const s = k => r2(ok.reduce((a, o) => a + o[k], 0)), base = r2(s('aport_senderos') + s('aport_plataforma')), iva = r2(base * CFG.iva_pct / 100);
+      const n = e => os.filter(o => o.estado === e).length;
+      return { operaciones: ok.length, importe: s('importe'), descuentos: s('descuento'), aport_senderos: s('aport_senderos'), aport_plataforma: s('aport_plataforma'), base, iva, total: r2(base + iva), rechazadas: n('rechazada'), caducadas: n('caducada'), anuladas: n('anulada'), pendientes: n('pendiente'), ciclistas: new Set(ok.map(o => o.ciclista)).size };
+    };
+    const hoyIni = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
+    const api = {
+      modo: 'prueba', fase: CFG.fase,
+      /* ciclista */
+      async alta() { cargar(); const id = await yo(); if (!db.ciclistas[id.ref]) { db.ciclistas[id.ref] = { secreto: id.s, tokens: 0, tokens_caducados: 0, ultimo_consumo: null }; guardar(); } return { ok: true, ref: id.ref, fase: CFG.fase }; },
+      async resumen() {
+        cargar(); await api.alta(); const id = await yo(), cl = db.ciclistas[id.ref]; caducar(); guardar();
+        const vence = cl.ultimo_consumo ? Date.parse(cl.ultimo_consumo) + CFG.vigencia_dias * 864e5 : null, vig = vence && vence >= Date.now();
+        const mias = db.ops.filter(o => o.ciclista === id.ref), ok = mias.filter(o => o.estado === 'confirmada');
+        return { ok: true, ref: id.ref, fase: CFG.fase, tokens: vig ? cl.tokens : 0, tokens_caducados: cl.tokens_caducados + (vig ? 0 : cl.tokens), vence: vig ? new Date(vence).toISOString() : null,
+          ahorro_total: r2(ok.reduce((a, o) => a + o.descuento, 0)), aportado_senderos: r2(ok.reduce((a, o) => a + o.aport_senderos, 0)), compras: ok.length,
+          pendientes: mias.filter(o => o.estado === 'pendiente').sort((a, b) => a.creada < b.creada ? -1 : 1).map(opJson),
+          ops: mias.filter(o => o.estado !== 'pendiente').sort((a, b) => a.creada < b.creada ? 1 : -1).slice(0, 20).map(opJson) };
+      },
+      async responder(opId, si, motivo) {
+        cargar(); const id = await yo(), cl = db.ciclistas[id.ref]; if (!cl) return { ok: false, error: 'ciclista' }; caducar();
+        const o = db.ops.find(x => x.id === opId && x.ciclista === id.ref); if (!o) return { ok: false, error: 'no_existe' };
+        if (o.estado !== 'pendiente') { guardar(); return { ok: false, error: o.estado, op: opJson(o) }; }
+        o.resuelta = new Date().toISOString();
+        if (si) {
+          o.estado = 'confirmada';
+          const cad = cl.ultimo_consumo && Date.parse(cl.ultimo_consumo) + CFG.vigencia_dias * 864e5 < Date.now();
+          if (cad) { cl.tokens_caducados += cl.tokens; cl.tokens = 0; }
+          cl.tokens += o.tokens; cl.ultimo_consumo = o.resuelta;
+        } else { o.estado = 'rechazada'; o.motivo = String(motivo || 'importe').slice(0, 40); }
+        guardar(); return { ok: true, op: opJson(o) };
+      },
+      /* prestador: en modo prueba se elige uno ficticio */
+      sesion() { cargar(); return db.yo ? { email: (P(db.yo) || {}).nombre } : null; },
+      async prestadores() { cargar(); return db.prestadores.map(p => ({ id: p.id, nombre: p.nombre })); },
+      async entrar(id) { cargar(); if (!P(id)) return { ok: false, error: 'sin_prestador' }; db.yo = id; guardar(); return { ok: true }; },
+      async salir() { cargar(); db.yo = null; guardar(); },
+      async prestadorInfo() {
+        cargar(); const p = P(db.yo); if (!p) return { ok: false, error: 'sin_prestador' };
+        return { ok: true, id: p.id, nombre: p.nombre, activo: p.estado === 'activo', fase: CFG.fase, pct_usuario: p.pct_usuario, pct_senderos: p.pct_senderos, pct_plataforma: p.pct_plataforma, max_pct: CFG.max_pct_usuario, max_importe: CFG.max_importe, confirmar_min: CFG.confirmar_min };
+      },
+      async registrar(qr, importe, pct) {
+        cargar(); const p = P(db.yo); if (!p) return { ok: false, error: 'sin_prestador' };
+        if (p.estado !== 'activo') return { ok: false, error: 'prestador_inactivo' };
+        const hora = Date.now() - 36e5; db.fallos = db.fallos.filter(f => f.t > hora);
+        if (db.fallos.filter(f => f.p === p.id).length >= CFG.max_fallos_hora) return { ok: false, error: 'bloqueado' };
+        const q = leerQR(qr); if (!q) return { ok: false, error: 'qr_invalido' };
+        const fallo = e => { db.fallos.push({ p: p.id, t: Date.now() }); guardar(); return { ok: false, error: e }; };
+        const cl = db.ciclistas[q.ref]; if (!cl) return fallo('ciclista_desconocido');
+        const w0 = ventana(); let vent = null;
+        for (let w = w0 + 1; w >= w0 - CFG.qr_validez_min; w--) if (await codigoQR(cl.secreto, q.ref, w) === q.codigo) { vent = w; break; }
+        if (vent == null) {
+          for (let w = w0 - CFG.qr_validez_min - 1; w >= w0 - 24 * 60; w--) if (await codigoQR(cl.secreto, q.ref, w) === q.codigo) return fallo('qr_caducado');
+          return fallo('qr_invalido');
+        }
+        caducar();
+        if (db.ops.some(o => o.ciclista === q.ref && o.qr_ventana === vent && (o.estado === 'pendiente' || o.estado === 'confirmada'))) { guardar(); return { ok: false, error: 'qr_usado' }; }
+        const imp = r2(importe); if (!(imp > 0) || imp > CFG.max_importe) return { ok: false, error: 'importe' };
+        const pc = r1(pct == null ? p.pct_usuario : pct); if (!(pc >= 0) || pc > CFG.max_pct_usuario) return { ok: false, error: 'descuento' };
+        const hoy = hoyIni(), vivas = db.ops.filter(o => o.ciclista === q.ref && Date.parse(o.creada) >= hoy && (o.estado === 'pendiente' || o.estado === 'confirmada'));
+        if (vivas.length >= CFG.max_ops_dia) return { ok: false, error: 'limite_dia' };
+        if (vivas.filter(o => o.prestador_id === p.id).length >= CFG.max_ops_prestador_dia) return { ok: false, error: 'limite_prestador' };
+        const sen = r2(imp * p.pct_senderos / 100);
+        const o = { id: uuid(), codigo: cod(6), prestador_id: p.id, ciclista: q.ref, qr_ventana: vent, importe: imp, pct_usuario: pc, descuento: r2(imp * pc / 100),
+          pct_senderos: p.pct_senderos, aport_senderos: sen, pct_plataforma: p.pct_plataforma, aport_plataforma: r2(imp * p.pct_plataforma / 100),
+          tokens: Math.round(sen * CFG.tokens_por_euro), estado: 'pendiente', motivo: null, creada: new Date().toISOString(), resuelta: null };
+        db.ops.push(o); guardar(); return { ok: true, op: opJson(o) };
+      },
+      async estado(opId) { cargar(); caducar(); guardar(); const o = db.ops.find(x => x.id === opId && x.prestador_id === db.yo); return o ? { ok: true, op: opJson(o) } : { ok: false, error: 'no_existe' }; },
+      async anular(opId) { cargar(); const o = db.ops.find(x => x.id === opId && x.prestador_id === db.yo && x.estado === 'pendiente'); if (!o) return { ok: false, error: 'no_pendiente' }; o.estado = 'anulada'; o.resuelta = new Date().toISOString(); guardar(); return { ok: true, op: opJson(o) }; },
+      async mesPrestador(m) {
+        cargar(); if (!P(db.yo)) return { ok: false, error: 'sin_prestador' }; caducar(); guardar(); const mes = mesDe(m), l = db.liq[db.yo + '|' + mes];
+        return { ok: true, mes, cifras: cifras(db.yo, mes), liquidacion: l ? { estado: l.estado, factura: l.factura, total: l.total, emitida: l.emitida, cobrada: l.cobrada } : null,
+          ops: db.ops.filter(o => o.prestador_id === db.yo && mesLocal(o.creada) === mes).sort((a, b) => a.creada < b.creada ? 1 : -1).map(opJson) };
+      },
+      /* liquidación (en modo prueba no hay roles: cualquiera la ve) */
+      async liquidacion(m) {
+        cargar(); caducar(); guardar(); const mes = mesDe(m);
+        return { ok: true, mes, cerrable: mes < mesDe(), iva_pct: CFG.iva_pct, fase: CFG.fase,
+          prestadores: db.prestadores.map(p => ({ id: p.id, nombre: p.nombre, destino_id: p.destino_id, email: null, estado: p.estado, pct_usuario: p.pct_usuario, pct_senderos: p.pct_senderos, pct_plataforma: p.pct_plataforma, cifras: cifras(p.id, mes), liquidacion: db.liq[p.id + '|' + mes] || null })).sort((a, b) => a.nombre.localeCompare(b.nombre)) };
+      },
+      async liquidacionEstado(pid, m, estado, factura) {
+        cargar(); const p = P(pid); if (!p) return { ok: false, error: 'permiso' }; const mes = mesDe(m), k = pid + '|' + mes, l = db.liq[k];
+        if (estado === 'emitida') {
+          if (mes >= mesDe()) return { ok: false, error: 'mes_abierto' };
+          if (l) return { ok: false, error: 'ya_emitida' };
+          caducar(); const cf = cifras(pid, mes); if (!cf.operaciones) return { ok: false, error: 'sin_operaciones' };
+          db.liq[k] = Object.assign({ estado: 'emitida', factura: String(factura || '').trim().slice(0, 40) || 'GE-' + mes.slice(0, 4) + mes.slice(5, 7) + '-' + pid.replace(/\W/g, '').slice(-6).toUpperCase(), emitida: new Date().toISOString(), cobrada: null }, cf);
+        } else if (estado === 'cobrada') { if (!l) return { ok: false, error: 'no_emitida' }; l.estado = 'cobrada'; l.cobrada = new Date().toISOString(); }
+        else if (estado === 'emitida_sin_cobrar') { if (l) { l.estado = 'emitida'; l.cobrada = null; } }
+        else if (estado === 'abierta') { if (l && l.estado === 'cobrada') return { ok: false, error: 'cobrada' }; delete db.liq[k]; }
+        else return { ok: false, error: 'estado' };
+        guardar(); return { ok: true };
+      },
+      async opsMes(m, pid) { cargar(); const mes = mesDe(m); return { ok: true, ops: db.ops.filter(o => mesLocal(o.creada) === mes && (!pid || o.prestador_id === pid)).sort((a, b) => a.creada < b.creada ? -1 : 1).map(opJson) }; },
+      async borrarPruebas() { const yo0 = (cargar(), db.yo); db = null; localStorage.removeItem(LOCAL_KEY); cargar(); db.yo = yo0; guardar(); return { ok: true }; },
+      // Solo modo prueba: rellena el mes pasado con compras ficticias para ver la liquidación con datos.
+      async ejemplo() {
+        cargar(); const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1); const y = d.getFullYear(), mo = d.getMonth(), dias = new Date(y, mo + 1, 0).getDate();
+        const rnd = (a, b) => a + Math.random() * (b - a);
+        db.prestadores.forEach((p, i) => {
+          for (let k = 0; k < 9 + i * 5; k++) {
+            const imp = r2(rnd(8, i === 1 ? 140 : 60)), sen = r2(imp * p.pct_senderos / 100), f = new Date(y, mo, 1 + Math.floor(rnd(0, dias)), 9 + Math.floor(rnd(0, 12)), Math.floor(rnd(0, 60)));
+            const est = k % 11 === 5 ? 'rechazada' : k % 13 === 7 ? 'caducada' : 'confirmada';
+            db.ops.push({ id: uuid(), codigo: cod(6), prestador_id: p.id, ciclista: 'ej' + Math.floor(rnd(0, 18)), qr_ventana: 0, importe: imp, pct_usuario: p.pct_usuario, descuento: r2(imp * p.pct_usuario / 100),
+              pct_senderos: p.pct_senderos, aport_senderos: sen, pct_plataforma: p.pct_plataforma, aport_plataforma: r2(imp * p.pct_plataforma / 100), tokens: Math.round(sen * CFG.tokens_por_euro),
+              estado: est, motivo: est === 'rechazada' ? 'importe' : null, creada: f.toISOString(), resuelta: new Date(f.getTime() + 60000).toISOString() });
+          }
+        });
+        guardar(); return { ok: true, mes: y + '-' + String(mo + 1).padStart(2, '0') + '-01' };
+      },
+    };
+    return api;
+  }
+
+  /* ================================================================ servidor (Supabase) */
+  const SES_KEY = 'ge_cb_sesion';
+  function servidor(opc) {
+    const U = opc.url.replace(/\/+$/, ''), K = opc.key;
+    // Sesión del prestador: la app usa la API de Auth directamente; el panel le pasa la suya (opc.token).
+    const ses = () => lsGet(SES_KEY, null);
+    const auth = async (tipo, body) => {
+      const r = await fetch(U + '/auth/v1/token?grant_type=' + tipo, { method: 'POST', headers: { apikey: K, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw Object.assign(new Error(j.error_description || j.msg || 'login'), { code: r.status === 400 ? 'credenciales' : 'red' });
+      const s = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + (j.expires_in || 3600) * 1000, email: j.user && j.user.email };
+      lsSet(SES_KEY, s); return s;
+    };
+    const token = async () => {
+      if (opc.token) return opc.token();
+      let s = ses(); if (!s) return null;
+      if (s.expires_at - 60000 < Date.now()) { try { s = await auth('refresh_token', { refresh_token: s.refresh_token }); } catch (e) { if (e.code === 'credenciales') localStorage.removeItem(SES_KEY); return null; } }
+      return s.access_token;
+    };
+    const rpc = async (fn, args, conSesion) => {
+      const t = conSesion ? await token() : null;
+      if (conSesion && !t) return { ok: false, error: 'sin_sesion' };
+      let r;
+      try {
+        const ac = new AbortController(), to = setTimeout(() => ac.abort(), 12000);
+        r = await fetch(U + '/rest/v1/rpc/' + fn, { method: 'POST', signal: ac.signal, cache: 'no-store', headers: { apikey: K, Authorization: 'Bearer ' + (t || K), 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(args || {}) });
+        clearTimeout(to);
+      } catch (e) { return { ok: false, error: 'red' }; }
+      const j = await r.json().catch(() => null);
+      if (!r.ok) {
+        if (j && (j.code === 'PGRST202' || j.code === '42883' || r.status === 404)) return { ok: false, error: 'no_activado' };
+        if (r.status === 401 || r.status === 403) return { ok: false, error: 'sin_sesion' };
+        return { ok: false, error: 'servidor', detalle: j && j.message };
+      }
+      return j;
+    };
+    const api = {
+      modo: 'servidor',
+      async alta() { const id = await yo(); return rpc('cb_alta', { p_secreto: id.s }); },
+      async resumen() { const id = await yo(); return rpc('cb_resumen', { p_secreto: id.s }); },
+      async responder(op, si, motivo) { const id = await yo(); return rpc('cb_responder', { p_secreto: id.s, p_op: op, p_ok: !!si, p_motivo: motivo || null }); },
+      sesion() { if (opc.token) return { email: '' }; const s = ses(); return s ? { email: s.email } : null; },
+      async entrar(email, clave) { try { await auth('password', { email: String(email).trim(), password: clave }); return { ok: true }; } catch (e) { return { ok: false, error: e.code || 'red' }; } },
+      async salir() { const s = ses(); localStorage.removeItem(SES_KEY); if (s) fetch(U + '/auth/v1/logout', { method: 'POST', headers: { apikey: K, Authorization: 'Bearer ' + s.access_token } }).catch(() => { }); },
+      prestadorInfo: () => rpc('cb_prestador_info', {}, true),
+      registrar: (qr, importe, pct) => rpc('cb_registrar', { p_qr: String(qr), p_importe: importe, p_pct: pct == null ? null : pct }, true),
+      estado: op => rpc('cb_estado', { p_op: op }, true),
+      anular: op => rpc('cb_anular', { p_op: op }, true),
+      mesPrestador: mes => rpc('cb_mes_prestador', { p_mes: mes || null }, true),
+      liquidacion: mes => rpc('cb_liquidacion', { p_mes: mes || null }, true),
+      liquidacionEstado: (pid, mes, estado, factura) => rpc('cb_liquidacion_estado', { p_comercio: pid, p_mes: mes, p_estado: estado, p_factura: factura || null }, true),
+      opsMes: (mes, pid) => rpc('cb_ops_mes', { p_mes: mes || null, p_comercio: pid || null }, true),
+      vincular: (pid, email, quitar) => rpc('cb_vincular', { p_comercio: pid, p_email: email, p_quitar: !!quitar }, true),
+      vinculados: pid => rpc('cb_vinculados', { p_comercio: pid }, true),
+      borrarPruebas: () => rpc('cb_borrar_pruebas', { p_confirmo: 'BORRAR' }, true),
+    };
+    return api;
+  }
+
+  /* ---------- textos de error para personas ---------- */
+  const ERRORES = {
+    red: 'No hay conexión. Inténtalo otra vez en un momento.',
+    no_activado: 'El cashback aún no está activado en el servidor.',
+    servidor: 'El servidor ha dado un error. Inténtalo otra vez.',
+    sin_sesion: 'Tienes que entrar con tu usuario de prestador.',
+    sin_prestador: 'Tu usuario no está vinculado a ningún prestador. Pídeselo al equipo de Guiana.',
+    credenciales: 'Email o contraseña incorrectos.',
+    prestador_inactivo: 'Este prestador no está activo en la red.',
+    bloqueado: 'Demasiados QR erróneos en la última hora. Espera un poco o llama al equipo de Guiana.',
+    qr_invalido: 'Ese QR no es válido. Pide al ciclista que abra «Mi QR» en la app.',
+    qr_caducado: 'Ese QR ha caducado. Pide al ciclista que lo vuelva a abrir: se renueva solo.',
+    qr_usado: 'Ese QR ya se ha usado para otra compra. Pide al ciclista que espere a que se renueve (menos de un minuto).',
+    ciclista_desconocido: 'No encontramos a este ciclista. Tiene que abrir la app con cobertura una vez para activar su QR.',
+    importe: 'El importe no es válido.',
+    descuento: 'El descuento no es válido.',
+    limite_dia: 'Este ciclista ya ha registrado hoy el máximo de compras.',
+    limite_prestador: 'Este ciclista ya ha registrado hoy el máximo de compras en tu local.',
+    no_existe: 'No encontramos esa compra.',
+    no_pendiente: 'Esa compra ya no está pendiente.',
+    ciclista: 'No se ha podido identificar este móvil.',
+    confirmada: 'Esta compra ya estaba confirmada.', rechazada: 'Esta compra ya estaba rechazada.', caducada: 'Pasó el plazo para confirmar esta compra. Pide al prestador que la vuelva a registrar.', anulada: 'El prestador anuló esta compra.',
+    permiso: 'No tienes permiso para esto.', mes_abierto: 'El mes todavía no ha terminado: se liquida a partir del día 1 del mes siguiente.',
+    ya_emitida: 'Esa liquidación ya está emitida.', sin_operaciones: 'No hay compras confirmadas ese mes.', no_emitida: 'Primero hay que emitir la liquidación.', cobrada: 'Ya está cobrada: no se puede reabrir.',
+    sin_usuario: 'No hay ninguna cuenta con ese email. Esa persona tiene que crear su cuenta primero en el panel.',
+    fase: 'Solo se puede borrar en fase de pruebas.',
+  };
+  const error = e => ERRORES[e] || ('Error: ' + e);
+
+  g.GECashback = { local, servidor, leerQR, miQR, yo, refDe, codigoQR, ventana, error, CFG };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
 <script src="editor/config.js"></script>
 <script>
 {
@@ -1949,101 +2255,157 @@ document.addEventListener('touchend',e=>{if(!sw)return;const t=e.changedTouches[
 if(lock==='h'&&Math.abs(dx)>60){const dir=dx>0?-1:1;if(goH(dir))hint(dir)}},{passive:true});
 document.addEventListener('touchcancel',()=>{if(sw)swReset()},{passive:true});
 if((matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone)){try{if(!localStorage.getItem('ge_swipe_tip')){localStorage.setItem('ge_swipe_tip','1');setTimeout(()=>toast('Desliza el dedo a la derecha para volver atrás, y a la izquierda para ir adelante'),1500)}}catch(x){}}
-/* ===== Ahorro: calculadora de descuentos =====
-   Demo sin servidor: los datos se guardan solo en este móvil (localStorage).
-   El QR lleva el importe y el descuento dentro del enlace; no hay comprobación en servidor. */
-const AH_KEY='ge_ahorro_v1',AH_PTS=50,AH_TTL=15*60e3,AH_COM=82.4,AH_REG=12,AH_ACU=3,AH_MAXREG=Math.floor(AH_COM/AH_REG);
-const AH_PREMIOS=[{n:'Café y tostada',c:'Panadería Ejemplo',p:80},{n:'Lavado de bici',c:'Taller Ejemplo',p:120},{n:'Menú del día',c:'Mesón Ejemplo',p:150},{n:'Noche en casa rural',c:'Casa Rural Ejemplo',p:900}];
-const ahEur=n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(n);
-const ahR2=n=>Math.round((n+Number.EPSILON)*100)/100;
-const ahPts=n=>n+(n===1?' punto':' puntos');
-const ahEl=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const ahRnd=n=>{const a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('')};
-const ahAgo=t=>{if(new Date(t).toDateString()===new Date().toDateString())return 'hoy';const d=Math.round((Date.now()-t)/864e5);return d<=1?'ayer':'hace '+d+' días'};
-const ahSeed=()=>{const n=Date.now(),D=864e5;return{total:47,pts:130,ops:[{c:'Mesón Ejemplo',d:3,t:n},{c:'Gasolinera Ejemplo',d:2,t:n-D},{c:'Casa Rural Ejemplo',d:4.5,t:n-3*D}],canjes:[],used:[],esp:{modo:'mixto',n:3},ejemplo:1}};
-let AH=null;try{AH=JSON.parse(localStorage.getItem(AH_KEY)||'null')}catch(e){}
-if(!AH||typeof AH.total!=='number'||!Array.isArray(AH.ops))AH=ahSeed();
-const ahSave=()=>{try{localStorage.setItem(AH_KEY,JSON.stringify(AH))}catch(e){}};
-let ahFresh=null,ahVale=null,cfOp=null,cmOp=null,cmAmt='',cmPct=AH_ACU,cmTipo='Menús';
-/* enlace y QR */
-const ahBase=()=>location.href.split('#')[0];
-const ahHash=o=>'#confirmar?'+['c='+encodeURIComponent(o.c),'i='+o.i,'d='+o.p,'k='+encodeURIComponent(o.k),'id='+o.id,'t='+o.t].join('&');
-const ahQR=txt=>{const q=qrcode(0,'M');q.addData(txt);q.make();const n=q.getModuleCount(),m=4,s=n+2*m;let d='';
+/* ===== Cashback: sistema base =====
+   Motor en src/cashback.js (GECashback). Servidor = Supabase (supabase/cashback.sql); si no está configurado,
+   si la dirección lleva ?demo o ?prueba, o si el servidor aún no tiene el cashback activado, funciona en
+   «modo prueba»: todo en este móvil, con prestadores ficticios. Ver docs/CASHBACK.md. */
+const GC=window.GECashback;try{localStorage.removeItem('ge_ahorro_v1')}catch(e){} // datos de la demo anterior
+const cbEur=n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(Number(n)||0);
+const cbPct=n=>String(Number(n)||0).replace('.',',')+' %';
+const cbTok=n=>(Number(n)||0).toLocaleString('es-ES')+(Number(n)===1?' token':' tokens');
+const cbEl=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const cbFecha=(iso,o)=>new Date(iso).toLocaleDateString('es-ES',o||{day:'numeric',month:'long',year:'numeric'});
+const cbHora=iso=>{const d=new Date(iso),hoy=new Date().toDateString()===d.toDateString();return (hoy?'hoy':cbFecha(iso,{day:'numeric',month:'short'}))+' · '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})};
+const CB_EST={pendiente:'Pendiente',confirmada:'Confirmada',rechazada:'Rechazada',caducada:'Caducada',anulada:'Anulada'};
+const cbForzarPrueba=/[?&](demo|prueba)\b/.test(location.search);
+let cbPrefLocal=false;try{cbPrefLocal=localStorage.getItem('ge_cb_modo')==='prueba'}catch(e){}
+let CBK=null,cbAviso='',cbTimer=null,cbFase='pruebas';
+const cbMotor=()=>{if(!CBK)CBK=(SB&&!cbForzarPrueba&&!cbPrefLocal)?GC.servidor({url:SB.u,key:SB.k}):GC.local();return CBK};
+// Si el servidor aún no tiene el cashback, se pasa a modo prueba y se avisa (una vez por sesión).
+const cbCall=async(fn,...a)=>{let r=await cbMotor()[fn](...a);if(r&&r.error==='no_activado'&&CBK.modo==='servidor'){CBK=GC.local();cbAviso='El servidor aún no tiene el cashback activado: estás en modo prueba (todo se guarda en este móvil).';r=await CBK[fn](...a)}if(r&&r.fase)cbFase=r.fase;return r};
+const cbStop=()=>{clearTimeout(cbTimer);cbTimer=null};
+const cbLoop=(fn,ms)=>{cbStop();const t=async()=>{try{await fn()}catch(e){}if(cbTimer!==null)cbTimer=setTimeout(t,ms)};cbTimer=0;t()};
+const cbModoPill=()=>{const m=cbMotor().modo==='servidor';$('#cb-modo').textContent=m?(cbFase==='piloto'?'Piloto':'Fase de pruebas'):'Modo prueba';$('#cb-modo').className='ah-pill'+(m?' g':'');
+$('#cb-aviso').hidden=!cbAviso;$('#cb-aviso').textContent=cbAviso;
+$('#cb-cambio-w').hidden=!SB||cbForzarPrueba;$('#cb-cambio').textContent=cbPrefLocal?'Usar el servidor':'Usar modo prueba (solo este móvil)'};
+$('#cb-cambio').onclick=()=>{cbPrefLocal=!cbPrefLocal;try{localStorage.setItem('ge_cb_modo',cbPrefLocal?'prueba':'servidor')}catch(e){}CBK=null;cbAviso='';cbOn('ahorro');toast(cbPrefLocal?'Modo prueba: todo en este móvil':'Modo servidor')};
+const cbQRsvg=(txt,label)=>{const q=qrcode(0,'M');q.addData(txt);q.make();const n=q.getModuleCount(),m=4,s=n+2*m;let d='';
 for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+='M'+(c+m)+' '+(r+m)+'h1v1h-1z';
-return '<svg viewBox="0 0 '+s+' '+s+'" role="img" aria-label="Código QR de la venta" shape-rendering="crispEdges"><rect width="'+s+'" height="'+s+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>'};
-const ahParse=h=>{const p=new URLSearchParams(h.split('?')[1]||''),i=parseFloat(p.get('i')),d=parseFloat(p.get('d')),t=parseInt(p.get('t'),10);
-const id=(p.get('id')||'').replace(/[^a-z0-9]/gi,'').slice(0,12),c=(p.get('c')||'').trim().slice(0,40);
-if(!(i>0&&i<=10000)||!(d>=0&&d<=50)||!id||!c||!(t>0))return null;return{c,i:ahR2(i),p:d,id,t,k:(p.get('k')||'').slice(0,20)}};
-/* cliente: ahorro */
-const ahRenderAhorro=()=>{
-$('#ah-demo').hidden=!AH.ejemplo;$('#ah-reset').textContent=AH.ejemplo?'Borrar los datos de ejemplo':'Volver a los datos de ejemplo';
-$('#ah-fresh').hidden=!ahFresh;
-if(ahFresh){$('#ah-fresh-t').textContent='Ahorro conseguido: '+ahEur(ahFresh.d);$('#ah-fresh-s').textContent='Hoy en '+ahFresh.c+' · +'+ahPts(ahFresh.pts)}
-$('#ah-total').textContent=ahEur(AH.total);$('#ah-pts').textContent=ahPts(AH.pts);
-const nx=AH_PREMIOS.filter(p=>p.p>AH.pts).sort((a,b)=>a.p-b.p)[0],pc=nx?Math.round(AH.pts/nx.p*100):100;
-$('#ah-pbi').style.width=pc+'%';$('#ah-pb').setAttribute('aria-valuenow',pc);
-$('#ah-next').textContent=nx?'Te faltan '+ahPts(nx.p-AH.pts)+' para «'+nx.n+'».':'Ya puedes canjear cualquier premio.';
-const L=$('#ah-list');L.textContent='';
-if(!AH.ops.length)L.appendChild(ahEl('p','small','Aún no has ahorrado nada. Cuando un comercio te haga un descuento, aparecerá aquí.'));
-AH.ops.slice(0,5).forEach(o=>{const c=ahEl('div','card');const a=ahEl('div');a.style.flex='1';a.appendChild(ahEl('b',null,o.c));a.appendChild(ahEl('div','meta',ahAgo(o.t)));
-const b=ahEl('b',null,ahEur(o.d)+' ahorrados');b.style.color='var(--green)';c.appendChild(a);c.appendChild(b);L.appendChild(c)})};
-$('#ah-reset').onclick=()=>{const u=AH.used,e=AH.esp;AH=AH.ejemplo?{total:0,pts:0,ops:[],canjes:[],used:u,esp:e,ejemplo:0}:Object.assign(ahSeed(),{used:u,esp:e});ahFresh=null;ahSave();ahRenderAhorro();toast(AH.ejemplo?'Datos de ejemplo cargados':'Datos de ejemplo borrados')};
-$('#ah-inv').onclick=async()=>{const text='Te invito a Guiana Explorer: descuentos en los comercios del territorio.',url=ahBase();
-if(navigator.share){try{await navigator.share({title:'Guiana Explorer',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
-try{await navigator.clipboard.writeText(text+' '+url);toast('Enlace copiado')}catch(e){toast('Copia este enlace: '+url)}};
-/* cliente: confirmar */
-const ahRenderConfirm=h=>{const o=ahParse(h);cfOp=null;const fail=(t,s)=>{$('#cf-ok').hidden=true;$('#cf-bad').hidden=false;$('#cf-bad-t').textContent=t;$('#cf-bad-s').textContent=s;$('#cf-c').textContent='Guiana Explorer'};
-$('#cf-ok').hidden=false;$('#cf-bad').hidden=true;
-if(!o)return fail('Este enlace no es válido.','Pídele al comercio que genere un QR nuevo.');
-if(AH.used.includes(o.id))return fail('Esta compra ya está confirmada.','Puedes ver tu ahorro en la app.');
-const age=Date.now()-o.t;if(age>AH_TTL||age<-5*60e3)return fail('Este QR ha caducado.','Pídele al comercio que genere uno nuevo.');
-cfOp=o;const d=ahR2(o.i*o.p/100);
-$('#cf-c').textContent=o.c;$('#cf-i').textContent=ahEur(o.i);$('#cf-dl').textContent='Descuento ('+o.p+' %)';$('#cf-d').textContent='−'+ahEur(d);$('#cf-pay').textContent=ahEur(ahR2(o.i-d));
-$('#cf-save').textContent='Con esta compra ahorras '+ahEur(d);$('#cf-pts').textContent='+'+ahPts(AH_PTS)};
-$('#cf-yes').onclick=()=>{const o=cfOp;if(!o)return;const d=ahR2(o.i*o.p/100);
-AH.total=ahR2(AH.total+d);AH.pts+=AH_PTS;AH.ops.unshift({c:o.c,d,t:Date.now()});AH.ops=AH.ops.slice(0,20);AH.used.push(o.id);AH.used=AH.used.slice(-50);ahSave();
-ahFresh={c:o.c,d,pts:AH_PTS};location.hash='#ahorro'};
-$('#cf-no').onclick=()=>{cfOp=null;$('#cf-ok').hidden=true;$('#cf-bad').hidden=false;$('#cf-bad-t').textContent='No se ha confirmado nada.';$('#cf-bad-s').textContent='Díselo al comercio: corregirá el importe y generará un QR nuevo.'};
-/* cliente: premios */
-const ahRenderPremios=()=>{$('#pr-pts').textContent=AH.pts;
-$('#pr-vale').hidden=!ahVale;if(ahVale){$('#pr-vale-t').textContent='Vale '+ahVale.code+': '+ahVale.n;$('#pr-vale-s').textContent='Enséñalo en '+ahVale.c+'. Caduca el '+new Date(ahVale.exp).toLocaleDateString('es-ES',{day:'numeric',month:'long'})+'.'}
-const L=$('#pr-list');L.textContent='';
-AH_PREMIOS.forEach(p=>{const c=ahEl('div','gcard');const r=ahEl('div','ah-row');const a=ahEl('div');a.appendChild(ahEl('b',null,p.n));a.appendChild(ahEl('div','meta','Aportado por '+p.c));r.appendChild(a);r.appendChild(ahEl('span','ah-pill',p.p+' puntos'));c.appendChild(r);
-if(AH.pts>=p.p){const b=ahEl('button','b gr','Canjear');b.type='button';let ask=0;b.onclick=()=>{if(!ask){ask=1;b.textContent='Toca otra vez para canjear';clearTimeout(b.t);b.t=setTimeout(()=>{ask=0;b.textContent='Canjear'},4000);return}
-const v={n:p.n,c:p.c,code:ahRnd(6).toUpperCase(),exp:Date.now()+30*864e5};AH.pts-=p.p;AH.canjes.unshift(v);AH.canjes=AH.canjes.slice(0,20);ahVale=v;ahSave();ahRenderPremios();window.scrollTo(0,0)};c.appendChild(b)}
-else{const pr=ahEl('div','ah-prog');pr.appendChild(ahEl('i'));pr.firstChild.style.width=Math.round(AH.pts/p.p*100)+'%';c.appendChild(pr);c.appendChild(ahEl('span','small','Te faltan '+ahPts(p.p-AH.pts)))}
-L.appendChild(c)});
-const V=$('#pr-vales');V.textContent='';$('#pr-vh').hidden=!AH.canjes.length;
-AH.canjes.forEach(v=>{const c=ahEl('div','card');const a=ahEl('div');a.style.flex='1';a.appendChild(ahEl('b',null,v.n));a.appendChild(ahEl('div','meta',v.c+' · caduca el '+new Date(v.exp).toLocaleDateString('es-ES',{day:'numeric',month:'short'})));c.appendChild(a);c.appendChild(ahEl('b',null,v.code));V.appendChild(c)})};
-/* comercio: nueva venta */
-const cmNum=()=>parseFloat(cmAmt.replace(',','.'))||0;
-const cmRender=()=>{const n=cmNum(),d=ahR2(n*cmPct/100);
-$('#cm-amt').textContent=(cmAmt||'0')+' €';$('#cm-dl').textContent='Descuento al cliente ('+cmPct+' %)';$('#cm-d').textContent='−'+ahEur(d);$('#cm-pay').textContent=ahEur(ahR2(n-d));
-$('#cm-pv').textContent=cmPct+' %';$('#cm-m').disabled=cmPct<=1;$('#cm-pp').disabled=cmPct>=10;$('#cm-go').disabled=!(n>0)};
-$('#cm-keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
-if(k==='b')cmAmt=cmAmt.slice(0,-1);
-else if(k===','){if(!cmAmt.includes(','))cmAmt=(cmAmt||'0')+','}
-else{if(cmAmt==='0')cmAmt='';const p=cmAmt.split(',');if(p.length>1?p[1].length<2:p[0].length<5)cmAmt+=k}
-cmRender()});
-$('#cm-tipo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cmTipo=b.textContent;document.querySelectorAll('#cm-tipo button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-$('#cm-acu').onclick=()=>{const s=$('#cm-step');s.hidden=!s.hidden;$('#cm-acu').setAttribute('aria-expanded',!s.hidden)};
-$('#cm-m').onclick=()=>{if(cmPct>1){cmPct--;cmRender()}};$('#cm-pp').onclick=()=>{if(cmPct<10){cmPct++;cmRender()}};
-const cmShow=(on)=>{$('#cm-venta').hidden=on;$('#cm-qr').hidden=!on};
-$('#cm-go').onclick=()=>{const n=cmNum();if(!(n>0))return;cmOp={c:'Mesón Ejemplo',i:ahR2(n),p:cmPct,id:ahRnd(8),t:Date.now(),k:cmTipo};
-const d=ahR2(cmOp.i*cmOp.p/100),h=ahHash(cmOp);$('#cm-qrbox').innerHTML=ahQR(ahBase()+h);$('#cm-qt').textContent=ahEur(cmOp.i);$('#cm-qpay').textContent=ahEur(ahR2(cmOp.i-d));$('#cm-try').setAttribute('href',h);cmShow(true);window.scrollTo(0,0)};
-$('#cm-cancel').onclick=()=>{cmOp=null;cmAmt='';cmRender();cmShow(false);window.scrollTo(0,0)};
-/* comercio: pagar la comisión en especie */
-const esRender=()=>{const e=AH.esp,reg=e.modo==='dinero'?0:ahR2(e.n*AH_REG);
-document.querySelectorAll('#es-seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===e.modo));$('#es-gifts').hidden=e.modo==='dinero';
-$('#es-n').textContent=e.n;$('#es-cub').textContent=ahEur(reg);$('#es-reg').textContent=ahEur(reg);$('#es-din').textContent=ahEur(ahR2(AH_COM-reg));
-$('#es-m').disabled=e.n<=0;$('#es-p').disabled=e.n>=AH_MAXREG};
-$('#es-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=AH.esp;s.modo=b.dataset.m;
-if(s.modo==='especie')s.n=AH_MAXREG;else if(s.modo==='mixto'&&(s.n>=AH_MAXREG||s.n<=0))s.n=3;ahSave();esRender()});
-$('#es-m').onclick=()=>{if(AH.esp.n>0){AH.esp.n--;ahSave();esRender()}};$('#es-p').onclick=()=>{if(AH.esp.n<AH_MAXREG){AH.esp.n++;ahSave();esRender()}};
-$('#es-save').onclick=()=>toast('Guardado en este móvil (demo)');
+return '<svg viewBox="0 0 '+s+' '+s+'" role="img" aria-label="'+esc(label)+'" shape-rendering="crispEdges"><rect width="'+s+'" height="'+s+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>'};
+const cbOpCard=(o,lado)=>{const c=cbEl('div','card');const a=cbEl('div');a.style.flex='1';
+a.appendChild(cbEl('b',null,lado==='prestador'?cbEur(o.importe)+' · '+cbPct(o.pct_usuario):o.prestador));
+a.appendChild(cbEl('div','meta',cbHora(o.creada)+(o.estado!=='confirmada'?' · '+CB_EST[o.estado]+(o.motivo?' ('+(o.motivo==='no_compra'?'no hizo la compra':'importe no coincide')+')':''):'')));
+const b=cbEl('b',null,o.estado==='confirmada'?(lado==='prestador'?'−'+cbEur(o.descuento):cbEur(o.descuento)+' ahorrados'):CB_EST[o.estado]);
+b.style.color=o.estado==='confirmada'?'var(--green)':'var(--muted)';c.appendChild(a);c.appendChild(b);return c};
+
+/* ciclista: resumen */
+const cbPintaPend=ps=>{const P=$('#cb-pend');P.textContent='';ps.forEach(o=>{const c=cbEl('div','ah-ok');c.setAttribute('role','alert');
+c.appendChild(cbEl('b',null,o.prestador+' ha registrado '+cbEur(o.importe)));c.appendChild(cbEl('span','small','Tu descuento: '+cbEur(o.descuento)+'. Pagas '+cbEur(o.pagar)+'.'));
+const a=cbEl('a','b gr','Revisar y confirmar');a.href='#confirmar?op='+encodeURIComponent(o.id);a.style.marginTop='8px';c.appendChild(a);P.appendChild(c)})};
+const cbRenderAhorro=async()=>{cbModoPill();const r=await cbCall('resumen');cbModoPill();
+if(!r||!r.ok){if(r&&r.error==='red'){$('#cb-aviso').hidden=false;$('#cb-aviso').textContent='Sin conexión: tu QR funciona igual. El resumen se actualizará cuando haya cobertura.'}return}
+cbPintaPend(r.pendientes||[]);
+$('#cb-ahorro').textContent=cbEur(r.ahorro_total);$('#cb-compras').textContent=r.compras?(r.compras===1?'en 1 compra':'en '+r.compras+' compras')+' en la red':'Aún no has registrado compras';
+$('#cb-tok').textContent=cbTok(r.tokens);
+$('#cb-aport').textContent=r.aportado_senderos>0?'Con tus compras, los locales han aportado '+cbEur(r.aportado_senderos)+' al mantenimiento de los senderos.':'Cada compra en la red aporta al mantenimiento de los senderos.';
+$('#cb-vence').textContent=(r.vence?'Tus tokens valen hasta el '+cbFecha(r.vence)+'. Se prorrogan un año cada vez que compras en la red.':'')+(r.tokens_caducados?' Caducados: '+cbTok(r.tokens_caducados)+'.':'');
+const L=$('#cb-list');L.textContent='';if(!r.ops.length)L.appendChild(cbEl('p','small','Aquí verás tus compras con descuento.'));r.ops.slice(0,8).forEach(o=>L.appendChild(cbOpCard(o,'ciclista')))};
+
+/* ciclista: mi QR (se renueva cada minuto; mientras está abierto, mira si el prestador ya registró algo) */
+let mqUlt='';
+const mqPinta=async()=>{const q=await GC.miQR(location.href.split('#')[0].split('?')[0]);
+if(q.texto!==mqUlt){mqUlt=q.texto;$('#mq-box').innerHTML=cbQRsvg(q.url,'Mi QR de Guiana Explorer');$('#mq-cod').textContent=q.ref+' '+q.codigo.slice(0,3)+' '+q.codigo.slice(3);$('#mq-try').setAttribute('href','#cobrar?c='+q.texto)}
+const s=Math.max(0,Math.ceil((q.renueva-Date.now())/1000));$('#mq-t').textContent='Se renueva en '+s+' s. Si el prestador lo escanea un poco tarde, sigue valiendo unos minutos.';$('#mq-bar').style.width=Math.round(s/60*100)+'%'};
+let mqN=0;
+const cbRenderQR=async()=>{mqUlt='';$('#mq-try').hidden=cbMotor().modo!=='prueba';await cbCall('alta').catch(()=>{});mqN=0;
+cbLoop(async()=>{await mqPinta();if(mqN++%(cbMotor().modo==='servidor'?3:1))return;const r=await cbCall('resumen');
+if(r&&r.ok&&r.pendientes&&r.pendientes.length&&location.hash.startsWith('#miqr')){if(navigator.vibrate)try{navigator.vibrate(120)}catch(e){}location.hash='#confirmar?op='+encodeURIComponent(r.pendientes[0].id)}},1000)};
+
+/* ciclista: confirmar */
+let cfOp=null;
+const cfRes=(ok,t,s)=>{$('#cf-ok').hidden=true;$('#cf-res').hidden=false;$('#cf-res-ok').className=ok?'ah-ok':'warn';$('#cf-res-t').textContent=t;$('#cf-res-s').textContent=s||'';$('#cf-h').textContent=ok?'Compra confirmada':'Compra no confirmada'};
+const cbRenderConfirm=async h=>{const id=new URLSearchParams(h.split('?')[1]||'').get('op');cfOp=null;$('#cf-ok').hidden=true;$('#cf-res').hidden=true;$('#cf-why').hidden=true;$('#cf-h').textContent='Confirma la compra';$('#cf-p').textContent='Guiana Explorer';
+const r=await cbCall('resumen');if(!r||!r.ok)return cfRes(false,GC.error(r&&r.error||'red'));
+const o=(r.pendientes||[]).find(x=>x.id===id);
+if(!o){const y=(r.ops||[]).find(x=>x.id===id);return cfRes(y&&y.estado==='confirmada',y?(y.estado==='confirmada'?'Esta compra ya está confirmada.':GC.error(y.estado)):'No encontramos esa compra.',y&&y.estado==='confirmada'?'Ahorraste '+cbEur(y.descuento)+' en '+y.prestador+'.':'')}
+cfOp=o;$('#cf-ok').hidden=false;$('#cf-p').textContent=o.prestador;$('#cf-i').textContent=cbEur(o.importe);$('#cf-dl').textContent='Tu descuento ('+cbPct(o.pct_usuario)+')';$('#cf-d').textContent='−'+cbEur(o.descuento);$('#cf-pay').textContent=cbEur(o.pagar);
+$('#cf-tok').textContent='+'+cbTok(o.tokens);$('#cf-sen').textContent=o.prestador+' aporta '+cbEur(o.aport_senderos)+' al mantenimiento de los senderos.'};
+const cfResponder=async(si,motivo)=>{const o=cfOp;if(!o)return;document.querySelectorAll('#cf-ok button').forEach(b=>b.disabled=true);
+const r=await cbCall('responder',o.id,si,motivo);document.querySelectorAll('#cf-ok button').forEach(b=>b.disabled=false);
+if(!r||!r.ok){if(r&&r.error==='red'){toast(GC.error('red'));return}return cfRes(false,GC.error(r&&r.error||'red'))}cfOp=null;
+if(si)cfRes(true,'Paga '+cbEur(r.op.pagar)+' a '+r.op.prestador,'Ahorras '+cbEur(r.op.descuento)+' y sumas '+cbTok(r.op.tokens)+' para los senderos. Paga como siempre: tarjeta, efectivo o Bizum.');
+else cfRes(false,'Avisado: no se ha registrado nada.',motivo==='no_compra'?'Díselo al prestador.':'Díselo al prestador: corregirá el importe y te llegará de nuevo.')};
+$('#cf-yes').onclick=()=>cfResponder(true);
+$('#cf-no').onclick=()=>{$('#cf-why').hidden=false;$('#cf-why button').focus()};
+$('#cf-why').addEventListener('click',e=>{const b=e.target.closest('[data-motivo]');if(b)cfResponder(false,b.dataset.motivo)});
+
+/* prestador */
+let PV=null,pvQR=null,pvAmt='',pvPct=0,pvOp=null,pvStream=null,pvDet=null,pvScanT=null;
+const pvPaso=n=>{['#pv-s1','#pv-s2','#pv-s3'].forEach((s,i)=>$(s).hidden=i!==n-1);$('#pv-h').textContent=n===3?'Venta registrada':'Nueva venta'};
+const cbRenderCobrar=async h=>{const m=cbMotor(),pre=new URLSearchParams((h||'').split('?')[1]||'').get('c');
+if(!m.sesion()){$('#pv-login').hidden=false;$('#pv-main').hidden=true;const loc=m.modo==='prueba';$('#pv-form').hidden=loc;$('#pv-ficticios').hidden=!loc;
+if(loc){const L=$('#pv-flist');L.textContent='';(await m.prestadores()).forEach(p=>{const b=cbEl('button','card',null);b.type='button';b.style.width='100%';b.style.textAlign='left';b.appendChild(cbEl('b',null,p.nombre));
+b.onclick=async()=>{await m.entrar(p.id);cbRenderCobrar(h)};L.appendChild(b)})}
+if(pre)try{sessionStorage.setItem('ge_cb_pre',pre)}catch(e){}return}
+const r=await cbCall('prestadorInfo');
+if(!r||!r.ok){if(r&&r.error==='sin_sesion'){await m.salir();return cbRenderCobrar(h)}
+$('#pv-login').hidden=false;$('#pv-main').hidden=true;$('#pv-form').hidden=true;$('#pv-ficticios').hidden=true;toast(GC.error(r&&r.error||'red'));
+if(r&&r.error==='sin_prestador'){await m.salir();$('#pv-form').hidden=false}return}
+PV=r;$('#pv-login').hidden=true;$('#pv-main').hidden=false;$('#pv-nom').textContent=r.nombre;$('#pv-fase').textContent=m.modo==='prueba'?'Modo prueba':(r.fase==='piloto'?'Piloto':'Pruebas');
+$('#pv-acu').textContent='Acuerdo: '+cbPct(r.pct_usuario)+' al ciclista · '+cbPct(r.pct_senderos)+' a senderos · '+cbPct(r.pct_plataforma)+' a la plataforma';
+let p2=pre;try{p2=p2||sessionStorage.getItem('ge_cb_pre');sessionStorage.removeItem('ge_cb_pre')}catch(e){}
+if(p2&&GC.leerQR(p2)){pvUsarQR(p2);history.replaceState(null,'','#cobrar');return}
+if(pvOp)return pvPaso(3);if(pvQR)return pvPaso(2);pvPaso(1)};
+$('#pv-form').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;const r=await cbMotor().entrar(f.email.value,f.clave.value);b.disabled=false;
+if(!r.ok)return toast(GC.error(r.error));f.clave.value='';cbRenderCobrar(location.hash.slice(1))};
+$('#pv-salir').onclick=async()=>{pvCamOff();await cbMotor().salir();PV=null;pvQR=null;pvOp=null;pvAmt='';cbRenderCobrar('cobrar')};
+const pvUsarQR=txt=>{const q=GC.leerQR(txt);if(!q){toast(GC.error('qr_invalido'));return false}pvCamOff();pvQR=q;pvOp=null;pvAmt='';pvPct=PV?PV.pct_usuario:0;$('#pv-ref').textContent=q.ref;pvPaso(2);pvRender();if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}return true};
+$('#pv-man').onsubmit=e=>{e.preventDefault();if(pvUsarQR(e.target.c.value))e.target.c.value=''};
+$('#pv-otro').onclick=()=>{pvQR=null;pvPaso(1)};
+/* cámara: lector nativo si existe (Android/Chrome); si no, jsQR (se descarga la primera vez) */
+const pvJsQR=()=>window.jsQR?Promise.resolve():new Promise((ok,ko)=>{const s=document.createElement('script');s.src='src/jsqr.min.js';s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
+const pvCamOff=()=>{clearTimeout(pvScanT);pvScanT=null;if(pvStream){pvStream.getTracks().forEach(t=>t.stop());pvStream=null}const w=$('#pv-camw');if(w)w.hidden=true;const b=$('#pv-cam');if(b)b.hidden=false};
+$('#pv-cam').onclick=async()=>{$('#pv-camerr').textContent='';
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('#pv-camerr').textContent='Este navegador no deja usar la cámara aquí. Teclea el código o escanea el QR con la cámara del móvil.';return}
+try{pvStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false})}catch(e){$('#pv-camerr').textContent='No se ha podido abrir la cámara. Revisa el permiso de cámara o teclea el código.';return}
+const v=$('#pv-video');v.srcObject=pvStream;$('#pv-camw').hidden=false;$('#pv-cam').hidden=true;try{await v.play()}catch(e){}
+if(!pvDet&&'BarcodeDetector' in window){try{const f=await BarcodeDetector.getSupportedFormats();if(f.includes('qr_code'))pvDet=new BarcodeDetector({formats:['qr_code']})}catch(e){}}
+if(!pvDet){try{await pvJsQR()}catch(e){$('#pv-camerr').textContent='No se ha podido cargar el lector. Teclea el código.';pvCamOff();return}}
+const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+const scan=async()=>{if(!pvStream)return;let txt=null;try{if(v.readyState>=2){if(pvDet){const r=await pvDet.detect(v);if(r&&r[0])txt=r[0].rawValue}
+else{const w=Math.min(640,v.videoWidth),hh=Math.round(v.videoHeight*w/v.videoWidth);cv.width=w;cv.height=hh;cx.drawImage(v,0,0,w,hh);const r=jsQR(cx.getImageData(0,0,w,hh).data,w,hh,{inversionAttempts:'dontInvert'});if(r)txt=r.data}}}catch(e){}
+if(txt&&GC.leerQR(txt)){pvUsarQR(txt);return}if(txt)$('#pv-camerr').textContent='Ese QR no es de un ciclista de Guiana.';pvScanT=setTimeout(scan,220)};scan()};
+/* importe y descuento */
+const pvNum=()=>parseFloat(pvAmt.replace(',','.'))||0;
+const pvRender=()=>{if(!PV)return;const n=pvNum(),d=Math.round(n*pvPct)/100,s=Math.round(n*PV.pct_senderos)/100,p=Math.round(n*PV.pct_plataforma)/100;
+$('#pv-amt').textContent=(pvAmt||'0')+' €';$('#pv-pv').textContent=cbPct(pvPct);$('#pv-dl').textContent='Descuento ('+cbPct(pvPct)+')';$('#pv-d').textContent='−'+cbEur(d);$('#pv-pay').textContent=cbEur(n-d);
+$('#pv-apo').textContent=n>0?'Tu aportación: '+cbEur(s)+' a senderos y '+cbEur(p)+' a la plataforma. Va en la factura del mes, no en este cobro.':'';
+$('#pv-m').disabled=pvPct<=0;$('#pv-pp').disabled=pvPct>=PV.max_pct;$('#pv-go').disabled=!(n>0&&n<=PV.max_importe)};
+$('#pv-keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+if(k==='b')pvAmt=pvAmt.slice(0,-1);else if(k===','){if(!pvAmt.includes(','))pvAmt=(pvAmt||'0')+','}
+else{if(pvAmt==='0')pvAmt='';const p=pvAmt.split(',');if(p.length>1?p[1].length<2:p[0].length<4)pvAmt+=k}pvRender()});
+$('#pv-m').onclick=()=>{pvPct=Math.max(0,Math.round((pvPct-.5)*10)/10);pvRender()};$('#pv-pp').onclick=()=>{pvPct=Math.min(PV.max_pct,Math.round((pvPct+.5)*10)/10);pvRender()};
+$('#pv-go').onclick=async()=>{const b=$('#pv-go');b.disabled=true;const r=await cbCall('registrar',pvQR.texto,pvNum(),pvPct);b.disabled=false;
+if(!r||!r.ok){toast(GC.error(r&&r.error||'red'));if(r&&/^qr_|ciclista_desconocido/.test(r.error)){pvQR=null;pvPaso(1)}return}pvOp=r.op;pvPaso(3);pvEspera()};
+const pvPintaOp=o=>{pvOp=o;$('#pv-wi').textContent=cbEur(o.importe);$('#pv-wdl').textContent='Descuento ('+cbPct(o.pct_usuario)+')';$('#pv-wd').textContent='−'+cbEur(o.descuento);$('#pv-wpay').textContent=cbEur(o.pagar);$('#pv-wcod').textContent='Operación '+o.codigo;
+const st=$('#pv-st'),pend=o.estado==='pendiente';$('#pv-anular').hidden=!pend;$('#pv-nueva').hidden=pend;$('#pv-fix').hidden=o.estado!=='rechazada';$('#pv-try').hidden=!(pend&&cbMotor().modo==='prueba');$('#pv-try').setAttribute('href','#confirmar?op='+o.id);
+if(pend){const s=Math.max(0,Math.round((Date.parse(o.caduca)-Date.now())/60000));st.className='warn';st.innerHTML='<b>Esperando a que el ciclista confirme en su móvil…</b><br>No cobres todavía. Tiene '+s+' min para confirmar.'}
+else if(o.estado==='confirmada'){st.className='ah-ok';st.innerHTML='<b style="font-size:20px">✓ Confirmado. Cobra '+esc(cbEur(o.pagar))+'</b><span>Con tu TPV, efectivo o Bizum, como siempre.</span>'}
+else if(o.estado==='rechazada'){st.className='warn';st.innerHTML='<b>El ciclista dice que '+(o.motivo==='no_compra'?'no ha hecho esta compra':'el importe no coincide con su ticket')+'.</b><br>No se ha registrado nada. Revisa el ticket y corrige el importe.'}
+else{st.className='warn';st.innerHTML='<b>'+(o.estado==='anulada'?'Venta anulada.':'Pasó el plazo sin confirmar.')+'</b><br>No se ha registrado nada.'}};
+const pvEspera=()=>{pvPintaOp(pvOp);cbLoop(async()=>{if(!pvOp||pvOp.estado!=='pendiente'){cbStop();return}const r=await cbCall('estado',pvOp.id);if(r&&r.ok){const antes=pvOp.estado;pvPintaOp(r.op);if(antes==='pendiente'&&r.op.estado!=='pendiente'){if(navigator.vibrate)try{navigator.vibrate([80,60,80])}catch(e){}cbStop()}}},cbMotor().modo==='servidor'?2500:1200)};
+$('#pv-anular').onclick=async()=>{if(!pvOp)return;const r=await cbCall('anular',pvOp.id);if(r&&r.ok)pvPintaOp(r.op);else{const s=await cbCall('estado',pvOp.id);if(s&&s.ok)pvPintaOp(s.op)}};
+$('#pv-nueva').onclick=()=>{cbStop();pvOp=null;pvQR=null;pvAmt='';pvPaso(1)};
+$('#pv-fix').onclick=()=>{cbStop();pvOp=null;pvPaso(2);pvRender()};
+/* prestador: su mes */
+let pmMes=null;
+const pmMover=d=>{const x=new Date((pmMes||todayISO().slice(0,7)+'-01')+'T12:00');x.setMonth(x.getMonth()+d);pmMes=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-01';cbRenderMes()};
+$('#pm-prev').onclick=()=>pmMover(-1);$('#pm-next').onclick=()=>pmMover(1);
+const cbRenderMes=async()=>{if(!cbMotor().sesion()){location.hash='#cobrar';return}const r=await cbCall('mesPrestador',pmMes);
+if(!r||!r.ok){toast(GC.error(r&&r.error||'red'));return}pmMes=r.mes;const c=r.cifras;
+$('#pm-mes').textContent=new Date(r.mes+'T12:00').toLocaleDateString('es-ES',{month:'long',year:'numeric'});$('#pm-next').disabled=r.mes>=todayISO().slice(0,7)+'-01';$('#pm-nom').textContent=PV?PV.nombre:'';
+$('#pm-n').textContent=c.operaciones;$('#pm-cl').textContent=c.ciclistas?(c.ciclistas===1?'de 1 ciclista':'de '+c.ciclistas+' ciclistas distintos'):'';
+$('#pm-imp').textContent=cbEur(c.importe);$('#pm-des').textContent=cbEur(c.descuentos);$('#pm-sen').textContent=cbEur(c.aport_senderos);$('#pm-pla').textContent=cbEur(c.aport_plataforma);$('#pm-iva').textContent=cbEur(c.iva);$('#pm-tot').textContent=cbEur(c.total);
+const l=r.liquidacion,abierto=r.mes>=todayISO().slice(0,7)+'-01';
+$('#pm-liq').textContent=l?(l.estado==='cobrada'?'Factura '+l.factura+': cobrada.':'Factura '+l.factura+' emitida el '+cbFecha(l.emitida,{day:'numeric',month:'long'})+'. Se cobrará por domiciliación.'):abierto?'El mes está en curso. La factura se prepara a principios del mes siguiente.':'Pendiente de facturar.';
+const dis=[c.rechazadas&&(c.rechazadas+(c.rechazadas===1?' compra rechazada':' compras rechazadas')+' por el ciclista'),c.caducadas&&(c.caducadas+(c.caducadas===1?' sin confirmar a tiempo':' sin confirmar a tiempo'))].filter(Boolean);
+$('#pm-dis').hidden=!dis.length;$('#pm-dis').textContent=dis.join(' · ')+'. No cuentan en la factura.';
+const L=$('#pm-list');L.textContent='';if(!r.ops.length)L.appendChild(cbEl('p','small','No hay compras este mes.'));r.ops.forEach(o=>L.appendChild(cbOpCard(o,'prestador')))};
 /* al entrar en cada vista */
-const ahOn=(v,h)=>{if(v!=='ahorro')ahFresh=null;if(v!=='premios')ahVale=null;
-if(v==='ahorro')ahRenderAhorro();else if(v==='premios')ahRenderPremios();else if(v==='confirmar')ahRenderConfirm(h);else if(v==='comercio')cmRender();else if(v==='comercio-especie')esRender()};
+const cbOn=(v,h)=>{cbStop();if(v!=='cobrar')pvCamOff();
+if(v==='ahorro'){cbRenderAhorro();cbLoop(async()=>{if(cbTimer)await cbRenderAhorro()},cbMotor().modo==='servidor'?8000:3000)}
+else if(v==='miqr')cbRenderQR();else if(v==='confirmar')cbRenderConfirm(h);else if(v==='cobrar'){cbRenderCobrar(h);if(pvOp&&pvOp.estado==='pendiente')pvEspera()}else if(v==='cobrar-mes')cbRenderMes()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pvCamOff()});
 const route=()=>{const h=location.hash.slice(1)||'explorer';track(h);let v=h.split('?')[0],tab=v;
 if(h.startsWith('trail-')&&byId[h.slice(6)]){v='trail';tab='gran-corta';ficha(byId[h.slice(6)]);pwMount($('#ficha'))}
 if(DEST[h]){if(curDest!==h)curZona=null;curDest=h;tab='gran-corta'}
@@ -2051,7 +2413,7 @@ const tl=document.querySelector('.tabs a[data-t="gran-corta"]');if(tl)tl.setAttr
 if(h==='explorer'||h==='guia'||h==='gestor')tab='inicio';
 if(h==='mapa3d')tab='mapa';
 if(h==='info'){toast('Info: normas, cómo llegar y contacto · próximamente');v=curDest;tab='info'}
-if(/^(ahorro|premios|confirmar|comercio|comercio-mes|comercio-especie)$/.test(v))tab='ahorro';
+if(/^(ahorro|miqr|confirmar|cobrar|cobrar-mes)$/.test(v))tab='ahorro';
 if(!document.getElementById('v-'+v)){v='explorer';tab='inicio'}
 document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
 document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===tab));
@@ -2061,7 +2423,7 @@ if(v==='mapa3d'){init3d();meStart()}
 if(v==='gestor')gShow();
 if(v==='mapa'){initMap();setTimeout(()=>{map&&map.invalidateSize();fitDest();meStart();meDraw();if(nav){runNav();return}if(routeFocus){routeFocus=null;setMode('rutas');return}if(focusId&&layers[focusId]){map.fitBounds(L.featureGroup(layers[focusId].getLayers()).getBounds(),{padding:[60,60]});showTrail(focusId);focusId=null}},50)}
 if(v==='inicio'||v==='gran-corta'||v==='explorer')setAlt(byId['next-level'].c[0][2],'salida superior');
-ahOn(v,h);
+cbOn(v,h);
 window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);
 paintCar();route();loadE();document.querySelectorAll('[data-off]').forEach(offPaint);

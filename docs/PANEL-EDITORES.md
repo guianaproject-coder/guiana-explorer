@@ -116,3 +116,7 @@ La app pública lee en directo de Supabase lo publicado: estado de destinos y tr
 - Un trail nuevo solo aparece si su **zona** existe ya en la app (Gran Corta, Galaxy oeste/este, La Colmena). Añadir zonas o destinos nuevos todavía requiere tocar `src/template.html`.
 - Si un destino ya tiene trails en el panel, los trails que el panel no publica dejan de mostrarse en la app.
 - **Datos → Exportar para la app actual** sigue disponible como copia de seguridad.
+
+## Liquidación del cashback
+
+Sección **Liquidación cashback** (administración y coordinadores): cifras de cada prestador por mes, emitir con nº de factura, marcar cobrada y descargar CSV. En la ficha de cada comercio se fija el reparto (ciclista, senderos, plataforma) y quién puede entrar en el modo prestador de la app. Detalles y activación en `docs/CASHBACK.md`.

@@ -181,7 +181,7 @@
   // ------------------------------------------------------------------ esqueleto
   const MENU = [
     ['resumen', '◧', 'Resumen'], ['estado', '◉', 'Estado de hoy'], ['monitor', '📈', 'Monitorización', 'mon'], ['trails', '〰', 'Trails y rutas'], ['audioguiado', '🔊', 'Audioguiado'],
-    ['comercios', '🏪', 'Comercios'], ['caza', '🦌', 'Caza'], '-', ['destinos', '📍', 'Destinos', 'coord'], ['equipo', '👥', 'Equipo', 'coord'],
+    ['comercios', '🏪', 'Comercios'], ['caza', '🦌', 'Caza'], ['liquidacion', '€', 'Liquidación cashback', 'coord'], '-', ['destinos', '📍', 'Destinos', 'coord'], ['equipo', '👥', 'Equipo', 'coord'],
     ['historial', '🕘', 'Historial'], ['datos', '⇅', 'Datos'], ['ayuda', '?', 'Ayuda'],
   ];
   function esqueleto(seccion) {
@@ -212,9 +212,9 @@
     $('#side').addEventListener('click', e => { if (e.target.closest('a')) $('#side').classList.remove('abierto'); });
     const sd = $('#sel-destino'); if (sd) sd.onchange = () => { st.destino = sd.value; store.set('ge-ed-destino', st.destino); const s = (location.hash.split('/')[1] || 'resumen'); location.hash = '#/' + (['trail', 'comercio', 'destino'].includes(s) ? s + 's' : s); pintar(); };
     const v = $('#vista');
-    const sinDestino = !D() && !['destinos', 'equipo', 'ayuda', 'datos', 'historial'].includes(seccion);
+    const sinDestino = !D() && !['destinos', 'equipo', 'ayuda', 'datos', 'historial', 'liquidacion'].includes(seccion);
     if (sinDestino) { v.innerHTML = `<div class="card empty"><h2>No tienes destinos todavía</h2><p>${esAdmin() ? 'Crea el primero en <a href="#/destinos">Destinos</a> o carga los datos iniciales en <a href="#/datos">Datos</a>.' : 'Pide a tu coordinador que te asigne un destino.'}</p></div>`; return; }
-    const VISTAS = { monitor: vMonitor, resumen: vResumen, estado: vEstado, trails: vTrails, trail: vTrail, audioguiado: vAudio, comercios: vComercios, comercio: vComercio, caza: vCaza, destinos: vDestinos, destino: vDestino, equipo: vEquipo, historial: vHistorial, datos: vDatos, ayuda: vAyuda };
+    const VISTAS = { monitor: vMonitor, resumen: vResumen, estado: vEstado, trails: vTrails, trail: vTrail, audioguiado: vAudio, comercios: vComercios, comercio: vComercio, caza: vCaza, destinos: vDestinos, destino: vDestino, equipo: vEquipo, historial: vHistorial, datos: vDatos, ayuda: vAyuda, liquidacion: vLiquidacion };
     await (VISTAS[seccion] || vResumen)(v, p1 && decodeURIComponent(p1));
     v.addEventListener('click', manejarIA);
   }
@@ -600,12 +600,15 @@
     const cs = nuevo ? [] : await S.list('comercios', { destino_id: d.id });
     const c = nuevo ? { destino_id: d.id, nombre: '', categoria: 'comer', estado: 'contacto', publicado: false, traducciones: {} } : cs.find(x => x.id === id);
     if (!c) { v.innerHTML = `<div class="card empty">Comercio no encontrado. <a href="#/comercios">Volver</a></div>`; return; }
+    // Reparto del cashback: columnas que crea supabase/cashback.sql (en demo siempre). Sin ellas no se envían al guardar.
+    const conReparto = S.mode === 'demo' || 'pct_senderos' in c || (nuevo && cs.some(x => 'pct_senderos' in x));
+    if (conReparto) { if (c.pct_senderos == null) c.pct_senderos = 1; if (c.pct_plataforma == null) c.pct_plataforma = 1; }
     v.innerHTML = `<p class="small"><a href="#/comercios">← Comercios</a></p><h1>${nuevo ? 'Nuevo comercio' : esc(c.nombre)}</h1>
       <div class="editor-split"><form class="form card" id="f-com" autocomplete="off">
         <div class="grid g2"><label class="fld">Nombre<input name="nombre" required value="${esc(c.nombre)}"></label><label class="fld">Categoría<select name="categoria">${Object.entries(CAT).map(([k, l]) => `<option value="${k}" ${c.categoria === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div>
         <div class="grid g2"><label class="fld">Estado<select name="estado">${Object.entries(EST_COM).map(([k, l]) => `<option value="${k}" ${c.estado === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label><label class="fld">Horario<input name="horario" value="${esc(c.horario)}" placeholder="Ej.: Mo-Su 09:00-22:00"></label></div>
         <label class="fld">Oferta para usuarios de la app<input name="oferta" value="${esc(c.oferta)}" placeholder="Ej.: 10 % en el menú del día"></label>
-        <div class="grid g2"><label class="fld">Descuento al usuario (%)<input name="descuento_pct" inputmode="decimal" value="${esc(c.descuento_pct)}"></label><label class="fld">Comisión a la plataforma (%)<input name="comision_pct" inputmode="decimal" value="${esc(c.comision_pct)}"><span class="h">No se muestra en la app</span></label></div>
+        <div class="grid g3"><label class="fld">Descuento al ciclista (%)<input name="descuento_pct" inputmode="decimal" value="${esc(c.descuento_pct)}"><span class="h">El prestador puede cambiarlo en cada venta</span></label><label class="fld">A senderos (%)<input name="pct_senderos" inputmode="decimal" value="${esc(conReparto ? c.pct_senderos : '')}" ${conReparto ? '' : 'disabled placeholder="Activa el cashback"'}><span class="h">Factura mensual</span></label><label class="fld">A la plataforma (%)<input name="pct_plataforma" inputmode="decimal" value="${esc(conReparto ? c.pct_plataforma : '')}" ${conReparto ? '' : 'disabled placeholder="Activa el cashback"'}><span class="h">No se muestra en la app</span></label></div>
         <label class="fld">Descripción en la app<textarea name="descripcion" rows="3">${esc((c.traducciones && c.traducciones.es && c.traducciones.es.descripcion) || '')}</textarea></label><div>${botonIA('comercio', 'descripcion')}</div>
         <div class="grid g2"><label class="fld">Dirección<input name="direccion" value="${esc(c.direccion)}"></label><label class="fld">Teléfono<input name="telefono" type="tel" value="${esc(c.telefono)}"></label></div>
         <div class="grid g2"><label class="fld">Email<input name="email" type="email" value="${esc(c.email)}"></label><label class="fld">Web<input name="web" type="url" value="${esc(c.web)}"></label></div>
@@ -615,6 +618,7 @@
       </form>
       <div class="pegado"><div class="card"><h2>Ubicación</h2><p class="small muted">Toca el mapa para situar el comercio.</p><div class="map" id="m-com"></div></div>
         ${nuevo ? '' : `<div class="card ficha-qr" id="ficha-qr"><h2>Código QR del comercio</h2><div class="qr" id="qr"></div><p><b>${esc(c.nombre)}</b><br><span class="small muted">Código ${esc(c.codigo || '')}</span></p><p class="small">${esc(c.oferta || '')}</p><button class="b ol no-print" type="button" id="imprimir">🖨 Imprimir cartel</button></div>`}
+        ${nuevo ? '' : '<div class="card" id="ficha-pv"><p class="small muted">Cargando…</p></div>'}
       </div></div>`;
     const f = $('#f-com');
     const m = mapa($('#m-com'), c.lat ? [c.lat, c.lng] : null); let mk = c.lat ? pinComercio(c).addTo(m) : null;
@@ -622,6 +626,7 @@
     S.list('trails', { destino_id: d.id }).then(ts => ts.forEach(t => t.trazado && t.trazado.length && L.polyline(t.trazado.map(q => [q[0], q[1]]), { color: colorTrail(t), weight: 3, opacity: .5 }).addTo(m)));
     m.on('click', e => { c.lat = +e.latlng.lat.toFixed(6); c.lng = +e.latlng.lng.toFixed(6); if (mk) mk.remove(); mk = pinComercio(Object.assign({}, c, { categoria: f.categoria.value, estado: f.estado.value })).addTo(m); });
     if (!nuevo && window.QRCode && c.codigo) new QRCode($('#qr'), { text: 'GUIANA-COMERCIO:' + c.codigo, width: 180, height: 180 });
+    if (!nuevo) tarjetaPrestador($('#ficha-pv'), c);
     if (!nuevo) {
       $('#imprimir').onclick = () => { const w = window.open('', '_blank'); w.document.write(`<!doctype html><title>${esc(c.nombre)}</title><body style="font-family:sans-serif;text-align:center;padding:40px"><h1>Guiana Explorer</h1><p style="font-size:20px">Enseña tu app y ahorra</p>${$('#qr').innerHTML}<h2>${esc(c.nombre)}</h2><p style="font-size:22px">${esc(c.oferta || '')}</p><p>Código ${esc(c.codigo)}</p><script>setTimeout(()=>print(),300)<\/script></body>`); w.document.close(); };
       $('#borrar').onclick = async () => { if (await confirmar('Borrar comercio', `Se borrará «${c.nombre}». Si solo deja de colaborar, mejor cambia su estado a «Baja».`)) { await intentar(() => S.remove('comercios', c.id), 'Comercio borrado'); location.hash = '#/comercios'; } };
@@ -630,7 +635,8 @@
       e.preventDefault();
       if (f.publicado.checked && f.estado.value === 'activo' && !c.lat) return toast('Sitúa el comercio en el mapa antes de publicarlo', true);
       const tr = Object.assign({}, c.traducciones || {}); tr.es = Object.assign({}, tr.es || {}, { descripcion: f.descripcion.value.trim() }); if (!tr.es.descripcion) delete tr.es;
-      const row = Object.assign({}, c, { nombre: f.nombre.value.trim(), categoria: f.categoria.value, estado: f.estado.value, horario: f.horario.value.trim(), oferta: f.oferta.value.trim(), descuento_pct: num(f.descuento_pct.value), comision_pct: num(f.comision_pct.value), direccion: f.direccion.value.trim(), telefono: f.telefono.value.trim(), email: f.email.value.trim(), web: f.web.value.trim(), notas_internas: f.notas_internas.value.trim(), publicado: f.publicado.checked, traducciones: tr });
+      const row = Object.assign({}, c, { nombre: f.nombre.value.trim(), categoria: f.categoria.value, estado: f.estado.value, horario: f.horario.value.trim(), oferta: f.oferta.value.trim(), descuento_pct: num(f.descuento_pct.value), direccion: f.direccion.value.trim(), telefono: f.telefono.value.trim(), email: f.email.value.trim(), web: f.web.value.trim(), notas_internas: f.notas_internas.value.trim(), publicado: f.publicado.checked, traducciones: tr });
+      if (conReparto) { row.pct_senderos = num(f.pct_senderos.value) ?? 0; row.pct_plataforma = num(f.pct_plataforma.value) ?? 0; }
       const r = await intentar(() => S.save('comercios', row), 'Comercio guardado');
       if (r) { if (nuevo) location.hash = '#/comercio/' + r.id; else pintar(); }
     };
@@ -792,6 +798,113 @@
   }
 
   // ------------------------------------------------------------------ AYUDA
+  // ------------------------------------------------------------------ CASHBACK: liquidación mensual
+  // Usa el mismo motor que la app (src/cashback.js). En modo demo, el de prueba (prestadores ficticios, este navegador).
+  const eur = n => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(Number(n) || 0);
+  const pctTxt = n => String(Number(n) || 0).replace('.', ',') + ' %';
+  let CBK = null;
+  function cb() {
+    if (CBK) return CBK;
+    if (!window.GECashback) return null;
+    CBK = S.mode === 'demo' ? GECashback.local() : GECashback.servidor({ url: CFG.SUPABASE_URL, key: CFG.SUPABASE_ANON_KEY, token: async () => { const { data } = await S.sb.auth.getSession(); return data.session ? data.session.access_token : null; } });
+    return CBK;
+  }
+  const cbErr = r => GECashback.error((r && r.error) || 'red');
+  const mesTxt = m => new Date(m + 'T12:00').toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+  const mesMas = (m, d) => { const x = new Date(m + 'T12:00'); x.setMonth(x.getMonth() + d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-01'; };
+  const mesHoy = () => { const x = new Date(); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-01'; };
+  const csv = filas => '﻿' + filas.map(f => f.map(x => { const s = typeof x === 'number' ? String(x).replace('.', ',') : String(x ?? ''); return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(';')).join('\r\n');
+
+  async function vLiquidacion(v) {
+    if (!esCoord()) { v.innerHTML = '<div class="card empty">Solo coordinadores y administración.</div>'; return; }
+    const m = cb(); if (!m) { v.innerHTML = '<div class="card empty">No se ha podido cargar el motor del cashback.</div>'; return; }
+    const mes = st.cbMes || mesMas(mesHoy(), -1); st.cbMes = mes;
+    v.innerHTML = '<p class="muted">Cargando…</p>';
+    const r = await m.liquidacion(mes);
+    if (!r || !r.ok) {
+      v.innerHTML = `<h1>Liquidación del cashback</h1><div class="card"><h2>${r && r.error === 'no_activado' ? 'El cashback aún no está activado en la base de datos' : 'No se ha podido cargar'}</h2>
+        <p>${r && r.error === 'no_activado' ? 'Hay que ejecutar <code>supabase/cashback.sql</code> en Supabase (ver <code>docs/CASHBACK.md</code>). Mientras tanto puedes verlo funcionando en la <a href="?demo">demo del panel</a>.' : esc(cbErr(r))}</p></div>`;
+      return;
+    }
+    const ps = r.prestadores, sum = k => ps.reduce((a, p) => a + Number(p.cifras[k] || 0), 0);
+    const actual = mes >= mesHoy();
+    const estado = p => {
+      const l = p.liquidacion, c = p.cifras;
+      if (l) return `<span class="badge ${l.estado === 'cobrada' ? 'ok' : 'contacto'}">${l.estado === 'cobrada' ? 'Cobrada' : 'Emitida'}</span><div class="small muted">${esc(l.factura)}</div>${Number(l.total) !== Number(c.total) ? '<div class="small" style="color:var(--red)">Los datos cambiaron después de emitir</div>' : ''}`;
+      if (actual) return '<span class="badge borrador">Mes en curso</span>';
+      if (!c.operaciones) return '<span class="badge borrador">Sin compras</span>';
+      return '<span class="badge precaucion">Pendiente de emitir</span>';
+    };
+    const acciones = p => {
+      const l = p.liquidacion;
+      if (l && l.estado === 'cobrada') return `<button class="b ol sm" data-acc="emitida_sin_cobrar" data-id="${esc(p.id)}">Deshacer cobro</button>`;
+      if (l) return `<button class="b sm" data-acc="cobrada" data-id="${esc(p.id)}">Marcar cobrada</button> <button class="b ol sm" data-acc="abierta" data-id="${esc(p.id)}">Reabrir</button>`;
+      if (!actual && p.cifras.operaciones) return `<button class="b sm" data-acc="emitida" data-id="${esc(p.id)}">Emitir</button>`;
+      return '';
+    };
+    const fila = p => { const c = p.liquidacion || p.cifras; return `<tr><td style="min-width:210px"><b>${esc(p.nombre)}</b><div class="small muted">${pctTxt(p.pct_usuario)} ciclista · ${pctTxt(p.pct_senderos)} senderos · ${pctTxt(p.pct_plataforma)} plataforma</div></td>
+      <td>${c.operaciones}${p.cifras.rechazadas || p.cifras.caducadas ? `<div class="small muted" title="Rechazadas por el ciclista / sin confirmar a tiempo">${p.cifras.rechazadas} rech. · ${p.cifras.caducadas} cad.</div>` : ''}</td>
+      <td>${eur(c.importe)}</td><td class="hm">${eur(c.descuentos)}</td><td>${eur(c.aport_senderos)}</td><td>${eur(c.aport_plataforma)}</td><td class="hm">${eur(c.iva)}</td><td><b>${eur(c.total)}</b></td>
+      <td>${estado(p)}</td><td><div class="row" style="flex-wrap:nowrap;justify-content:flex-end">${acciones(p)}<button class="b ol sm" data-csv="${esc(p.id)}" title="Detalle de compras en CSV" aria-label="Descargar las compras de ${esc(p.nombre)}">⤓</button></div></td></tr>`; };
+    v.innerHTML = `<div class="row"><h1>Liquidación del cashback</h1><span class="spacer"></span>${S.mode === 'demo' || r.fase === 'pruebas' ? `<span class="badge demo">${S.mode === 'demo' ? 'Demo: prestadores ficticios' : 'Fase de pruebas'}</span>` : ''}</div>
+      <div class="row" style="margin-bottom:12px"><button class="b ol sm" type="button" id="lq-prev" aria-label="Mes anterior">‹</button><b style="min-width:150px;text-align:center;text-transform:capitalize">${esc(mesTxt(mes))}</b><button class="b ol sm" type="button" id="lq-next" aria-label="Mes siguiente" ${actual ? 'disabled' : ''}>›</button>
+        <span class="spacer"></span><button class="b ol sm" type="button" id="lq-csv-res">⤓ Resumen (CSV)</button><button class="b ol sm" type="button" id="lq-csv">⤓ Todas las compras (CSV)</button></div>
+      <p class="small muted">Cada prestador paga una vez al mes su aportación (senderos + plataforma) sobre las compras que el ciclista confirmó. Guiana no cobra a los ciclistas: su descuento ya lo aplicó el prestador en caja. ${actual ? 'Este mes aún está en curso: se liquida a partir del día 1 del mes siguiente.' : ''}</p>
+      <div class="grid g4">
+        <div class="card"><div class="muted small">Compras confirmadas</div><div class="stat">${sum('operaciones')}</div><div class="small muted">${eur(sum('importe'))} registrados</div></div>
+        <div class="card"><div class="muted small">Ahorro de los ciclistas</div><div class="stat">${eur(sum('descuentos'))}</div><div class="small muted">aplicado en caja por los prestadores</div></div>
+        <div class="card"><div class="muted small">Fondo de senderos</div><div class="stat" style="color:var(--green)">${eur(sum('aport_senderos'))}</div><div class="small muted">plataforma: ${eur(sum('aport_plataforma'))}</div></div>
+        <div class="card"><div class="muted small">A facturar (IVA incl.)</div><div class="stat">${eur(sum('total'))}</div><div class="small muted">${sum('rechazadas')} rechazadas · ${sum('caducadas')} sin confirmar</div></div>
+      </div>
+      <div class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Prestador</th><th>Compras</th><th>Ventas</th><th class="hm">Descuentos</th><th>Senderos</th><th>Plataforma</th><th class="hm">IVA ${pctTxt(r.iva_pct)}</th><th>Total</th><th>Estado</th><th></th></tr></thead><tbody>
+        ${ps.map(fila).join('') || '<tr><td colspan="10" class="empty">No hay prestadores con compras este mes.</td></tr>'}
+      </tbody></table></div>
+      <p class="small muted">Las cifras de una liquidación emitida quedan fijas (son las de la factura). El IVA está a confirmar con la gestoría. El cobro por adeudo SEPA llegará después del piloto.</p></div>
+      ${S.mode === 'demo' ? `<div class="card"><h2>Probar la liquidación</h2><p class="small muted">En la demo, las compras salen de la app en <a href="../?prueba#ahorro" target="_blank" rel="noopener">modo prueba</a> en este mismo navegador. Para ver el mes pasado con datos, genera compras de ejemplo.</p>
+        <div class="row"><button class="b ol" type="button" id="lq-ej">Generar compras de ejemplo del mes pasado</button><button class="b rojo" type="button" id="lq-borrar">Borrar todas las compras de prueba</button></div></div>`
+        : (esAdmin() && r.fase === 'pruebas' ? `<div class="card"><h2>Fase de pruebas</h2><p class="small muted">Borra todas las compras, liquidaciones y ciclistas de prueba. Solo funciona mientras <code>cb_config.fase</code> sea «pruebas».</p><button class="b rojo" type="button" id="lq-borrar">Borrar datos de prueba</button></div>` : '')}`;
+    $('#lq-prev').onclick = () => { st.cbMes = mesMas(mes, -1); pintar(); };
+    $('#lq-next').onclick = () => { st.cbMes = mesMas(mes, 1); pintar(); };
+    const ej = $('#lq-ej'); if (ej) ej.onclick = async () => { const x = await m.ejemplo(); st.cbMes = x.mes; toast('Compras de ejemplo generadas'); pintar(); };
+    const bo = $('#lq-borrar'); if (bo) bo.onclick = async () => { if (!(await confirmar('Borrar datos de prueba', 'Se borrarán todas las compras, liquidaciones y ciclistas de prueba. No se puede deshacer.'))) return; const x = await m.borrarPruebas(); toast(x && x.ok ? 'Datos de prueba borrados' : cbErr(x), !(x && x.ok)); pintar(); };
+    const nombre = id => (ps.find(p => p.id === id) || {}).nombre || '';
+    const bajarOps = async pid => {
+      const x = await m.opsMes(mes, pid); if (!x || !x.ok) return toast(cbErr(x), true);
+      descargar(`cashback-${mes.slice(0, 7)}${pid ? '-' + slug(nombre(pid)) : ''}.csv`, csv([['Fecha', 'Prestador', 'Operación', 'Estado', 'Importe', 'Descuento %', 'Descuento', 'Senderos', 'Plataforma', 'Tokens', 'Motivo del rechazo'],
+        ...x.ops.map(o => [fmtFecha(o.creada), o.prestador, o.codigo, o.estado, Number(o.importe), Number(o.pct_usuario), Number(o.descuento), Number(o.aport_senderos), Number(o.aport_plataforma), o.tokens, o.motivo || ''])]), 'text/csv');
+    };
+    $('#lq-csv').onclick = () => bajarOps(null);
+    $('#lq-csv-res').onclick = () => descargar(`liquidacion-${mes.slice(0, 7)}.csv`, csv([['Prestador', 'Compras', 'Ventas', 'Descuentos', 'Senderos', 'Plataforma', 'Base', 'IVA', 'Total', 'Estado', 'Factura'],
+      ...ps.map(p => { const c = p.liquidacion || p.cifras; return [p.nombre, c.operaciones, Number(c.importe), Number(c.descuentos), Number(c.aport_senderos), Number(c.aport_plataforma), Number(c.base), Number(c.iva), Number(c.total), p.liquidacion ? p.liquidacion.estado : (actual ? 'mes en curso' : 'pendiente'), p.liquidacion ? p.liquidacion.factura : '']; })]), 'text/csv');
+    $('tbody').onclick = async e => {
+      const d = e.target.closest('[data-csv]'); if (d) return bajarOps(d.dataset.csv);
+      const b = e.target.closest('[data-acc]'); if (!b) return;
+      const id = b.dataset.id, acc = b.dataset.acc, p = ps.find(x => x.id === id);
+      let factura = null;
+      if (acc === 'emitida') {
+        factura = await modal('Emitir liquidación', `<p><b>${esc(p.nombre)}</b> · ${esc(mesTxt(mes))}</p><p>Total a facturar: <b>${eur(p.cifras.total)}</b> (${eur(p.cifras.base)} + IVA).</p>
+          <label class="fld">Número de factura<input id="lq-fac" placeholder="Si lo dejas vacío se pone uno automático"></label><p class="small muted">Las cifras quedan fijas desde ahora.</p>`,
+          [{ t: 'Cancelar', cls: 'ol', v: null }, { t: 'Emitir', fn: dl => ({ f: $('#lq-fac', dl).value.trim() }) }]);
+        if (!factura) return; factura = factura.f;
+      } else if (acc === 'abierta' && !(await confirmar('Reabrir liquidación', `La liquidación de ${p.nombre} vuelve a quedar pendiente de emitir. Si ya enviaste la factura, anúlala también en tu programa de facturación.`, 'Reabrir'))) return;
+      const x = await m.liquidacionEstado(id, mes, acc, factura);
+      toast(x && x.ok ? { emitida: 'Liquidación emitida', cobrada: 'Marcada como cobrada', abierta: 'Liquidación reabierta', emitida_sin_cobrar: 'Cobro deshecho' }[acc] : cbErr(x), !(x && x.ok)); pintar();
+    };
+  }
+
+  // Tarjeta de la ficha del comercio: quién puede entrar en el modo prestador de la app.
+  async function tarjetaPrestador(el, c) {
+    if (S.mode === 'demo') { el.innerHTML = `<h2>Modo prestador (cashback)</h2><p class="small muted">En la demo los prestadores del cashback son ficticios. Pruébalo en la app en <a href="../?prueba#cobrar" target="_blank" rel="noopener">modo prueba</a>.</p>`; return; }
+    const m = cb(); const r = await m.vinculados(c.id);
+    if (!r || !r.ok) { el.innerHTML = `<h2>Modo prestador (cashback)</h2><p class="small muted">${r && r.error === 'no_activado' ? 'El cashback aún no está activado en la base de datos (supabase/cashback.sql).' : esc(cbErr(r))}</p>`; return; }
+    el.innerHTML = `<h2>Modo prestador (cashback)</h2><p class="small muted">Estas personas entran en la app (Cashback → Modo prestador) con su email y contraseña para registrar compras de ${esc(c.nombre)}.</p>
+      <ul>${r.emails.map(e => `<li>${esc(e)} <button class="b ol sm" type="button" data-quitar="${esc(e)}">Quitar</button></li>`).join('') || '<li class="muted">Nadie todavía</li>'}</ul>
+      <div class="row"><input id="pv-email" type="email" placeholder="email de la persona" style="flex:1"><button class="b sm" type="button" id="pv-dar">Dar acceso</button></div>
+      <p class="small muted">Antes tiene que crear su cuenta en este panel («Crear cuenta») y confirmar el email.</p>`;
+    $('#pv-dar', el).onclick = async () => { const e = $('#pv-email', el).value.trim(); if (!e) return; const x = await m.vincular(c.id, e); toast(x && x.ok ? 'Acceso dado' : cbErr(x), !(x && x.ok)); tarjetaPrestador(el, c); };
+    el.onclick = async e => { const b = e.target.closest('[data-quitar]'); if (!b) return; const x = await m.vincular(c.id, b.dataset.quitar, true); toast(x && x.ok ? 'Acceso quitado' : cbErr(x), !(x && x.ok)); tarjetaPrestador(el, c); };
+  }
+
   async function vAyuda(v) {
     v.innerHTML = `<h1>Cómo funciona el panel</h1>
       <div class="grid g2">
