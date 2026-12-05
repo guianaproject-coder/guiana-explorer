@@ -20,6 +20,7 @@
     };
     const S = {
       mode: 'demo', profile: null, destinosAsignados: [],
+      async vincularUsuario() { return { ok: false, error: 'demo' }; },
       async init() {
         try { db = JSON.parse(localStorage.getItem(DEMO_KEY) || 'null'); } catch (e) { db = null; }
         if (!db) { db = await fetch('semilla.json').then(r => r.json()); db.historial = []; db.perfiles = DEMO_USERS(); db.version = 2; save(); }
@@ -137,6 +138,7 @@
         return chk(await q) || [];
       },
       async equipo() { return { perfiles: chk(await sb.from('perfiles').select('*').order('creado')) || [], asignaciones: chk(await sb.from('perfil_destinos').select('*')) || [] }; },
+      async vincularUsuario(comercio, email) { return chk(await sb.rpc('vincular_usuario_comercio', { p_comercio: comercio, p_email: email })); },
       async setRol(id, rol) { chk(await sb.from('perfiles').update({ rol }).eq('id', id)); },
       async asignar(perfil_id, destino_id, on) {
         if (on) chk(await sb.from('perfil_destinos').upsert({ perfil_id, destino_id }));
