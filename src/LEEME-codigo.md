@@ -17,3 +17,16 @@ Sistema base: QR del ciclista, modo prestador, confirmación y liquidación mens
 - `src/jsqr.min.js`: lector de QR (jsQR, Apache 2.0) que la app descarga solo si el navegador no trae lector propio.
 - Vistas de la app: `#ahorro`, `#miqr`, `#confirmar?op=…` (ciclista); `#cobrar`, `#cobrar-mes` (prestador). Bloque «Cashback: sistema base» en `src/template.html`.
 - Panel: sección «Liquidación cashback» y tarjeta «Modo prestador» en la ficha del comercio (`editor/app.js`).
+
+## Dos entornos: Explorador y En destino
+
+La app tiene dos entornos (`.app[data-env]`, lo pone `envSet()` al cambiar de vista):
+
+- **Explorador** (`#explorer`, `#territorio`, `#guia`): fuera de destino. Fondo papel, mapa macro esquemático, carrusel de territorios con promociones y ficha de territorio con planificación y mapas sin conexión. «Entrar en Ride Bierzo» muestra la pantalla de llegada; si el permiso de ubicación ya está concedido y estás a menos de 15 km de un trail, aparece sola.
+- **En destino** (el resto): el mapa es la portada (`#mapa`), con barra superior (menú, actividad, buscar), «Rutas cerca» (lista ordenada por distancia y trazados en el mapa) y «Servicios». La barra inferior de pestañas se sustituye por el menú lateral, que lleva el acceso al Explorador y «Ayuda y emergencia» (`#ayuda`: 112, compartir ubicación, coordenadas y aviso de llegada, de momento solo en el móvil).
+
+En destino, justo bajo la franja hay una barra fija (`.dbar`) igual en todas las pantallas: menú a la izquierda, «Ride Bierzo · actividad» en el centro, buscador y escudo de ayuda a la derecha. Abajo va solo la acción principal de cada pantalla.
+
+La franja superior (brújula, carrusel, altitud) se mantiene en todo; cambia de color en la ficha de trail (terracota) y en navegación (noche). Si se abrió el modo destino en las últimas 12 horas, la app arranca en `#mapa`.
+
+Audioguía: el briefing inicial se puede saltar tocando el aviso; entonces deja de sonar al empezar (preferencia `brf` en `ge-ag-cfg`) hasta que se pulse «📋 Briefing».
