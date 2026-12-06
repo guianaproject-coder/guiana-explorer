@@ -897,6 +897,84 @@ button.ah-pill{min-height:44px;padding:0 14px;font-family:inherit}
 .steps b{display:block;font-size:15px;margin-bottom:2px}
 .navbanner.ready{background:var(--orange);color:#10202B}.navbanner.ready button{color:#10202B}
 @media (prefers-reduced-motion:no-preference){.sheet.on{animation:up .2s ease-out}@keyframes up{from{transform:translate(-50%,20px);opacity:.4}}}
+/* ===== Dos entornos: Explorador (fuera de destino) y En destino (mapa y navegación) ===== */
+:root{--paper:light-dark(#F3EEE4,#111D26);--ink2:light-dark(#0E2E44,#E8EEF2);--pline:light-dark(#0E2E44,#5C7A8E);--h1c:light-dark(#E3D9C7,#1A2A35);--h2c:light-dark(#EDE5D6,#15232D)}
+.tabs{display:none}
+main{padding-bottom:0}
+.app[data-env=destino] main{padding-bottom:84px}
+.app[data-v=mapa] main,.app[data-v=mapa3d] main{padding-bottom:0}
+#map{height:calc(100vh - var(--hh) - var(--ab,0px));height:calc(100dvh - var(--hh) - var(--ab,0px))}
+#map3d{height:calc(100vh - var(--hh) - var(--ab,0px));height:calc(100dvh - var(--hh) - var(--ab,0px))}
+.sheet{bottom:0;max-height:72vh;overflow:auto;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.navprof{bottom:0}
+.toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+.svpill{bottom:calc(84px + env(safe-area-inset-bottom))}
+.app[data-env=explorer]{--bg:var(--paper)}
+.app[data-mode=ficha] .nav{background:#7A3410}
+.app.navmode .nav{background:#0B151C}
+.mapbar{display:none}
+.mtop{position:absolute;left:10px;right:10px;top:calc(var(--hh) + var(--ab,0px) + 10px);z-index:910;height:52px;border-radius:16px;background:var(--card);display:flex;align-items:center;gap:2px;padding:0 4px;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+.mtop button{border:0;background:none;color:var(--ink);min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:0 6px}
+.mtop .act{flex:1;font-weight:700;font-size:16px;color:var(--green)}
+.zonebar{top:calc(var(--hh) + var(--ab,0px) + 72px)}
+#to3d{top:calc(var(--hh) + var(--ab,0px) + 72px)!important}
+#locme{top:calc(var(--hh) + var(--ab,0px) + 124px)!important}
+.leaflet-top.leaflet-right{top:calc(var(--hh) + var(--ab,0px) + 176px)}
+.mact{position:absolute;left:10px;right:10px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:905;display:flex;gap:8px}
+.mact button{min-height:52px;border:0;border-radius:16px;font-weight:700;font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px}
+.mact .rc{flex:1;background:var(--green);color:#fff}.mact .sv{background:var(--card);color:var(--ink)}
+.navbanner.on~.mtop,.navbanner.on~.mact,.app.navmode .mtop,.app.navmode .mact{display:none}
+.actl{display:flex;flex-direction:column}.actl button{display:flex;align-items:center;justify-content:space-between;min-height:50px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font-size:16px;text-align:left;padding:0 4px}.actl button.on{color:var(--green);font-weight:700}.actl small{font-size:13px}
+.rcleg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;font-weight:600;color:var(--muted)}.rcleg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.rci{display:grid;grid-template-columns:6px 1fr auto;gap:12px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;padding:10px 2px;font-size:15px}
+.rci .bar{width:6px;height:40px;border-radius:3px}.rci small{display:block;color:var(--muted);font-size:13px}.rci b{font-weight:600}
+.dfab{position:fixed;left:calc(50% - min(240px,50%) + 12px);bottom:calc(16px + env(safe-area-inset-bottom));z-index:980;display:none;gap:8px}
+.app[data-env=destino]:not([data-v=mapa]):not([data-v=mapa3d]) .dfab{display:flex}
+.dfab a,.dfab button{min-height:48px;min-width:48px;border-radius:14px;border:0;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:15px;padding:0 14px;box-shadow:0 2px 8px rgba(0,0,0,.3);text-decoration:none}
+.drw{position:fixed;inset:0;z-index:1300;display:none}.drw.on{display:block}
+.drw .ov{position:absolute;inset:0;width:100%;border:0;background:rgba(10,20,15,.45);cursor:pointer}
+.drw .pn{position:absolute;left:max(0px,calc(50% - 240px));top:0;bottom:0;width:min(300px,85vw);background:var(--card);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 18px) 0 calc(env(safe-area-inset-bottom) + 20px);overflow:auto;box-shadow:4px 0 16px rgba(0,0,0,.25)}
+.drw .hd{display:flex;align-items:center;gap:10px;padding:0 20px 14px;border-bottom:1px solid var(--line);margin-bottom:6px;font:700 16px "Space Grotesk",sans-serif}.drw .hd small{display:block;font:400 13px Inter,sans-serif;color:var(--muted)}
+.drw .it{display:flex;align-items:center;gap:14px;min-height:50px;padding:0 20px;color:var(--ink);text-decoration:none;font-size:16px}
+.drw .it svg{color:var(--muted)}.drw .it.on{background:light-dark(#E6F0EA,#163326);color:var(--green);font-weight:700}.drw .it.on svg{color:var(--green)}
+.drw .lab{margin:14px 16px 8px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.drw .exp{margin:0 16px;min-height:52px;border-radius:14px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:0 14px;font-weight:700;text-decoration:none}.drw .exp svg{color:var(--mint)}
+.drw .sos{margin:auto 16px 0;min-height:52px;border-radius:14px;border:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 14px;font-weight:700;color:var(--ink);text-decoration:none}
+.drw .sp{flex:1;min-height:20px}
+/* explorador */
+.xhd{padding:16px 16px 14px}.xey{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.xhd h1{font-size:26px;color:var(--ink2);margin:4px 0 12px}
+.xhd .search{border:1.5px solid var(--pline);background:var(--card);color:var(--muted)}
+.xchips{margin-top:10px}.xchips button{border:1.5px solid var(--pline);color:var(--ink2)}.xchips button.on{background:var(--ink2);border-color:var(--ink2);color:var(--paper)}
+.macro{position:relative;aspect-ratio:13/10;border-top:1.5px solid var(--pline);border-bottom:1.5px solid var(--pline);overflow:hidden}
+.macro svg{position:absolute;inset:0;width:100%;height:100%}
+.mtag{position:absolute;padding:6px 10px;border-radius:10px;background:var(--card);color:var(--ink2);font-size:12px;line-height:1.25;border:1.5px solid var(--pline);text-decoration:none;text-align:left;font-family:inherit}
+.mtag b{display:block;font-size:13px}.mtag.hot{background:var(--orange);color:#10202B;border-color:#0E2E44}
+.mreg{position:absolute;right:12px;bottom:12px;min-height:36px;padding:0 12px;border-radius:18px;background:var(--ink2);color:var(--paper);font-size:13px;font-weight:700;border:0}
+.xsec{display:flex;justify-content:space-between;align-items:baseline;padding:20px 16px 12px}.xsec h2{color:var(--ink2)}
+.terr .tcard{flex:0 0 240px;border:1.5px solid var(--pline);border-radius:16px}
+.tcard .im{position:relative;height:110px;background:repeating-linear-gradient(135deg,var(--h1c) 0 8px,var(--h2c) 8px 16px) center/cover}
+.tcard .im .ph{position:absolute;right:8px;bottom:6px;font-size:10px;color:#fff;background:rgba(0,0,0,.45);padding:1px 6px;border-radius:6px}
+.tcard .badge{background:var(--navy);color:var(--mint)}.tcard .badge.off{background:#7D8891;color:#fff}
+.tprom{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:12px;font-weight:700;color:light-dark(#8A4A12,#F2B36B)}
+/* ficha de territorio */
+.thero{position:relative;height:210px;background:#12354D center/cover;border-bottom:1.5px solid var(--pline)}
+.thero .tb{position:absolute;left:12px;top:12px;width:44px;height:44px;border-radius:12px;background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.thero .seal{position:absolute;right:12px;top:12px;padding:6px 10px;border-radius:10px;background:var(--navy);color:var(--mint);font-size:12px;font-weight:700}
+.thero .ph{position:absolute;right:12px;bottom:8px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:6px}
+.tpromo{margin-top:14px;padding:12px;border-radius:14px;background:light-dark(#FBE7CF,#3a2a12);border:1.5px solid var(--orange)}
+.tpromo b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:light-dark(#8A4A12,#F2B36B)}.tpromo p{margin:6px 0 0;font-size:14px;line-height:1.5}
+.trow{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.trow span{flex:1}.trow em{font-style:normal;color:var(--muted);font-size:13px}
+/* ayuda y emergencia */
+.ay{display:flex;flex-direction:column;gap:12px}
+.ay112{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border-radius:16px;background:#B3261E;color:#fff;font-size:20px;font-weight:700;text-decoration:none}
+.aybox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.aycoord{text-align:center}.aycoord b{display:block;font:700 32px/1.15 "Space Grotesk",sans-serif}
+.ayrow{display:flex;gap:12px;font-size:14px;line-height:1.45}.ayrow svg{flex:none;margin-top:2px}
+/* llegada al destino */
+.lleg{position:fixed;inset:0;z-index:1250;display:none;align-items:flex-end;justify-content:center;background:rgba(10,20,15,.4)}.lleg.on{display:flex}
+.lleg .bx{width:min(480px,100%);background:var(--card);border-radius:22px 22px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.lleg .ok{display:flex;gap:10px;align-items:center;font-size:14px}.lleg .ok svg{color:var(--green)}
 </style>
 </head>
 <body>
@@ -911,24 +989,30 @@ button.ah-pill{min-height:44px;padding:0 14px;font-family:inherit}
 <div class="alertbar" id="alertbar" role="status"></div>
 <main>
 <section class="view" id="v-explorer">
-  <div class="hero" style="padding-bottom:14px">
-    <h1 style="font-size:22px">Explora el territorio</h1>
-    <button class="search" type="button" data-toast="Demo: el buscador llegará con más destinos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#52606B" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>¿Dónde quieres rodar?</button>
-    <div class="chips" role="group" aria-label="Tipo de bici"><button type="button" class="on">Todo</button><button type="button">BTT</button><button type="button">Gravel</button><button type="button">Carretera</button></div>
+  <div class="xhd">
+    <div class="xey">Explorador · planifica tu viaje</div>
+    <h1>¿Dónde quieres rodar?</h1>
+    <button class="search" type="button" data-toast="Demo: el buscador llegará con más territorios"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>Territorio, zona o actividad</button>
+    <div class="chips xchips" role="group" aria-label="Actividad"><button type="button" class="on">Todo</button><button type="button">MTB</button><button type="button">Gravel</button><button type="button">Senderismo</button><button type="button">Autocaravana</button></div>
   </div>
-  <div class="bigmap" aria-label="Mapa de territorios">
-    <svg width="100%" height="380" viewBox="0 0 390 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M60 60 L200 40 L330 70 L360 160 L320 290 L210 340 L90 320 L40 220Z" fill="light-dark(#D6DDD4,#16303f)" style="fill:color-mix(in srgb,var(--line) 70%,var(--map))" stroke="var(--line)" stroke-width="2"/><circle cx="120" cy="110" r="14" fill="#17714A"/><circle cx="120" cy="110" r="26" fill="none" stroke="#17714A" stroke-width="2" opacity=".35"/><circle cx="210" cy="170" r="11" fill="#9AA3AA"/></svg>
-    <a class="pin" href="#inicio" style="left:88px;top:62px;text-decoration:none">Ride Bierzo ›</a>
-    <button class="pin" type="button" style="left:226px;top:150px;font-weight:600;color:var(--muted)" data-toast="Campos Cycling llegará próximamente">Campos Cycling · pronto</button>
-    <a class="pin" href="#inicio" style="left:12px;bottom:12px;font-weight:600;text-decoration:none">Toca un territorio para entrar</a>
+  <div class="macro" aria-label="Mapa de territorios">
+    <svg viewBox="0 0 390 300" aria-hidden="true"><defs><pattern id="xdots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="var(--h1c)"/></pattern></defs>
+<rect width="390" height="300" fill="url(#xdots)"/>
+<path d="M48 70 L120 46 L210 52 L262 40 L312 70 L300 120 L330 150 L290 200 L270 250 L190 262 L120 250 L80 220 L66 160 L40 120 Z" fill="var(--h2c)" stroke="var(--pline)" stroke-width="2.5" stroke-linejoin="round"/>
+<g fill="none" stroke="var(--pline)" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" opacity=".6"><path d="M92 92 L168 112"/><path d="M168 112 L250 96"/></g>
+<circle cx="92" cy="92" r="26" fill="#E9922C" opacity=".25"/><circle cx="92" cy="92" r="12" fill="#E9922C" stroke="var(--pline)" stroke-width="2.5"/>
+<circle cx="168" cy="112" r="8" fill="var(--card)" stroke="var(--pline)" stroke-width="2.5"/>
+<circle cx="250" cy="96" r="8" fill="var(--card)" stroke="var(--pline)" stroke-width="2.5" stroke-dasharray="3 3"/></svg>
+    <a class="mtag hot" href="#territorio" style="left:3.6%;top:41.3%"><b>Ride Bierzo ›</b>Activo · puntos x2</a>
+    <button class="mtag" type="button" style="left:38.5%;top:44.0%" data-toast="Campos Cycling llegará próximamente"><b>Campos Cycling</b>Próximamente</button>
+    <button class="mtag" type="button" style="left:56.9%;top:13.3%;border-style:dashed" data-toast="¿Gestionas un destino de calidad? Escríbenos"><b>Tu territorio</b>Súmate</button>
+    <button class="mreg" type="button" data-toast="Rumanía: territorios en preparación">España · Rumanía</button>
   </div>
-  <div style="padding:20px 0 0">
-    <h2 style="padding:0 16px;margin-bottom:12px">Territorios</h2>
-    <div class="terr">
-      <a class="tcard" href="#inicio"><div class="im"><span class="badge">Activo</span></div><div class="bd"><h3>Ride Bierzo</h3><span class="meta">El Bierzo · León</span><span class="meta">BTT · 4 destinos</span></div></a>
-      <div class="tcard"><div class="im"><span class="badge off">Próximamente</span></div><div class="bd"><h3>Campos Cycling</h3><span class="meta">Tierra de Campos</span><span class="meta">Cicloturismo · rutas guiadas</span></div></div>
-      <div class="tcard" style="border-style:dashed"><div class="im" style="display:grid;place-items:center;font-size:30px;color:var(--muted)">+</div><div class="bd"><h3>Tu territorio</h3><span class="meta">¿Gestionas un destino? Súmate</span></div></div>
-    </div>
+  <div class="xsec"><h2>Territorios</h2><span class="small">Desliza ›</span></div>
+  <div class="terr">
+    <a class="tcard" href="#territorio"><div class="im" style="background-image:url(assets/muestras/el-aprendiz-1.jpg)"><span class="badge">Destino de calidad</span><span class="ph">Foto de muestra</span></div><div class="bd"><h3>Ride Bierzo</h3><span class="meta">El Bierzo · León · MTB</span><span class="meta" data-tcount></span><span class="tprom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Cashback en comercios del territorio</span></div></a>
+    <div class="tcard"><div class="im"><span class="badge off">Próximamente</span></div><div class="bd"><h3>Campos Cycling</h3><span class="meta">Tierra de Campos</span><span class="meta">Cicloturismo · rutas guiadas</span></div></div>
+    <div class="tcard" style="border-style:dashed"><div class="im" style="display:grid;place-items:center;font-size:30px;color:var(--muted)">+</div><div class="bd"><h3>Tu territorio</h3><span class="meta">¿Gestionas un destino? Súmate</span></div></div>
   </div>
   <div class="pad">
     <h2>Qué encontrarás</h2>
@@ -936,6 +1020,36 @@ button.ah-pill{min-height:44px;padding:0 14px;font-family:inherit}
     <div class="btns" style="margin-top:14px"><a class="b ol" href="#guia">Guía de uso de la app</a></div>
     <div class="card" style="margin-top:18px;flex-direction:column;align-items:stretch;background:light-dark(#FFF4E6,#3a2a12)"><b>Apoya los senderos</b><span class="small">Las donaciones se destinan al mantenimiento de los senderos de cada territorio.</span><button class="b or" type="button" style="flex:none;align-self:flex-start;min-height:40px" data-toast="Demo: el pago se activará en modo prueba">Donar</button><span class="small" style="font-size:11px">Una iniciativa de Guiana Project</span></div>
     <p class="small" style="text-align:center;margin-top:18px"><a href="editor/">Acceso editores</a></p>
+  </div>
+</section>
+
+<section class="view" id="v-territorio">
+  <div class="thero" style="background-image:url(assets/muestras/el-picon-1.jpg)"><a class="tb" href="#explorer" aria-label="Volver al explorador"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><span class="seal">Destino de calidad</span><span class="ph">Foto de muestra</span></div>
+  <div class="pad">
+    <h1 style="font-size:28px;color:var(--ink2)">Ride Bierzo</h1>
+    <p class="small" style="margin:2px 0 0" id="terrmeta">El Bierzo · León</p>
+    <div class="chips xchips" role="group" aria-label="Actividades"><button type="button" class="on">MTB</button><button type="button">E-bike</button></div>
+    <div class="tpromo"><b>Promociones</b><p>Descuentos y cashback en los comercios adheridos del territorio.<br>Puntos extra en las zonas más tranquilas (ejemplo).</p></div>
+    <div id="terrrows"></div>
+    <div class="gcard" data-plan="gran-corta"><b>Planifica tu salida a Gran Corta</b><label class="fld">¿Qué día quieres venir?<input type="date" data-pd></label><div data-pr role="status"></div></div>
+    <div class="gcard" data-off="gran-corta"><b>Mapas sin conexión · Gran Corta</b><span class="small" data-os>Descarga el mapa y los tracks antes de salir de casa.</span><div class="btns"><button class="b gr" type="button" data-odl>⬇ Descargar mapa</button><button class="b ol" type="button" data-gpxd="gran-corta">⬇ Tracks (GPX)</button></div><button class="b ol" type="button" data-odel hidden style="min-height:36px;font-size:13px">Borrar mapa descargado</button></div>
+    <div class="gcard" data-off="puerta-de-ancares"><b>Mapas sin conexión · Puerta de Ancares</b><span class="small" data-os>Descarga el mapa y los tracks antes de salir de casa.</span><div class="btns"><button class="b gr" type="button" data-odl>⬇ Descargar mapa</button><button class="b ol" type="button" data-gpxd="puerta-de-ancares">⬇ Tracks (GPX)</button></div><button class="b ol" type="button" data-odel hidden style="min-height:36px;font-size:13px">Borrar mapa descargado</button></div>
+    <div class="btns" style="margin-top:18px"><a class="b or" href="#mapa" data-enter>Entrar en Ride Bierzo</a></div>
+    <p class="small" style="text-align:center;margin-top:10px">Cuando llegues al destino, la app pasa sola a modo destino.</p>
+  </div>
+</section>
+
+<section class="view" id="v-ayuda">
+  <div class="pad ay">
+    <h1 style="font-size:24px">Ayuda y emergencia</h1>
+    <a class="ay112" href="tel:112"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>Llamar al 112</a>
+    <button class="b ol" type="button" id="ayshare" style="min-height:52px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>&nbsp;Compartir mi ubicación</button>
+    <div class="aybox aycoord"><span class="small" style="text-transform:uppercase;letter-spacing:.06em;font-weight:600">Tus coordenadas para dictarlas</span><b id="aylat">—</b><b id="aylon">—</b><span class="small" id="ayacc">Buscando tu posición…</span></div>
+    <div class="aybox ayrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div style="flex:1"><b>Aviso de llegada no confirmada</b><div id="aytxt">Pon la hora a la que piensas acabar. Si no confirmas que has llegado, se avisa a tu contacto con tu última posición.</div>
+      <div class="btns" style="margin-top:10px;align-items:center"><input type="time" id="ayhora" aria-label="Hora prevista de llegada" style="font:inherit;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 8px;background:var(--bg);color:var(--ink)"><button class="b gr" type="button" id="ayon">Activar</button></div>
+      <div class="btns" id="ayctl" hidden style="margin-top:8px"><button class="b ol" type="button" id="ayok">Ya he llegado</button><button class="b ol" type="button" id="ay30">+30 min</button></div>
+      <p class="small" style="margin:8px 0 0">Demo: el aviso se guarda en este móvil. En la versión real lo enviará el servidor aunque te quedes sin batería o sin cobertura.</p></div></div>
+    <div class="aybox ayrow" style="background:var(--bg)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l6 6M4 20l3-3"/><path d="M8 10l6 6 4-4-6-6z"/><path d="M15 3l6 6"/></svg><div><b>¿Sin cobertura?</b><br>Usa el SOS por satélite de tu móvil si lo tiene. Esta pantalla y tus coordenadas funcionan sin conexión.</div></div>
   </div>
 </section>
 
@@ -1036,6 +1150,8 @@ button.ah-pill{min-height:44px;padding:0 14px;font-family:inherit}
 <section class="view" id="v-mapa">
   <div class="mapbar" role="group" aria-label="Ver trails o rutas"><button type="button" id="mT" class="on">Trails</button><button type="button" id="mR">Rutas sugeridas</button></div>
   <div class="navbanner" id="navb" role="status"><span id="navt">Navegación simulada</span><button type="button" id="navgo" hidden>Empezar navegación</button><button type="button" id="navrb" hidden>Roadbook</button><button type="button" id="navx">Salir</button></div>
+  <div class="mtop"><button type="button" data-menu aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="act" id="actbtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l-1.5-3H6M15 9l-3 7"/></svg><span id="actn">Mountain bike</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" aria-label="Buscar" data-toast="Demo: el buscador de rutas y lugares llegará pronto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg></button></div>
+  <div class="mact"><button type="button" class="rc" id="rcbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3.5 3.5 0 000-7H9a3.5 3.5 0 010-7h6.5"/></svg>Rutas cerca</button><button type="button" class="sv" id="svbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9a3 3 0 100 6M8 11h5M8 13h5"/></svg>Servicios</button></div>
   <button type="button" class="vbtn" id="to3d" style="top:calc(var(--hh) + var(--ab,0px) + 64px)" aria-label="Ver en 3D">3D</button>
   <button type="button" class="svpill" id="svpill" hidden aria-label="Servicios cercanos"></button>
   <button type="button" class="vbtn" id="locme" style="top:calc(var(--hh) + var(--ab,0px) + 116px);font-size:20px" aria-label="Centrar en mi posición">◎</button>
@@ -1245,6 +1361,28 @@ button.ah-pill{min-height:44px;padding:0 14px;font-family:inherit}
 <div class="navprof" id="navprof"><button type="button" class="np" id="npt" aria-expanded="false" aria-controls="npb"><span id="nps">Perfil</span><span id="npa">▲ Ver perfil</span></button><div class="npb" id="npb"><div id="npw"></div><div class="npl"><span id="npl0"></span><span id="npl1"></span><span id="npl2"></span></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
+<div class="dfab"><button type="button" data-menu aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="#mapa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</a></div>
+<div class="drw" id="drw" role="dialog" aria-label="Menú"><button type="button" class="ov" aria-label="Cerrar menú"></button><nav class="pn" aria-label="Menú del destino">
+  <div class="hd"><svg width="28" height="21" viewBox="0 0 74 56" aria-hidden="true"><path d="M62.9 0.0 L4.3 20.2 L1.0 23.9 L0.0 48.0 L4.5 51.8 L11.9 52.9 L26.0 52.9 L56.0 54.9 L56.9 55.9 L63.6 54.7 L73.9 35.0 L73.9 28.9 L70.0 26.0 L64.9 26.0 L32.2 33.4 L32.2 35.6 L36.5 39.8 L56.8 38.4 L56.8 40.6 L48.6 49.8 L45.4 50.9 L17.9 48.0 L13.9 44.0 L16.0 33.5 L20.3 25.1 L58.5 10.7 L62.8 3.4Z" fill="#17714A"/></svg><div>Ride Bierzo<small>Estás en modo destino</small></div></div>
+  <a class="it" href="#mapa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</a>
+  <a class="it" href="#gran-corta" id="drwtr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Trails del destino</a>
+  <a class="it" href="#inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Zonas de Ride Bierzo</a>
+  <a class="it" href="#ahorro"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.5 13.5 20.5a2 2 0 0 1-2.8 0L3 12.8V4h8.8l8.7 8.7a2 2 0 0 1 0 .8z"/><circle cx="7.5" cy="8" r="1.2"/></svg>Puntos y ahorro</a>
+  <a class="it" href="#guia"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Guía de uso</a>
+  <div class="lab">Fuera del destino</div>
+  <a class="exp" href="#explorer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Explorador de territorios</a>
+  <div class="sp"></div>
+  <a class="sos" href="#ayuda"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M12 8v5M12 16h.01"/></svg><span style="flex:1">Ayuda y emergencia</span>›</a>
+</nav></div>
+<div class="lleg" id="lleg" role="dialog" aria-labelledby="llegt"><div class="bx">
+  <span class="small" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green)" id="llege">Entras en el destino</span>
+  <h2 id="llegt">Bienvenido a Ride Bierzo</h2>
+  <p style="margin:0;font-size:15px;color:var(--muted)">Desde ahora la app es solo este destino: mapa, rutas y navegación. Para ver otros territorios, entra en el Explorador desde el menú.</p>
+  <div class="ok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Actividad: Mountain bike</div>
+  <div class="ok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Rutas cerca dibujadas en el mapa</div>
+  <div class="ok" id="llegoff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Ayuda y emergencia en el menú, siempre a mano</div>
+  <div class="btns" style="margin-top:6px"><button class="b ol" type="button" data-llx style="flex:none">Ahora no</button><button class="b gr" type="button" data-llgo>Ver el mapa del destino</button></div>
+</div></div>
 <nav class="tabs" aria-label="Navegación principal">
   <a href="#mapa" data-t="mapa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</a>
   <a href="#explorer" data-t="inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20 10 8l4 6 3-4 4 10z"/></svg>Destinos</a>
@@ -2041,6 +2179,58 @@ $('#es-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(
 if(s.modo==='especie')s.n=AH_MAXREG;else if(s.modo==='mixto'&&(s.n>=AH_MAXREG||s.n<=0))s.n=3;ahSave();esRender()});
 $('#es-m').onclick=()=>{if(AH.esp.n>0){AH.esp.n--;ahSave();esRender()}};$('#es-p').onclick=()=>{if(AH.esp.n<AH_MAXREG){AH.esp.n++;ahSave();esRender()}};
 $('#es-save').onclick=()=>toast('Guardado en este móvil (demo)');
+/* ===== Dos entornos: Explorador (fuera de destino) y En destino ===== */
+const EXPV=new Set(['explorer','territorio','guia']),ENVK='ge-env';
+const envSet=v=>{const ex=EXPV.has(v);appEl.dataset.env=ex?'explorer':'destino';appEl.dataset.v=v;if(v==='trail')appEl.dataset.mode='ficha';else delete appEl.dataset.mode;
+if(ex){BASE[0][1]='Explorador de territorios';if(!nav){slides[0]=BASE[0].slice();if(slide===0)paintCar()}}
+else{try{localStorage.setItem(ENVK,JSON.stringify({t:Date.now()}))}catch(e){}}
+const tr=$('#drwtr');if(tr)tr.setAttribute('href','#'+curDest);
+document.querySelectorAll('#drw .it').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v||(v==='trail'&&a.id==='drwtr')));$('#drw').classList.remove('on')};
+const envBoot=()=>{if(location.hash)return;try{const e=JSON.parse(localStorage.getItem(ENVK)||'null');if(e&&Date.now()-e.t<12*36e5)history.replaceState(null,'','#mapa')}catch(e){}};
+const DIFN={verde:'Fácil',azul:'Media',rojo:'Difícil',negro:'Muy difícil',acceso:'Acceso'};
+const terrPaint=()=>{const n=T.length,dz=Object.keys(DEST).reduce((a,d)=>a+((DEST[d].zonas||[]).length||1),0);const c=$('[data-tcount]');if(c)c.textContent=n+' trails · '+dz+' zonas';
+$('#terrmeta').textContent='El Bierzo · León · '+n+' trails en '+Object.keys(DEST).length+' destinos';
+const cnt=k=>T.filter(t=>t.dificultad===k).length;
+$('#terrrows').innerHTML=`<div class="trow"><span>Trails por dificultad</span><em><b style="color:${COL.verde}">${cnt('verde')}</b> · <b style="color:${COL.azul}">${cnt('azul')}</b> · <b style="color:${COL.rojo}">${cnt('rojo')}</b> · <b>${cnt('negro')}</b></em></div><div class="trow"><span>Destinos</span><em>${Object.values(DEST).map(d=>esc(d.corto)).join(' · ')}</em></div><div class="trow"><span>Mejor época</span><em>primavera a otoño</em></div>`};
+/* llegada: al pulsar Entrar o si el GPS ya te sitúa en el destino */
+const llegShow=real=>{$('#llegt').textContent=real?'Has llegado a Ride Bierzo':'Bienvenido a Ride Bierzo';$('#llege').textContent=real?'Estás en el destino':'Entras en el destino';$('#lleg').classList.add('on');try{sessionStorage.setItem('ge-lleg','1')}catch(e){}};
+const inDest=ll=>T.some(t=>t.c&&t.c.length&&hav(ll,[t.c[0][0],t.c[0][1]])<15000);
+const arriveCheck=()=>{if(!navigator.permissions||!navigator.geolocation)return;navigator.permissions.query({name:'geolocation'}).then(p=>{if(p.state!=='granted')return;
+navigator.geolocation.getCurrentPosition(pos=>{const ll=[pos.coords.latitude,pos.coords.longitude];let seen=null;try{seen=sessionStorage.getItem('ge-lleg')}catch(e){}if(appEl.dataset.env==='explorer'&&!seen&&inDest(ll))llegShow(true)},()=>{},{maximumAge:6e5,timeout:8000})}).catch(()=>{})};
+document.addEventListener('click',e=>{if(e.target.closest('[data-enter]')){e.preventDefault();llegShow(false);return}
+if(e.target.closest('[data-llgo]')){$('#lleg').classList.remove('on');location.hash='#mapa';return}if(e.target.closest('[data-llx]')){$('#lleg').classList.remove('on');return}
+if(e.target.closest('[data-menu]')){$('#drw').classList.add('on');return}if(e.target.closest('#drw .ov')||e.target.closest('#drw a'))$('#drw').classList.remove('on')});
+/* actividad */
+const ACTS=[['mtb','Mountain bike'],['ebike','Bicicleta eléctrica'],['gravel','Gravel'],['hike','Senderismo'],['camper','Autocaravana'],['moto','Moto trail'],['4x4','4x4']];
+const actSheet=()=>{sheet.classList.remove('short');sheet.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">¿Qué vas a hacer?</h2><button type="button" class="b ol" style="flex:none;min-height:36px" data-shx aria-label="Cerrar">✕</button></div><div class="actl">${ACTS.map(([k,n])=>`<button type="button" data-act="${k}"${k==='mtb'?' class="on"':''}><span>${n}</span>${k==='mtb'?'<small>Elegida</small>':''}</button>`).join('')}</div><p class="small" style="margin:0">El mapa muestra solo las rutas, servicios y ofertas de la actividad elegida. En Ride Bierzo, por ahora, todo es de bici de montaña.</p>`;sheet.classList.add('on')};
+$('#actbtn').onclick=actSheet;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a){if(a.dataset.act!=='mtb')toast(ACTS.find(x=>x[0]===a.dataset.act)[1]+': llegará con los próximos destinos');else sheet.classList.remove('on')}if(e.target.closest('[data-shx]'))sheet.classList.remove('on')});
+/* rutas cerca: dibujadas en el mapa por dificultad y lista en la hoja inferior */
+const rcSheet=()=>{if(!map)return;setMode('trails');const w=ME.ll||[map.getCenter().lat,map.getCenter().lng];
+const near=TD().filter(t=>t.c&&t.c.length>1).map(t=>({t,d:Math.min(...t.c.filter((_,i)=>i%4===0).map(p=>hav(w,[p[0],p[1]])))})).sort((a,b)=>a.d-b.d);
+sheet.classList.remove('short');sheet.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Rutas cerca</h2><button type="button" class="b ol" style="flex:none;min-height:36px" data-shx aria-label="Cerrar">✕</button></div>
+<div class="rcleg"><span><i style="background:${COL.verde}"></i>Fácil</span><span><i style="background:${COL.azul}"></i>Media</span><span><i style="background:${COL.rojo}"></i>Difícil</span><span><i style="background:${COL.negro}"></i>Muy difícil</span><span>┄ subida</span></div>
+${curDest==='gran-corta'&&ROUTE&&ROUTE.trails?`<button type="button" class="rci" data-rsug><span class="bar" style="background:#F2B705"></span><span><b>Ruta sugerida: ${esc(ROUTE.nombre)}</b><small>Encadena ${ROUTE.trails.length} trails · recomendada por el experto local</small></span><span class="small">›</span></button>`:''}
+${near.slice(0,12).map(({t,d})=>`<button type="button" class="rci" data-rc="${t.id}"><span class="bar" style="background:${stripe(t)}"></span><span><b>${esc(t.nombre)}</b><small>${DIFN[t.dificultad]||''} · ${km(t.distancia_km)} · ${desn(t)}${sT(t.id).estado==='cerrado'?' · cerrado':''}</small></span><span class="small">${ME.ll?fmtD(d):''}</span></button>`).join('')}`;
+sheet.classList.add('on');const pts=near.slice(0,6).flatMap(x=>x.t.c.map(p=>[p[0],p[1]]));if(ME.ll)pts.push(ME.ll);
+if(pts.length)map.fitBounds(pts,{paddingTopLeft:[20,80],paddingBottomRight:[20,Math.min(sheet.offsetHeight,innerHeight*.5)+20],maxZoom:16})};
+$('#rcbtn').onclick=rcSheet;$('#svbtn').onclick=()=>{SV.on=null;svSheet()};
+document.addEventListener('click',e=>{const r=e.target.closest('[data-rc]');if(r){const id=r.dataset.rc;trailHit=Date.now();if(layers[id])map.fitBounds(L.featureGroup(layers[id].getLayers()).getBounds(),{paddingTopLeft:[20,80],paddingBottomRight:[20,innerHeight*.45]});showTrail(id);return}
+if(e.target.closest('[data-rsug]'))setMode('rutas')});
+/* ayuda y emergencia */
+const AYK='ge-aviso';
+const ayPos=ll=>{const f=(v,p,n)=>Math.abs(v).toFixed(5)+' '+(v>=0?p:n);$('#aylat').textContent=f(ll[0],'N','S');$('#aylon').textContent=f(ll[1],'E','O')};
+const ayPaint=()=>{let a=null;try{a=JSON.parse(localStorage.getItem(AYK)||'null')}catch(e){}$('#ayctl').hidden=!a;
+$('#aytxt').textContent=a?'Activo: si a las '+a.h+' no confirmas que has llegado, se avisa a tu contacto con tu última posición.':'Pon la hora a la que piensas acabar. Si no confirmas que has llegado, se avisa a tu contacto con tu última posición.';if(a)$('#ayhora').value=a.h};
+const ayRender=()=>{ayPaint();if(ME.ll){ayPos(ME.ll);$('#ayacc').textContent='Precisión '+Math.round(ME.acc||0)+' m'}
+if(!navigator.geolocation){$('#ayacc').textContent='Este dispositivo no da la posición';return}
+navigator.geolocation.getCurrentPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];ayPos(ll);$('#ayacc').textContent='Precisión '+Math.round(p.coords.accuracy)+' m · '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})},()=>{if(!ME.ll)$('#ayacc').textContent='Sin posición: activa la ubicación'},{enableHighAccuracy:true,maximumAge:6e4,timeout:15000})};
+$('#ayshare').onclick=()=>{const la=$('#aylat').textContent,lo=$('#aylon').textContent;if(la==='—'){toast('Aún no tengo tu posición');return}
+const n=s=>(s.endsWith('S')||s.endsWith('O')?'-':'')+s.split(' ')[0],q=n(la)+','+n(lo),txt='Mi ubicación: '+la+', '+lo+' https://maps.google.com/?q='+q;
+if(navigator.share)navigator.share({title:'Mi ubicación',text:txt}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast('Ubicación copiada'));else toast(txt)};
+$('#ayon').onclick=()=>{const h=$('#ayhora').value;if(!h){toast('Elige la hora prevista');return}try{localStorage.setItem(AYK,JSON.stringify({h}))}catch(e){}ayPaint();toast('Aviso de llegada activado')};
+$('#ayok').onclick=()=>{try{localStorage.removeItem(AYK)}catch(e){}ayPaint();toast('Perfecto, aviso desactivado')};
+$('#ay30').onclick=()=>{let a=null;try{a=JSON.parse(localStorage.getItem(AYK)||'null')}catch(e){}if(!a)return;const[h,m]=a.h.split(':').map(Number),t=(h*60+m+30)%1440;a.h=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');try{localStorage.setItem(AYK,JSON.stringify(a))}catch(e){}ayPaint()};
 /* al entrar en cada vista */
 const ahOn=(v,h)=>{if(v!=='ahorro')ahFresh=null;if(v!=='premios')ahVale=null;
 if(v==='ahorro')ahRenderAhorro();else if(v==='premios')ahRenderPremios();else if(v==='confirmar')ahRenderConfirm(h);else if(v==='comercio')cmRender();else if(v==='comercio-especie')esRender()};
@@ -2053,7 +2243,7 @@ if(h==='mapa3d')tab='mapa';
 if(h==='info'){toast('Info: normas, cómo llegar y contacto · próximamente');v=curDest;tab='info'}
 if(/^(ahorro|premios|confirmar|comercio|comercio-mes|comercio-especie)$/.test(v))tab='ahorro';
 if(!document.getElementById('v-'+v)){v='explorer';tab='inicio'}
-document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));envSet(v);if(v==='ayuda')ayRender();if(v==='territorio'||v==='explorer')terrPaint();
 document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===tab));
 $('#navprof').classList.toggle('on',v==='mapa'&&!!(nav&&nav.np)&&!rbOn);if(v!=='mapa')$('#rb').hidden=true;else if(nav&&nav.stage==='run')rbShow(rbOn);
 if(v!=='mapa'){sheet.classList.remove('on');if(nav&&nav.tm)stopNav(true)}
@@ -2064,7 +2254,7 @@ if(v==='inicio'||v==='gran-corta'||v==='explorer')setAlt(byId['next-level'].c[0]
 ahOn(v,h);
 window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);
-paintCar();route();loadE();document.querySelectorAll('[data-off]').forEach(offPaint);
+envBoot();paintCar();route();loadE();if(appEl.dataset.env==='explorer')arriveCheck();document.querySelectorAll('[data-off]').forEach(offPaint);
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 if('serviceWorker' in navigator){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>r&&r.update())});
