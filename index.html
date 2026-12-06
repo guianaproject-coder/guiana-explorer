@@ -988,6 +988,11 @@ main{padding-bottom:0}
 .leaflet-top.leaflet-right{top:calc(var(--hh) + var(--ab,0px) + 170px)}
 .backbar{top:calc(var(--hh) + 56px)}
 .app[data-env=destino] main{padding-bottom:24px}
+/* el mapa: rótulos y escala por encima de los botones de abajo; Servicios en su propio color */
+.app[data-env=destino] .leaflet-bottom{bottom:calc(76px + env(safe-area-inset-bottom))}
+.app.navmode .leaflet-bottom{bottom:0}
+#svpill{display:none!important}
+.mact .sv{background:#B0256E;color:#fff}
 </style>
 </head>
 <body>
@@ -1955,8 +1960,8 @@ his:{n:'Punto de interés',p:5,c:'#7A4FB5',i:'✦',lead:0,tone:[[392,.18],[0,.05
 brf:{n:'Briefing',p:5,c:'#0E2E44',i:'📋',lead:0,tone:[[523,.12],[659,.12],[784,.22]]}};
 const AGL=['Solo seguridad','Guía','Guía + historias'];
 const AG={msgs:[],q:[],cur:null,last:null,lvl:2,voice:true,mult:3,pause:false,hold:false,v:0,acc:10,st:0,offW:0,hunt:null,ac:null,vo:null,tt:null,sf:null};
-try{const s=JSON.parse(localStorage.getItem('ge-ag-cfg')||'{}');if(s.lvl!=null)AG.lvl=s.lvl;if(s.voice!=null)AG.voice=s.voice}catch(e){}
-const agSave=()=>{try{localStorage.setItem('ge-ag-cfg',JSON.stringify({lvl:AG.lvl,voice:AG.voice}))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('ge-ag-cfg')||'{}');if(s.lvl!=null)AG.lvl=s.lvl;if(s.voice!=null)AG.voice=s.voice;if(s.brf===false)AG.brf=false}catch(e){}
+const agSave=()=>{try{localStorage.setItem('ge-ag-cfg',JSON.stringify({lvl:AG.lvl,voice:AG.voice,brf:AG.brf!==false}))}catch(e){}};
 const agPick=()=>{if(!window.speechSynthesis)return;const vs=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));AG.vo=vs.find(v=>/es[-_]ES/i.test(v.lang)&&/m[oó]nica|google|paulina|lucia|luc[ií]a|elvira/i.test(v.name))||vs.find(v=>/es[-_]ES/i.test(v.lang))||vs[0]||null};
 if(window.speechSynthesis){agPick();speechSynthesis.onvoiceschanged=agPick}
 const agUnlock=()=>{try{if(!AG.ac){const C=window.AudioContext||window.webkitAudioContext;if(C)AG.ac=new C()}AG.ac&&AG.ac.resume&&AG.ac.resume()}catch(e){}
@@ -2026,7 +2031,7 @@ return s+(initial?'Te avisaré antes de cada punto clave. Buena ruta.':'Adelante
 
 /* motor: prioridad, destello, pitido y voz */
 const agFl=()=>$('#agfl');
-const agShow=m=>{const T=AGT[m.t],f=agFl();f.style.setProperty('--agc',T.c);f.innerHTML=`<b>${T.i} ${T.n}</b><span>${esc(m.txt)}</span><small>Toca para ${AG.cur===m?'cortar':'cerrar'}</small>`;f.hidden=false;f.classList.remove('go');void f.offsetWidth;f.classList.add('go');try{if(navigator.vibrate)navigator.vibrate(m.t==='seg'?[300,120,300,120,300]:m.t==='pil'?[150,80,150]:120)}catch(e){}};
+const agShow=m=>{const T=AGT[m.t],f=agFl();f.style.setProperty('--agc',T.c);f.innerHTML=`<b>${T.i} ${T.n}</b><span>${esc(m.txt)}</span><small>${m.first?'Toca para saltar el briefing':'Toca para '+(AG.cur===m?'cortar':'cerrar')}</small>`;f.hidden=false;f.classList.remove('go');void f.offsetWidth;f.classList.add('go');try{if(navigator.vibrate)navigator.vibrate(m.t==='seg'?[300,120,300,120,300]:m.t==='pil'?[150,80,150]:120)}catch(e){}};
 const agHide=()=>{clearTimeout(AG.hf);AG.hf=setTimeout(()=>{if(!AG.cur)agFl().hidden=true},1600)};
 const agPlay=m=>{AG.cur=m;AG.last=m;if(!m.txt&&m.t==='brf')m.txt=agBriefTxt(AG.R,AG.msgs,m.from??0,false);agShow(m);agTone(m.t);
 const dt=AGT[m.t].tone.reduce((a,x)=>a+x[1],0)*1000+180;clearTimeout(AG.tt);
@@ -2037,12 +2042,12 @@ clearTimeout(AG.sf);AG.sf=setTimeout(()=>agDone(m,0),2500+w*520)},dt)};
 const agDone=(m,delay)=>setTimeout(()=>{if(AG.cur!==m)return;AG.cur=null;clearTimeout(AG.sf);if(m.brief)AG.hold=false;agHide();
 while(AG.q.length){const n=AG.q.shift();if(nav&&n.at!=null&&/dir|pil|ser/.test(n.t)&&n.at<nav.d[nav.i]-30)continue;agPlay(n);return}},delay);
 const agSay=m=>{if(AG.cur){if(AGT[m.t].p<AGT[AG.cur.t].p){const c=AG.cur;AG.cur=null;clearTimeout(AG.tt);clearTimeout(AG.sf);try{speechSynthesis.cancel()}catch(e){}if(c.brief)AG.hold=false;if(c.t==='his'||c.t==='brf')AG.q.push(c)}else{AG.q.push(m);AG.q.sort((a,b)=>AGT[a.t].p-AGT[b.t].p);return}}agPlay(m)};
-const agCut=()=>{const c=AG.cur;if(!c){agFl().hidden=true;return}AG.cur=null;clearTimeout(AG.tt);clearTimeout(AG.sf);try{speechSynthesis.cancel()}catch(e){}if(c.brief)AG.hold=false;agFl().hidden=true;const n=AG.q.shift();if(n)agPlay(n)};
+const agCut=()=>{const c=AG.cur;if(!c){agFl().hidden=true;return}AG.cur=null;clearTimeout(AG.tt);clearTimeout(AG.sf);try{speechSynthesis.cancel()}catch(e){}if(c.brief)AG.hold=false;if(c.first){AG.brf=false;agSave();toast('Briefing saltado. No sonará al empezar; 📋 Briefing para oírlo')}agFl().hidden=true;const n=AG.q.shift();if(n)agPlay(n)};
 const agStop=()=>{AG.q=[];AG.msgs=[];AG.hold=false;AG.pause=false;const c=AG.cur;AG.cur=null;clearTimeout(AG.tt);clearTimeout(AG.sf);try{speechSynthesis.cancel()}catch(e){}if(agFl())agFl().hidden=true;if(c)void 0};
 
 /* en ruta */
 const agStart=()=>{agUnlock();AG.R=nav;AG.msgs=agBuild(nav);AG.q=[];AG.offW=0;AG.hunt=null;AG.st=0;AG.pause=false;agBar();
-const b=agBriefTxt(nav,AG.msgs,0,true);if(b){AG.hold=!nav.gps;agSay({t:'brf',txt:b,brief:1})}};
+const b=agBriefTxt(nav,AG.msgs,0,true);if(b&&AG.brf!==false){AG.hold=!nav.gps;agSay({t:'brf',txt:b,brief:1,first:1})}else if(b)toast('Briefing apagado · 📋 Briefing para oírlo')};
 const agTick=off=>{if(!nav||nav.stage!=='run'||!AG.msgs)return;const s=nav.d[nav.i],now=Date.now(),v=AG.v||0,ve=v*(nav.gps?1:AG.mult);
 if(AG.hold||AG.cur&&AG.cur.brief)AG.st=0;else if(v<2){if(!AG.st)AG.st=now}else AG.st=0;const stopped=AG.st&&(now-AG.st)>(nav.gps?5000:1200);
 const g=agGrade(nav,nav.i),fast=v>25||g<-8;
@@ -2058,7 +2063,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ag]');if(!
 if(a==='lvl'){AG.lvl=(AG.lvl+1)%3;agSave();toast('Nivel de la audioguía: '+AGL[AG.lvl])}
 else if(a==='voz'){AG.voice=!AG.voice;agSave();toast(AG.voice?'Voz activada':'Solo destello y pitido')}
 else if(a==='rep'){if(AG.last)agSay(Object.assign({},AG.last,{brief:0}));else toast('Aún no ha sonado ningún aviso')}
-else if(a==='brf'){if(nav&&AG.R)agSay({t:'brf',txt:agBriefTxt(nav,AG.msgs,nav.i,nav.i===0)})}
+else if(a==='brf'){if(AG.brf===false){AG.brf=true;agSave();toast('El briefing volverá a sonar al empezar')}if(nav&&AG.R)agSay({t:'brf',txt:agBriefTxt(nav,AG.msgs,nav.i,nav.i===0)})}
 else if(a==='pau'){AG.pause=!AG.pause}
 else if(a==='x'){AG.mult=AG.mult===1?3:AG.mult===3?6:1}
 agBar()});

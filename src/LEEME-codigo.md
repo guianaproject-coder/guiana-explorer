@@ -28,3 +28,5 @@ La app tiene dos entornos (`.app[data-env]`, lo pone `envSet()` al cambiar de vi
 En destino, justo bajo la franja hay una barra fija (`.dbar`) igual en todas las pantallas: menú a la izquierda, «Ride Bierzo · actividad» en el centro, buscador y escudo de ayuda a la derecha. Abajo va solo la acción principal de cada pantalla.
 
 La franja superior (brújula, carrusel, altitud) se mantiene en todo; cambia de color en la ficha de trail (terracota) y en navegación (noche). Si se abrió el modo destino en las últimas 12 horas, la app arranca en `#mapa`.
+
+Audioguía: el briefing inicial se puede saltar tocando el aviso; entonces deja de sonar al empezar (preferencia `brf` en `ge-ag-cfg`) hasta que se pulse «📋 Briefing».
