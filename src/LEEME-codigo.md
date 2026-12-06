@@ -25,4 +25,6 @@ La app tiene dos entornos (`.app[data-env]`, lo pone `envSet()` al cambiar de vi
 - **Explorador** (`#explorer`, `#territorio`, `#guia`): fuera de destino. Fondo papel, mapa macro esquemático, carrusel de territorios con promociones y ficha de territorio con planificación y mapas sin conexión. «Entrar en Ride Bierzo» muestra la pantalla de llegada; si el permiso de ubicación ya está concedido y estás a menos de 15 km de un trail, aparece sola.
 - **En destino** (el resto): el mapa es la portada (`#mapa`), con barra superior (menú, actividad, buscar), «Rutas cerca» (lista ordenada por distancia y trazados en el mapa) y «Servicios». La barra inferior de pestañas se sustituye por el menú lateral, que lleva el acceso al Explorador y «Ayuda y emergencia» (`#ayuda`: 112, compartir ubicación, coordenadas y aviso de llegada, de momento solo en el móvil).
 
+En destino, justo bajo la franja hay una barra fija (`.dbar`) igual en todas las pantallas: menú a la izquierda, «Ride Bierzo · actividad» en el centro, buscador y escudo de ayuda a la derecha. Abajo va solo la acción principal de cada pantalla.
+
 La franja superior (brújula, carrusel, altitud) se mantiene en todo; cambia de color en la ficha de trail (terracota) y en navegación (noche). Si se abrió el modo destino en las últimas 12 horas, la app arranca en `#mapa`.

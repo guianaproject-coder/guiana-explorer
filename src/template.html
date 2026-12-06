@@ -252,9 +252,6 @@ main{padding-bottom:0}
 .app[data-mode=ficha] .nav{background:#7A3410}
 .app.navmode .nav{background:#0B151C}
 .mapbar{display:none}
-.mtop{position:absolute;left:10px;right:10px;top:calc(var(--hh) + var(--ab,0px) + 10px);z-index:910;height:52px;border-radius:16px;background:var(--card);display:flex;align-items:center;gap:2px;padding:0 4px;box-shadow:0 2px 8px rgba(0,0,0,.22)}
-.mtop button{border:0;background:none;color:var(--ink);min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:0 6px}
-.mtop .act{flex:1;font-weight:700;font-size:16px;color:var(--green)}
 .zonebar{top:calc(var(--hh) + var(--ab,0px) + 72px)}
 #to3d{top:calc(var(--hh) + var(--ab,0px) + 72px)!important}
 #locme{top:calc(var(--hh) + var(--ab,0px) + 124px)!important}
@@ -262,14 +259,11 @@ main{padding-bottom:0}
 .mact{position:absolute;left:10px;right:10px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:905;display:flex;gap:8px}
 .mact button{min-height:52px;border:0;border-radius:16px;font-weight:700;font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px}
 .mact .rc{flex:1;background:var(--green);color:#fff}.mact .sv{background:var(--card);color:var(--ink)}
-.navbanner.on~.mtop,.navbanner.on~.mact,.app.navmode .mtop,.app.navmode .mact{display:none}
+.navbanner.on~.mact,.app.navmode .mact{display:none}
 .actl{display:flex;flex-direction:column}.actl button{display:flex;align-items:center;justify-content:space-between;min-height:50px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font-size:16px;text-align:left;padding:0 4px}.actl button.on{color:var(--green);font-weight:700}.actl small{font-size:13px}
 .rcleg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;font-weight:600;color:var(--muted)}.rcleg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:4px;vertical-align:middle}
 .rci{display:grid;grid-template-columns:6px 1fr auto;gap:12px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;padding:10px 2px;font-size:15px}
 .rci .bar{width:6px;height:40px;border-radius:3px}.rci small{display:block;color:var(--muted);font-size:13px}.rci b{font-weight:600}
-.dfab{position:fixed;left:calc(50% - min(240px,50%) + 12px);bottom:calc(16px + env(safe-area-inset-bottom));z-index:980;display:none;gap:8px}
-.app[data-env=destino]:not([data-v=mapa]):not([data-v=mapa3d]) .dfab{display:flex}
-.dfab a,.dfab button{min-height:48px;min-width:48px;border-radius:14px;border:0;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:15px;padding:0 14px;box-shadow:0 2px 8px rgba(0,0,0,.3);text-decoration:none}
 .drw{position:fixed;inset:0;z-index:1300;display:none}.drw.on{display:block}
 .drw .ov{position:absolute;inset:0;width:100%;border:0;background:rgba(10,20,15,.45);cursor:pointer}
 .drw .pn{position:absolute;left:max(0px,calc(50% - 240px));top:0;bottom:0;width:min(300px,85vw);background:var(--card);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 18px) 0 calc(env(safe-area-inset-bottom) + 20px);overflow:auto;box-shadow:4px 0 16px rgba(0,0,0,.25)}
@@ -314,6 +308,25 @@ main{padding-bottom:0}
 .lleg{position:fixed;inset:0;z-index:1250;display:none;align-items:flex-end;justify-content:center;background:rgba(10,20,15,.4)}.lleg.on{display:flex}
 .lleg .bx{width:min(480px,100%);background:var(--card);border-radius:22px 22px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
 .lleg .ok{display:flex;gap:10px;align-items:center;font-size:14px}.lleg .ok svg{color:var(--green)}
+/* barra fija del destino: mismo sitio y mismo aspecto en todas las pantallas */
+.dbar{position:sticky;top:var(--hh);z-index:995;height:56px;display:none;align-items:center;gap:2px;padding:0 6px;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.app[data-env=destino] .dbar{display:flex}
+.dbar button,.dbar a{border:0;background:none;color:var(--ink);min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:0 6px;text-decoration:none}
+.dbar .act{flex:1;font-weight:700;font-size:15px;color:var(--green);white-space:nowrap;overflow:hidden}
+.dbar .act>span{overflow:hidden;text-overflow:ellipsis}
+.dbar .hlp{color:var(--ink)}.app[data-v=ayuda] .dbar .hlp{background:light-dark(#EEF0EC,#1d3040)}
+.app[data-env=destino] #map{height:calc(100vh - var(--hh) - var(--ab,0px) - 56px);height:calc(100dvh - var(--hh) - var(--ab,0px) - 56px)}
+.app[data-env=destino] #map3d{height:calc(100vh - var(--hh) - var(--ab,0px) - 56px);height:calc(100dvh - var(--hh) - var(--ab,0px) - 56px)}
+.navbanner{top:calc(var(--hh) + var(--ab,0px) + 66px)}
+.zonebar{top:calc(var(--hh) + var(--ab,0px) + 66px)}
+#to3d{top:calc(var(--hh) + var(--ab,0px) + 66px)!important}
+#locme{top:calc(var(--hh) + var(--ab,0px) + 118px)!important}
+#to2d{top:calc(var(--hh) + var(--ab,0px) + 66px)!important}#locme3{top:calc(var(--hh) + var(--ab,0px) + 118px)!important}
+.exag{top:calc(var(--hh) + var(--ab,0px) + 66px)}
+.navbanner.on~.zonebar{top:calc(var(--hh) + var(--ab,0px) + 122px)}
+.leaflet-top.leaflet-right{top:calc(var(--hh) + var(--ab,0px) + 170px)}
+.backbar{top:calc(var(--hh) + 56px)}
+.app[data-env=destino] main{padding-bottom:24px}
 </style>
 </head>
 <body>
@@ -324,6 +337,7 @@ main{padding-bottom:0}
   <div class="alt">Altitud<b id="altv">—</b><span id="alts">en la salida</span></div>
 </header>
 
+<div class="dbar" role="toolbar" aria-label="Barra del destino"><button type="button" data-menu aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="act" id="actbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l-1.5-3H6M15 9l-3 7"/></svg><span>Ride Bierzo · <span id="actn">MTB</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" aria-label="Buscar" data-toast="Demo: el buscador de rutas y lugares llegará pronto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg></button><a href="#ayuda" class="hlp" aria-label="Ayuda y emergencia"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M12 8v5M12 16h.01"/></svg></a></div>
 <div class="swipehint" id="swh" aria-hidden="true"></div>
 <div class="alertbar" id="alertbar" role="status"></div>
 <main>
@@ -489,7 +503,6 @@ main{padding-bottom:0}
 <section class="view" id="v-mapa">
   <div class="mapbar" role="group" aria-label="Ver trails o rutas"><button type="button" id="mT" class="on">Trails</button><button type="button" id="mR">Rutas sugeridas</button></div>
   <div class="navbanner" id="navb" role="status"><span id="navt">Navegación simulada</span><button type="button" id="navgo" hidden>Empezar navegación</button><button type="button" id="navrb" hidden>Roadbook</button><button type="button" id="navx">Salir</button></div>
-  <div class="mtop"><button type="button" data-menu aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="act" id="actbtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l-1.5-3H6M15 9l-3 7"/></svg><span id="actn">Mountain bike</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" aria-label="Buscar" data-toast="Demo: el buscador de rutas y lugares llegará pronto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg></button></div>
   <div class="mact"><button type="button" class="rc" id="rcbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3.5 3.5 0 000-7H9a3.5 3.5 0 010-7h6.5"/></svg>Rutas cerca</button><button type="button" class="sv" id="svbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9a3 3 0 100 6M8 11h5M8 13h5"/></svg>Servicios</button></div>
   <button type="button" class="vbtn" id="to3d" style="top:calc(var(--hh) + var(--ab,0px) + 64px)" aria-label="Ver en 3D">3D</button>
   <button type="button" class="svpill" id="svpill" hidden aria-label="Servicios cercanos"></button>
@@ -700,7 +713,6 @@ main{padding-bottom:0}
 <div class="navprof" id="navprof"><button type="button" class="np" id="npt" aria-expanded="false" aria-controls="npb"><span id="nps">Perfil</span><span id="npa">▲ Ver perfil</span></button><div class="npb" id="npb"><div id="npw"></div><div class="npl"><span id="npl0"></span><span id="npl1"></span><span id="npl2"></span></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
-<div class="dfab"><button type="button" data-menu aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a href="#mapa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</a></div>
 <div class="drw" id="drw" role="dialog" aria-label="Menú"><button type="button" class="ov" aria-label="Cerrar menú"></button><nav class="pn" aria-label="Menú del destino">
   <div class="hd"><svg width="28" height="21" viewBox="0 0 74 56" aria-hidden="true"><path d="M62.9 0.0 L4.3 20.2 L1.0 23.9 L0.0 48.0 L4.5 51.8 L11.9 52.9 L26.0 52.9 L56.0 54.9 L56.9 55.9 L63.6 54.7 L73.9 35.0 L73.9 28.9 L70.0 26.0 L64.9 26.0 L32.2 33.4 L32.2 35.6 L36.5 39.8 L56.8 38.4 L56.8 40.6 L48.6 49.8 L45.4 50.9 L17.9 48.0 L13.9 44.0 L16.0 33.5 L20.3 25.1 L58.5 10.7 L62.8 3.4Z" fill="#17714A"/></svg><div>Ride Bierzo<small>Estás en modo destino</small></div></div>
   <a class="it" href="#mapa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Mapa</a>
