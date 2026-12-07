@@ -179,6 +179,13 @@ button.ah-pill{min-height:44px;padding:0 14px;font-family:inherit}
 .mapbar button.on{background:var(--navy);color:#fff}
 .sheet{position:fixed;left:50%;transform:translateX(-50%);width:min(480px,100%);bottom:76px;z-index:950;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -3px 12px rgba(0,0,0,.18);padding:12px 16px 14px;display:none;flex-direction:column;gap:10px}
 .sheet.on{display:flex}
+/* asa para plegar la ficha y ver el mapa */
+.grab{position:sticky;top:-12px;margin:-12px -16px 0;padding:8px 16px 6px;background:inherit;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:2;cursor:grab;touch-action:none;color:var(--muted);font:600 12px Inter,sans-serif;border-radius:18px 18px 0 0;flex:none}
+.grab i{width:44px;height:5px;border-radius:3px;background:var(--line);display:block}
+.grab:hover i{background:var(--muted)}
+.sheet.min{max-height:none!important;overflow:hidden}
+.sheet.min>:not(.grab):not(h2){display:none!important}
+.sheet.min h2{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .agfl{position:fixed;left:50%;transform:translateX(-50%);top:0;width:min(520px,100%);height:44vh;z-index:1400;background:var(--agc);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 16px) 22px 16px;text-align:center;border-radius:0 0 24px 24px;box-shadow:0 6px 24px rgba(0,0,0,.45)}
 .agfl[hidden]{display:none}.agfl b{font:700 clamp(26px,8vw,40px)/1.1 "Space Grotesk",sans-serif}.agfl span{font-size:clamp(18px,5vw,23px);font-weight:600;line-height:1.3}.agfl small{opacity:.75;font-size:12px}
 .agfl.go{animation:agf .9s ease-out}@keyframes agf{0%{filter:brightness(2.6)}15%{filter:brightness(1)}30%{filter:brightness(2.6)}45%,100%{filter:brightness(1)}}
@@ -367,21 +374,22 @@ main{padding-bottom:0}
 <circle cx="168" cy="112" r="8" fill="var(--card)" stroke="var(--pline)" stroke-width="2.5"/>
 <circle cx="250" cy="96" r="8" fill="var(--card)" stroke="var(--pline)" stroke-width="2.5" stroke-dasharray="3 3"/></svg>
     <a class="mtag hot" href="#territorio" style="left:3.6%;top:41.3%"><b>Ride Bierzo ›</b>Activo · puntos x2</a>
-    <button class="mtag" type="button" style="left:38.5%;top:44.0%" data-toast="Campos Cycling llegará próximamente"><b>Campos Cycling</b>Próximamente</button>
+    <button class="mtag" type="button" style="left:38.5%;top:44.0%" data-toast="Campos Cycling llegará en 2027" onclick="location.hash='campos'"><b>Campos Cycling</b>2027 ›</button>
     <button class="mtag" type="button" style="left:56.9%;top:13.3%;border-style:dashed" data-toast="¿Gestionas un destino de calidad? Escríbenos"><b>Tu territorio</b>Súmate</button>
     <button class="mreg" type="button" data-toast="Rumanía: territorios en preparación">España · Rumanía</button>
   </div>
   <div class="xsec"><h2>Territorios</h2><span class="small">Desliza ›</span></div>
   <div class="terr">
     <a class="tcard" href="#territorio"><div class="im" style="background-image:url(assets/muestras/el-aprendiz-1.jpg)"><span class="badge">Destino de calidad</span><span class="ph">Foto de muestra</span></div><div class="bd"><h3>Ride Bierzo</h3><span class="meta">El Bierzo · León · MTB</span><span class="meta" data-tcount></span><span class="tprom"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Cashback en comercios del territorio</span></div></a>
-    <div class="tcard"><div class="im"><span class="badge off">Próximamente</span></div><div class="bd"><h3>Campos Cycling</h3><span class="meta">Tierra de Campos</span><span class="meta">Cicloturismo · rutas guiadas</span></div></div>
+    <a class="tcard" href="#campos"><div class="im" style="background:linear-gradient(160deg,#F7EBD3,#D9BE84)"><span class="badge off">2027</span></div><div class="bd"><h3>Campos Cycling</h3><span class="meta">Tierra de Campos</span><span class="meta">Cicloturismo · ver el plan ›</span></div></a>
     <div class="tcard" style="border-style:dashed"><div class="im" style="display:grid;place-items:center;font-size:30px;color:var(--muted)">+</div><div class="bd"><h3>Tu territorio</h3><span class="meta">¿Gestionas un destino? Súmate</span></div></div>
   </div>
   <div class="pad">
     <h2>Qué encontrarás</h2>
     <div class="vals"><div><b>Senderos clasificados</b>Dificultad real, escala ITRS</div><div><b>Navegación guiada</b>Avisos solo cuando importan</div><div><b>Apoyas el territorio</b>Tu visita mantiene los senderos</div></div>
     <div class="btns" style="margin-top:14px"><a class="b ol" href="#guia">Guía de uso de la app</a></div>
-    <div class="card" style="margin-top:18px;flex-direction:column;align-items:stretch;background:light-dark(#FFF4E6,#3a2a12)"><b>Apoya los senderos</b><span class="small">Las donaciones se destinan al mantenimiento de los senderos de cada territorio.</span><button class="b or" type="button" style="flex:none;align-self:flex-start;min-height:40px" data-toast="Demo: el pago se activará en modo prueba">Donar</button><span class="small" style="font-size:11px">Una iniciativa de Guiana Project</span></div>
+    <div class="btns" style="margin-top:10px"><a class="b gr" href="#programas">Programas de varios días</a><a class="b ol" href="#impacto">Para destinos</a></div>
+    <div class="card" style="margin-top:18px;flex-direction:column;align-items:stretch;background:light-dark(#FFF4E6,#3a2a12)"><b>Apoya los senderos</b><span class="small">Las donaciones se destinan al mantenimiento de los senderos de cada territorio.</span><button class="b or" type="button" style="flex:none;align-self:flex-start;min-height:40px" data-toast="Demo: el pago se activará en modo prueba">Donar</button><a class="small" href="#fondo" style="font-weight:700">Ver el Fondo de Senderos y tus metros mantenidos ›</a><span class="small" style="font-size:11px">Una iniciativa de Guiana Project</span></div>
     <p class="small" style="text-align:center;margin-top:18px"><a href="editor/">Acceso editores</a></p>
   </div>
 </section>
@@ -394,6 +402,7 @@ main{padding-bottom:0}
     <div class="chips xchips" role="group" aria-label="Actividades"><button type="button" class="on">MTB</button><button type="button">E-bike</button></div>
     <div class="tpromo"><b>Promociones</b><p>Descuentos y cashback en los comercios adheridos del territorio.<br>Puntos extra en las zonas más tranquilas (ejemplo).</p></div>
     <div id="terrrows"></div>
+    <a class="gcard" href="#programas" style="text-decoration:none;color:inherit;flex-direction:row;align-items:center"><span style="font-size:26px">🗓️</span><span style="flex:1"><b>Programas de 2 a 5 días</b><span class="small" style="display:block">Bici, coche, autocaravana, moto y combinados, con plan de lluvia</span></span>›</a>
     <div class="gcard" data-plan="gran-corta"><b>Planifica tu salida a Gran Corta</b><label class="fld">¿Qué día quieres venir?<input type="date" data-pd></label><div data-pr role="status"></div></div>
     <div class="gcard" data-off="gran-corta"><b>Mapas sin conexión · Gran Corta</b><span class="small" data-os>Descarga el mapa y los tracks antes de salir de casa.</span><div class="btns"><button class="b gr" type="button" data-odl>⬇ Descargar mapa</button><button class="b ol" type="button" data-gpxd="gran-corta">⬇ Tracks (GPX)</button></div><button class="b ol" type="button" data-odel hidden style="min-height:36px;font-size:13px">Borrar mapa descargado</button></div>
     <div class="gcard" data-off="puerta-de-ancares"><b>Mapas sin conexión · Puerta de Ancares</b><span class="small" data-os>Descarga el mapa y los tracks antes de salir de casa.</span><div class="btns"><button class="b gr" type="button" data-odl>⬇ Descargar mapa</button><button class="b ol" type="button" data-gpxd="puerta-de-ancares">⬇ Tracks (GPX)</button></div><button class="b ol" type="button" data-odel hidden style="min-height:36px;font-size:13px">Borrar mapa descargado</button></div>
@@ -701,6 +710,7 @@ main{padding-bottom:0}
     <button class="b gr" type="button" id="es-save">Guardar</button>
   </div>
 </section>
+__EXTRAS_VIEWS__
 </main>
 
 <div class="sheet" id="sheet" role="dialog" aria-label="Detalle"></div>
@@ -729,6 +739,10 @@ main{padding-bottom:0}
   <a class="it" href="#gran-corta" id="drwtr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Trails del destino</a>
   <a class="it" href="#inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Zonas de Ride Bierzo</a>
   <a class="it" href="#ahorro"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.5 13.5 20.5a2 2 0 0 1-2.8 0L3 12.8V4h8.8l8.7 8.7a2 2 0 0 1 0 .8z"/><circle cx="7.5" cy="8" r="1.2"/></svg>Puntos y ahorro</a>
+  <a class="it" href="#autor"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Ruta de autor</a>
+  <a class="it" href="#fondo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4-3-7-6.5-7-10a7 7 0 0114 0c0 3.5-3 7-7 10z"/><path d="M12 8v6M9 11h6"/></svg>Fondo de Senderos</a>
+  <a class="it" href="#certificado"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 21l5-3 5 3-1.5-7"/></svg>Destino Certificado</a>
+  <a class="it" href="#programas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Programas de varios días</a>
   <a class="it" href="#guia"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Guía de uso</a>
   <div class="lab">Fuera del destino</div>
   <a class="exp" href="#explorer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Explorador de territorios</a>
@@ -989,12 +1003,19 @@ setAlt(t.c[0][2],isUp(t)?'en el inicio':'en la salida');agFicha(t)};
 /* mapa */
 let map,layers={},halo=null,focusId=null;
 const sheet=$('#sheet');
+/* Asa de la ficha: tocar o deslizar hacia abajo pliega la ficha y deja ver el mapa; tocar o deslizar hacia arriba la despliega. */
+const grabSet=m=>{sheet.classList.toggle('min',m);const g=sheet.querySelector('.grab');if(g){g.lastChild.textContent=m?'▴ Ver detalle':'▾ Ver mapa';g.setAttribute('aria-expanded',String(!m))}if(m)sheet.scrollTop=0};
+new MutationObserver(()=>{if(sheet.firstElementChild&&sheet.firstElementChild.classList.contains('grab'))return;const g=document.createElement('button');g.type='button';g.className='grab';g.setAttribute('aria-label','Plegar o desplegar la ficha');g.innerHTML='<i></i><span>▾ Ver mapa</span>';sheet.prepend(g);sheet.classList.remove('min');
+ let y0=null,moved=false;g.addEventListener('pointerdown',e=>{y0=e.clientY;moved=false;g.setPointerCapture(e.pointerId)});
+ g.addEventListener('pointermove',e=>{if(y0===null)return;const dy=e.clientY-y0;if(Math.abs(dy)>30&&!moved){moved=true;grabSet(dy>0)}});
+ g.addEventListener('pointerup',()=>{if(y0!==null&&!moved)grabSet(!sheet.classList.contains('min'));y0=null});
+ g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();grabSet(!sheet.classList.contains('min'))}})}).observe(sheet,{childList:true});
 const showTrail=id=>{sheet.classList.remove('short');const t=byId[id];sheet.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><span><span class="tag" style="background:${COL[t.dificultad]}">${t.dificultad.toUpperCase()}</span> ${stH(sT(id).estado)}</span><button type="button" class="b ol" style="flex:none;min-height:36px" aria-label="Cerrar" id="xs">✕</button></div><h2>${esc(t.nombre)}</h2><span class="meta">${km(t.distancia_km)} · ${desn(t)} · ${min(t.tiempo_medio)} · ${esc(t.tipo)}</span>${ROUTE.trails.includes(id)?`<span class="small">Rutas que pasan por aquí: <a href="#" id="gor">${esc(ROUTE.nombre)}</a></span>`:''}<div class="btns"><a class="b ol" href="#trail-${id}">Ver ficha</a><button class="b gr" type="button" data-gps="${id}">Navegar con GPS</button></div><button class="b ol" type="button" style="min-height:36px;font-size:13px" data-nav="${id}">Simular llegada (sin GPS)</button>${pwHTML([t],t.nombre,{map:1})}`;sheet.classList.add('on');pwMount(sheet);setAlt(t.c[0][2],'en la salida');$('#xs').onclick=()=>{sheet.classList.remove('on');clearScrub()};const g=$('#gor');if(g)g.onclick=e=>{e.preventDefault();setMode('rutas')}};
 const showRoute=()=>{sheet.classList.remove("short");const ts=ROUTE.trails.map(i=>byId[i]);const L=ts.reduce((a,t)=>a+t.distancia_km,0),up=ts.reduce((a,t)=>a+(t.desnivel_positivo_m||0),0),dn=ts.reduce((a,t)=>a+(t.desnivel_negativo_m||0),0);
-sheet.innerHTML=`<span><span class="tag" style="background:#C99A00">RUTA SUGERIDA</span> <span class="small">Lineal</span></span><h2>${esc(ROUTE.nombre)}</h2><span class="meta">${L.toFixed(1).replace('.',',')} km · +${up} m / −${dn} m · MTB</span><b style="font-size:13px">Senderos que la componen</b>${ts.map(t=>`<a class="card" style="padding:8px" href="#trail-${t.id}"><span class="bar" style="background:${stripe(t)}"></span><span style="flex:1">${esc(t.nombre)}</span><span class="small">${isUp(t)?'subida':'▶ vídeo'}</span></a>`).join('')}<div class="btns"><a class="b ol" href="https://www.google.com/maps/dir/?api=1&destination=${ts[0].c[0][0]},${ts[0].c[0][1]}" target="_blank" rel="noopener">Ir a la salida</a><button class="b gr" type="button" data-gps="${ROUTE.trails.join(',')}">Navegar con GPS</button></div><button class="b ol" type="button" style="min-height:36px;font-size:13px" data-nav="${ROUTE.trails.join(',')}">Simular llegada (sin GPS)</button><button class="b ol" type="button" style="min-height:36px;font-size:13px" data-gpx="${ROUTE.trails.join(',')}" data-gpxname="${esc(ROUTE.nombre)}">⬇ Descargar ruta (GPX)</button>${pwHTML(ts,ROUTE.nombre,{map:1})}`;sheet.classList.add('on');pwMount(sheet)};
+sheet.innerHTML=`<span><span class="tag" style="background:#C99A00">RUTA SUGERIDA</span> <span class="small">Lineal</span></span><h2>${esc(ROUTE.nombre)}</h2><span class="meta">${L.toFixed(1).replace('.',',')} km · +${up} m / −${dn} m · MTB</span><a href="#autor" class="small" style="font-weight:700">✦ Ruta de autor · firmada por los guías de Ride Bierzo ›</a><b style="font-size:13px">Senderos que la componen</b>${ts.map(t=>`<a class="card" style="padding:8px" href="#trail-${t.id}"><span class="bar" style="background:${stripe(t)}"></span><span style="flex:1">${esc(t.nombre)}</span><span class="small">${isUp(t)?'subida':'▶ vídeo'}</span></a>`).join('')}<div class="btns"><a class="b ol" href="https://www.google.com/maps/dir/?api=1&destination=${ts[0].c[0][0]},${ts[0].c[0][1]}" target="_blank" rel="noopener">Ir a la salida</a><button class="b gr" type="button" data-gps="${ROUTE.trails.join(',')}">Navegar con GPS</button></div><button class="b ol" type="button" style="min-height:36px;font-size:13px" data-nav="${ROUTE.trails.join(',')}">Simular llegada (sin GPS)</button><button class="b ol" type="button" style="min-height:36px;font-size:13px" data-gpx="${ROUTE.trails.join(',')}" data-gpxname="${esc(ROUTE.nombre)}">⬇ Descargar ruta (GPX)</button>${pwHTML(ts,ROUTE.nombre,{map:1})}`;sheet.classList.add('on');pwMount(sheet)};
 const setMode=m=>{$('#mT').classList.toggle('on',m==='trails');$('#mR').classList.toggle('on',m==='rutas');if(halo){map.removeLayer(halo);halo=null}
 if(m==='rutas'){halo=L.layerGroup(ROUTE.trails.map(i=>L.polyline(byId[i].c.map(p=>[p[0],p[1]]),{color:'#F2B705',weight:16,opacity:.55,lineCap:'round'}))).addTo(map);halo.eachLayer(l=>l.bringToBack());showRoute()}else sheet.classList.remove('on')};
-const initMap=()=>{if(map||!window.L)return;const coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);map=L.map('map',{zoomControl:false,attributionControl:true,renderer:L.svg(),maxZoom:19});map.attributionControl.setPrefix(false);
+const initMap=()=>{if(map||!window.L)return;const coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);map=L.map('map',{zoomControl:false,attributionControl:true,renderer:L.svg(),maxZoom:19});map.on('dragstart',()=>{if(sheet.classList.contains('on'))grabSet(true)});map.attributionControl.setPrefix(false);
 const topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxNativeZoom:17,maxZoom:19,attribution:'© OSM · OpenTopoMap'});
 const ignmap=L.tileLayer(IGN_MTN,{maxNativeZoom:17,maxZoom:19,attribution:'Mapa © IGN España'});
 (navigator.onLine?topo:ignmap).addTo(map);
@@ -1610,13 +1631,15 @@ if(v==='mapa3d'){init3d();meStart()}
 if(v==='gestor')gShow();
 if(v==='mapa'){initMap();setTimeout(()=>{map&&map.invalidateSize();fitDest();meStart();meDraw();if(nav){runNav();return}if(routeFocus){routeFocus=null;setMode('rutas');return}if(focusId&&layers[focusId]){map.fitBounds(L.featureGroup(layers[focusId].getLayers()).getBounds(),{padding:[60,60]});showTrail(focusId);focusId=null}},50)}
 if(v==='inicio'||v==='gran-corta'||v==='explorer')setAlt(byId['next-level'].c[0][2],'salida superior');
-ahOn(v,h);
+ahOn(v,h);if(window.exOn)exOn(v);
 window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);
 envBoot();paintCar();route();loadE();if(appEl.dataset.env==='explorer')arriveCheck();document.querySelectorAll('[data-off]').forEach(offPaint);
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 if('serviceWorker' in navigator){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>r&&r.update())});
+/* funciones nuevas: src/extras.html */
+__EXTRAS_JS__
 }
 </script>
 </body>

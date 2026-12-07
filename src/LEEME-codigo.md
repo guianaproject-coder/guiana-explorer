@@ -30,3 +30,11 @@ En destino, justo bajo la franja hay una barra fija (`.dbar`) igual en todas las
 La franja superior (brújula, carrusel, altitud) se mantiene en todo; cambia de color en la ficha de trail (terracota) y en navegación (noche). Si se abrió el modo destino en las últimas 12 horas, la app arranca en `#mapa`.
 
 Audioguía: el briefing inicial se puede saltar tocando el aviso; entonces deja de sonar al empezar (preferencia `brf` en `ge-ag-cfg`) hasta que se pulse «📋 Briefing».
+
+## Funciones nuevas en `src/extras.html` (dic 2026)
+
+Para no tocar más de lo necesario la plantilla, las pantallas nuevas viven en `src/extras.html`. `build.py` mete la parte de vistas (entre `<!--VISTAS-->` y `<!--SCRIPT-->`) donde está `__EXTRAS_VIEWS__` y el script donde está `__EXTRAS_JS__` (dentro del bloque del script principal, así ve `$`, `byId`, `toast`, `ROUTE`...). `route()` llama a `exOn(v)` al entrar en cada vista.
+
+Vistas: `#programas`, `#programa`, `#autor`, `#certificado`, `#fondo`, `#guardianes`, `#impacto`, `#campos`. Además añade el botón de ayuda (mantener 3 s) y la detección de caída simulada en `#ayuda`, «Cuidado por» en la ficha de Trilobite y el sello en `#gran-corta`. Son pantallas de demostración sin servidor, marcadas «Demo» o «Simulación».
+
+Ficha inferior del mapa (`#sheet`): lleva un asa arriba («▾ Ver mapa» / «▴ Ver detalle»). Tocarla o deslizarla pliega la ficha y deja ver el mapa; al arrastrar el mapa, la ficha se pliega sola.

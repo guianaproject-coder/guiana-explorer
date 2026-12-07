@@ -1,0 +1,256 @@
+<!-- Funciones nuevas (dic 2026): programas, rutas de autor, Destino Certificado, Fondo de Senderos, Guardianes,
+     seguridad ampliada, panel de impacto y Tierra de Campos 2027. Pantallas simuladas (sin servidor) marcadas con «Simulación».
+     build.py inserta este archivo: la parte de vistas dentro de <main> y el script al final. -->
+<!--VISTAS-->
+<style>
+.xv{display:flex;flex-direction:column;gap:14px}
+.xc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.xc.dk{background:var(--navy);color:#fff;border-color:var(--navy)}
+.xc.dk .small{color:#9fc0d4}
+.xr{display:flex;align-items:center;gap:10px}.xr.sp{justify-content:space-between}
+.xt{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:light-dark(#EAF0EA,#17332a);color:light-dark(#17714A,#8FD19E);white-space:nowrap}
+.xt.o{background:light-dark(#FDF0DF,#3a2a12);color:light-dark(#9a5a10,#F2B36B)}.xt.n{background:#0E2E44;color:#79FCB0}.xt.bl{background:light-dark(#E3EEFB,#14304f);color:light-dark(#1550a0,#9cc7f5)}
+.xsim{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.xg2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.xg3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.xk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.xk b{display:block;font:700 21px "Space Grotesk",sans-serif;color:var(--ink2,var(--ink))}.xk span{font-size:12px;color:var(--muted)}
+.xi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:light-dark(#EEF3EE,#1a2f3d);font-size:18px;flex:none}
+.xli{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.xli:first-of-type{border-top:0}
+.xav{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#79FCB0,#1F6FD1);display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif;color:#0E2E44;flex:none}
+.xseg{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.xseg button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600;white-space:nowrap;min-height:40px}
+.xseg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.xbar{height:8px;border-radius:4px;background:light-dark(#E6ECE6,#24394A);overflow:hidden}.xbar i{display:block;height:100%;background:var(--green);border-radius:4px}
+.xsplit{display:flex;height:14px;border-radius:7px;overflow:hidden}.xsplit i{display:block;height:100%}
+.xday{border-left:3px solid #79FCB0;padding:2px 0 2px 12px;display:flex;flex-direction:column;gap:6px}
+.xrain{background:light-dark(#EAF2FB,#14304f);border-radius:12px;padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:2px}
+.xmed{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:700 12px "Space Grotesk",sans-serif;color:#fff;flex:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);text-transform:uppercase}
+.xm-b{background:#B0703C}.xm-p{background:#8E9BA6}.xm-o{background:#C9A227}
+.xchk{display:flex;gap:8px;align-items:flex-start;font-size:14px}.xchk i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;flex:none;background:light-dark(#E6ECE6,#24394A);color:var(--muted)}
+.xchk.y i{background:var(--green);color:#fff}
+.xms{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:12px}
+.xms .c{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font:700 13px "Space Grotesk",sans-serif;background:light-dark(#E6ECE6,#24394A);color:var(--muted);border:3px solid transparent}
+.xms.y .c{background:#79FCB0;color:#0E2E44}.xms.n .c{border-color:#79FCB0;background:var(--card);color:var(--ink)}
+.xmap{height:300px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--map)}
+.xbig{font:700 40px "Space Grotesk",sans-serif;line-height:1}
+.xsos{width:150px;height:150px;border-radius:50%;border:0;background:radial-gradient(circle at 50% 40%,#ff6a5e,#D23B2E);color:#fff;font:700 26px "Space Grotesk",sans-serif;box-shadow:0 0 0 10px rgba(210,59,46,.15),0 10px 30px rgba(210,59,46,.35);align-self:center;position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
+.xsos small{display:block;font:600 12px Inter,sans-serif;opacity:.9}.xsos svg{position:absolute;inset:-10px;width:170px;height:170px;pointer-events:none}
+.xsw{position:relative;width:50px;height:30px;border-radius:15px;background:light-dark(#cfd8d0,#3a4f5e);border:0;flex:none;transition:.2s}
+.xsw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.xsw.on{background:var(--green)}.xsw.on::after{left:23px}
+.xov{position:fixed;inset:0;background:rgba(6,18,27,.65);z-index:3000;display:flex;align-items:flex-end;justify-content:center}
+.xov .bx{background:var(--card);color:var(--ink);width:min(480px,100%);border-radius:20px 20px 0 0;padding:24px 18px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.xtl .t{display:grid;grid-template-columns:72px 1fr;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}.xtl .t b{font:700 14px "Space Grotesk",sans-serif;color:var(--green)}
+.xpcard{text-align:left;font:inherit;color:inherit;cursor:pointer}
+.xcuid{display:flex;gap:10px;align-items:center;background:linear-gradient(135deg,#0E2E44,#17714A);color:#fff;border-radius:14px;padding:12px 14px;text-decoration:none;margin-top:10px}
+.xcuid small{color:#bfe9d0;display:block}
+.xrule{background:light-dark(#FFF8EC,#3a2a12);border:1px solid light-dark(#F1DDBA,#5a4420);border-radius:12px;padding:10px 12px;font-size:13px}
+input.xrg{width:100%;accent-color:var(--green)}
+.xback{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
+</style>
+
+<section class="view" id="v-programas"><div class="pad xv">
+  <a class="xback" href="#territorio">‹ Ride Bierzo</a>
+  <div class="xr sp"><h1 style="font-size:26px;color:var(--ink2)">Programas de varios días</h1><span class="xsim">Demo</span></div>
+  <p class="small" style="margin:0">Dos, tres o cinco días diseñados por guías locales, con plan de lluvia para cada día. El programa se paga solo con los descuentos en los prestadores adheridos. Reservas tú, directamente.</p>
+  <div class="xseg" id="xpf"></div>
+  <div id="xpl" class="xv" style="gap:10px"></div>
+</div></section>
+
+<section class="view" id="v-programa"><div class="pad xv">
+  <a class="xback" href="#programas">‹ Programas</a>
+  <div class="xc dk" style="background:linear-gradient(150deg,#14506b,#0E2E44)"><span class="xt n" style="align-self:flex-start">🔀 Combinado · 3 días</span><h2 style="color:#fff;font-size:24px">Bierzo esencial: dos ruedas y un valle</h2>
+   <div class="xr sp"><span class="small">Programa 30 € · descuentos incluidos</span><b style="color:#79FCB0;font-family:'Space Grotesk'">Ahorras ~74 €</b></div></div>
+  <div class="xday"><b>Día 1 · 🚵 Gran Corta, Fabero</b><span class="small">Ruta de autor «Del parking superior al inferior» · comida en Fabero · noche en casa rural adherida.</span>
+   <div class="xrain"><b>🌧️ Si llueve</b>Patrimonio minero del Pozo Julia (Fabero) y sesión corta en El Alquimista cuando escampe.</div></div>
+  <div class="xday"><b>Día 2 · 🚵 Puerta de Ancares</b><span class="small">Galaxy Park por la mañana, La Colmena por la tarde · cena en bodega.</span>
+   <div class="xrain"><b>🌧️ Si llueve</b>Galaxy Park por la mañana (drena rápido) y tarde en el Castillo de Ponferrada.</div></div>
+  <div class="xday"><b>Día 3 · 🚗 Valle del Silencio en coche</b><span class="small">Peñalba de Santiago con audioguía de carretera y paradas en miradores.</span>
+   <div class="xrain"><b>🌧️ Si llueve</b>Museos de Ponferrada y vuelta por bodegas.</div></div>
+  <div class="xc" style="background:light-dark(linear-gradient(135deg,#E3EEFB,#F3F8FF),#14304f);border-color:light-dark(#c9dcf3,#24507a)">
+   <div class="xr"><span style="font-size:30px">☔</span><div><b>Bono lluvia</b><div class="small">Con aviso oficial de lluvia en El Bierzo</div></div></div>
+   <div class="xr sp"><span>Museos y recursos públicos adheridos</span><b class="xbig" style="font-size:30px;color:#1F6FD1">−50 %</b></div>
+   <button class="b gr" type="button" id="xbono">Añadir el bono a mi viaje</button></div>
+  <div class="xc"><b>Prestadores del programa</b>
+   <div class="xli"><span class="xi">🛏️</span><div style="flex:1"><b>Casa rural adherida · Fabero</b><div class="small">−10 % con el programa</div></div></div>
+   <div class="xli"><span class="xi">🍷</span><div style="flex:1"><b>Bodega adherida · Cacabelos</b><div class="small">Cena con maridaje −15 %</div></div></div>
+   <div class="xli"><span class="xi">🔧</span><div style="flex:1"><b>Castillete Bikes · Fabero</b><div class="small">Alquiler e-bike −10 %</div></div></div></div>
+  <button class="b or" type="button" id="xcompra">Comprar programa · 30 €</button>
+  <p class="small" style="text-align:center;margin:0">Demo: no se realiza ningún cobro.</p>
+</div></section>
+
+<section class="view" id="v-autor"><div class="pad xv">
+  <a class="xback" href="#mapa">‹ Mapa</a>
+  <div class="xr sp"><span class="xt n">✦ Ruta de autor</span><span class="xt bl">Azul</span></div>
+  <h1 style="font-size:26px;color:var(--ink2)">Del parking superior al inferior</h1>
+  <p class="small" style="margin:0">Gran Corta · El Crisol + El Alquimista + Trilobite</p>
+  <div class="xg3"><div class="xk"><b id="xakm">—</b><span>km</span></div><div class="xk"><b id="xadn">—</b><span>m de bajada</span></div><div class="xk"><b>3</b><span>senderos</span></div></div>
+  <div class="xc"><div class="xr"><div class="xav">RB</div><div style="flex:1"><b>Firmada por los guías de Ride Bierzo</b><div class="small">Guías locales · conocen cada metro de Gran Corta</div></div></div>
+   <p style="margin:0;font-size:15px">«Bajas por las escombreras de la mina convertidas en flow y terminas mirando el castillete. Trilobite es la joya: deja que la bici corra.»</p>
+   <div class="xr" style="flex-wrap:wrap;gap:6px"><span class="xt">✓ Revisada en noviembre</span><span class="xt">✓ Dificultad verificada</span><span class="xt">✓ Audioguía del autor</span></div></div>
+  <div class="xc"><b>Plan B del autor · ruta adaptativa</b>
+   <div class="xli"><span class="xi">💨</span><div><b>Viento fuerte</b><div class="small">La app te propone El Aprendiz en lugar de Next Level: misma bajada, sin saltos expuestos.</div></div></div>
+   <div class="xli"><span class="xi">🌧️</span><div><b>Suelo mojado</b><div class="small">Solo El Crisol y El Alquimista. Trilobite resbala en las raíces del tramo final.</div></div></div>
+   <div class="xli"><span class="xi">🦌</span><div><b>Cacería en un coto colindante</b><div class="small">Se avisa al planificar y al entrar en el coto; si afecta al recorrido, variante por la zona libre.</div></div></div></div>
+  <div class="xc"><b>Qué hace que una ruta sea «de autor»</b>
+   <div class="xchk y"><i>✓</i><span>La elige y la firma un guía local con nombre</span></div>
+   <div class="xchk y"><i>✓</i><span>Se revisa sobre el terreno al menos cada 6 meses</span></div>
+   <div class="xchk y"><i>✓</i><span>Lleva su plan B escrito por el autor</span></div>
+   <div class="xchk y"><i>✓</i><span>Nadie paga por aparecer en ella</span></div></div>
+  <div class="btns"><a class="b gr" href="#mapa" id="xaver">Ver en el mapa</a></div>
+</div></section>
+
+<section class="view" id="v-certificado"><div class="pad xv">
+  <a class="xback" href="#gran-corta">‹ Gran Corta</a>
+  <div class="xc" style="align-items:center;text-align:center">
+   <div class="xmed xm-p" style="width:92px;height:92px;font-size:17px">Plata</div>
+   <h1 style="font-size:24px;color:var(--ink2)">Destino Certificado Guiana</h1>
+   <p class="small" style="margin:0">Gran Corta cumple Bronce y Plata. Le faltan 2 requisitos para Oro.</p>
+   <div class="xbar" style="width:100%"><i style="width:82%"></i></div></div>
+  <div id="xcert" class="xv" style="gap:10px"></div>
+  <p class="small" style="margin:0">Los <b>destinos en exploración</b> tienen contenido básico revisado por técnicos, se marcan como no certificados y tienen un camino para subir de nivel.</p>
+</div></section>
+
+<section class="view" id="v-fondo"><div class="pad xv">
+  <div class="xr sp"><h1 style="font-size:26px;color:var(--ink2)">Fondo de Senderos</h1><span class="xsim">Simulación</span></div>
+  <div class="xc dk"><span class="small">Tus metros de sendero mantenidos</span><div class="xr sp"><b class="xbig" style="color:#79FCB0" id="xfm">0 m</b><span class="xt n">Guardián rider</span></div><span class="small">Pintados en verde sobre Trilobite, el sendero que más usas</span></div>
+  <div class="xmap" id="xfmap" role="img" aria-label="Mapa de Trilobite con tus metros mantenidos en verde"></div>
+  <div class="xc"><b>Hitos</b><div class="xr sp">
+   <div class="xms y"><span class="c">100 m</span>Pegatina</div><div class="xms y"><span class="c">1 km</span>Certificado</div><div class="xms n"><span class="c">5 km</span>Calcetines</div><div class="xms"><span class="c">10 km</span>Tu nombre en la placa</div></div>
+   <div class="xbar"><i style="width:25%"></i></div><span class="small">Te faltan 3.752 m para los calcetines Guiana</span></div>
+  <div class="xc"><b>Cómo crecen tus metros</b>
+   <div class="xli"><span class="xi">🪙</span><div><b>Consumes en prestadores adheridos</b><div class="small">Parte de su aportación va al Fondo y se convierte en metros a tu nombre.</div></div></div>
+   <div class="xli"><span class="xi">💚</span><div><b>Donas</b><div class="small">El 100 % de tu donación va al mantenimiento del sendero que elijas.</div></div></div>
+   <div class="xli"><span class="xi">🧦</span><div><b>Compras merchandising Guiana</b><div class="small">Calcetines, camisetas, sudaderas, gorras y guardabarros.</div></div></div></div>
+  <div class="xc"><b>De dónde sale el Fondo en Ride Bierzo</b><div class="xsplit"><i style="flex:46;background:#17714A"></i><i style="flex:24;background:#E9922C"></i><i style="flex:20;background:#0E2E44"></i><i style="flex:10;background:#1F6FD1"></i></div>
+   <div class="xg2 small"><span>🟩 Cashback 46 %</span><span>🟧 Guardianes 24 %</span><span>⬛ Donaciones 20 %</span><span>🟦 Merchandising 10 %</span></div>
+   <div class="xr sp"><span>Mantenido este año en el destino</span><b>8,4 km</b></div></div>
+  <div class="btns"><button class="b or" type="button" id="xdona">Donar a un sendero</button><a class="b ol" href="#guardianes">Empresas</a></div>
+</div></section>
+
+<section class="view" id="v-guardianes"><div class="pad xv">
+  <a class="xback" href="#fondo">‹ Fondo de Senderos</a>
+  <h1 style="font-size:26px;color:var(--ink2)">Guardianes del sendero</h1>
+  <p class="small" style="margin:0">Empresas que cuidan un sendero, una zona o todo el destino. A cambio, reconocimiento en el terreno y en la app.</p>
+  <a class="xcuid" href="#trail-trilobite"><span style="font-size:28px">🌲</span><span style="flex:1"><small>Trilobite · Gran Corta</small><b>Cuidado por Castillete Bikes</b><small>Guardián fundador · 1,6 km revisados cada mes</small></span>›</a>
+  <div class="xc"><div class="xr"><span class="xi">🌲</span><div style="flex:1"><b>Guardián de sendero</b><div class="small">Un sendero concreto. Placa con QR en el inicio y «Cuidado por» en su ficha.</div></div></div><div class="xr sp"><span class="small">Castillete Bikes · Trilobite</span><span class="xt">Activo</span></div></div>
+  <div class="xc"><div class="xr"><span class="xi">⛰️</span><div style="flex:1"><b>Guardián de zona</b><div class="small">Toda una zona. Presencia en la llegada al destino y en el mapa de la zona.</div></div></div><div class="xr sp"><span class="small">Guiana Tools · Gran Corta</span><span class="xt">Activo</span></div></div>
+  <div class="xc"><div class="xr"><span class="xi">🏔️</span><div style="flex:1"><b>Socio de destino</b><div class="small">Todo el territorio. Presencia institucional y en los programas de varios días.</div></div></div><div class="xr sp"><span class="small">Plaza disponible</span><span class="xt o">Libre</span></div></div>
+  <div class="xrule">🔒 <b>Regla Guiana:</b> el patrocinio mantiene senderos y se reconoce. Nunca compra rutas, posiciones en listas, menciones en la audioguía ni anuncios.</div>
+  <button class="b gr" type="button" id="xguard">Mi empresa quiere ser Guardiana</button>
+</div></section>
+
+<section class="view" id="v-impacto"><div class="pad xv">
+  <a class="xback" href="#explorer">‹ Explorador</a>
+  <div class="xr sp"><h1 style="font-size:26px;color:var(--ink2)">Panel del territorio</h1><span class="xsim">Simulación</span></div>
+  <p class="small" style="margin:0">Lo que ve el gestor o la administración del destino: uso, gasto en el territorio y mantenimiento. Ride Bierzo · noviembre.</p>
+  <div class="xg2"><div class="xk"><b>1.284</b><span>ciclistas activos</span></div><div class="xk"><b>2,4</b><span>días de estancia media</span></div><div class="xk"><b>96.500 €</b><span>gasto en prestadores</span></div><div class="xk"><b>965 €</b><span>al Fondo de Senderos</span></div></div>
+  <div class="xc"><b>Uso por zona</b><div id="xuz" class="xv" style="gap:8px"></div></div>
+  <div class="xc"><b>Uso por hora · Gran Corta</b><svg viewBox="0 0 300 84" style="width:100%" aria-label="Gráfico de uso por hora, pico a las 13:00"><g id="xuh"></g></svg><span class="small">Pico a las 13:00 en Trilobite. Propuesta: señalizar la variante para repartir el uso.</span></div>
+  <div class="xc"><b>Calculadora de impacto</b>
+   <div class="xr sp"><span>Visitantes ciclistas al año</span><b id="xv1o"></b></div><input class="xrg" type="range" id="xv1" min="1000" max="30000" step="500" value="8000" aria-label="Visitantes al año">
+   <div class="xr sp"><span>Gasto por persona y día</span><b id="xv2o"></b></div><input class="xrg" type="range" id="xv2" min="60" max="200" step="5" value="135" aria-label="Gasto por día">
+   <div class="xr sp"><span>Días de estancia</span><b id="xv3o"></b></div><input class="xrg" type="range" id="xv3" min="1" max="5" step=".5" value="2.5" aria-label="Días de estancia">
+   <div class="xc dk"><span class="small">Gasto que queda en el territorio</span><b class="xbig" style="color:#79FCB0;font-size:34px" id="xr1"></b>
+    <div class="xg2"><div><b id="xr2" style="font-size:19px"></b><div class="small">al Fondo de Senderos (1 %)</div></div><div><b id="xr3" style="font-size:19px"></b><div class="small">sostienen la plataforma (1 %)</div></div></div></div>
+   <span class="small">El ciclista no paga por el guiado: la aportación sale, pequeña y proporcional, de los prestadores que más ganan con el visitante.</span></div>
+  <div class="btns"><a class="b ol" href="#certificado">Destino Certificado</a><a class="b gr" href="editor/?demo">Panel del gestor ↗</a></div>
+</div></section>
+
+<section class="view" id="v-campos"><div class="pad xv">
+  <a class="xback" href="#explorer">‹ Explorador</a>
+  <div class="xc" style="background:linear-gradient(160deg,#F7EBD3,#E9D3A6);border:0;color:#3b2f17">
+   <svg viewBox="0 0 340 110" style="width:100%" aria-hidden="true"><rect width="340" height="110" rx="12" fill="#EBD8AE"/><path d="M0 80 C60 70 120 90 180 78 S300 70 340 82 L340 110 L0 110Z" fill="#D9BE84"/><path d="M0 94 C90 88 200 102 340 92" stroke="#7FB0D6" stroke-width="4" fill="none"/><g fill="#C99A5B"><circle cx="40" cy="48" r="14"/><rect x="26" y="48" width="28" height="18"/><circle cx="120" cy="52" r="11"/><rect x="109" y="52" width="22" height="14"/><circle cx="250" cy="46" r="14"/><rect x="236" y="46" width="28" height="20"/></g><g fill="#E3C38C"><circle cx="40" cy="48" r="8"/><circle cx="120" cy="52" r="6"/><circle cx="250" cy="46" r="8"/></g><path d="M60 102 C120 62 200 98 290 60" stroke="#17714A" stroke-width="3" stroke-dasharray="6 5" fill="none"/></svg>
+   <span class="xt o" style="align-self:flex-start">Campos Cycling · 2027</span><h1 style="font-size:26px;color:#3b2f17">Tierra de Campos</h1>
+   <p style="margin:0;font-size:15px">Llanuras abiertas, palomares, pueblos de adobe y el Canal de Castilla. Un territorio hecho para el cicloturismo de varios días.</p></div>
+  <div class="xc"><b>Qué llevará desde el primer día</b>
+   <div class="xli"><span class="xi">✦</span><div><b>Rutas de autor</b><div class="small">Firmadas y mantenidas por guías del territorio.</div></div></div>
+   <div class="xli"><span class="xi">🗓️</span><div><b>Programas de varios días</b><div class="small">En bici, coche y autocaravana, con plan de lluvia.</div></div></div>
+   <div class="xli"><span class="xi">🤝</span><div><b>Red de prestadores adheridos</b><div class="small">Alojamiento, restauración y talleres con descuento para el ciclista.</div></div></div>
+   <div class="xli"><span class="xi">🎧</span><div><b>Audioguía, seguridad y Fondo de Senderos</b><div class="small">La experiencia completa de un guía local.</div></div></div></div>
+  <div class="xc xtl"><b>Hoja de ruta</b>
+   <div class="t"><b>T1 2027</b><span>Guías del territorio firman las primeras rutas de autor. Verificación de trazados.</span></div>
+   <div class="t"><b>T2 2027</b><span>Red de prestadores adheridos y Guardianes fundadores. Programas de varios días.</span></div>
+   <div class="t"><b>T3 2027</b><span>Lanzamiento público con audioguía, seguridad y cashback activos.</span></div>
+   <div class="t"><b>2028</b><span>Destino Certificado y panel de impacto para la administración.</span></div></div>
+  <div class="btns"><a class="b gr" href="#territorio">Ver cómo funciona en El Bierzo</a></div>
+</div></section>
+<!--SCRIPT-->
+<script>
+/* ===== Funciones nuevas (extras) ===== */
+['programas','programa','campos','impacto'].forEach(v=>EXPV.add(v));
+const xSpeak=t=>{try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';speechSynthesis.speak(u)}catch(e){}};
+const xNum=n=>Math.round(n).toLocaleString('es-ES');
+
+/* Programas */
+const XP=[{v:5,ic:'🔀',n:'Bierzo esencial: dos ruedas y un valle',d:'3 días · 2 en bici + 1 en coche',p:30,a:74,tag:'Recomendado',go:1},
+ {v:1,ic:'🚵',n:'Saltos en Gran Corta',d:'2 días · Fabero · nivel intermedio',p:15,a:38},
+ {v:1,ic:'🚵',n:'Puerta de Ancares: senderos y vino',d:'3 días · Galaxy Park, La Colmena y bodegas',p:30,a:69},
+ {v:2,ic:'🚗',n:'Valle del Silencio y Peñalba',d:'1 día · ruta escénica con paradas',p:10,a:22},
+ {v:3,ic:'🚐',n:'Bierzo en autocaravana: bodega a bodega',d:'4 días · pernocta en bodegas adheridas',p:30,a:81},
+ {v:4,ic:'🏍️',n:'Puertos de Ancares',d:'2 días · firmada por moteros locales',p:15,a:41}];
+const XPF=['Todos','🚵 Bici','🚗 Coche','🚐 Autocaravana','🏍️ Moto','🔀 Combinados'];let xpf=0;
+const xpDraw=()=>{$('#xpf').innerHTML=XPF.map((x,i)=>`<button type="button" class="${i===xpf?'on':''}" data-i="${i}">${x}</button>`).join('');
+ $('#xpl').innerHTML=XP.filter(x=>!xpf||x.v===xpf).map(x=>`<button type="button" class="xc xpcard" ${x.go?'data-go':''} data-n="${esc(x.n)}"><div class="xr sp"><span style="font-size:26px">${x.ic}</span>${x.tag?`<span class="xt o">${x.tag}</span>`:''}</div><h3 style="font-size:17px">${esc(x.n)}</h3><span class="small">${x.d}</span><div class="xr sp"><span><b style="font:700 20px 'Space Grotesk'">${x.p} €</b> <span class="small">programa</span></span><span class="xt">Ahorras ~${x.a} €</span></div></button>`).join('')};
+$('#xpf').onclick=e=>{const b=e.target.closest('button[data-i]');if(b){xpf=+b.dataset.i;xpDraw()}};
+$('#xpl').onclick=e=>{const b=e.target.closest('.xpcard');if(!b)return;if(b.hasAttribute('data-go'))location.hash='programa';else toast(b.dataset.n+': programa en preparación. Abre «Bierzo esencial» para ver uno completo.')};
+$('#xbono').onclick=()=>toast('☔ Bono lluvia guardado: enséñalo en taquilla si hay aviso de lluvia.');
+$('#xcompra').onclick=()=>toast('Demo: aquí se pagaría el programa y recibirías los descuentos en tu móvil.');
+
+/* Ruta de autor */
+const xRouteStats=()=>{const ts=ROUTE.trails.map(i=>byId[i]).filter(Boolean);$('#xakm').textContent=ts.reduce((s,t)=>s+(+t.distancia_km||0),0).toFixed(1).replace('.',',');$('#xadn').textContent=ts.reduce((s,t)=>s+(+t.desnivel_negativo_m||0),0)};
+$('#xaver').onclick=()=>{routeFocus=ROUTE.id};
+
+/* Destino Certificado */
+$('#xcert').innerHTML=[['Bronce','xm-b',['Trazados verificados sobre el terreno','Dificultad revisada por técnicos','Gestor que publica el estado de los senderos'],3],['Plata','xm-p',['Rutas de autor de guías locales','Consejos locales','Prestadores adheridos','Plan de seguridad'],4],['Oro','xm-o',['Audioguía con voz de guía humano','Rutas adaptativas','Cashback activo','Señalización con QR en el terreno'],2]].map(([n,c,r,ok])=>`<div class="xc"><div class="xr"><span class="xmed ${c}" style="width:40px;height:40px;font-size:10px">${n}</span><b style="flex:1">${n}</b><span class="small">${Math.min(ok,r.length)}/${r.length}</span></div>${r.map((x,i)=>`<div class="xchk ${i<ok?'y':''}"><i>${i<ok?'✓':''}</i><span>${x}</span></div>`).join('')}</div>`).join('');
+
+/* Fondo de Senderos: metros pintados sobre el sendero real */
+let xfm=null,xfl=null,xfr=0;
+/* Sin Leaflet (sin conexión la primera vez): dibujo propio del sendero */
+const xFondoSvg=t=>{const P=t.c,la=P.map(p=>p[0]),lo=P.map(p=>p[1]),k=Math.cos(la[0]*Math.PI/180),x0=Math.min(...lo),x1=Math.max(...lo),y0=Math.min(...la),y1=Math.max(...la),W=360,H=300,s=Math.min((W-60)/((x1-x0)*k),(H-60)/(y1-y0));
+ const pts=P.map(p=>[(W-(x1-x0)*k*s)/2+(p[1]-x0)*k*s,(H-(y1-y0)*s)/2+(y1-p[0])*s]),d='M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' L');
+ $('#xfmap').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:100%;display:block" preserveAspectRatio="xMidYMid meet"><rect width="${W}" height="${H}" fill="#DDE6D5"/><path d="${d}" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#1F6FD1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path id="xfp" d="${d}" fill="none" stroke="#79FCB0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="${H-12}" font-size="12" font-weight="700" fill="#18232B">Trilobite · Gran Corta</text></svg>`;
+ const pa=$('#xfp'),L0=pa.getTotalLength();pa.style.strokeDasharray=L0;pa.style.strokeDashoffset=L0;
+ const st=performance.now();const f=n=>{const q=Math.min(1,(n-st)/2400),e=1-Math.pow(1-q,3);pa.style.strokeDashoffset=L0*(1-.78*e);$('#xfm').textContent=xNum(1248*e)+' m';if(q<1)xfr=requestAnimationFrame(f)};xfr=requestAnimationFrame(f)};
+const xFondo=()=>{cancelAnimationFrame(xfr);const t=byId['trilobite'];if(!t)return;const ll=t.c.map(p=>[p[0],p[1]]);
+ if(window.L&&!xfm){xfm=L.map('xfmap',{zoomControl:false,attributionControl:true,scrollWheelZoom:false});xfm.attributionControl.setPrefix(false);
+  L.tileLayer(IGN_ORTO,{maxNativeZoom:19,maxZoom:19,attribution:'PNOA © IGN España'}).addTo(xfm);
+  L.polyline(ll,{color:'#fff',weight:9,opacity:.9}).addTo(xfm);L.polyline(ll,{color:'#1F6FD1',weight:5}).addTo(xfm)}
+ if(!xfm){xFondoSvg(t);return}setTimeout(()=>{xfm.invalidateSize();xfm.fitBounds(L.polyline(ll).getBounds(),{padding:[24,24]})},60);
+ const k=0.78,cum=[0];for(let i=1;i<ll.length;i++)cum.push(cum[i-1]+xfm.distance(ll[i-1],ll[i]));const tot=cum[cum.length-1];
+ if(xfl)xfl.remove();xfl=L.polyline([ll[0]],{color:'#79FCB0',weight:9,opacity:.95,lineCap:'round'}).addTo(xfm);
+ const st=performance.now(),D=2400,goal=1248;const f=n=>{const q=Math.min(1,(n-st)/D),e=1-Math.pow(1-q,3),d=tot*k*e;let i=cum.findIndex(c=>c>=d);if(i<0)i=ll.length-1;xfl.setLatLngs(ll.slice(0,Math.max(1,i)+1));$('#xfm').textContent=xNum(goal*e)+' m';if(q<1)xfr=requestAnimationFrame(f)};xfr=requestAnimationFrame(f)};
+$('#xdona').onclick=()=>toast('Demo: elegirías sendero e importe; tu donación se suma a tus metros.');
+$('#xguard').onclick=()=>toast('Solicitud enviada: el gestor del destino te contactará.');
+
+/* Panel de impacto */
+$('#xuz').innerHTML=[['Gran Corta',78],['Galaxy Park',54],['La Colmena',41]].map(([n,v])=>`<div><div class="xr sp"><span>${n}</span><b>${v} %</b></div><div class="xbar"><i style="width:${v}%"></i></div></div>`).join('');
+$('#xuh').innerHTML=[5,8,20,42,61,70,55,48,63,52,30,12].map((v,i)=>`<rect x="${i*25+3}" y="${80-v}" width="19" height="${v}" rx="3" fill="${i===5?'#E9922C':'#17714A'}"/><text x="${i*25+12}" y="84" font-size="0">${8+i}h</text>`).join('')+'<text x="3" y="10" font-size="10" fill="currentColor" opacity=".7">pico: 13:00</text>';
+const xCalc=()=>{const v=+$('#xv1').value,g=+$('#xv2').value,d=+$('#xv3').value,G=v*g*d;$('#xv1o').textContent=xNum(v);$('#xv2o').textContent=g+' €';$('#xv3o').textContent=String(d).replace('.',',');$('#xr1').textContent=xNum(G)+' €';$('#xr2').textContent=xNum(G*.01)+' €';$('#xr3').textContent=xNum(G*.01)+' €'};
+['#xv1','#xv2','#xv3'].forEach(s=>$(s).oninput=xCalc);xCalc();
+
+/* Seguridad ampliada en «Ayuda y emergencia»: botón de ayuda y detección de caída */
+const xSosSent=()=>{xSpeak('Aviso enviado. Tu contacto y el gestor del destino tienen tu posición.');toast('🆘 Aviso enviado con tu posición a tu contacto y al gestor del destino (demo). Si es grave, llama al 112.')};
+const xAyuda=()=>{if($('#xsosbox'))return;const box=document.createElement('div');box.id='xsosbox';box.className='xv';box.style.marginTop='14px';
+ box.innerHTML=`<div class="xr sp"><h2 style="font-size:19px">Más seguridad</h2><span class="xsim">Demo</span></div>
+ <button type="button" class="xsos" id="xsos" aria-label="Botón de ayuda: mantén pulsado 3 segundos"><svg viewBox="0 0 170 170" aria-hidden="true"><circle id="xsosr" cx="85" cy="85" r="80" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="503" stroke-dashoffset="503" transform="rotate(-90 85 85)"/></svg>AYUDA<small>mantén 3 s</small></button>
+ <div class="xc"><div class="xr sp"><div><b>Posición en directo</b><div class="small">Con tu contacto y con el gestor del destino</div></div><button type="button" class="xsw on" aria-pressed="true" aria-label="Posición en directo"></button></div>
+ <div class="xr sp"><div><b>Detección de caída</b><div class="small">Si detecta un golpe fuerte y no respondes, avisa</div></div><button type="button" class="xsw on" aria-pressed="true" aria-label="Detección de caída"></button></div></div>
+ <button type="button" class="b ol" id="xfall" style="flex:none">Simular una caída</button>`;
+ $('#v-ayuda .pad').appendChild(box);
+ box.querySelectorAll('.xsw').forEach(s=>s.onclick=()=>{s.classList.toggle('on');s.setAttribute('aria-pressed',s.classList.contains('on'))});
+ const b=$('#xsos'),r=$('#xsosr');let h,st;const up=()=>{cancelAnimationFrame(h);r.style.strokeDashoffset=503};
+ b.onpointerdown=e=>{e.preventDefault();st=performance.now();const f=n=>{const k=Math.min(1,(n-st)/3000);r.style.strokeDashoffset=503*(1-k);if(k<1)h=requestAnimationFrame(f);else{up();xSosSent()}};h=requestAnimationFrame(f)};
+ b.onpointerup=b.onpointerleave=b.onpointercancel=up;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();xSosSent()}};
+ $('#xfall').onclick=()=>{let n=20,tm;const d=document.createElement('div');d.className='xov';d.innerHTML=`<div class="bx" role="alertdialog" aria-labelledby="xft"><span style="font-size:40px">🤕</span><h2 id="xft">¿Estás bien?</h2><p class="small" style="margin:0">Hemos detectado un golpe fuerte. Si no respondes, avisaremos con tu posición.</p><b class="xbig" style="font-size:56px;color:#D23B2E" id="xcd">${n}</b><button type="button" class="b gr" style="width:100%;flex:none" id="xok">Estoy bien</button><button type="button" class="b" style="width:100%;flex:none;background:#D23B2E;color:#fff" id="xnow">Pedir ayuda ya</button></div>`;
+  document.body.appendChild(d);xSpeak('¿Estás bien? Hemos detectado un golpe fuerte.');const end=()=>{clearTimeout(tm);d.remove()};
+  const tick=()=>{n--;$('#xcd').textContent=n;if(n<=0){end();xSosSent()}else tm=setTimeout(tick,1000)};tm=setTimeout(tick,1000);
+  $('#xok').onclick=()=>{end();toast('Perfecto. Seguimos contigo.')};$('#xnow').onclick=()=>{end();xSosSent()}}};
+
+/* Añadidos en pantallas existentes */
+const xFicha=()=>{const f=$('#ficha');if(!f||!/trail-trilobite/.test(location.hash)||f.querySelector('.xcuid'))return;const a=document.createElement('a');a.className='xcuid';a.href='#guardianes';a.innerHTML='<span style="font-size:24px">🌲</span><span style="flex:1"><small>Guardián del sendero</small><b>Cuidado por Castillete Bikes</b></span>›';const h=f.querySelector('h1,h2');(h&&h.parentNode===f?h:f.firstElementChild).after(a)};
+const xDestino=()=>{const s=$('#v-gran-corta .pad');if(!s||$('#xcertb'))return;const a=document.createElement('a');a.id='xcertb';a.href='#certificado';a.className='xc';a.style.cssText='flex-direction:row;align-items:center;text-decoration:none;color:inherit;margin-bottom:12px';a.innerHTML='<span class="xmed xm-p" style="width:44px;height:44px;font-size:10px">Plata</span><span style="flex:1"><b>Destino Certificado Guiana</b><span class="small" style="display:block">Gran Corta · nivel Plata · ver requisitos</span></span>›';s.prepend(a)};
+const exOn=v=>{if(v!=='fondo')cancelAnimationFrame(xfr);
+ if(v==='programas')xpDraw();if(v==='autor')xRouteStats();if(v==='fondo')xFondo();if(v==='ayuda')xAyuda();if(v==='trail')setTimeout(xFicha,0);if(v==='gran-corta')xDestino()};
+window.exOn=exOn;exOn((location.hash.slice(1)||'explorer').split('?')[0]);
+</script>
