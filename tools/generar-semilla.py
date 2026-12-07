@@ -41,7 +41,7 @@ for i, t in enumerate(trails):
         'aviso': t.get('aviso') or '', 'acceso': t.get('acceso') or '', 'trailforks_url': t.get('trailforks_url') or '',
         'itrs': st.get('itrs', ''), 'video_url': st.get('video', ''), 'fotos': st.get('fotos', []), 'aforo_hora': None,
         'trazado': t['c'], 'estado': st.get('estado', 'abierto'), 'estado_nota': st.get('aviso', ''),
-        'orden': i, 'publicado': True, 'traducciones': {},
+        'orden': i, 'publicado': True, 'traducciones': t.get('traducciones') or {},
     })
 
 cotos = [{'codigo': k, 'nombre': v['nombre'], 'municipio': v['municipio'], 'fuente': caza.get('_fuente', '')}

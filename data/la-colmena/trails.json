@@ -459,7 +459,13 @@
     -6.65488,
     1019
    ]
-  ]
+  ],
+  "traducciones": {
+   "en": {
+    "nombre": "El Abejorro (first section)",
+    "descripcion": "Machine-built trail to climb up to El Picón without using the track. An easy gradient, with berms and small kickers that let you climb at a good pace and have fun doing it."
+   }
+  }
  },
  {
   "id": "el-abejorro",
@@ -786,7 +792,12 @@
     -6.65632,
     1057
    ]
-  ]
+  ],
+  "traducciones": {
+   "en": {
+    "descripcion": "Climbing trail with a very manageable gradient, an alternative to climbing up the firebreak."
+   }
+  }
  },
  {
   "id": "el-picon",
@@ -2876,7 +2887,14 @@
     -6.67985,
     601
    ]
-  ]
+  ],
+  "traducciones": {
+   "en": {
+    "nombre": "El Hierro 2 (Arganza section)",
+    "descripcion": "Continuation of the El Hierro trail.",
+    "aviso": "Provisional line: it includes part of Arganza and needs correcting."
+   }
+  }
  },
  {
   "id": "pena-del-carbon",
@@ -3008,6 +3026,11 @@
     -6.66126,
     696
    ]
-  ]
+  ],
+  "traducciones": {
+   "en": {
+    "aviso": "Provisional line: still to be corrected on Trailforks."
+   }
+  }
  }
 ]

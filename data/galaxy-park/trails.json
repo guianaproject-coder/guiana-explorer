@@ -94,7 +94,12 @@
     -6.64948,
     573
    ]
-  ]
+  ],
+  "traducciones": {
+   "en": {
+    "descripcion": "Mostly descending trail with good flow, berms and jumps, and the odd short pedalling section."
+   }
+  }
  },
  {
   "id": "cinturon-de-los-asteroides",
@@ -206,7 +211,12 @@
     -6.64389,
     582
    ]
-  ]
+  ],
+  "traducciones": {
+   "en": {
+    "descripcion": "Climbing flow trail with plenty of rollers and small berms, linking to a blue descending flow trail."
+   }
+  }
  },
  {
   "id": "agujero-negro",
@@ -258,7 +268,12 @@
     -6.64234,
     588
    ]
-  ]
+  ],
+  "traducciones": {
+   "en": {
+    "descripcion": "Climbing flow trail with plenty of rollers and small berms, linking to a blue descending flow trail."
+   }
+  }
  },
  {
   "id": "tunel-de-gusano",
@@ -315,7 +330,12 @@
     -6.64389,
     582
    ]
-  ]
+  ],
+  "traducciones": {
+   "en": {
+    "descripcion": "Mostly descending trail with good flow, berms and jumps, and the odd short pedalling section."
+   }
+  }
  },
  {
   "id": "acelerador-de-particulas",
@@ -442,7 +462,12 @@
     -6.64776,
     577
    ]
-  ]
+  ],
+  "traducciones": {
+   "en": {
+    "descripcion": "Mostly descending trail with good flow, berms and jumps, and the odd short pedalling section."
+   }
+  }
  },
  {
   "id": "la-lanzadera",
@@ -529,7 +554,12 @@
     -6.64776,
     577
    ]
-  ]
+  ],
+  "traducciones": {
+   "en": {
+    "descripcion": "Climbing flow trail with plenty of rollers and small berms, linking to a blue descending flow trail."
+   }
+  }
  },
  {
   "id": "tierra-plana",
@@ -636,7 +666,12 @@
     -6.64234,
     588
    ]
-  ]
+  ],
+  "traducciones": {
+   "en": {
+    "descripcion": "Connector between the loops on the east side of the LE-711 road and the trails on the west side, and vice versa. The name (\"Flat Earth\") comes from a joke by one of the builders."
+   }
+  }
  },
  {
   "id": "fase-de-ascenso",
@@ -828,7 +863,12 @@
     -6.62177,
     667
    ]
-  ]
+  ],
+  "traducciones": {
+   "en": {
+    "descripcion": "Dirt access track up to the jump line and the flow trails."
+   }
+  }
  },
  {
   "id": "desfase-lunar",
@@ -960,7 +1000,12 @@
     -6.62585,
     636
    ]
-  ]
+  ],
+  "traducciones": {
+   "en": {
+    "descripcion": "The jewel of the Cueto area. An intermediate-to-advanced jump line with berms, shark fins, step-ups, tables and more. Inspect it before you drop in."
+   }
+  }
  },
  {
   "id": "flujo-interestelar",
@@ -1102,7 +1147,12 @@
     -6.62775,
     619
    ]
-  ]
+  ],
+  "traducciones": {
+   "en": {
+    "descripcion": "Short but great fun, linking sculpted berms and a few jumps."
+   }
+  }
  },
  {
   "id": "orbita-baja",
@@ -1329,6 +1379,11 @@
     -6.63818,
     593
    ]
-  ]
+  ],
+  "traducciones": {
+   "en": {
+    "descripcion": "Flowy trail through the woods that needs some pedalling. It has small rollers, berms and even a rock section. Suitable for all levels."
+   }
+  }
  }
 ]
