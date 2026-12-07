@@ -710,6 +710,17 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-off
 .alertbar{background:light-dark(#FFF4E5,#3a2a12);border-bottom:1px solid var(--line);padding:10px 16px;font-size:14px;display:none}.alertbar.on{display:block}
 .fld{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
 .fld input,.fld select,.fld textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px}
+.ctafix{position:sticky;bottom:0;z-index:800;margin:18px -16px -18px;padding:12px 16px calc(env(safe-area-inset-bottom) + 12px);background:linear-gradient(to top,var(--bg) 70%,transparent);display:flex;flex-direction:column;gap:6px}
+.ctafix .b{flex:none;min-height:54px;font-size:17px;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.ctafix span{font-size:12px;color:var(--muted);text-align:center}
+#v-territorio .pad,#v-gran-corta .pad,#v-puerta-de-ancares .pad{display:flex;flex-direction:column}
+#v-gran-corta .ctafix,#v-puerta-de-ancares .ctafix{order:99;margin-top:22px}
+details.dl{gap:0}details.dl summary{list-style:none;display:flex;align-items:center;gap:12px;cursor:pointer}details.dl summary::-webkit-details-marker{display:none}
+details.dl summary b{display:block}details.dl summary .small{display:block;font-family:Inter,system-ui,sans-serif}details.dl .dico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:light-dark(#E4F1E9,#173a2a);color:var(--green)}
+details.dl.ok .dico{background:var(--green);color:#fff}details.dl .chev{font-size:22px;color:var(--muted);transition:transform .2s}details.dl[open] .chev{transform:rotate(90deg)}
+.offrow{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.lnk{background:none;border:0;padding:4px 0;color:var(--muted);font-size:13px;text-decoration:underline;align-self:center}
+.tips{margin:10px 0 0;padding:12px 14px 12px 32px;background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;gap:8px;font-size:15px}
 .gcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .vbtn{position:absolute;right:10px;z-index:900;min-width:52px;min-height:44px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.3)}
@@ -980,6 +991,7 @@ main{padding-bottom:0}
 .dbar{position:sticky;top:var(--hh);z-index:995;height:56px;display:none;align-items:center;gap:2px;padding:0 6px;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .app[data-env=destino] .dbar{display:flex}
 .dbar button,.dbar a{border:0;background:none;color:var(--ink);min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:0 6px;text-decoration:none}
+.dbar .bk{color:var(--ink)}
 .dbar .act{flex:1;font-weight:700;font-size:15px;color:var(--green);white-space:nowrap;overflow:hidden}
 .dbar .act>span{overflow:hidden;text-overflow:ellipsis}
 .dbar .hlp{color:var(--ink)}.app[data-v=ayuda] .dbar .hlp{background:light-dark(#EEF0EC,#1d3040)}
@@ -1015,7 +1027,7 @@ main{padding-bottom:0}
   <div class="alt">Altitud<b id="altv">—</b><span id="alts">en la salida</span></div>
 </header>
 
-<div class="dbar" role="toolbar" aria-label="Barra del destino"><button type="button" data-menu aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="act" id="actbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l-1.5-3H6M15 9l-3 7"/></svg><span>Ride Bierzo · <span id="actn">MTB</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" aria-label="Buscar" data-toast="Demo: el buscador de rutas y lugares llegará pronto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg></button><a href="#ayuda" class="hlp" aria-label="Ayuda y emergencia"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M12 8v5M12 16h.01"/></svg></a></div>
+<div class="dbar" role="toolbar" aria-label="Barra del destino"><button type="button" class="bk" data-back aria-label="Volver a la pantalla anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-menu aria-label="Abrir menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button type="button" class="act" id="actbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l-1.5-3H6M15 9l-3 7"/></svg><span>Ride Bierzo · <span id="actn">MTB</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" aria-label="Buscar" data-toast="Demo: el buscador de rutas y lugares llegará pronto"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg></button><a href="#ayuda" class="hlp" aria-label="Ayuda y emergencia"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M12 8v5M12 16h.01"/></svg></a></div>
 <div class="swipehint" id="swh" aria-hidden="true"></div>
 <div class="alertbar" id="alertbar" role="status"></div>
 <main>
@@ -1065,10 +1077,8 @@ main{padding-bottom:0}
     <div id="terrrows"></div>
     <a class="gcard" href="#programas" style="text-decoration:none;color:inherit;flex-direction:row;align-items:center"><span style="font-size:26px">🗓️</span><span style="flex:1"><b>Programas de 2 a 5 días</b><span class="small" style="display:block">Bici, coche, autocaravana, moto y combinados, con plan de lluvia</span></span>›</a>
     <div class="gcard" data-plan="gran-corta"><b>Planifica tu salida a Gran Corta</b><label class="fld">¿Qué día quieres venir?<input type="date" data-pd></label><div data-pr role="status"></div></div>
-    <div class="gcard" data-off="gran-corta"><b>Mapas sin conexión · Gran Corta</b><span class="small" data-os>Descarga el mapa y los tracks antes de salir de casa.</span><div class="btns"><button class="b gr" type="button" data-odl>⬇ Descargar mapa</button><button class="b ol" type="button" data-gpxd="gran-corta">⬇ Tracks (GPX)</button></div><button class="b ol" type="button" data-odel hidden style="min-height:36px;font-size:13px">Borrar mapa descargado</button></div>
-    <div class="gcard" data-off="puerta-de-ancares"><b>Mapas sin conexión · Puerta de Ancares</b><span class="small" data-os>Descarga el mapa y los tracks antes de salir de casa.</span><div class="btns"><button class="b gr" type="button" data-odl>⬇ Descargar mapa</button><button class="b ol" type="button" data-gpxd="puerta-de-ancares">⬇ Tracks (GPX)</button></div><button class="b ol" type="button" data-odel hidden style="min-height:36px;font-size:13px">Borrar mapa descargado</button></div>
-    <div class="btns" style="margin-top:18px"><a class="b or" href="#mapa" data-enter>Entrar en Ride Bierzo</a></div>
-    <p class="small" style="text-align:center;margin-top:10px">Cuando llegues al destino, la app pasa sola a modo destino.</p>
+    <details class="gcard dl"><summary><span class="dico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span style="flex:1"><b>Mapas sin conexión</b><span class="small" data-offsum>Para rodar sin cobertura en el monte</span></span><span class="chev" aria-hidden="true">›</span></summary><div class="offrow" data-off="gran-corta" data-offn="Gran Corta"><b>Gran Corta</b><span class="small" data-os></span><div class="btns"><button class="b gr" type="button" data-odl>⬇ Descargar mapa</button><button class="b ol" type="button" data-gpxd="gran-corta">⬇ Tracks (GPX)</button></div><button class="lnk" type="button" data-odel hidden>Borrar mapa descargado</button></div><div class="offrow" data-off="puerta-de-ancares" data-offn="Puerta de Ancares"><b>Puerta de Ancares</b><span class="small" data-os></span><div class="btns"><button class="b gr" type="button" data-odl>⬇ Descargar mapa</button><button class="b ol" type="button" data-gpxd="puerta-de-ancares">⬇ Tracks (GPX)</button></div><button class="lnk" type="button" data-odel hidden>Borrar mapa descargado</button></div></details>
+    <div class="ctafix"><a class="b or" href="#mapa" data-enter>Entrar en Ride Bierzo</a><span>Al llegar al destino, la app pasa sola a modo destino.</span></div>
   </div>
 </section>
 
@@ -1132,16 +1142,11 @@ main{padding-bottom:0}
     <div class="warn" id="gcnota" style="display:none"></div>
     <div class="counts" id="counts"></div>
     <div class="tip"><b>¿Primera vez aquí?</b> Empieza por El Aprendiz y sigue la progresión de saltos: El Aprendiz → El Crisol → Next Level.</div>
-    <div class="btns" style="margin-top:12px"><a class="b gr" href="#mapa">Abrir el mapa</a></div>
-    <div class="gcard" data-off="gran-corta"><b>Sin cobertura en el monte</b><span class="small" data-os>Descarga el mapa y los tracks de este destino para usarlos sin conexión.</span><div class="btns"><button class="b gr" type="button" data-odl>⬇ Descargar mapa</button><button class="b ol" type="button" data-gpxd="gran-corta">⬇ Tracks (GPX)</button></div><button class="b ol" type="button" data-odel hidden style="min-height:36px;font-size:13px">Borrar mapa descargado</button></div>
+    <div class="ctafix"><a class="b gr" href="#mapa">Abrir el mapa</a></div>
+    <details class="gcard dl"><summary><span class="dico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span style="flex:1"><b>Mapa sin conexión</b><span class="small" data-offsum>Para rodar sin cobertura en el monte</span></span><span class="chev" aria-hidden="true">›</span></summary><div class="offrow" data-off="gran-corta" data-offn="Gran Corta"><b>Gran Corta</b><span class="small" data-os></span><div class="btns"><button class="b gr" type="button" data-odl>⬇ Descargar mapa</button><button class="b ol" type="button" data-gpxd="gran-corta">⬇ Tracks (GPX)</button></div><button class="lnk" type="button" data-odel hidden>Borrar mapa descargado</button></div></details>
     <div class="gcard" data-plan="gran-corta"><b>Planifica tu salida</b><label class="fld">¿Qué día quieres venir?<input type="date" data-pd></label><div data-pr role="status"></div></div>
     <h2 style="margin-top:22px">Consejos en Gran Corta</h2>
-    <div class="list">
-      <div class="card">Casco siempre. Protecciones recomendadas en los trails rojos.</div>
-      <div class="card">Zonas de saltos: recorre o mira el trail antes de saltar.</div>
-      <div class="card">No te pares en las zonas de recepción de los saltos.</div>
-      <div class="card">Con viento fuerte, evita los saltos grandes.</div>
-    </div>
+    <ul class="tips"><li>Casco siempre. Protecciones recomendadas en los trails rojos.</li><li>Zonas de saltos: recorre o mira el trail antes de saltar.</li><li>No te pares en las zonas de recepción de los saltos.</li><li>Con viento fuerte, evita los saltos grandes.</li></ul>
     <h2 style="margin-top:22px">Trails</h2>
     <div class="list" id="trails"></div>
     <h2 style="margin-top:22px">Fotos</h2>
@@ -1164,18 +1169,13 @@ main{padding-bottom:0}
     <p style="margin:8px 0 0"><span id="pdast"></span> <span class="small" id="pdaupd"></span></p>
     <div class="warn" id="pdanota" style="display:none"></div>
     <div class="counts" id="pdacounts"></div>
-    <div class="btns" style="margin-top:12px"><a class="b gr" href="#mapa">Abrir el mapa</a></div>
-    <div class="gcard" data-off="puerta-de-ancares"><b>Sin cobertura en el monte</b><span class="small" data-os>Descarga el mapa y los tracks de este destino para usarlos sin conexión.</span><div class="btns"><button class="b gr" type="button" data-odl>⬇ Descargar mapa</button><button class="b ol" type="button" data-gpxd="puerta-de-ancares">⬇ Tracks (GPX)</button></div><button class="b ol" type="button" data-odel hidden style="min-height:36px;font-size:13px">Borrar mapa descargado</button></div>
+    <div class="ctafix"><a class="b gr" href="#mapa">Abrir el mapa</a></div>
+    <details class="gcard dl"><summary><span class="dico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span style="flex:1"><b>Mapa sin conexión</b><span class="small" data-offsum>Para rodar sin cobertura en el monte</span></span><span class="chev" aria-hidden="true">›</span></summary><div class="offrow" data-off="puerta-de-ancares" data-offn="Puerta de Ancares"><b>Puerta de Ancares</b><span class="small" data-os></span><div class="btns"><button class="b gr" type="button" data-odl>⬇ Descargar mapa</button><button class="b ol" type="button" data-gpxd="puerta-de-ancares">⬇ Tracks (GPX)</button></div><button class="lnk" type="button" data-odel hidden>Borrar mapa descargado</button></div></details>
     <div class="gcard" data-plan="puerta-de-ancares"><b>Planifica tu salida</b><label class="fld">¿Qué día quieres venir?<input type="date" data-pd></label><div data-pr role="status"></div></div>
     <div class="chips zchips" id="pdazch" role="group" aria-label="Zonas" style="margin-top:16px"></div>
     <div id="pda-zonas"></div>
     <h2 style="margin-top:22px">Consejos en Puerta de Ancares</h2>
-    <div class="list">
-      <div class="card">Casco siempre. Protecciones recomendadas en Desfase Lunar.</div>
-      <div class="card">Desfase Lunar (Galaxy Park) y El Picón (La Colmena) son trails rojos: inspecciónalos antes de lanzarte.</div>
-      <div class="card">Respeta el sentido de cada sendero: los de subida (línea discontinua) no se bajan.</div>
-      <div class="card">Si pasas de un lado al otro de la LE-711, cruza con precaución.</div>
-    </div>
+    <ul class="tips"><li>Casco siempre. Protecciones recomendadas en Desfase Lunar.</li><li>Desfase Lunar (Galaxy Park) y El Picón (La Colmena) son trails rojos: inspecciónalos antes de lanzarte.</li><li>Respeta el sentido de cada sendero: los de subida (línea discontinua) no se bajan.</li><li>Si pasas de un lado al otro de la LE-711, cruza con precaución.</li></ul>
     <p class="small" style="margin-top:16px">Trazados y datos de Trailforks. Perfiles de altitud aproximados.</p>
   </div>
 </section>
@@ -1628,7 +1628,8 @@ const offTiles=did=>{const urls=new Set();DEST[did].zonas.forEach(z=>{const pts=
 const la0=Math.min(...pts.map(p=>p[0]))-pad,la1=Math.max(...pts.map(p=>p[0]))+pad,lo0=Math.min(...pts.map(p=>p[1]))-pad,lo1=Math.max(...pts.map(p=>p[1]))+pad;
 for(let zm=12;zm<=17;zm++)for(let x=t2x(lo0,zm);x<=t2x(lo1,zm);x++)for(let y=t2y(la1,zm);y<=t2y(la0,zm);y++)[IGN_MTN,IGN_ORTO].forEach(T0=>urls.add(T0.replace('{z}',zm).replace('{x}',x).replace('{y}',y)))});return [...urls]};
 const OK='ge_off_';const offMeta=did=>{try{return JSON.parse(localStorage.getItem(OK+did)||'null')}catch(e){return null}};
-const offPaint=card=>{const did=card.dataset.off,m=offMeta(did),n=offTiles(did).length;card.querySelector('[data-odel]').hidden=!m;
+const offSum=card=>{const dl=card.closest('details.dl');if(!dl)return;const rows=[...dl.querySelectorAll('[data-off]')],ok=rows.filter(r=>offMeta(r.dataset.off));const s=dl.querySelector('[data-offsum]');dl.classList.toggle('ok',ok.length===rows.length);s.textContent=rows.length>1?(ok.length?rows.map(r=>(offMeta(r.dataset.off)?'✓ ':'○ ')+r.dataset.offn).join(' · '):'Descárgalos con wifi para rodar sin cobertura'):(ok.length?'✓ Descargado: funciona sin cobertura':'Descárgalo con wifi para rodar sin cobertura')};
+const offPaint=card=>{const did=card.dataset.off,m=offMeta(did),n=offTiles(did).length;card.querySelector('[data-odel]').hidden=!m;offSum(card);
 card.querySelector('[data-os]').textContent=m?'✓ Mapa descargado el '+new Date(m.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})+' ('+m.n+' teselas, '+(m.b/1048576).toFixed(0)+' MB). Funciona sin cobertura: usa la capa «Mapa IGN» u «Ortofoto».':'Descarga el mapa (IGN y ortofoto, unos '+n+' trozos de mapa) y los tracks para usarlos sin conexión. Hazlo con wifi.';
 card.querySelector('[data-odl]').textContent=m?'⟳ Actualizar mapa':'⬇ Descargar mapa'};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-odl]');if(b){const card=b.closest('[data-off]'),did=card.dataset.off;if(!('caches' in window)){toast('Este navegador no permite guardar mapas');return}
@@ -2398,6 +2399,7 @@ $('#es-m').onclick=()=>{if(AH.esp.n>0){AH.esp.n--;ahSave();esRender()}};$('#es-p
 $('#es-save').onclick=()=>toast('Guardado en este móvil (demo)');
 /* ===== Dos entornos: Explorador (fuera de destino) y En destino ===== */
 const EXPV=new Set(['explorer','territorio','guia']),ENVK='ge-env';
+const bkTo=()=>{const v=appEl.dataset.v;return v==='mapa'?curDest:'mapa'};
 const envSet=v=>{const ex=EXPV.has(v);appEl.dataset.env=ex?'explorer':'destino';appEl.dataset.v=v;if(v==='trail')appEl.dataset.mode='ficha';else delete appEl.dataset.mode;
 if(ex){BASE[0][1]='Explorador de territorios';if(!nav){slides[0]=BASE[0].slice();if(slide===0)paintCar()}}
 else{try{localStorage.setItem(ENVK,JSON.stringify({t:Date.now()}))}catch(e){}}
@@ -2416,6 +2418,7 @@ const arriveCheck=()=>{if(!navigator.permissions||!navigator.geolocation)return;
 navigator.geolocation.getCurrentPosition(pos=>{const ll=[pos.coords.latitude,pos.coords.longitude];let seen=null;try{seen=sessionStorage.getItem('ge-lleg')}catch(e){}if(appEl.dataset.env==='explorer'&&!seen&&inDest(ll))llegShow(true)},()=>{},{maximumAge:6e5,timeout:8000})}).catch(()=>{})};
 document.addEventListener('click',e=>{if(e.target.closest('[data-enter]')){e.preventDefault();llegShow(false);return}
 if(e.target.closest('[data-llgo]')){$('#lleg').classList.remove('on');location.hash='#mapa';return}if(e.target.closest('[data-llx]')){$('#lleg').classList.remove('on');return}
+if(e.target.closest('[data-back]')){if(history.state&&history.state.d>1)history.back();else location.hash=bkTo();return}
 if(e.target.closest('[data-menu]')){$('#drw').classList.add('on');return}if(e.target.closest('#drw .ov')||e.target.closest('#drw a'))$('#drw').classList.remove('on')});
 /* actividad */
 const ACTS=[['mtb','Mountain bike'],['ebike','Bicicleta eléctrica'],['gravel','Gravel'],['hike','Senderismo'],['camper','Autocaravana'],['moto','Moto trail'],['4x4','4x4']];
@@ -2451,7 +2454,8 @@ $('#ay30').onclick=()=>{let a=null;try{a=JSON.parse(localStorage.getItem(AYK)||'
 /* al entrar en cada vista */
 const ahOn=(v,h)=>{if(v!=='ahorro')ahFresh=null;if(v!=='premios')ahVale=null;
 if(v==='ahorro')ahRenderAhorro();else if(v==='premios')ahRenderPremios();else if(v==='confirmar')ahRenderConfirm(h);else if(v==='comercio')cmRender();else if(v==='comercio-especie')esRender()};
-const route=()=>{const h=location.hash.slice(1)||'explorer';track(h);let v=h.split('?')[0],tab=v;
+const route=()=>{if(!(history.state&&history.state.d)){const d=(+sessionStorage.getItem('ge-d')||0)+1;try{sessionStorage.setItem('ge-d',d)}catch(e){}history.replaceState({d},'')}else try{sessionStorage.setItem('ge-d',history.state.d)}catch(e){}
+const h=location.hash.slice(1)||'explorer';track(h);let v=h.split('?')[0],tab=v;
 if(h.startsWith('trail-')&&byId[h.slice(6)]){v='trail';tab='gran-corta';ficha(byId[h.slice(6)]);pwMount($('#ficha'))}
 if(DEST[h]){if(curDest!==h)curZona=null;curDest=h;tab='gran-corta'}
 const tl=document.querySelector('.tabs a[data-t="gran-corta"]');if(tl)tl.setAttribute('href','#'+curDest);BASE[0][1]='Ride Bierzo · '+DEST[curDest].corto+' · '+(ST[sD(curDest).estado]||'Abierto');if(!nav){slides[0]=BASE[0].slice();if(slide===0)paintCar()}
