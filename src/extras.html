@@ -46,6 +46,15 @@
 .xcuid small{color:#bfe9d0;display:block}
 .xrule{background:light-dark(#FFF8EC,#3a2a12);border:1px solid light-dark(#F1DDBA,#5a4420);border-radius:12px;padding:10px 12px;font-size:13px}
 input.xrg{width:100%;accent-color:var(--green)}
+.xcar{position:relative;border-radius:16px;overflow:hidden;background:var(--navy)}
+.xcar .tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.xcar .tr::-webkit-scrollbar{display:none}
+.xcar figure{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative;aspect-ratio:3/2}
+.xcar img{width:100%;height:100%;object-fit:cover;display:block}
+.xcar figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 22px;background:linear-gradient(transparent,rgba(6,18,27,.8));color:#fff;font-size:14px;font-weight:600}
+.xcar figcaption small{display:block;font-size:10.5px;font-weight:400;opacity:.8;margin-top:2px}
+.xcar .ds{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.xcar .ds i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45)}.xcar .ds i.on{background:#79FCB0}
+.xcar .mu{position:absolute;top:10px;right:10px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(6,18,27,.6);color:#fff;border-radius:999px;padding:3px 8px}
 .xback{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
 </style>
 
@@ -59,6 +68,7 @@ input.xrg{width:100%;accent-color:var(--green)}
 
 <section class="view" id="v-programa"><div class="pad xv">
   <a class="xback" href="#programas">‹ Programas</a>
+  <div class="xcar" id="xpcar"></div>
   <div class="xc dk" style="background:linear-gradient(150deg,#14506b,#0E2E44)"><span class="xt n" style="align-self:flex-start">🔀 Combinado · 3 días</span><h2 style="color:#fff;font-size:24px">Bierzo esencial: dos ruedas y un valle</h2>
    <div class="xr sp"><span class="small">Programa 30 € · descuentos incluidos</span><b style="color:#79FCB0;font-family:'Space Grotesk'">Ahorras ~74 €</b></div></div>
   <div class="xday"><b>Día 1 · 🚵 Gran Corta, Fabero</b><span class="small">Ruta de autor «Del parking superior al inferior» · comida en Fabero · noche en casa rural adherida.</span>
@@ -194,6 +204,14 @@ const xpDraw=()=>{$('#xpf').innerHTML=XPF.map((x,i)=>`<button type="button" clas
  $('#xpl').innerHTML=XP.filter(x=>!xpf||x.v===xpf).map(x=>`<button type="button" class="xc xpcard" ${x.go?'data-go':''} data-n="${esc(x.n)}"><div class="xr sp"><span style="font-size:26px">${x.ic}</span>${x.tag?`<span class="xt o">${x.tag}</span>`:''}</div><h3 style="font-size:17px">${esc(x.n)}</h3><span class="small">${x.d}</span><div class="xr sp"><span><b style="font:700 20px 'Space Grotesk'">${x.p} €</b> <span class="small">programa</span></span><span class="xt">Ahorras ~${x.a} €</span></div></button>`).join('')};
 $('#xpf').onclick=e=>{const b=e.target.closest('button[data-i]');if(b){xpf=+b.dataset.i;xpDraw()}};
 $('#xpl').onclick=e=>{const b=e.target.closest('.xpcard');if(!b)return;if(b.hasAttribute('data-go'))location.hash='programa';else toast(b.dataset.n+': programa en preparación. Abre «Bierzo esencial» para ver uno completo.')};
+/* Carrusel de fotos del programa: sustituir src/cap/cred por fotos reales (propias o con licencia libre, citando autor y licencia) */
+const XPFOTOS=[{src:'assets/muestras/el-picon-1.jpg',cap:'Día 1 · Gran Corta, Fabero',cred:'Imagen de muestra generada para la demo',mu:1},
+ {src:'assets/muestras/el-aprendiz-1.jpg',cap:'Día 1 · Ruta de autor en Gran Corta',cred:'Imagen de muestra generada para la demo',mu:1},
+ {src:'assets/muestras/trilobite-1.jpg',cap:'Día 2 · Senderos de Puerta de Ancares',cred:'Imagen de muestra generada para la demo',mu:1},
+ {src:'assets/muestras/el-picon-2.jpg',cap:'Día 3 · Valle del Silencio',cred:'Imagen de muestra generada para la demo',mu:1}];
+const xpCar=()=>{const c=$('#xpcar');if(!c||c.dataset.ok)return;c.dataset.ok=1;
+ c.innerHTML=`<div class="tr">${XPFOTOS.map((f,i)=>`<figure><img src="${esc(f.src)}" alt="${esc(f.cap)}" loading="${i?'lazy':'eager'}"><figcaption>${esc(f.cap)}<small>${esc(f.cred)}</small></figcaption>${f.mu?'<span class="mu">Muestra</span>':''}</figure>`).join('')}</div><div class="ds">${XPFOTOS.map((f,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>`;
+ const tr=c.firstChild,ds=[...c.querySelectorAll('.ds i')];tr.addEventListener('scroll',()=>{const k=Math.round(tr.scrollLeft/tr.clientWidth);ds.forEach((d,i)=>d.classList.toggle('on',i===k))},{passive:true})};
 $('#xbono').onclick=()=>toast('☔ Bono lluvia guardado: enséñalo en taquilla si hay aviso de lluvia.');
 $('#xcompra').onclick=()=>toast('Demo: aquí se pagaría el programa y recibirías los descuentos en tu móvil.');
 
@@ -251,6 +269,6 @@ const xAyuda=()=>{if($('#xsosbox'))return;const box=document.createElement('div'
 const xFicha=()=>{const f=$('#ficha');if(!f||!/trail-trilobite/.test(location.hash)||f.querySelector('.xcuid'))return;const a=document.createElement('a');a.className='xcuid';a.href='#guardianes';a.innerHTML='<span style="font-size:24px">🌲</span><span style="flex:1"><small>Guardián del sendero</small><b>Cuidado por Castillete Bikes</b></span>›';const h=f.querySelector('h1,h2');(h&&h.parentNode===f?h:f.firstElementChild).after(a)};
 const xDestino=()=>{const s=$('#v-gran-corta .pad');if(!s||$('#xcertb'))return;const a=document.createElement('a');a.id='xcertb';a.href='#certificado';a.className='xc';a.style.cssText='flex-direction:row;align-items:center;text-decoration:none;color:inherit;margin-bottom:12px';a.innerHTML='<span class="xmed xm-p" style="width:44px;height:44px;font-size:10px">Plata</span><span style="flex:1"><b>Destino Certificado Guiana</b><span class="small" style="display:block">Gran Corta · nivel Plata · ver requisitos</span></span>›';s.prepend(a)};
 const exOn=v=>{if(v!=='fondo')cancelAnimationFrame(xfr);
- if(v==='programas')xpDraw();if(v==='autor')xRouteStats();if(v==='fondo')xFondo();if(v==='ayuda')xAyuda();if(v==='trail')setTimeout(xFicha,0);if(v==='gran-corta')xDestino()};
+ if(v==='programas')xpDraw();if(v==='programa')xpCar();if(v==='autor')xRouteStats();if(v==='fondo')xFondo();if(v==='ayuda')xAyuda();if(v==='trail')setTimeout(xFicha,0);if(v==='gran-corta')xDestino()};
 window.exOn=exOn;exOn((location.hash.slice(1)||'explorer').split('?')[0]);
 </script>

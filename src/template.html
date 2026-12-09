@@ -1114,7 +1114,7 @@ $('#mT').onclick=()=>setMode('trails');$('#mR').onclick=()=>{if(curDest!=='gran-
 let lastFit=null;
 const zonebar=()=>{const zs=DEST[curDest].zonas.filter(z=>TZ(z.id).length);const zb=$('#zonebar');if(zs.length<2){zb.innerHTML='';return}
 zb.innerHTML=`<button type="button" data-zb=""${!curZona?' class="on"':''}>${_('Todo')}</button>`+zs.map(z=>`<button type="button" data-zb="${z.id}"${curZona===z.id?' class="on"':''}>${esc(z.nombre)}</button>`).join('')};
-const fitDest=()=>{if(!map)return;const key=curDest+'|'+(curZona||'');zonebar();if(lastFit===key)return;lastFit=key;
+const fitDest=()=>{cotoPaint();if(!map)return;const key=curDest+'|'+(curZona||'');zonebar();if(lastFit===key)return;lastFit=key;
 const src=curZona?TZ(curZona):TD();const pts=src.flatMap(t=>t.c.map(p=>[p[0],p[1]]));if(pts.length)map.fitBounds(pts,{padding:[40,40]})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-zb]');if(!b)return;curZona=b.dataset.zb||null;fitDest()});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-focus]');if(a)focusId=a.dataset.focus});
@@ -1175,14 +1175,21 @@ const meDraw=()=>{if(!ME.ll)return;const hideOnNav=nav&&nav.gps;
 if(map){if(!ME.mk){ME.circ=L.circle(ME.ll,{radius:ME.acc||20,color:'#1F6FD1',weight:1,fillOpacity:.08,interactive:false}).addTo(map);ME.ring=L.circleMarker(ME.ll,{radius:9,color:'#1F6FD1',weight:2,fill:false,className:'mepulse',interactive:false}).addTo(map);ME.mk=L.circleMarker(ME.ll,{radius:7,color:'#fff',weight:3,fillColor:'#1F6FD1',fillOpacity:1}).bindTooltip(_('Estás aquí'),{direction:'top'}).addTo(map)}
 [ME.mk,ME.ring,ME.circ].forEach(l=>{l.setLatLng(ME.ll);l.setStyle({opacity:hideOnNav?0:1,fillOpacity:hideOnNav?0:(l===ME.circ?.08:1)})});ME.circ.setRadius(ME.acc||20)}
 if(m3&&window.maplibregl){if(!ME.m3){const el=document.createElement('div');el.className='medot';ME.m3=new maplibregl.Marker({element:el}).setLngLat([ME.ll[1],ME.ll[0]]).addTo(m3)}else ME.m3.setLngLat([ME.ll[1],ME.ll[0]])}};
-let cotoQ={ll:null,t:0};
-const cotoLookup=()=>{if(!ME.ll||paisDe(curDest).caza!=='idecyl')return;const now=Date.now();if(cotoQ.ll&&hav(cotoQ.ll,ME.ll)<80&&now-cotoQ.t<120000)return;cotoQ={ll:ME.ll.slice(),t:now};
+let cotoQ={ll:null,t:0},cotoPos=null;
+/* aviso de caza superior: cotos por los que pasan las rutas del destino/zona; si estás dentro del destino (o navegando), el coto de tu posición */
+const cotosRutas=()=>{const n={};(curZona?TZ(curZona):TD()).forEach(t=>(t.cotos||[]).forEach(([m])=>{n[m]=(n[m]||0)+1}));return Object.keys(n).sort((a,b)=>n[b]-n[a])};
+const enDestino=ll=>{if(nav)return true;const pts=TD().flatMap(t=>t.c);if(!pts.length)return false;let a=90,b=-90,c=180,d=-180;pts.forEach(p=>{a=Math.min(a,p[0]);b=Math.max(b,p[0]);c=Math.min(c,p[1]);d=Math.max(d,p[1])});const m=0.01;return ll[0]>=a-m&&ll[0]<=b+m&&ll[1]>=c-m&&ll[1]<=d+m};
+const cotoPaint=()=>{const c=$('#cotochip');if(!c)return;if(paisDe(curDest).caza!=='idecyl'){c.hidden=true;return}const se=cazaSeason();
+if(cotoPos&&(cotoPos.ch||(ME.ll&&enDestino(ME.ll)))){c.hidden=false;c.classList.toggle('alert',cotoPos.ch);c.textContent=(cotoPos.ch?_('⛔ Cacería hoy en este coto: no puedes estar aquí')+' · ':se?_('🦌 Caza abierta')+' · ':'')+_('Estás en coto')+' '+cotoPos.fs.map(f=>f.nombre+(f.term_munic?' ('+f.term_munic+')':'')).join(' / ');return}
+const ms=cotosRutas();if(!ms.length){c.hidden=true;return}c.hidden=false;c.classList.remove('alert');
+c.textContent=(se?_('🦌 Caza abierta')+' · ':'')+(ms.length>1?_('Rutas en cotos'):_('Rutas en coto'))+' '+ms.map(m=>{const v=COTOS[m]||{};return (v.nombre||m)+(v.municipio?' ('+v.municipio+')':'')}).join(' / ')};
+const cotoLookup=()=>{if(!ME.ll||paisDe(curDest).caza!=='idecyl')return;const now=Date.now();if(cotoQ.ll&&hav(cotoQ.ll,ME.ll)<80&&now-cotoQ.t<120000){cotoPaint();return}cotoQ={ll:ME.ll.slice(),t:now};
 const [y,x]=ME.ll,d=0.0001;fetch('https://idecyl.jcyl.es/geoserver/caza/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=caza:caza_cyl_cotos_tc&outputFormat=application/json&propertyName=nombre,matricula,term_munic&bbox='+(x-d)+','+(y-d)+','+(x+d)+','+(y+d)+',EPSG:4326')
-.then(r=>r.ok?r.json():Promise.reject()).then(j=>{const c=$('#cotochip');const fs=j.features.map(f=>f.properties);if(!fs.length){c.hidden=true;if(huntInside){huntInside=null;renderAlerts()}return}
+.then(r=>r.ok?r.json():Promise.reject()).then(j=>{const fs=j.features.map(f=>f.properties);if(!fs.length){cotoPos=null;cotoPaint();if(huntInside){huntInside=null;renderAlerts()}return}
 const hoy=todayISO(),hit=fs.find(f=>Object.keys(DEST).some(did=>cazasDia(did,hoy).some(c=>c.coto&&cotoMatch(c,f.nombre,f.matricula))));const ch=!!hit;
 const prev=huntInside;huntInside=hit?hit.nombre:null;if(prev!==huntInside)renderAlerts();
 if(hit&&prev!==hit.nombre){toast(_('⛔ Has entrado en el coto {c}: hoy hay cacería colectiva',{c:hit.nombre}));if(navigator.vibrate)navigator.vibrate([400,200,400,200,400])}
-c.hidden=false;c.classList.toggle('alert',!!ch);c.textContent=(ch?_('⛔ Cacería hoy en este coto: no puedes estar aquí')+' · ':cazaSeason()?_('🦌 Temporada de caza')+' · ':'')+_('Coto')+' '+fs.map(f=>f.nombre+(f.term_munic?' ('+f.term_munic+')':'')).join(' / ');
+cotoPos={fs,ch};cotoPaint();
 }).catch(()=>{})};
 const meStart=()=>{ME.want=true;if(ME.w!==null||!navigator.geolocation||document.visibilityState==='hidden')return;
 ME.w=navigator.geolocation.watchPosition(p=>{ME.ll=[p.coords.latitude,p.coords.longitude];ME.acc=p.coords.accuracy;meDraw();cotoLookup()},e=>{if(e.code===1&&!ME.warned){ME.warned=true;toast(_('Activa la ubicación para verte en el mapa'))}},{enableHighAccuracy:true,maximumAge:5000,timeout:30000})};
