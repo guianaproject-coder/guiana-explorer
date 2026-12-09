@@ -1,13 +1,14 @@
 # Código fuente de Guiana Explorer (demo)
 
-- `src/template.html`: la app (HTML, CSS y JavaScript). Los marcadores `__LEAFLETCSS__`, `__DATA__` y `__COTOS__` se rellenan al montar.
+- `src/template.html`: la app (HTML, CSS y JavaScript). Los marcadores `__LEAFLETCSS__`, `__DATA__`, `__COTOS__` e `__I18N__` se rellenan al montar.
+- `src/i18n/`: un diccionario por idioma (`en.json`). Ver «Idiomas».
 - `src/leaflet.css`: estilos de Leaflet que se incrustan.
 - `src/qrcode.min.js`: generador de códigos QR (qrcode-generator de Kazuhiko Arase, licencia MIT). Se incrusta donde está el marcador `__QR__`.
 - `src/build.py`: monta `index.html` uniendo la plantilla con los datos de `data/`.
 - `data/`: senderos por zona (Gran Corta, Galaxy Park, La Colmena) y cruce con cotos de caza.
 - `assets/`: logotipo.
 
-Montar: desde `src/`, ejecutar `python3 build.py` y copiar el `index.html` resultante a la raíz del repositorio (que es lo que publica GitHub Pages).
+Montar: desde `src/`, ejecutar `python3 build.py` y copiar el `index.html` resultante a la raíz del repositorio (que es lo que publica GitHub Pages). Al montar, `build.py` dice cuántos textos faltan por traducir en cada idioma.
 
 ## Cashback (pestaña Ahorro)
 
@@ -30,3 +31,23 @@ En destino, justo bajo la franja hay una barra fija (`.dbar`) igual en todas las
 La franja superior (brújula, carrusel, altitud) se mantiene en todo; cambia de color en la ficha de trail (terracota) y en navegación (noche). Si se abrió el modo destino en las últimas 12 horas, la app arranca en `#mapa`.
 
 Audioguía: el briefing inicial se puede saltar tocando el aviso; entonces deja de sonar al empezar (preferencia `brf` en `ge-ag-cfg`) hasta que se pulse «📋 Briefing».
+
+## Idiomas
+
+La app está en español (texto fuente) e inglés. El selector está arriba en el Explorador (ES · EN) y en el menú del destino. También se puede abrir directamente en un idioma con `?lang=en` en el enlace (por ejemplo `https://guianaproject-coder.github.io/guiana-explorer/?lang=en`). Orden: lo que pide el enlace, lo último elegido en la app (se guarda en el móvil), el idioma del móvil (español, catalán, gallego o euskera → español; cualquier otro → inglés).
+
+- **Textos de la interfaz**: en el código se escriben en español dentro de `_('…')`, con huecos `{n}` para los datos (`_('Quedan {d}',{d:…})`). El HTML fijo no hace falta marcarlo: se traduce solo al arrancar. Cambiar de idioma recarga la app.
+- **Diccionario**: `src/i18n/<código>.json` = `{"texto en español": "traducción"}`. Lo que falte se ve en español.
+- **Contenido de cada trail** (descripción, aviso, acceso, nombre si tiene parte traducible): campo `traducciones` en `data/…`, con la misma forma que usa el panel de editores (`{"en":{"descripcion":"…"}}`). Si el trail viene del panel (Supabase), sus traducciones mandan. Tipo de trail, elementos y sentido salen del diccionario.
+- **Audioguía**: los avisos automáticos y el briefing se generan en el idioma elegido y con una voz de ese idioma. Los avisos escritos por el guía en el panel usan su traducción si la tienen.
+- **Añadir rumano**: copiar `src/i18n/en.json` a `src/i18n/ro.json`, traducir los valores y montar. El idioma aparece solo en el selector en cuanto su diccionario tiene textos (en `LANGS` ya está `ro`). Para los trails, añadir `"ro"` dentro de `traducciones`.
+
+## Territorios y países
+
+Estructura: país › territorio › destino › zona › sector › senderos. En `src/template.html`, junto a `DEST`:
+
+- `PAISES`: cada país con los servicios oficiales que existen allí (`ign`: mapas del IGN y descarga sin conexión; `caza`: consulta de cotos de la Junta de Castilla y León). Rumanía ya está dada de alta sin esos servicios.
+- `TERR`: territorios (Ride Bierzo, Campos Cycling…), con su país, región y destinos.
+- `DEST`: cada destino lleva `pais` y `terr`.
+
+Para abrir una zona en Rumanía: datos de los senderos en `data/<zona>/trails.json` (con `dest` y `zona`), el destino en `DEST` con `pais:'RO'`, su territorio en `TERR` y la zona en `DEST[…].zonas`. El aviso de coto en tu posición solo se consulta en países con `caza:'idecyl'`. El tiempo (Open-Meteo) usa ya la zona horaria del lugar.
