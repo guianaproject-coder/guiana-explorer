@@ -69,7 +69,7 @@ input.xrg{width:100%;accent-color:var(--green)}
 <section class="view" id="v-programa"><div class="pad xv">
   <a class="xback" href="#programas">‹ Programas</a>
   <div class="xcar" id="xpcar"></div>
-  <div class="xc dk" style="background:linear-gradient(150deg,#14506b,#0E2E44)"><span class="xt n" style="align-self:flex-start">🔀 Combinado · 3 días</span><h2 style="color:#fff;font-size:24px">Bierzo esencial: dos ruedas y un valle</h2>
+  <div class="xc dk gx gx-plan"><span class="xt n" style="align-self:flex-start">🔀 Combinado · 3 días</span><h2 style="color:#fff;font-size:24px">Bierzo esencial: dos ruedas y un valle</h2>
    <div class="xr sp"><span class="small">Programa 30 € · descuentos incluidos</span><b style="color:#79FCB0;font-family:'Space Grotesk'">Ahorras ~74 €</b></div></div>
   <div class="xday"><b>Día 1 · 🚵 Gran Corta, Fabero</b><span class="small">Ruta de autor «Del parking superior al inferior» · comida en Fabero · noche en casa rural adherida.</span>
    <div class="xrain"><b>🌧️ Si llueve</b>Patrimonio minero del Pozo Julia (Fabero) y sesión corta en El Alquimista cuando escampe.</div></div>
@@ -91,9 +91,9 @@ input.xrg{width:100%;accent-color:var(--green)}
 
 <section class="view" id="v-autor"><div class="pad xv">
   <a class="xback" href="#mapa">‹ Mapa</a>
-  <div class="xr sp"><span class="xt n">✦ Ruta de autor</span><span class="xt bl">Azul</span></div>
+  <div class="xc gx gx-go"><div class="xr sp"><span class="xt n">✦ Ruta de autor</span><span class="xt bl">Azul</span></div>
   <h1 style="font-size:26px;color:var(--ink2)">Del parking superior al inferior</h1>
-  <p class="small" style="margin:0">Gran Corta · El Crisol + El Alquimista + Trilobite</p>
+  <p class="small" style="margin:0">Gran Corta · El Crisol + El Alquimista + Trilobite</p></div>
   <div class="xg3"><div class="xk"><b id="xakm">—</b><span>km</span></div><div class="xk"><b id="xadn">—</b><span>m de bajada</span></div><div class="xk"><b>3</b><span>senderos</span></div></div>
   <div class="xc"><div class="xr"><div class="xav">RB</div><div style="flex:1"><b>Firmada por los guías de Ride Bierzo</b><div class="small">Guías locales · conocen cada metro de Gran Corta</div></div></div>
    <p style="margin:0;font-size:15px">«Bajas por las escombreras de la mina convertidas en flow y terminas mirando el castillete. Trilobite es la joya: deja que la bici corra.»</p>
@@ -112,7 +112,7 @@ input.xrg{width:100%;accent-color:var(--green)}
 
 <section class="view" id="v-certificado"><div class="pad xv">
   <a class="xback" href="#gran-corta">‹ Gran Corta</a>
-  <div class="xc" style="align-items:center;text-align:center">
+  <div class="xc gx gx-cert" style="align-items:center;text-align:center">
    <div class="xmed xm-p" style="width:92px;height:92px;font-size:17px">Plata</div>
    <h1 style="font-size:24px;color:var(--ink2)">Destino Certificado Guiana</h1>
    <p class="small" style="margin:0">Gran Corta cumple Bronce y Plata. Le faltan 2 requisitos para Oro.</p>
@@ -267,7 +267,7 @@ const xAyuda=()=>{if($('#xsosbox'))return;const box=document.createElement('div'
 
 /* Añadidos en pantallas existentes */
 const xFicha=()=>{const f=$('#ficha');if(!f||!/trail-trilobite/.test(location.hash)||f.querySelector('.xcuid'))return;const a=document.createElement('a');a.className='xcuid';a.href='#guardianes';a.innerHTML='<span style="font-size:24px">🌲</span><span style="flex:1"><small>Guardián del sendero</small><b>Cuidado por Castillete Bikes</b></span>›';const h=f.querySelector('h1,h2');(h&&h.parentNode===f?h:f.firstElementChild).after(a)};
-const xDestino=()=>{const s=$('#v-gran-corta .pad');if(!s||$('#xcertb'))return;const a=document.createElement('a');a.id='xcertb';a.href='#certificado';a.className='xc';a.style.cssText='flex-direction:row;align-items:center;text-decoration:none;color:inherit;margin-bottom:12px';a.innerHTML='<span class="xmed xm-p" style="width:44px;height:44px;font-size:10px">Plata</span><span style="flex:1"><b>Destino Certificado Guiana</b><span class="small" style="display:block">Gran Corta · nivel Plata · ver requisitos</span></span>›';s.prepend(a)};
+const xDestino=()=>{const s=$('#v-gran-corta .pad');if(!s||$('#xcertb'))return;const a=document.createElement('a');a.id='xcertb';a.href='#certificado';a.className='xc gx gx-cert';a.style.cssText='flex-direction:row;align-items:center;text-decoration:none;color:inherit;margin-bottom:12px';a.innerHTML='<span class="xmed xm-p" style="width:44px;height:44px;font-size:10px">Plata</span><span style="flex:1"><b>Destino Certificado Guiana</b><span class="small" style="display:block">Gran Corta · nivel Plata · ver requisitos</span></span>›';s.prepend(a)};
 const exOn=v=>{if(v!=='fondo')cancelAnimationFrame(xfr);
  if(v==='programas')xpDraw();if(v==='programa')xpCar();if(v==='autor')xRouteStats();if(v==='fondo')xFondo();if(v==='ayuda')xAyuda();if(v==='trail')setTimeout(xFicha,0);if(v==='gran-corta')xDestino()};
 window.exOn=exOn;exOn((location.hash.slice(1)||'explorer').split('?')[0]);
