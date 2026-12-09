@@ -22,7 +22,7 @@
    COLOUR and TYPE: azul marino de marca, verde menta Guiana, naranja de acción; Space Grotesk + Inter
    LAYOUT: app de móvil centrada, cabecera navegador fija arriba y barra de navegación abajo */
 :root{color-scheme:dark;--hh:96px;--navy:light-dark(#0E2E44,#1D4562);--hdr:light-dark(#0E2E44,#071827);--mint:#79FCB0;--green:#17714A;--orange:#E9922C;--blue:#1F6FD1;--red:#D23B2E;
---bg:light-dark(#F4F6F3,#0B2233);--card:light-dark(#FFFFFF,#12324A);--ink:light-dark(#18232B,#EEF3F6);--muted:light-dark(#52606B,#9AAFC0);--line:light-dark(#DDE3DD,#24485E);--map:light-dark(#E3E8E2,#0F2C40);--lima:light-dark(#4E7A0A,#C6F432);/* colores con significado: cada tipo de acción tiene el suyo */--c-go:#C6F432;--c-go-tx:#0B2233;--c-plan:#8B5CF6;--c-plan-tx:#fff;--c-plan-t:light-dark(#6D28D9,#C4B5FD);--c-serv:#F5B841;--c-serv-tx:#2A1C00;--c-serv-t:light-dark(#8A5A00,#F5C766);--c-help:#FF5A4E;--c-help-tx:#fff;--c-trail:#3CCB7F;--c-trail-tx:#062615;--c-trail-t:light-dark(#17714A,#79FCB0);--c-info:light-dark(#1F6FD1,#7DB8FF);--sel:light-dark(#0E2E44,#EEF3F6);--seltx:light-dark(#fff,#0B2233)}
+--bg:light-dark(#F4F6F3,#0B2233);--card:light-dark(#FFFFFF,#12324A);--ink:light-dark(#18232B,#EEF3F6);--muted:light-dark(#52606B,#9AAFC0);--line:light-dark(#DDE3DD,#24485E);--map:light-dark(#E3E8E2,#0F2C40);--lima:light-dark(#4E7A0A,#C6F432);/* colores con significado: cada tipo de acción tiene el suyo */--c-go:#C6F432;--c-go-tx:#0B2233;--c-plan:#8B5CF6;--c-plan-tx:#fff;--c-plan-t:light-dark(#6D28D9,#C4B5FD);--c-serv:#D9339B;--c-serv-tx:#fff;--c-serv-t:light-dark(#B0256E,#F48FC0);--c-help:#FF5A4E;--c-help-tx:#fff;--c-trail:#3CCB7F;--c-trail-tx:#062615;--c-trail-t:light-dark(#17714A,#79FCB0);--c-info:light-dark(#1F6FD1,#7DB8FF);--sel:light-dark(#0E2E44,#EEF3F6);--seltx:light-dark(#fff,#0B2233)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -156,7 +156,7 @@ main{flex:1;padding-bottom:84px}
 .ah-pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:5px 10px;background:light-dark(#FFF4E5,#3a2a12);color:light-dark(#7A4A00,#F2B36B);white-space:nowrap;border:0}
 .ah-pill.g{background:light-dark(#E7F3E9,#123426);color:light-dark(#1F6B2E,#8FD19E)}
 button.ah-pill{min-height:44px;padding:0 14px;font-family:inherit}
-.ah-hero{background:linear-gradient(135deg,#F5B841,#E89B2E);color:#2A1C00;border-radius:16px;padding:16px;margin-top:14px;display:flex;flex-direction:column;gap:2px}
+.ah-hero{background:linear-gradient(135deg,#D9339B,#9C1F6E);color:#fff;border-radius:16px;padding:16px;margin-top:14px;display:flex;flex-direction:column;gap:2px}
 .ah-hero small{font-size:13px;color:#D5EADD}
 .ah-big{font:700 40px/1.1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
 .ah-ok{background:light-dark(#E7F3E9,#123426);border-radius:14px;padding:12px 14px;margin-top:14px;display:flex;flex-direction:column;gap:2px}
@@ -277,8 +277,6 @@ main{padding-bottom:0}
 .app.navmode .nav{background:#04101A}
 .mapbar{display:none}
 .zonebar{top:calc(var(--hh) + var(--ab,0px) + 72px)}
-#to3d{top:calc(var(--hh) + var(--ab,0px) + 72px)!important}
-#locme{top:calc(var(--hh) + var(--ab,0px) + 124px)!important}
 .leaflet-top.leaflet-right{top:calc(var(--hh) + var(--ab,0px) + 176px)}
 .mact{position:absolute;left:10px;right:10px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:905;display:flex;gap:8px}
 .mact button{min-height:52px;border:0;border-radius:16px;font-weight:700;font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px}
@@ -348,9 +346,9 @@ main{padding-bottom:0}
 .app[data-env=destino] #map3d{height:calc(100vh - var(--hh) - var(--ab,0px) - 56px);height:calc(100dvh - var(--hh) - var(--ab,0px) - 56px)}
 .navbanner{top:calc(var(--hh) + var(--ab,0px) + 66px)}
 .zonebar{top:calc(var(--hh) + var(--ab,0px) + 66px)}
-#to3d{top:calc(var(--hh) + var(--ab,0px) + 66px)!important}
-#locme{top:calc(var(--hh) + var(--ab,0px) + 118px)!important}
-#to2d{top:calc(var(--hh) + var(--ab,0px) + 66px)!important}#locme3{top:calc(var(--hh) + var(--ab,0px) + 118px)!important}
+
+
+
 .exag{top:calc(var(--hh) + var(--ab,0px) + 66px)}
 .navbanner.on~.zonebar{top:calc(var(--hh) + var(--ab,0px) + 122px)}
 .leaflet-top.leaflet-right{top:calc(var(--hh) + var(--ab,0px) + 170px)}
@@ -362,11 +360,42 @@ main{padding-bottom:0}
 #svpill{display:none!important}
 .mact .sv{background:var(--c-serv);color:var(--c-serv-tx)}
 /* modo Servicios: toque fucsia sutil en la hoja */
-.sheet:has(.svchips){border-top:4px solid var(--c-serv);background:light-dark(#FFFAEF,#1A2A33)}
+.sheet:has(.svchips){border-top:4px solid var(--c-serv);background:light-dark(#FFF7FB,#1F2140)}
 .sheet:has(.svchips) h2{color:var(--c-serv-t)}
 .sheet:has(.svchips) .svchips button.on{background:var(--c-serv);border-color:var(--c-serv);color:var(--c-serv-tx)}
 .sheet:has(.svchips) .svit a{color:var(--c-serv-t)}
 
+
+/* ===== Mapa: columna de botones redondos, avisos en el km exacto y filtros (dic 2026) ===== */
+.mapfab{position:absolute;right:10px;top:calc(var(--hh) + var(--ab,0px) + 66px);z-index:905;display:flex;flex-direction:column;gap:10px}
+.mapfab.m3{top:calc(var(--hh) + var(--ab,0px) + 66px)}
+.navbanner.on~.mapfab{top:calc(var(--hh) + var(--ab,0px) + 136px)}
+.mapfab button{position:relative;width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.14);background:#0B2233;color:#fff;font:800 16px "Space Grotesk",Inter,sans-serif;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.mapfab button:active{transform:scale(.94)}
+.mapfab .fdot{position:absolute;top:4px;right:4px;width:12px;height:12px;border-radius:50%;background:#C6F432;border:2px solid #0B2233}
+.app.navmode .mapfab button{width:60px;height:60px}
+.app.navmode #filbtn,.app.navmode #to3d{display:none}
+#map .leaflet-control-layers{display:none}
+.avm{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;color:#fff;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);line-height:1}
+.pwa{position:relative;height:30px;margin:0 2px 0 40px}
+.pwa button{position:absolute;transform:translateX(-50%);top:0;width:28px;height:28px;border-radius:50%;border:2px solid #fff;color:#fff;font-size:13px;display:grid;place-items:center;padding:0;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.pwa button::after{content:"";position:absolute;left:50%;top:26px;width:2px;height:12px;background:inherit;opacity:.6}
+.fsh h2{margin:0}.fsh .fbox{background:light-dark(#F3F5F2,#0F2A3E);border-radius:16px;padding:12px 14px}
+.fsh .fhd{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.fsh .fval{background:light-dark(#EAF7C4,rgba(198,244,50,.16));color:light-dark(#3D5A00,#C6F432);border-radius:10px;padding:4px 10px;font-weight:800;font-size:14px}
+.dr{position:relative;height:36px;margin:6px 4px 0}
+.dr::before{content:"";position:absolute;left:0;right:0;top:16px;height:4px;border-radius:2px;background:var(--line)}
+.dr i{position:absolute;top:16px;height:4px;border-radius:2px;background:var(--ink)}
+.dr input{position:absolute;left:-4px;right:-4px;width:calc(100% + 8px);top:4px;margin:0;height:28px;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.dr input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:28px;height:28px;border-radius:50%;background:#0B2233;border:4px solid #C6F432;cursor:pointer}
+.dr input::-moz-range-thumb{pointer-events:auto;width:22px;height:22px;border-radius:50%;background:#0B2233;border:4px solid #C6F432;cursor:pointer}
+.dr input::-webkit-slider-runnable-track{background:none}.dr input::-moz-range-track{background:none}
+.fsh .fmm{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.fsh .fch{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fsh .fch button{min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font-weight:700;display:flex;align-items:center;gap:6px}
+.fsh .fch button i{width:12px;height:12px;border-radius:4px;display:inline-block;box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}
+.fsh .fch button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:var(--seltx)}
+.fsh .btns{display:flex;gap:10px}.fsh .btns .b{min-height:52px}
 /* ===== Azul noche + lima (dic 2026): estados seleccionados, planificar en púrpura, guantes ===== */
 .chips button.on,.chips.zchips button.on,.zonebar button.on,.mapbar button.on,.svchips button.on,.langsel button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:var(--seltx)}
 .hero{background:light-dark(var(--navy),#0F2A3E)}
@@ -379,7 +408,7 @@ main{padding-bottom:0}
 .app.navmode .navbanner button{min-height:52px;padding:0 16px}
 .rbal.w{background:#FF9F43}
 b.dif-negro{color:light-dark(#1B1B1B,#EEF3F6)!important}
-.ah-hero small{color:#4A3500}
+.ah-hero small{color:#FFD6EC}
 details.dl .dico{background:light-dark(#EDE7FE,#2A2350);color:var(--c-plan-t)}details.dl.ok .dico{background:var(--c-plan);color:#fff}
 .mtag.hot{background:var(--c-go);color:var(--c-go-tx);border-color:#0B2233}
 .app .xseg button.on,.app .xc.dk{background:var(--sel);border-color:var(--sel);color:var(--seltx)}
@@ -550,17 +579,15 @@ details.dl .dico{background:light-dark(#EDE7FE,#2A2350);color:var(--c-plan-t)}de
   <div class="mapbar" role="group" aria-label="Ver trails o rutas"><button type="button" id="mT" class="on">Trails</button><button type="button" id="mR">Rutas sugeridas</button></div>
   <div class="navbanner" id="navb" role="status"><span id="navt">Navegación simulada</span><button type="button" id="navgo" hidden>Empezar navegación</button><button type="button" id="navrb" hidden>Roadbook</button><button type="button" id="navx">Salir</button></div>
   <div class="mact"><button type="button" class="rc" id="rcbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3.5 3.5 0 000-7H9a3.5 3.5 0 010-7h6.5"/></svg>Rutas cerca</button><button type="button" class="sv" id="svbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9a3 3 0 100 6M8 11h5M8 13h5"/></svg>Servicios</button></div>
-  <button type="button" class="vbtn" id="to3d" style="top:calc(var(--hh) + var(--ab,0px) + 64px)" aria-label="Ver en 3D">3D</button>
   <button type="button" class="svpill" id="svpill" hidden aria-label="Servicios cercanos"></button>
-  <button type="button" class="vbtn" id="locme" style="top:calc(var(--hh) + var(--ab,0px) + 116px);font-size:20px" aria-label="Centrar en mi posición">◎</button>
+  <div class="mapfab" role="group" aria-label="Controles del mapa"><button type="button" id="capbtn" aria-label="Capas del mapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button><button type="button" id="locme" aria-label="Centrar en mi posición"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></button><button type="button" id="to3d" aria-label="Ver en 3D">3D</button><button type="button" id="filbtn" aria-label="Filtros"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><i class="fdot" hidden></i></button></div>
   <div class="zonebar" id="zonebar" role="group" aria-label="Zonas del destino"></div>
   <div class="cotochip" id="cotochip" role="status" hidden onclick="this.classList.toggle('open')"></div>
   <div id="map" aria-label="Mapa del destino"></div>
 </section>
 
 <section class="view" id="v-mapa3d">
-  <button type="button" class="vbtn" id="to2d" style="top:calc(var(--hh) + var(--ab,0px) + 10px)" aria-label="Volver al mapa 2D">2D</button>
-  <button type="button" class="vbtn" id="locme3" style="top:calc(var(--hh) + var(--ab,0px) + 62px);font-size:20px" aria-label="Centrar en mi posición">◎</button>
+  <div class="mapfab m3" role="group" aria-label="Controles del mapa"><button type="button" id="to2d" aria-label="Volver al mapa 2D">2D</button><button type="button" id="locme3" aria-label="Centrar en mi posición"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></button></div>
   <div class="exag" role="group" aria-label="Escala del relieve"><button type="button" id="exm" aria-label="Menos relieve">−</button><span id="exv">Relieve ×2,5</span><button type="button" id="exp" aria-label="Más relieve">+</button></div>
   <div id="map3d" aria-label="Mapa 3D de Gran Corta"></div>
 </section>
@@ -1107,8 +1134,8 @@ new MutationObserver(()=>{if(sheet.firstElementChild&&sheet.firstElementChild.cl
  g.addEventListener('pointermove',e=>{if(y0===null)return;const dy=e.clientY-y0;if(Math.abs(dy)>30&&!moved){moved=true;grabSet(dy>0)}});
  g.addEventListener('pointerup',()=>{if(y0!==null&&!moved)grabSet(!sheet.classList.contains('min'));y0=null});
  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();grabSet(!sheet.classList.contains('min'))}})}).observe(sheet,{childList:true});
-const showTrail=id=>{sheet.classList.remove('short');const t=byId[id];sheet.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><span><span class="tag" style="background:${COL[t.dificultad]}">${esc(difN(t))}</span> ${stH(sT(id).estado)}</span><button type="button" class="b ol" style="flex:none;min-height:36px" aria-label="${_('Cerrar')}" id="xs">✕</button></div><h2>${esc(nm(t))}</h2><span class="meta">${km(t.distancia_km)} · ${desn(t)} · ${min(t.tiempo_medio)} · ${esc(tx(t,'tipo'))}</span>${ROUTE.trails.includes(id)?`<span class="small">${_('Rutas que pasan por aquí:')} <a href="#" id="gor">${esc(ROUTE.nombre)}</a></span>`:''}<div class="btns"><a class="b ol" href="#trail-${id}">${_('Ver ficha')}</a><button class="b gr" type="button" data-gps="${id}">${_('Navegar con GPS')}</button></div><button class="b ol" type="button" style="min-height:36px;font-size:13px" data-nav="${id}">${_('Simular llegada (sin GPS)')}</button>${pwHTML([t],nm(t),{map:1})}`;sheet.classList.add('on');pwMount(sheet);setAlt(t.c[0][2],_('en la salida'));$('#xs').onclick=()=>{sheet.classList.remove('on');clearScrub()};const g=$('#gor');if(g)g.onclick=e=>{e.preventDefault();setMode('rutas')}};
-const showRoute=()=>{sheet.classList.remove("short");const ts=ROUTE.trails.map(i=>byId[i]);const L=ts.reduce((a,t)=>a+t.distancia_km,0),up=ts.reduce((a,t)=>a+(t.desnivel_positivo_m||0),0),dn=ts.reduce((a,t)=>a+(t.desnivel_negativo_m||0),0);
+const showTrail=id=>{sheet.classList.remove('short');avMap([id]);const t=byId[id];sheet.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><span><span class="tag" style="background:${COL[t.dificultad]}">${esc(difN(t))}</span> ${stH(sT(id).estado)}</span><button type="button" class="b ol" style="flex:none;min-height:36px" aria-label="${_('Cerrar')}" id="xs">✕</button></div><h2>${esc(nm(t))}</h2><span class="meta">${km(t.distancia_km)} · ${desn(t)} · ${min(t.tiempo_medio)} · ${esc(tx(t,'tipo'))}</span>${ROUTE.trails.includes(id)?`<span class="small">${_('Rutas que pasan por aquí:')} <a href="#" id="gor">${esc(ROUTE.nombre)}</a></span>`:''}<div class="btns"><a class="b ol" href="#trail-${id}">${_('Ver ficha')}</a><button class="b gr" type="button" data-gps="${id}">${_('Navegar con GPS')}</button></div><button class="b ol" type="button" style="min-height:36px;font-size:13px" data-nav="${id}">${_('Simular llegada (sin GPS)')}</button>${pwHTML([t],nm(t),{map:1})}`;sheet.classList.add('on');pwMount(sheet);setAlt(t.c[0][2],_('en la salida'));$('#xs').onclick=()=>{sheet.classList.remove('on');clearScrub()};const g=$('#gor');if(g)g.onclick=e=>{e.preventDefault();setMode('rutas')}};
+const showRoute=()=>{sheet.classList.remove("short");avMap(ROUTE.trails);const ts=ROUTE.trails.map(i=>byId[i]);const L=ts.reduce((a,t)=>a+t.distancia_km,0),up=ts.reduce((a,t)=>a+(t.desnivel_positivo_m||0),0),dn=ts.reduce((a,t)=>a+(t.desnivel_negativo_m||0),0);
 sheet.innerHTML=`<span><span class="tag" style="background:#C99A00">${_('RUTA SUGERIDA')}</span> <span class="small">${_('Lineal')}</span></span><h2>${esc(ROUTE.nombre)}</h2><span class="meta">${dec(L.toFixed(1))} km · +${up} m / −${dn} m · MTB</span><a href="#autor" class="small" style="font-weight:700">✦ Ruta de autor · firmada por los guías de Ride Bierzo ›</a><b style="font-size:13px">${_('Senderos que la componen')}</b>${ts.map(t=>`<a class="card" style="padding:8px" href="#trail-${t.id}"><span class="bar" style="background:${stripe(t)}"></span><span style="flex:1">${esc(nm(t))}</span><span class="small">${isUp(t)?_('subida'):_('▶ vídeo')}</span></a>`).join('')}<div class="btns"><a class="b ol" href="https://www.google.com/maps/dir/?api=1&destination=${ts[0].c[0][0]},${ts[0].c[0][1]}" target="_blank" rel="noopener">${_('Ir a la salida')}</a><button class="b gr" type="button" data-gps="${ROUTE.trails.join(',')}">${_('Navegar con GPS')}</button></div><button class="b ol" type="button" style="min-height:36px;font-size:13px" data-nav="${ROUTE.trails.join(',')}">${_('Simular llegada (sin GPS)')}</button><button class="b ol" type="button" style="min-height:36px;font-size:13px" data-gpx="${ROUTE.trails.join(',')}" data-gpxname="${esc(ROUTE.nombre)}">${_('⬇ Descargar ruta (GPX)')}</button>${pwHTML(ts,ROUTE.nombre,{map:1})}`;sheet.classList.add('on');pwMount(sheet)};
 const setMode=m=>{$('#mT').classList.toggle('on',m==='trails');$('#mR').classList.toggle('on',m==='rutas');if(halo){map.removeLayer(halo);halo=null}
 if(m==='rutas'){halo=L.layerGroup(ROUTE.trails.map(i=>L.polyline(byId[i].c.map(p=>[p[0],p[1]]),{color:'#F2B705',weight:16,opacity:.55,lineCap:'round'}))).addTo(map);halo.eachLayer(l=>l.bringToBack());showRoute()}else sheet.classList.remove('on')};
@@ -1120,12 +1147,12 @@ L.control.scale({imperial:false,position:'bottomright',maxWidth:140}).addTo(map)
 const orto=L.tileLayer(IGN_ORTO,{maxNativeZoom:19,maxZoom:19,attribution:'PNOA © IGN España'});
 const cotosWms=L.tileLayer.wms('https://idecyl.jcyl.es/geoserver/caza/wms',{layers:'caza:caza_cyl_cotos_tc',format:'image/png',transparent:true,version:'1.3.0',opacity:.55,attribution:'Cotos © JCyL (informativo)'});
 if(!coarse)L.control.zoom({position:'bottomright'}).addTo(map);
-L.control.layers({[_('Topográfico')]:topo,[_('Mapa IGN (sin conexión)')]:ignmap,[_('Ortofoto')]:orto},{[_('Cotos de caza')]:cotosWms},{position:'topright'}).addTo(map);
+L.control.layers({[_('Topográfico')]:topo,[_('Mapa IGN (sin conexión)')]:ignmap,[_('Ortofoto')]:orto},{[_('Cotos de caza')]:cotosWms},{position:'topright'}).addTo(map);MAPL={topo,ignmap,orto,cotosWms};
 cotoInit(cotosWms);svInit();
 const all=T.flatMap(t=>t.c.map(p=>[p[0],p[1]]));map.fitBounds(all,{padding:[30,30]});
 T.forEach(drawT)};
 /* dibuja (o vuelve a dibujar) un trail en el mapa; la marca de salida va en su grupo para poder quitarlo entero */
-const drawT=t=>{if(!map)return;if(layers[t.id])map.removeLayer(layers[t.id]);if(!t.c||t.c.length<2){delete layers[t.id];return}const ll=t.c.map(p=>[p[0],p[1]]);const g=L.layerGroup([L.polyline(ll,{color:'#fff',weight:10,opacity:.9}),L.polyline(ll,{color:COL[t.dificultad],weight:5,opacity:sT(t.id).estado==='cerrado'?.3:1,dashArray:isUp(t)?'8 6':null})]).addTo(map);
+const drawT=t=>{if(!map)return;if(layers[t.id])map.removeLayer(layers[t.id]);if(!t.c||t.c.length<2||!filPass(t)){delete layers[t.id];return}const ll=t.c.map(p=>[p[0],p[1]]);const g=L.layerGroup([L.polyline(ll,{color:'#fff',weight:10,opacity:.9}),L.polyline(ll,{color:COL[t.dificultad],weight:5,opacity:sT(t.id).estado==='cerrado'?.3:1,dashArray:isUp(t)?'8 6':null})]).addTo(map);
 g.eachLayer(l=>l.on('click',()=>{trailHit=Date.now();setMode('trails');showTrail(t.id)}));layers[t.id]=g;
 L.circleMarker(ll[0],{radius:5,color:'#fff',weight:2,fillColor:COL[t.dificultad],fillOpacity:1}).bindTooltip(nm(t),{direction:'top'}).addTo(g).on('click',()=>{trailHit=Date.now();setMode('trails');showTrail(t.id)})};
 $('#mT').onclick=()=>setMode('trails');$('#mR').onclick=()=>{if(curDest!=='gran-corta'){toast(_('Aún no hay rutas sugeridas en {d}',{d:DEST[curDest].corto}));return}setMode('rutas')};
@@ -1311,7 +1338,7 @@ const pwHTML=(ts,name,opt={})=>{const id='pw'+(++pwSeq);const d=pwData(ts,name);
 const smax=Math.max(...d.P.map(p=>Math.abs(p.s)));const tt=d.secs>=3600?Math.floor(d.secs/3600)+' h '+Math.round(d.secs%3600/60)+' min':Math.max(1,Math.round(d.secs/60))+' min';
 return `<div class="pw" data-pw="${id}"><div class="pwh"><select data-pwm aria-label="${_('Tipo de perfil')}"><option value="des">${_('Desnivel')}</option><option value="pen">${_('Pendiente')}</option></select><span style="display:flex;gap:6px"><button type="button" data-pwj="-1" aria-label="${_('Punto anterior')}">‹</button><button type="button" data-pwj="1" aria-label="${_('Punto siguiente')}">›</button></span></div>
 <div class="pws"><span title="${_('Tiempo medio')}">⏱ ${tt}</span><span title="${_('Distancia')}">→ ${fmtD(d.L)}</span><span title="${_('Pendiente máxima')}">∠ ${Math.round(smax)} %</span><span title="${_('Altitud máxima')}">△ ${Math.round(d.hi)} m</span><span title="${_('Desnivel')}">↗ ${Math.round(d.up)} m · ↘ ${Math.round(d.dn)} m</span></div>
-<div class="pwi">${d.marks.map(m=>`<span style="left:${(d.P[m.i].d/d.L*100).toFixed(1)}%;background:${m.c}" title="${esc(m.n)}">${esc(m.t)}</span>`).join('')}</div>
+${avRow(ts)}<div class="pwi">${d.marks.map(m=>`<span style="left:${(d.P[m.i].d/d.L*100).toFixed(1)}%;background:${m.c}" title="${esc(m.n)}">${esc(m.t)}</span>`).join('')}</div>
 <div class="pwc" data-pwc></div>
 <div class="pwx">${[0,.25,.5,.75,1].map(f=>`<span>${fmtD(d.L*f)}</span>`).join('')}</div>
 <div class="pwr" data-pwr role="status">${opt.map||opt.fmap?_('Desliza el dedo por el perfil para ver cada punto en el mapa.'):_('Desliza el dedo por el perfil para ver cada punto.')}</div>
@@ -1750,14 +1777,82 @@ $('#actbtn').onclick=actSheet;
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a){if(a.dataset.act!=='mtb')toast(_('{a}: llegará con los próximos destinos',{a:ACTS.find(x=>x[0]===a.dataset.act)[1]}));else sheet.classList.remove('on')}if(e.target.closest('[data-shx]'))sheet.classList.remove('on')});
 /* rutas cerca: dibujadas en el mapa por dificultad y lista en la hoja inferior */
 const rcSheet=()=>{if(!map)return;setMode('trails');const w=ME.ll||[map.getCenter().lat,map.getCenter().lng];
-const near=TD().filter(t=>t.c&&t.c.length>1).map(t=>({t,d:Math.min(...t.c.filter((_,i)=>i%4===0).map(p=>hav(w,[p[0],p[1]])))})).sort((a,b)=>a.d-b.d);
-sheet.classList.remove('short');sheet.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">${_('Rutas cerca')}</h2><button type="button" class="b ol" style="flex:none;min-height:36px" data-shx aria-label="${_('Cerrar')}">✕</button></div>
+const near=TD().filter(t=>t.c&&t.c.length>1&&filPass(t)).map(t=>({t,d:Math.min(...t.c.filter((_,i)=>i%4===0).map(p=>hav(w,[p[0],p[1]])))})).sort((a,b)=>a.d-b.d);
+sheet.classList.remove('short');sheet.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">${_('Rutas cerca')}</h2>${filOn()?`<button type="button" class="small" data-filopen style="border:0;background:none;color:var(--c-go-t,var(--lima));font-weight:700;min-height:36px">${_('Filtros activos')} ›</button>`:''}<button type="button" class="b ol" style="flex:none;min-height:36px" data-shx aria-label="${_('Cerrar')}">✕</button></div>
 <div class="rcleg"><span><i style="background:${COL.verde}"></i>${DIFN.verde}</span><span><i style="background:${COL.azul}"></i>${DIFN.azul}</span><span><i style="background:${COL.rojo}"></i>${DIFN.rojo}</span><span><i style="background:${COL.negro}"></i>${DIFN.negro}</span><span>┄ ${_('subida')}</span></div>
 ${curDest==='gran-corta'&&ROUTE&&ROUTE.trails?`<button type="button" class="rci" data-rsug><span class="bar" style="background:#F2B705"></span><span><b>${_('Ruta sugerida:')} ${esc(ROUTE.nombre)}</b><small>${_('Encadena {n} trails · recomendada por el experto local',{n:ROUTE.trails.length})}</small></span><span class="small">›</span></button>`:''}
 ${near.slice(0,12).map(({t,d})=>`<button type="button" class="rci" data-rc="${t.id}"><span class="bar" style="background:${stripe(t)}"></span><span><b>${esc(nm(t))}</b><small>${DIFN[t.dificultad]||''} · ${km(t.distancia_km)} · ${desn(t)}${sT(t.id).estado==='cerrado'?' · '+_('cerrado'):''}</small></span><span class="small">${ME.ll?fmtD(d):''}</span></button>`).join('')}`;
 sheet.classList.add('on');const pts=near.slice(0,6).flatMap(x=>x.t.c.map(p=>[p[0],p[1]]));if(ME.ll)pts.push(ME.ll);
 if(pts.length)map.fitBounds(pts,{paddingTopLeft:[20,80],paddingBottomRight:[20,Math.min(sheet.offsetHeight,innerHeight*.5)+20],maxZoom:16})};
-$('#rcbtn').onclick=rcSheet;$('#svbtn').onclick=()=>{SV.on=null;svSheet()};
+$('#rcbtn').onclick=rcSheet;
+/* ===== avisos en el km exacto (perfil y mapa) ===== */
+const AVI={caza:{i:'🦌',c:'#D23B2E',n:_('Cacería hoy')},cerr:{i:'⛔',c:'#B3261E',n:_('Sendero cerrado')},prec:{i:'!',c:'#E9922C',n:_('Precaución')},pil:{i:'⚠',c:'#E9922C',n:_('Tramo técnico')},agua:{i:'💧',c:'#1F6FD1',n:_('Fuente')},guia:{i:'✦',c:'#8B5CF6',n:_('Punto del guía')}};
+const avisos=ids=>{const R=mkR(ids),D=R.d,L=D[D.length-1]||1,out=[],hoy=todayISO();
+const at2ll=at=>{let i=0;while(i<D.length-1&&D[i]<at)i++;return R.pts[i].ll};
+R.ts.forEach((t,k)=>{const a=R.pts.findIndex(p=>p.k===k),st=sT(t.id),e=st.estado;
+if(e==='cerrado')out.push({k:'cerr',at:D[a],txt:_('{n}: cerrado.',{n:nm(t)})+(st.aviso?' '+st.aviso:'')});
+else if(e==='precaucion')out.push({k:'prec',at:D[a],txt:_('{n}: precaución.',{n:nm(t)})+(st.aviso?' '+st.aviso:'')});
+let cz=[];try{cz=trailCazas(t,hoy)}catch(x){}
+if(cz.length)out.push({k:'caza',at:D[a],txt:_('Hoy hay cacería colectiva en {z}. No entres en la zona de caza.',{z:cz.map(c=>c.coto||_('todo el destino')).join(_(' y '))})})});
+let M=[];try{M=agBuild(R)}catch(x){}
+const one=[_('Curva muy cerrada a la derecha.'),_('Curva muy cerrada a la izquierda.')];let np=0;
+M.forEach(m=>{let k=null;if(m.src==='guia'||m.t==='his')k='guia';else if(m.t==='pil'){if(one.includes(m.txt)||np>=3)return;np++;k='pil'}else if(m.t==='ser'&&m.agua)k='agua';if(!k)return;
+if(out.some(o=>o.k===k&&Math.abs(o.at-m.at)<L*.07))return;out.push({k,at:m.at,txt:m.txt+(m.ex?' '+_('(ejemplo)'):'')})});
+out.forEach(o=>{o.ll=at2ll(o.at);o.L=L});return out.sort((a,b)=>a.at-b.at)};
+const avRow=ts=>{let A=[];try{A=avisos(ts.map(t=>t.id))}catch(x){}if(!A.length)return '';
+return `<div class="pwa">${A.map(a=>`<button type="button" data-avi="${esc(AVI[a.k].n+' · '+fmtD(a.at)+': '+a.txt)}" data-avll="${a.ll.join(',')}" style="left:${(a.at/a.L*100).toFixed(1)}%;background:${AVI[a.k].c}" aria-label="${esc(AVI[a.k].n)}">${AVI[a.k].i}</button>`).join('')}</div>`};
+let avL=null;
+const avMap=ids=>{if(!map||!window.L)return;if(!avL)avL=L.layerGroup().addTo(map);avL.clearLayers();let A=[];try{A=avisos(ids)}catch(x){}
+A.forEach(a=>L.marker(a.ll,{icon:L.divIcon({className:'',html:`<span class="avm" style="background:${AVI[a.k].c}">${AVI[a.k].i}</span>`,iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:500}).bindTooltip(`<b>${esc(AVI[a.k].n)}</b> · ${fmtD(a.at)}<br>${esc(a.txt)}`,{direction:'top',offset:[0,-14]}).addTo(avL))};
+new MutationObserver(()=>{if(avL&&!sheet.classList.contains('on'))avL.clearLayers()}).observe(sheet,{attributes:true,attributeFilter:['class']});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-avi]');if(!b)return;const pw=b.closest('.pw'),r=pw&&pw.querySelector('[data-pwr]');if(r)r.textContent=b.dataset.avi;else toast(b.dataset.avi);
+const ll=b.dataset.avll.split(',').map(Number);if(map&&pw&&pw.closest('.sheet')){map.panTo(ll,{animate:true})}});
+/* ===== capas del mapa en una hoja ===== */
+let MAPL=null;
+const capSheet=()=>{if(!map||!MAPL)return;const base=map.hasLayer(MAPL.orto)?'orto':map.hasLayer(MAPL.ignmap)?'ignmap':'topo';
+const B=[['topo',_('Topográfico')],['ignmap',_('Mapa IGN (sin conexión)')],['orto',_('Ortofoto')]];
+sheet.classList.remove('short');sheet.innerHTML=`<div class="fsh" style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;align-items:center"><h2>${_('Capas')}</h2><button type="button" class="b ol" style="flex:none;min-height:36px" data-shx aria-label="${_('Cerrar')}">✕</button></div>
+<div class="fbox"><div class="fhd">${_('Mapa base')}</div><div class="fch">${B.map(([k,n])=>`<button type="button" data-capb="${k}" aria-pressed="${k===base}">${esc(n)}</button>`).join('')}</div></div>
+<div class="fbox"><div class="fhd">${_('Capas encima')}</div><div class="fch"><button type="button" data-capc aria-pressed="${map.hasLayer(MAPL.cotosWms)}">🦌 ${_('Cotos de caza')}</button></div><p class="small" style="margin:8px 0 0">${_('Límites informativos de la Junta de Castilla y León. Toca dentro de un coto para ver cuál es.')}</p></div></div>`;sheet.classList.add('on')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-capb]');if(b&&MAPL){['topo','ignmap','orto'].forEach(k=>{if(map.hasLayer(MAPL[k]))map.removeLayer(MAPL[k])});MAPL[b.dataset.capb].addTo(map).bringToBack();capSheet();return}
+const c=e.target.closest('[data-capc]');if(c&&MAPL){const w=MAPL.cotosWms;if(map.hasLayer(w)){map.removeLayer(w);map.fire('overlayremove',{layer:w})}else{w.addTo(map);map.fire('overlayadd',{layer:w})}capSheet()}});
+$('#capbtn').onclick=capSheet;
+/* ===== filtros (distancia, desnivel, nivel, estado) ===== */
+const FIL={d:null,u:null,niv:[],est:[]};
+const tDes=t=>Math.max(t.desnivel_positivo_m||0,t.desnivel_negativo_m||0);
+const filMax=()=>{const ts=TD();const md=Math.max(1,...ts.map(t=>t.distancia_km||0)),mu=Math.max(50,...ts.map(tDes));return{d:Math.ceil(md),u:Math.ceil(mu/50)*50}};
+const filOn=()=>!!(FIL.d||FIL.u||FIL.niv.length||FIL.est.length);
+const filPass=t=>{if(!filOn())return true;const m=filMax();
+if(FIL.d&&((t.distancia_km||0)<FIL.d[0]||(FIL.d[1]<m.d&&(t.distancia_km||0)>FIL.d[1])))return false;
+if(FIL.u&&(tDes(t)<FIL.u[0]||(FIL.u[1]<m.u&&tDes(t)>FIL.u[1])))return false;
+if(FIL.niv.length&&!FIL.niv.includes(t.dificultad))return false;
+if(FIL.est.length&&!FIL.est.includes(sT(t.id).estado||'abierto'))return false;return true};
+const FTMP={};
+const drSet=box=>{const [a,b]=box.querySelectorAll('input'),mx=+a.max;let lo=+a.value,hi=+b.value;if(lo>hi){if(document.activeElement===a)a.value=lo=hi;else b.value=hi=lo}
+box.querySelector('i').style.cssText=`left:${lo/mx*100}%;right:${100-hi/mx*100}%`;const u=box.dataset.u,f=box.closest('.fbox').querySelector('.fval');
+f.textContent=`${dec(String(lo))} – ${dec(String(hi))}${hi>=mx?'+':''} ${u}`};
+const filSheet=()=>{if(!map)return;const m=filMax(),d=FIL.d||[0,m.d],u=FIL.u||[0,m.u];FTMP.niv=[...FIL.niv];FTMP.est=[...FIL.est];
+const n=TD().length,ok=TD().filter(filPass).length;
+const dr=(k,v,mx,st,un)=>`<div class="dr" data-dr="${k}" data-u="${un}"><i></i><input type="range" min="0" max="${mx}" step="${st}" value="${v[0]}" aria-label="${_('Mínimo')}"><input type="range" min="0" max="${mx}" step="${st}" value="${v[1]}" aria-label="${_('Máximo')}"></div><div class="fmm"><span>0 ${un}</span><span>${mx}+ ${un}</span></div>`;
+sheet.classList.remove('short');sheet.innerHTML=`<div class="fsh" style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;align-items:center"><h2>${_('Filtros')}</h2><button type="button" class="b ol" style="flex:none;min-height:36px" data-shx aria-label="${_('Cerrar')}">✕</button></div>
+<div class="fbox"><div class="fhd">${_('Distancia')}<span class="fval"></span></div>${dr('d',d,m.d,.1,'km')}</div>
+<div class="fbox"><div class="fhd">${_('Desnivel')}<span class="fval"></span></div>${dr('u',u,m.u,10,'m')}</div>
+<div class="fbox"><div class="fhd">${_('Nivel')}</div><div class="fch">${['verde','azul','rojo','negro'].map(k=>`<button type="button" data-fniv="${k}" aria-pressed="${FTMP.niv.includes(k)}"><i style="background:${COL[k]}"></i>${DIFN[k]}</button>`).join('')}</div></div>
+<div class="fbox"><div class="fhd">${_('Estado del sendero')}</div><div class="fch">${['abierto','precaucion','cerrado'].map(k=>`<button type="button" data-fest="${k}" aria-pressed="${FTMP.est.includes(k)}">${ST[k]}</button>`).join('')}</div></div>
+<p class="small" style="margin:0">${_('Ahora ves {a} de {n} senderos.',{a:ok,n})}</p>
+<div class="btns"><button type="button" class="b ol" data-freset>${_('Restablecer')}</button><button type="button" class="b gr" data-fapply>${_('Aplicar filtros')}</button></div></div>`;
+sheet.querySelectorAll('[data-dr]').forEach(drSet);sheet.classList.add('on')};
+document.addEventListener('input',e=>{const b=e.target.closest('[data-dr]');if(b)drSet(b)});
+const filApply=()=>{const m=filMax();T.forEach(drawT);$('#filbtn .fdot').hidden=!filOn();if(FIL.niv.length||FIL.est.length||FIL.d||FIL.u){const ok=TD().filter(filPass);toast(_('{a} de {n} senderos cumplen los filtros',{a:ok.length,n:TD().length}))}};
+document.addEventListener('click',e=>{const t=e.target;
+const nv=t.closest('[data-fniv]');if(nv){const k=nv.dataset.fniv,a=FTMP.niv;a.includes(k)?a.splice(a.indexOf(k),1):a.push(k);nv.setAttribute('aria-pressed',a.includes(k));return}
+const es=t.closest('[data-fest]');if(es){const k=es.dataset.fest,a=FTMP.est;a.includes(k)?a.splice(a.indexOf(k),1):a.push(k);es.setAttribute('aria-pressed',a.includes(k));return}
+if(t.closest('[data-freset]')){FIL.d=FIL.u=null;FIL.niv=[];FIL.est=[];filApply();filSheet();return}
+if(t.closest('[data-fapply]')){const m=filMax(),g=k=>{const v=[...sheet.querySelectorAll(`[data-dr="${k}"] input`)].map(x=>+x.value).sort((a,b)=>a-b);return v.length?v:null};
+const d=g('d'),u=g('u');FIL.d=d&&(d[0]>0||d[1]<m.d)?d:null;FIL.u=u&&(u[0]>0||u[1]<m.u)?u:null;FIL.niv=[...FTMP.niv];FIL.est=[...FTMP.est];filApply();sheet.classList.remove('on');return}
+if(t.closest('[data-filopen]'))filSheet()});
+$('#filbtn').onclick=filSheet;
+$('#svbtn').onclick=()=>{SV.on=null;svSheet()};
 document.addEventListener('click',e=>{const r=e.target.closest('[data-rc]');if(r){const id=r.dataset.rc;trailHit=Date.now();if(layers[id])map.fitBounds(L.featureGroup(layers[id].getLayers()).getBounds(),{paddingTopLeft:[20,80],paddingBottomRight:[20,innerHeight*.45]});showTrail(id);return}
 if(e.target.closest('[data-rsug]'))setMode('rutas')});
 /* ayuda y emergencia */
