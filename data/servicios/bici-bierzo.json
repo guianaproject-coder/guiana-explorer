@@ -1,0 +1,17 @@
+{
+  "_nota": "Tiendas, talleres y alquiler de bicis de El Bierzo. Servicios de muestra para la app: ninguna tiene acuerdo con Guiana. Datos de directorios públicos y webs propias consultados el 9 dic 2026. 'fuente': web = confirmado en la web de la tienda; directorio = solo en directorios (mgbike.es, sedinfo.es). 'aprox': true = coordenadas de la calle, no del portal exacto. 'tipo_por_confirmar': servicios que el directorio no indica claramente.",
+  "tiendas": [
+    {"n":"biciBIERZO","loc":"Ponferrada","dir":"C/ San Cristóbal 5","tel":"987 42 98 28","web":"","tipo":["venta","taller"],"ll":[42.54868,-6.60153],"fuente":"directorio"},
+    {"n":"Bici Zona Elite","loc":"Ponferrada","dir":"C/ Ortega y Gasset 27","tel":"987 40 38 03","web":"https://bicizonaelite.com/","tipo":["venta"],"tipo_por_confirmar":["taller"],"ll":[42.54410,-6.59764],"fuente":"directorio"},
+    {"n":"Ruta Sport","loc":"Ponferrada","dir":"C/ Alcón 14","tel":"987 42 45 06","web":"https://rutasport.es/","tipo":["venta","taller"],"ll":[42.54986,-6.59956],"fuente":"web"},
+    {"n":"Pedales Bicis","loc":"Ponferrada","dir":"Av. del Ferrocarril 41","tel":"987 40 57 67","web":"http://www.pedalesbicis.es/","tipo":["venta"],"ll":[42.54303,-6.59966],"fuente":"directorio"},
+    {"n":"Inercia Ponferrada","loc":"Ponferrada","dir":"C/ General Gómez Núñez 40","tel":"987 02 11 16","web":"http://www.inerciaponferrada.com/","tipo":["venta"],"tipo_por_confirmar":["taller"],"ll":[42.55041,-6.59934],"aprox":true,"fuente":"directorio"},
+    {"n":"Ciclotech","loc":"Ponferrada","dir":"Av. del Castillo 16","tel":"987 03 23 94","web":"","tipo":["taller"],"ll":[42.54670,-6.58340],"aprox":true,"fuente":"directorio"},
+    {"n":"El Camino a Pedales","loc":"Ponferrada","dir":"Av. del Castillo 16","tel":"623 02 30 27","web":"","tipo":["alquiler"],"ll":[42.54672,-6.58335],"aprox":true,"fuente":"directorio"},
+    {"n":"Infinity Bike Bierzo","loc":"Ponferrada","dir":"Av. del Castillo 178","tel":"604 08 46 98","web":"","tipo":["venta","alquiler"],"tipo_por_confirmar":["taller"],"ll":[42.54599,-6.60009],"fuente":"directorio"},
+    {"n":"Bici a Punto","loc":"Fabero","dir":"C/ Real 26","tel":"650 98 49 72","web":"","tipo":["venta","taller"],"ll":[42.76640,-6.62750],"aprox":true,"fuente":"directorio"},
+    {"n":"Bici a Punto","loc":"Bembibre","dir":"C/ Castilla 52","tel":"987 51 08 36","web":"","tipo":["venta","taller"],"ll":[42.61380,-6.41410],"fuente":"directorio"},
+    {"n":"Bicibelos","loc":"Cacabelos","dir":"Plaza Mayor 11","tel":"605 66 35 95","web":"https://bicibelos.com/","tipo":["venta","taller","alquiler"],"ll":[42.59914,-6.72591],"fuente":"web"},
+    {"n":"Karting Cabañas Raras (e-fat bike)","loc":"Cabañas Raras","dir":"","tel":"","web":"","tipo":["alquiler"],"ll":[42.62012,-6.63647],"aprox":true,"fuente":"directorio"}
+  ]
+}

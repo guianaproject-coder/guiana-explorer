@@ -59,3 +59,5 @@ Para no tocar más de lo necesario la plantilla, las pantallas nuevas viven en `
 Vistas: `#programas`, `#programa`, `#autor`, `#certificado`, `#fondo`, `#guardianes`, `#impacto`, `#campos`. Además añade el botón de ayuda (mantener 3 s) y la detección de caída simulada en `#ayuda`, «Cuidado por» en la ficha de Trilobite y el sello en `#gran-corta`. Son pantallas de demostración sin servidor, marcadas «Demo» o «Simulación».
 
 Ficha inferior del mapa (`#sheet`): lleva un asa arriba («▾ Ver mapa» / «▴ Ver detalle»). Tocarla o deslizarla pliega la ficha y deja ver el mapa; al arrastrar el mapa, la ficha se pliega sola.
+
+- **Tiendas de bici del Bierzo** (`data/servicios/bici-bierzo.json`): listado de muestra de tiendas, talleres y alquiler de bici que `build.py` incrusta en `__BICI__`. Se suman a los servicios de OpenStreetMap en la categoría «Bici» (quitando duplicados a menos de 250 m). Ninguna tiene acuerdo con Guiana. Campo `fuente`: `web` (confirmado en su web) o `directorio`; `aprox`: coordenadas de la calle, no del portal.
