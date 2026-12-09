@@ -17,6 +17,10 @@ out = t.replace('__LEAFLETCSS__', css, 1).replace('__DATA__', json.dumps(T, ensu
 out = out.replace('__I18N__', json.dumps(I18N, ensure_ascii=False, separators=(',', ':')), 1)
 out = out.replace('__QR__', open('qrcode.min.js', encoding='utf-8').read(), 1)
 out = out.replace('__CASHBACK__', open('cashback.js', encoding='utf-8').read(), 1)
+X = open('extras.html', encoding='utf-8').read()
+xv, xs = X.split('<!--VISTAS-->', 1)[1].split('<!--SCRIPT-->', 1)
+xs = xs.strip().removeprefix('<script>').removesuffix('</script>')
+out = out.replace('__EXTRAS_VIEWS__', xv, 1).replace('__EXTRAS_JS__', xs, 1)
 open('index.html', 'w', encoding='utf-8').write(out)
 open('/tmp/demo.js', 'w').write(re.findall(r'<script>(.*?)</script>', out, re.S)[-1])
 
