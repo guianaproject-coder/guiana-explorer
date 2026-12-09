@@ -80,12 +80,12 @@ input.xrg{width:100%;accent-color:var(--green)}
   <div class="xc" style="background:light-dark(linear-gradient(135deg,#E3EEFB,#F3F8FF),#14304f);border-color:light-dark(#c9dcf3,#24507a)">
    <div class="xr"><span style="font-size:30px">☔</span><div><b>Bono lluvia</b><div class="small">Con aviso oficial de lluvia en El Bierzo</div></div></div>
    <div class="xr sp"><span>Museos y recursos públicos adheridos</span><b class="xbig" style="font-size:30px;color:#1F6FD1">−50 %</b></div>
-   <button class="b gr" type="button" id="xbono">Añadir el bono a mi viaje</button></div>
+   <button class="b pl" type="button" id="xbono">Añadir el bono a mi viaje</button></div>
   <div class="xc"><b>Prestadores del programa</b>
    <div class="xli"><span class="xi">🛏️</span><div style="flex:1"><b>Casa rural adherida · Fabero</b><div class="small">−10 % con el programa</div></div></div>
    <div class="xli"><span class="xi">🍷</span><div style="flex:1"><b>Bodega adherida · Cacabelos</b><div class="small">Cena con maridaje −15 %</div></div></div>
    <div class="xli"><span class="xi">🔧</span><div style="flex:1"><b>Castillete Bikes · Fabero</b><div class="small">Alquiler e-bike −10 %</div></div></div></div>
-  <button class="b or" type="button" id="xcompra">Comprar programa · 30 €</button>
+  <button class="b pl" type="button" id="xcompra">Comprar programa · 30 €</button>
   <p class="small" style="text-align:center;margin:0">Demo: no se realiza ningún cobro.</p>
 </div></section>
 
@@ -135,7 +135,7 @@ input.xrg{width:100%;accent-color:var(--green)}
   <div class="xc"><b>De dónde sale el Fondo en Ride Bierzo</b><div class="xsplit"><i style="flex:46;background:#17714A"></i><i style="flex:24;background:#E9922C"></i><i style="flex:20;background:#0E2E44"></i><i style="flex:10;background:#1F6FD1"></i></div>
    <div class="xg2 small"><span>🟩 Cashback 46 %</span><span>🟧 Guardianes 24 %</span><span>⬛ Donaciones 20 %</span><span>🟦 Merchandising 10 %</span></div>
    <div class="xr sp"><span>Mantenido este año en el destino</span><b>8,4 km</b></div></div>
-  <div class="btns"><button class="b or" type="button" id="xdona">Donar a un sendero</button><a class="b ol" href="#guardianes">Empresas</a></div>
+  <div class="btns"><button class="b tr" type="button" id="xdona">Donar a un sendero</button><a class="b ol" href="#guardianes">Empresas</a></div>
 </div></section>
 
 <section class="view" id="v-guardianes"><div class="pad xv">
@@ -147,7 +147,7 @@ input.xrg{width:100%;accent-color:var(--green)}
   <div class="xc"><div class="xr"><span class="xi">⛰️</span><div style="flex:1"><b>Guardián de zona</b><div class="small">Toda una zona. Presencia en la llegada al destino y en el mapa de la zona.</div></div></div><div class="xr sp"><span class="small">Guiana Tools · Gran Corta</span><span class="xt">Activo</span></div></div>
   <div class="xc"><div class="xr"><span class="xi">🏔️</span><div style="flex:1"><b>Socio de destino</b><div class="small">Todo el territorio. Presencia institucional y en los programas de varios días.</div></div></div><div class="xr sp"><span class="small">Plaza disponible</span><span class="xt o">Libre</span></div></div>
   <div class="xrule">🔒 <b>Regla Guiana:</b> el patrocinio mantiene senderos y se reconoce. Nunca compra rutas, posiciones en listas, menciones en la audioguía ni anuncios.</div>
-  <button class="b gr" type="button" id="xguard">Mi empresa quiere ser Guardiana</button>
+  <button class="b tr" type="button" id="xguard">Mi empresa quiere ser Guardiana</button>
 </div></section>
 
 <section class="view" id="v-impacto"><div class="pad xv">
@@ -260,7 +260,7 @@ const xAyuda=()=>{if($('#xsosbox'))return;const box=document.createElement('div'
  const b=$('#xsos'),r=$('#xsosr');let h,st;const up=()=>{cancelAnimationFrame(h);r.style.strokeDashoffset=503};
  b.onpointerdown=e=>{e.preventDefault();st=performance.now();const f=n=>{const k=Math.min(1,(n-st)/3000);r.style.strokeDashoffset=503*(1-k);if(k<1)h=requestAnimationFrame(f);else{up();xSosSent()}};h=requestAnimationFrame(f)};
  b.onpointerup=b.onpointerleave=b.onpointercancel=up;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();xSosSent()}};
- $('#xfall').onclick=()=>{let n=20,tm;const d=document.createElement('div');d.className='xov';d.innerHTML=`<div class="bx" role="alertdialog" aria-labelledby="xft"><span style="font-size:40px">🤕</span><h2 id="xft">¿Estás bien?</h2><p class="small" style="margin:0">Hemos detectado un golpe fuerte. Si no respondes, avisaremos con tu posición.</p><b class="xbig" style="font-size:56px;color:#D23B2E" id="xcd">${n}</b><button type="button" class="b gr" style="width:100%;flex:none" id="xok">Estoy bien</button><button type="button" class="b" style="width:100%;flex:none;background:#D23B2E;color:#fff" id="xnow">Pedir ayuda ya</button></div>`;
+ $('#xfall').onclick=()=>{let n=20,tm;const d=document.createElement('div');d.className='xov';d.innerHTML=`<div class="bx" role="alertdialog" aria-labelledby="xft"><span style="font-size:40px">🤕</span><h2 id="xft">¿Estás bien?</h2><p class="small" style="margin:0">Hemos detectado un golpe fuerte. Si no respondes, avisaremos con tu posición.</p><b class="xbig" style="font-size:56px;color:#D23B2E" id="xcd">${n}</b><button type="button" class="b gr" style="width:100%;flex:none" id="xok">Estoy bien</button><button type="button" class="b" style="width:100%;flex:none;background:var(--c-help);color:#fff" id="xnow">Pedir ayuda ya</button></div>`;
   document.body.appendChild(d);xSpeak('¿Estás bien? Hemos detectado un golpe fuerte.');const end=()=>{clearTimeout(tm);d.remove()};
   const tick=()=>{n--;$('#xcd').textContent=n;if(n<=0){end();xSosSent()}else tm=setTimeout(tick,1000)};tm=setTimeout(tick,1000);
   $('#xok').onclick=()=>{end();toast('Perfecto. Seguimos contigo.')};$('#xnow').onclick=()=>{end();xSosSent()}}};

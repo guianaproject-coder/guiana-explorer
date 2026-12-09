@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guiana Explorer</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0E2E44">
+<meta name="theme-color" content="#071827">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,20 +21,20 @@
    PICTURE: los trazados reales de Gran Corta coloreados por dificultad
    COLOUR and TYPE: azul marino de marca, verde menta Guiana, naranja de acción; Space Grotesk + Inter
    LAYOUT: app de móvil centrada, cabecera navegador fija arriba y barra de navegación abajo */
-:root{color-scheme:light dark;--hh:96px;--navy:#0E2E44;--mint:#79FCB0;--green:#17714A;--orange:#E9922C;--blue:#1F6FD1;--red:#D23B2E;
---bg:light-dark(#F4F6F3,#0b1620);--card:light-dark(#FFFFFF,#132634);--ink:light-dark(#18232B,#E8EEF2);--muted:light-dark(#52606B,#9FB1BE);--line:light-dark(#DDE3DD,#24394A);--map:light-dark(#E3E8E2,#0F202C);--lima:light-dark(#4E7A0A,#C6F432)}
+:root{color-scheme:dark;--hh:96px;--navy:light-dark(#0E2E44,#1D4562);--hdr:light-dark(#0E2E44,#071827);--mint:#79FCB0;--green:#17714A;--orange:#E9922C;--blue:#1F6FD1;--red:#D23B2E;
+--bg:light-dark(#F4F6F3,#0B2233);--card:light-dark(#FFFFFF,#12324A);--ink:light-dark(#18232B,#EEF3F6);--muted:light-dark(#52606B,#9AAFC0);--line:light-dark(#DDE3DD,#24485E);--map:light-dark(#E3E8E2,#0F2C40);--lima:light-dark(#4E7A0A,#C6F432);/* colores con significado: cada tipo de acción tiene el suyo */--c-go:#C6F432;--c-go-tx:#0B2233;--c-plan:#8B5CF6;--c-plan-tx:#fff;--c-plan-t:light-dark(#6D28D9,#C4B5FD);--c-serv:#F5B841;--c-serv-tx:#2A1C00;--c-serv-t:light-dark(#8A5A00,#F5C766);--c-help:#FF5A4E;--c-help-tx:#fff;--c-trail:#3CCB7F;--c-trail-tx:#062615;--c-trail-t:light-dark(#17714A,#79FCB0);--c-info:light-dark(#1F6FD1,#7DB8FF);--sel:light-dark(#0E2E44,#EEF3F6);--seltx:light-dark(#fff,#0B2233)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:light-dark(#D9DED8,#060d13);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:light-dark(#D9DED8,#05121C);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 .app{max-width:480px;margin:0 auto;min-height:100%;background:var(--bg);display:flex;flex-direction:column;position:relative}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
 h1{font-size:30px}h2{font-size:21px}h3{font-size:17px}
-a{color:var(--green)}
+a{color:var(--c-trail-t)}
 button{font:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--c-go);outline-offset:2px}
 /* cabecera navegador */
-.nav{position:sticky;top:0;z-index:1000;background:var(--navy);color:#fff;display:grid;grid-template-columns:64px minmax(0,1fr) 76px;gap:8px;align-items:center;padding:10px 12px;height:var(--hh);transition:height .25s}
+.nav{position:sticky;top:0;z-index:1000;background:var(--hdr);color:#fff;display:grid;grid-template-columns:64px minmax(0,1fr) 76px;gap:8px;align-items:center;padding:10px 12px;height:var(--hh);transition:height .25s}
 .app.navmode{--hh:184px}
 .turn{display:none;align-items:center;gap:12px;justify-content:center}
 .app.navmode .turn{display:flex}
@@ -70,7 +70,7 @@ details.dl.ok .dico{background:var(--green);color:#fff}details.dl .chev{font-siz
 @media (prefers-reduced-motion:no-preference){.mepulse{animation:mp 2s ease-out infinite}@keyframes mp{0%{stroke-opacity:.8;stroke-width:2}100%{stroke-opacity:0;stroke-width:14}}}
 .navprof{position:fixed;left:50%;transform:translateX(-50%);width:min(480px,100%);bottom:76px;z-index:1001;background:var(--card);border-radius:16px 16px 0 0;box-shadow:0 -3px 12px rgba(0,0,0,.2);display:none;flex-direction:column}
 .navprof.on{display:flex}
-.navprof button.np{min-height:48px;border:0;background:none;color:var(--ink);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 16px;width:100%}
+.navprof button.np{min-height:56px;border:0;background:none;color:var(--ink);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 16px;width:100%}
 .navprof .npb{display:none;padding:0 12px 10px}.navprof.open .npb{display:block}
 .navprof svg{width:100%;height:120px;display:block}
 .npl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
@@ -98,11 +98,11 @@ details.dl.ok .dico{background:var(--green);color:#fff}details.dl .chev{font-siz
 .rb{position:fixed;inset:0;z-index:1200;background:#0B2233;color:#fff;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 8px);gap:8px;max-width:520px;margin:0 auto}
 .rb[hidden]{display:none}
 .rbtop{display:flex;align-items:center;gap:8px}.rbtop div{flex:1;min-width:0}.rbtop b{display:block;font:700 18px "Space Grotesk",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rbtop span{font-size:13px;color:#B8CCD8}
-.rbtop button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #fff;background:none;color:#fff;font-weight:700}.rbtop button.x{background:#fff;color:#0B2233}
+.rbtop button{min-height:56px;min-width:56px;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid #fff;background:none;color:#fff;font-weight:700}.rbtop button.x{background:#fff;color:#0B2233}
 .rbal{background:#B3261E;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px}.rbal.w{background:#E9922C;color:#0B2233}
 .rbmain{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px solid #24485E;border-radius:18px;min-height:0}
 .rbmain svg{width:min(52vw,240px);height:min(52vw,240px);transition:transform .35s}
-.rbmain b{font:700 clamp(44px,13vw,72px)/1 "Space Grotesk",sans-serif}.rbmain span{font-size:clamp(17px,4.8vw,22px);font-weight:600;text-align:center;padding:0 10px}
+.rbmain b{font:700 clamp(44px,13vw,72px)/1 "Space Grotesk",sans-serif;color:#C6F432}.rbmain span{font-size:clamp(17px,4.8vw,22px);font-weight:600;text-align:center;padding:0 10px}
 .rbnext{display:flex;align-items:center;gap:10px;border:2px solid #24485E;border-radius:14px;padding:8px 12px;font-size:15px}.rbnext svg{flex:none;transition:transform .3s}
 .rbrow{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px;align-items:center}
 .rbrow .cell{border:2px solid #24485E;border-radius:14px;padding:8px 10px;text-align:center}.rbrow .cell b{display:block;font:700 22px "Space Grotesk",sans-serif}.rbrow .cell span{font-size:11px;color:#B8CCD8}
@@ -131,7 +131,8 @@ main{flex:1;padding-bottom:84px}
 .chip{align-self:flex-start;border:1px solid #fff;border-radius:18px;padding:6px 12px;font-size:13px;font-weight:600;color:#fff;background:none}
 .btns{display:flex;gap:10px}
 .b{flex:1;min-height:48px;border-radius:12px;border:0;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:0 12px;text-align:center}
-.b.or{background:var(--orange);color:#10202B}.b.gr{background:var(--green);color:#fff}.b.ol{background:none;border:1.5px solid currentColor;color:inherit}
+.b.or,.b.gr{background:var(--c-go);color:var(--c-go-tx)}
+.b.pl{background:var(--c-plan);color:var(--c-plan-tx)}.b.sv{background:var(--c-serv);color:var(--c-serv-tx)}.b.tr{background:var(--c-trail);color:var(--c-trail-tx)}.b.sos{background:var(--c-help);color:var(--c-help-tx)}.b.ol{background:none;border:1.5px solid currentColor;color:inherit}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:12px;color:inherit;text-decoration:none;align-items:center}
 .list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .st{font-size:12px;font-weight:700;color:light-dark(#1F6B2E,#8FD19E)}.st.off{color:var(--muted)}
@@ -155,12 +156,12 @@ main{flex:1;padding-bottom:84px}
 .ah-pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:5px 10px;background:light-dark(#FFF4E5,#3a2a12);color:light-dark(#7A4A00,#F2B36B);white-space:nowrap;border:0}
 .ah-pill.g{background:light-dark(#E7F3E9,#123426);color:light-dark(#1F6B2E,#8FD19E)}
 button.ah-pill{min-height:44px;padding:0 14px;font-family:inherit}
-.ah-hero{background:var(--green);color:#fff;border-radius:16px;padding:16px;margin-top:14px;display:flex;flex-direction:column;gap:2px}
+.ah-hero{background:linear-gradient(135deg,#F5B841,#E89B2E);color:#2A1C00;border-radius:16px;padding:16px;margin-top:14px;display:flex;flex-direction:column;gap:2px}
 .ah-hero small{font-size:13px;color:#D5EADD}
 .ah-big{font:700 40px/1.1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
 .ah-ok{background:light-dark(#E7F3E9,#123426);border-radius:14px;padding:12px 14px;margin-top:14px;display:flex;flex-direction:column;gap:2px}
 .ah-prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
-.ah-prog i{display:block;height:100%;background:var(--orange);border-radius:99px}
+.ah-prog i{display:block;height:100%;background:var(--c-serv);border-radius:99px}
 .ah-inv{background:light-dark(#FFF4E5,#3a2a12);border-radius:14px;padding:12px 14px;margin-top:18px;display:flex;flex-direction:column;gap:10px}
 .ah-link{background:none;border:0;color:var(--green);text-decoration:underline;min-height:44px;padding:0 6px}
 .ah-amt{text-align:right;margin-top:12px}
@@ -260,7 +261,7 @@ button.ah-pill{min-height:44px;padding:0 14px;font-family:inherit}
 .navbanner.ready{background:var(--orange);color:#10202B}.navbanner.ready button{color:#10202B}
 @media (prefers-reduced-motion:no-preference){.sheet.on{animation:up .2s ease-out}@keyframes up{from{transform:translate(-50%,20px);opacity:.4}}}
 /* ===== Dos entornos: Explorador (fuera de destino) y En destino (mapa y navegación) ===== */
-:root{--paper:light-dark(#F3EEE4,#111D26);--ink2:light-dark(#0E2E44,#E8EEF2);--pline:light-dark(#0E2E44,#5C7A8E);--h1c:light-dark(#E3D9C7,#1A2A35);--h2c:light-dark(#EDE5D6,#15232D)}
+:root{--paper:light-dark(#F3EEE4,#0B2233);--ink2:light-dark(#0E2E44,#EEF3F6);--pline:light-dark(#0E2E44,#5C82A0);--h1c:light-dark(#E3D9C7,#163A54);--h2c:light-dark(#EDE5D6,#12324A)}
 .tabs{display:none}
 main{padding-bottom:0}
 .app[data-env=destino] main{padding-bottom:84px}
@@ -273,7 +274,7 @@ main{padding-bottom:0}
 .svpill{bottom:calc(84px + env(safe-area-inset-bottom))}
 .app[data-env=explorer]{--bg:var(--paper)}
 .app[data-mode=ficha] .nav{background:#7A3410}
-.app.navmode .nav{background:#0B151C}
+.app.navmode .nav{background:#04101A}
 .mapbar{display:none}
 .zonebar{top:calc(var(--hh) + var(--ab,0px) + 72px)}
 #to3d{top:calc(var(--hh) + var(--ab,0px) + 72px)!important}
@@ -281,7 +282,7 @@ main{padding-bottom:0}
 .leaflet-top.leaflet-right{top:calc(var(--hh) + var(--ab,0px) + 176px)}
 .mact{position:absolute;left:10px;right:10px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:905;display:flex;gap:8px}
 .mact button{min-height:52px;border:0;border-radius:16px;font-weight:700;font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px}
-.mact .rc{flex:1;background:var(--green);color:#fff}.mact .sv{background:var(--card);color:var(--ink)}
+.mact .rc{flex:1;background:var(--c-go);color:var(--c-go-tx)}.mact .sv{background:var(--card);color:var(--ink)}
 .navbanner.on~.mact,.app.navmode .mact{display:none}
 .actl{display:flex;flex-direction:column}.actl button{display:flex;align-items:center;justify-content:space-between;min-height:50px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font-size:16px;text-align:left;padding:0 4px}.actl button.on{color:var(--green);font-weight:700}.actl small{font-size:13px}
 .rcleg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;font-weight:600;color:var(--muted)}.rcleg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:4px;vertical-align:middle}
@@ -359,12 +360,29 @@ main{padding-bottom:0}
 .app[data-env=destino] .leaflet-bottom{bottom:calc(76px + env(safe-area-inset-bottom))}
 .app.navmode .leaflet-bottom{bottom:0}
 #svpill{display:none!important}
-.mact .sv{background:#B0256E;color:#fff}
+.mact .sv{background:var(--c-serv);color:var(--c-serv-tx)}
 /* modo Servicios: toque fucsia sutil en la hoja */
-.sheet:has(.svchips){border-top:4px solid #B0256E;background:light-dark(#FFF7FB,#1E1520)}
-.sheet:has(.svchips) h2{color:light-dark(#B0256E,#F48FC0)}
-.sheet:has(.svchips) .svchips button.on{background:#B0256E;border-color:#B0256E;color:#fff}
-.sheet:has(.svchips) .svit a{color:light-dark(#B0256E,#F48FC0)}
+.sheet:has(.svchips){border-top:4px solid var(--c-serv);background:light-dark(#FFFAEF,#1A2A33)}
+.sheet:has(.svchips) h2{color:var(--c-serv-t)}
+.sheet:has(.svchips) .svchips button.on{background:var(--c-serv);border-color:var(--c-serv);color:var(--c-serv-tx)}
+.sheet:has(.svchips) .svit a{color:var(--c-serv-t)}
+
+/* ===== Azul noche + lima (dic 2026): estados seleccionados, planificar en púrpura, guantes ===== */
+.chips button.on,.chips.zchips button.on,.zonebar button.on,.mapbar button.on,.svchips button.on,.langsel button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:var(--seltx)}
+.hero{background:light-dark(var(--navy),#0F2A3E)}
+.gcard[data-plan]{border-left:4px solid var(--c-plan)}
+.gcard[data-plan]>b{color:var(--c-plan-t)}
+.gcard[data-plan] input[type=date]{accent-color:var(--c-plan)}
+.tcard .badge,.thero .seal{color:#C6F432}
+.dbar .act{color:var(--lima)}
+.app.navmode .vbtn,.app.navmode .exag button{min-width:56px;min-height:56px;font-size:18px}
+.app.navmode .navbanner button{min-height:52px;padding:0 16px}
+.rbal.w{background:#FF9F43}
+b.dif-negro{color:light-dark(#1B1B1B,#EEF3F6)!important}
+.ah-hero small{color:#4A3500}
+details.dl .dico{background:light-dark(#EDE7FE,#2A2350);color:var(--c-plan-t)}details.dl.ok .dico{background:var(--c-plan);color:#fff}
+.mtag.hot{background:var(--c-go);color:var(--c-go-tx);border-color:#0B2233}
+.app .xseg button.on,.app .xc.dk{background:var(--sel);border-color:var(--sel);color:var(--seltx)}
 </style>
 </head>
 <body>
@@ -409,8 +427,8 @@ main{padding-bottom:0}
     <h2>Qué encontrarás</h2>
     <div class="vals"><div><b>Senderos clasificados</b>Dificultad real, escala ITRS</div><div><b>Navegación guiada</b>Avisos solo cuando importan</div><div><b>Apoyas el territorio</b>Tu visita mantiene los senderos</div></div>
     <div class="btns" style="margin-top:14px"><a class="b ol" href="#guia">Guía de uso de la app</a></div>
-    <div class="btns" style="margin-top:10px"><a class="b gr" href="#programas">Programas de varios días</a><a class="b ol" href="#impacto">Para destinos</a></div>
-    <div class="card" style="margin-top:18px;flex-direction:column;align-items:stretch;background:light-dark(#FFF4E6,#3a2a12)"><b>Apoya los senderos</b><span class="small">Las donaciones se destinan al mantenimiento de los senderos de cada territorio.</span><button class="b or" type="button" style="flex:none;align-self:flex-start;min-height:40px" data-toast="Demo: el pago se activará en modo prueba">Donar</button><a class="small" href="#fondo" style="font-weight:700">Ver el Fondo de Senderos y tus metros mantenidos ›</a><span class="small" style="font-size:11px">Una iniciativa de Guiana Project</span></div>
+    <div class="btns" style="margin-top:10px"><a class="b pl" href="#programas">Programas de varios días</a><a class="b ol" href="#impacto">Para destinos</a></div>
+    <div class="card" style="margin-top:18px;flex-direction:column;align-items:stretch;background:light-dark(#FFF4E6,#3a2a12)"><b>Apoya los senderos</b><span class="small">Las donaciones se destinan al mantenimiento de los senderos de cada territorio.</span><button class="b tr" type="button" style="flex:none;align-self:flex-start;min-height:40px" data-toast="Demo: el pago se activará en modo prueba">Donar</button><a class="small" href="#fondo" style="font-weight:700">Ver el Fondo de Senderos y tus metros mantenidos ›</a><span class="small" style="font-size:11px">Una iniciativa de Guiana Project</span></div>
     <p class="small" style="text-align:center;margin-top:18px"><a href="editor/">Acceso editores</a></p>
   </div>
 </section>
@@ -425,7 +443,7 @@ main{padding-bottom:0}
     <div id="terrrows"></div>
     <a class="gcard" href="#programas" style="text-decoration:none;color:inherit;flex-direction:row;align-items:center"><span style="font-size:26px">🗓️</span><span style="flex:1"><b>Programas de 2 a 5 días</b><span class="small" style="display:block">Bici, coche, autocaravana, moto y combinados, con plan de lluvia</span></span>›</a>
     <div class="gcard" data-plan="gran-corta"><b>Planifica tu salida a Gran Corta</b><label class="fld">¿Qué día quieres venir?<input type="date" data-pd></label><div data-pr role="status"></div></div>
-    <details class="gcard dl"><summary><span class="dico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span style="flex:1"><b>Mapas sin conexión</b><span class="small" data-offsum>Para rodar sin cobertura en el monte</span></span><span class="chev" aria-hidden="true">›</span></summary><div class="offrow" data-off="gran-corta" data-offn="Gran Corta"><b>Gran Corta</b><span class="small" data-os></span><div class="btns"><button class="b gr" type="button" data-odl>⬇ Descargar mapa</button><button class="b ol" type="button" data-gpxd="gran-corta">⬇ Tracks (GPX)</button></div><button class="lnk" type="button" data-odel hidden>Borrar mapa descargado</button></div><div class="offrow" data-off="puerta-de-ancares" data-offn="Puerta de Ancares"><b>Puerta de Ancares</b><span class="small" data-os></span><div class="btns"><button class="b gr" type="button" data-odl>⬇ Descargar mapa</button><button class="b ol" type="button" data-gpxd="puerta-de-ancares">⬇ Tracks (GPX)</button></div><button class="lnk" type="button" data-odel hidden>Borrar mapa descargado</button></div></details>
+    <details class="gcard dl"><summary><span class="dico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span style="flex:1"><b>Mapas sin conexión</b><span class="small" data-offsum>Para rodar sin cobertura en el monte</span></span><span class="chev" aria-hidden="true">›</span></summary><div class="offrow" data-off="gran-corta" data-offn="Gran Corta"><b>Gran Corta</b><span class="small" data-os></span><div class="btns"><button class="b pl" type="button" data-odl>⬇ Descargar mapa</button><button class="b ol" type="button" data-gpxd="gran-corta">⬇ Tracks (GPX)</button></div><button class="lnk" type="button" data-odel hidden>Borrar mapa descargado</button></div><div class="offrow" data-off="puerta-de-ancares" data-offn="Puerta de Ancares"><b>Puerta de Ancares</b><span class="small" data-os></span><div class="btns"><button class="b pl" type="button" data-odl>⬇ Descargar mapa</button><button class="b ol" type="button" data-gpxd="puerta-de-ancares">⬇ Tracks (GPX)</button></div><button class="lnk" type="button" data-odel hidden>Borrar mapa descargado</button></div></details>
     <div class="ctafix"><a class="b or" href="#mapa" data-enter>Entrar en Ride Bierzo</a><span>Al llegar al destino, la app pasa sola a modo destino.</span></div>
   </div>
 </section>
@@ -437,7 +455,7 @@ main{padding-bottom:0}
     <button class="b ol" type="button" id="ayshare" style="min-height:52px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>&nbsp;Compartir mi ubicación</button>
     <div class="aybox aycoord"><span class="small" style="text-transform:uppercase;letter-spacing:.06em;font-weight:600">Tus coordenadas para dictarlas</span><b id="aylat">—</b><b id="aylon">—</b><span class="small" id="ayacc">Buscando tu posición…</span></div>
     <div class="aybox ayrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div style="flex:1"><b>Aviso de llegada no confirmada</b><div id="aytxt">Pon la hora a la que piensas acabar. Si no confirmas que has llegado, se avisa a tu contacto con tu última posición.</div>
-      <div class="btns" style="margin-top:10px;align-items:center"><input type="time" id="ayhora" aria-label="Hora prevista de llegada" style="font:inherit;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 8px;background:var(--bg);color:var(--ink)"><button class="b gr" type="button" id="ayon">Activar</button></div>
+      <div class="btns" style="margin-top:10px;align-items:center"><input type="time" id="ayhora" aria-label="Hora prevista de llegada" style="font:inherit;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 8px;background:var(--bg);color:var(--ink)"><button class="b sos" type="button" id="ayon">Activar</button></div>
       <div class="btns" id="ayctl" hidden style="margin-top:8px"><button class="b ol" type="button" id="ayok">Ya he llegado</button><button class="b ol" type="button" id="ay30">+30 min</button></div>
       <p class="small" style="margin:8px 0 0">Demo: el aviso se guarda en este móvil. En la versión real lo enviará el servidor aunque te quedes sin batería o sin cobertura.</p></div></div>
     <div class="aybox ayrow" style="background:var(--bg)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l6 6M4 20l3-3"/><path d="M8 10l6 6 4-4-6-6z"/><path d="M15 3l6 6"/></svg><div><b>¿Sin cobertura?</b><br>Usa el SOS por satélite de tu móvil si lo tiene. Esta pantalla y tus coordenadas funcionan sin conexión.</div></div>
@@ -491,7 +509,7 @@ main{padding-bottom:0}
     <div class="counts" id="counts"></div>
     <div class="tip"><b>¿Primera vez aquí?</b> Empieza por El Aprendiz y sigue la progresión de saltos: El Aprendiz → El Crisol → Next Level.</div>
     <div class="ctafix"><a class="b gr" href="#mapa">Abrir el mapa</a></div>
-    <details class="gcard dl"><summary><span class="dico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span style="flex:1"><b>Mapa sin conexión</b><span class="small" data-offsum>Para rodar sin cobertura en el monte</span></span><span class="chev" aria-hidden="true">›</span></summary><div class="offrow" data-off="gran-corta" data-offn="Gran Corta"><b>Gran Corta</b><span class="small" data-os></span><div class="btns"><button class="b gr" type="button" data-odl>⬇ Descargar mapa</button><button class="b ol" type="button" data-gpxd="gran-corta">⬇ Tracks (GPX)</button></div><button class="lnk" type="button" data-odel hidden>Borrar mapa descargado</button></div></details>
+    <details class="gcard dl"><summary><span class="dico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span style="flex:1"><b>Mapa sin conexión</b><span class="small" data-offsum>Para rodar sin cobertura en el monte</span></span><span class="chev" aria-hidden="true">›</span></summary><div class="offrow" data-off="gran-corta" data-offn="Gran Corta"><b>Gran Corta</b><span class="small" data-os></span><div class="btns"><button class="b pl" type="button" data-odl>⬇ Descargar mapa</button><button class="b ol" type="button" data-gpxd="gran-corta">⬇ Tracks (GPX)</button></div><button class="lnk" type="button" data-odel hidden>Borrar mapa descargado</button></div></details>
     <div class="gcard" data-plan="gran-corta"><b>Planifica tu salida</b><label class="fld">¿Qué día quieres venir?<input type="date" data-pd></label><div data-pr role="status"></div></div>
     <h2 style="margin-top:22px">Consejos en Gran Corta</h2>
     <ul class="tips"><li>Casco siempre. Protecciones recomendadas en los trails rojos.</li><li>Zonas de saltos: recorre o mira el trail antes de saltar.</li><li>No te pares en las zonas de recepción de los saltos.</li><li>Con viento fuerte, evita los saltos grandes.</li></ul>
@@ -505,7 +523,7 @@ main{padding-bottom:0}
       <span class="small">Campaña de ejemplo: mantenimiento de drenajes</span>
       <div style="height:10px;border-radius:5px;background:var(--line);overflow:hidden"><div style="width:40%;height:100%;background:var(--green)"></div></div>
       <span class="small">El 100 % se queda en Gran Corta. Pago con tarjeta o Bizum.</span>
-      <button class="b gr" type="button" data-toast="Demo: el pago se activará en modo prueba">Donar</button>
+      <button class="b tr" type="button" data-toast="Demo: el pago se activará en modo prueba">Donar</button>
     </div>
   </div>
 </section>
@@ -518,7 +536,7 @@ main{padding-bottom:0}
     <div class="warn" id="pdanota" style="display:none"></div>
     <div class="counts" id="pdacounts"></div>
     <div class="ctafix"><a class="b gr" href="#mapa">Abrir el mapa</a></div>
-    <details class="gcard dl"><summary><span class="dico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span style="flex:1"><b>Mapa sin conexión</b><span class="small" data-offsum>Para rodar sin cobertura en el monte</span></span><span class="chev" aria-hidden="true">›</span></summary><div class="offrow" data-off="puerta-de-ancares" data-offn="Puerta de Ancares"><b>Puerta de Ancares</b><span class="small" data-os></span><div class="btns"><button class="b gr" type="button" data-odl>⬇ Descargar mapa</button><button class="b ol" type="button" data-gpxd="puerta-de-ancares">⬇ Tracks (GPX)</button></div><button class="lnk" type="button" data-odel hidden>Borrar mapa descargado</button></div></details>
+    <details class="gcard dl"><summary><span class="dico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span style="flex:1"><b>Mapa sin conexión</b><span class="small" data-offsum>Para rodar sin cobertura en el monte</span></span><span class="chev" aria-hidden="true">›</span></summary><div class="offrow" data-off="puerta-de-ancares" data-offn="Puerta de Ancares"><b>Puerta de Ancares</b><span class="small" data-os></span><div class="btns"><button class="b pl" type="button" data-odl>⬇ Descargar mapa</button><button class="b ol" type="button" data-gpxd="puerta-de-ancares">⬇ Tracks (GPX)</button></div><button class="lnk" type="button" data-odel hidden>Borrar mapa descargado</button></div></details>
     <div class="gcard" data-plan="puerta-de-ancares"><b>Planifica tu salida</b><label class="fld">¿Qué día quieres venir?<input type="date" data-pd></label><div data-pr role="status"></div></div>
     <div class="chips zchips" id="pdazch" role="group" aria-label="Zonas" style="margin-top:16px"></div>
     <div id="pda-zonas"></div>
@@ -585,7 +603,7 @@ main{padding-bottom:0}
     <div class="ah-row"><div><p class="small" style="margin:0">Guiana Explorer</p><h1>Tu cashback</h1></div><span class="ah-pill" id="cb-modo">Modo prueba</span></div>
     <div class="warn" id="cb-aviso" hidden></div>
     <div id="cb-pend"></div>
-    <a class="b gr" href="#miqr" style="margin-top:14px">Enseñar mi QR</a>
+    <a class="b sv" href="#miqr" style="margin-top:14px">Enseñar mi QR</a>
     <p class="small" style="margin:6px 0 0;text-align:center">Enséñalo antes de pagar en un local adherido. Funciona sin cobertura.</p>
     <div class="ah-hero"><small>Has ahorrado</small><div class="ah-big" id="cb-ahorro">0,00 €</div><small id="cb-compras">Aún no has registrado compras</small></div>
     <div class="gcard">
@@ -635,7 +653,7 @@ main{padding-bottom:0}
       </div>
       <div class="ah-ok"><div class="ah-row"><b>Para los senderos</b><span class="ah-pill g" id="cf-tok">+0 tokens</span></div><span class="small" id="cf-sen"></span></div>
       <p class="small">Comprueba que el importe coincide con tu ticket. Después paga al prestador como siempre: tarjeta, efectivo o Bizum.</p>
-      <button class="b gr" type="button" id="cf-yes">Es correcto, confirmar</button>
+      <button class="b sv" type="button" id="cf-yes">Es correcto, confirmar</button>
       <button class="b ol" type="button" id="cf-no" style="margin-top:10px">No es correcto</button>
       <div id="cf-why" hidden style="margin-top:10px">
         <p class="small" style="margin:0 0 6px"><b>¿Qué pasa?</b></p>
@@ -645,7 +663,7 @@ main{padding-bottom:0}
     </div>
     <div id="cf-res" hidden>
       <div class="ah-ok" id="cf-res-ok"><b id="cf-res-t"></b><span id="cf-res-s"></span></div>
-      <a class="b gr" href="#ahorro" style="margin-top:14px">Ir a mi cashback</a>
+      <a class="b sv" href="#ahorro" style="margin-top:14px">Ir a mi cashback</a>
     </div>
   </div>
 </section>
@@ -674,7 +692,7 @@ main{padding-bottom:0}
       <div id="pv-s1">
         <h2 style="margin-top:16px">1. Escanea el QR del ciclista</h2>
         <div class="pv-cam" id="pv-camw" hidden><video id="pv-video" playsinline muted></video><i aria-hidden="true"></i></div>
-        <button class="b gr" type="button" id="pv-cam" style="margin-top:10px">Abrir la cámara</button>
+        <button class="b sv" type="button" id="pv-cam" style="margin-top:10px">Abrir la cámara</button>
         <span class="small" id="pv-camerr" role="alert"></span>
         <form class="gcard" id="pv-man" autocomplete="off">
           <label class="fld">O teclea el código que sale debajo de su QR<input name="c" inputmode="text" placeholder="Ej.: 1ab19a64 060 288" autocapitalize="off" spellcheck="false"></label>
@@ -698,7 +716,7 @@ main{padding-bottom:0}
           <div class="ah-row"><b>Cobra al ciclista</b><b class="ah-n" id="pv-pay">0,00 €</b></div>
           <span class="small" id="pv-apo"></span>
         </div>
-        <button class="b gr" type="button" id="pv-go" style="margin-top:12px" disabled>Registrar y pedir confirmación</button>
+        <button class="b sv" type="button" id="pv-go" style="margin-top:12px" disabled>Registrar y pedir confirmación</button>
       </div>
       <div id="pv-s3" hidden>
         <div class="gcard" style="margin-top:14px">
@@ -712,7 +730,7 @@ main{padding-bottom:0}
         <a class="b ol" id="pv-try" href="#confirmar" style="margin-top:12px" hidden>Probar como ciclista en este móvil</a>
         <button class="b ol" type="button" id="pv-fix" style="margin-top:10px" hidden>Corregir el importe</button>
         <button class="b ol" type="button" id="pv-anular" style="margin-top:10px">Anular</button>
-        <button class="b gr" type="button" id="pv-nueva" style="margin-top:10px" hidden>Nueva venta</button>
+        <button class="b sv" type="button" id="pv-nueva" style="margin-top:10px" hidden>Nueva venta</button>
       </div>
       <p class="small" style="text-align:center;margin-top:16px"><a href="#cobrar-mes">Tu mes</a> · <button class="ah-link" type="button" id="pv-salir">Salir</button> · <a href="#ahorro">Modo ciclista</a></p>
     </div>
@@ -1008,7 +1026,7 @@ z.sectores.map(sc=>{const l=T.filter(t=>t.zona===sc.id);if(!l.length)return '';r
 const renderLists=()=>{$('#trails').innerHTML=TD('gran-corta').map(row).join('');$('#pda-zonas').innerHTML=zonasHTML('puerta-de-ancares');
 $('#pdazch').innerHTML=DEST['puerta-de-ancares'].zonas.map(z=>`<button type="button" data-zj="${z.id}">${esc(z.nombre)}</button>`).join('');$('#destinos').innerHTML=destHTML()};
 const cnt=(c,d)=>TD(d).filter(t=>t.dificultad===c).length;
-const cntH=d=>[['verde','Verde'],['azul','Azul'],['rojo','Rojo'],['negro','Negro']].map(([k,l])=>`<div><b style="color:${COL[k]}">${cnt(k,d)}</b>${_(l)}</div>`).join('');$('#counts').innerHTML=cntH('gran-corta');$('#pdacounts').innerHTML=cntH('puerta-de-ancares');
+const cntH=d=>[['verde','Verde'],['azul','Azul'],['rojo','Rojo'],['negro','Negro']].map(([k,l])=>`<div><b class="dif-${k}" style="color:${COL[k]}">${cnt(k,d)}</b>${_(l)}</div>`).join('');$('#counts').innerHTML=cntH('gran-corta');$('#pdacounts').innerHTML=cntH('puerta-de-ancares');
 const dest=[['gran-corta','Gran Corta Gravity Park',_('Fabero · bike park en una mina restaurada'),_('{n} trails',{n:TD('gran-corta').length})],['puerta-de-ancares','Ride Center Puerta de Ancares','Galaxy Park (Cueto) · La Colmena (Ocero)',DEST['puerta-de-ancares'].zonas.map(z=>z.nombre+' ('+(TZ(z.id).length?_('{n} trails',{n:TZ(z.id).length}):_('próximamente'))+')').join(' · ')],[null,'Extremo Aquiliano','Montes Aquilianos · Valdueza',_('Próximamente')]];
 const destHTML=()=>dest.map(([id,n,s,c])=>`<${id?'a href="#'+id+'"':'div'} class="card"><span class="thumb">${id?'<svg width="60" height="60" viewBox="0 0 74 56" aria-hidden="true"><path d="M62.9 0.0 L4.3 20.2 L1.0 23.9 L0.0 48.0 L4.5 51.8 L11.9 52.9 L26.0 52.9 L56.0 54.9 L56.9 55.9 L63.6 54.7 L73.9 35.0 L73.9 28.9 L70.0 26.0 L64.9 26.0 L32.2 33.4 L32.2 35.6 L36.5 39.8 L56.8 38.4 L56.8 40.6 L48.6 49.8 L45.4 50.9 L17.9 48.0 L13.9 44.0 L16.0 33.5 L20.3 25.1 L58.5 10.7 L62.8 3.4Z" fill="#17714A"/></svg>':''}</span><span style="flex:1"><span class="st ${id?'stc '+sD(id).estado:'off'}">${id?'● '+(ST[sD(id).estado]||ST.abierto):_('Sin datos aún')}</span><h3>${esc(n)}</h3><span class="meta">${esc(s)}<br>${esc(c)}</span></span></${id?'a':'div'}>`).join('');
 renderLists();
