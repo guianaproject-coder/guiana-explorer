@@ -396,6 +396,17 @@ main{padding-bottom:0}
 .fsh .fch button i{width:12px;height:12px;border-radius:4px;display:inline-block;box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}
 .fsh .fch button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:var(--seltx)}
 .fsh .btns{display:flex;gap:10px}.fsh .btns .b{min-height:52px}
+
+/* ===== Ajustes tras probar en iPhone (dic 2026): botones al alcance del pulgar y capa de servicios ===== */
+.mact{position:fixed;left:50%;right:auto;transform:translateX(-50%);width:calc(min(480px,100%) - 24px);bottom:calc(env(safe-area-inset-bottom) + 22px)}
+.mact button{min-height:46px;font-size:15px;border-radius:14px;padding:0 14px}
+.mact button svg{width:18px;height:18px}
+.mapfab,.mapfab.m3,.navbanner.on~.mapfab{position:fixed;top:auto;right:calc(50% - min(240px,50%) + 12px);bottom:calc(env(safe-area-inset-bottom) + 84px)}
+.mapfab.m3{bottom:calc(env(safe-area-inset-bottom) + 28px)}
+.app.navmode .mapfab{bottom:calc(env(safe-area-inset-bottom) + 96px)}
+.svm{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:#D9339B;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);line-height:1}
+.svm.cur{width:34px;height:34px;border-color:#C6F432}
+.svpop b{display:block;font-size:14px}.svpop small{display:block;color:#52606B;margin:2px 0 6px}.svpop a{color:#B0256E;font-weight:700;margin-right:10px}
 /* ===== Azul noche + lima (dic 2026): estados seleccionados, planificar en púrpura, guantes ===== */
 .chips button.on,.chips.zchips button.on,.zonebar button.on,.mapbar button.on,.svchips button.on,.langsel button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:var(--seltx)}
 .hero{background:light-dark(var(--navy),#0F2A3E)}
@@ -1143,10 +1154,10 @@ const initMap=()=>{if(map||!window.L)return;const coarse=!!(window.matchMedia&&m
 const topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxNativeZoom:17,maxZoom:19,attribution:'© OSM · OpenTopoMap'});
 const ignmap=L.tileLayer(IGN_MTN,{maxNativeZoom:17,maxZoom:19,attribution:'Mapa © IGN España'});
 (navigator.onLine?topo:ignmap).addTo(map);
-L.control.scale({imperial:false,position:'bottomright',maxWidth:140}).addTo(map);
+L.control.scale({imperial:false,position:'bottomleft',maxWidth:140}).addTo(map);map.attributionControl.setPosition('bottomleft');
 const orto=L.tileLayer(IGN_ORTO,{maxNativeZoom:19,maxZoom:19,attribution:'PNOA © IGN España'});
 const cotosWms=L.tileLayer.wms('https://idecyl.jcyl.es/geoserver/caza/wms',{layers:'caza:caza_cyl_cotos_tc',format:'image/png',transparent:true,version:'1.3.0',opacity:.55,attribution:'Cotos © JCyL (informativo)'});
-if(!coarse)L.control.zoom({position:'bottomright'}).addTo(map);
+if(!coarse)L.control.zoom({position:'bottomleft'}).addTo(map);
 L.control.layers({[_('Topográfico')]:topo,[_('Mapa IGN (sin conexión)')]:ignmap,[_('Ortofoto')]:orto},{[_('Cotos de caza')]:cotosWms},{position:'topright'}).addTo(map);MAPL={topo,ignmap,orto,cotosWms};
 cotoInit(cotosWms);svInit();
 const all=T.flatMap(t=>t.c.map(p=>[p[0],p[1]]));map.fitBounds(all,{padding:[30,30]});
@@ -1203,16 +1214,25 @@ SV.items[did]=it;try{localStorage.setItem('ge-sv-'+did,JSON.stringify({t:Date.no
 const svWhere=()=>ME.ll||(map?[map.getCenter().lat,map.getCenter().lng]:((TD(curDest)[0]||{}).c||[])[0]||null);
 const svDef=()=>nav&&nav.stage==='run'?['comer','tienda','bici','agua']:['comer','tienda','bici','agua','dormir'];
 const svNear=(cats,n)=>{const w=svWhere();if(!w)return[];const it=[...(SV.items[curDest]||[]).filter(x=>!(x.k==='bici'&&SVB.some(b=>hav(b.ll,x.ll)<250))),...SVB];const r=it.filter(x=>cats.includes(x.k)).map(x=>({...x,d:hav(w,x.ll)})).sort((a,b)=>a.d-b.d);return cats.length===1&&cats[0]==='bici'?r:r.slice(0,n)};
-const svPaint=()=>{const nn=svNear(nav&&nav.stage==='run'?['comer','tienda','bici']:svDef().filter(k=>k!=='agua'),1)[0];const p=$('#svpill'),r=$('#rbsv');
+
+/* ===== capa de servicios en el mapa (fucsia, por categoría) ===== */
+const SVLAY={on:false,cats:null};let svL=null;
+const svLay=()=>{if(!map||!window.L)return;if(!svL)svL=L.layerGroup().addTo(map);svL.clearLayers();if(!SVLAY.on)return;
+const cats=SVLAY.cats||Object.keys(SVC),b=map.getBounds().pad(.3);
+const it=[...(SV.items[curDest]||[]).filter(x=>!(x.k==='bici'&&SVB.some(y=>hav(y.ll,x.ll)<250))),...SVB].filter(x=>cats.includes(x.k)&&x.ll&&b.contains(x.ll)).slice(0,160);
+it.forEach(x=>L.marker(x.ll,{icon:L.divIcon({className:'',html:`<span class="svm${x.cur?' cur':''}">${SVC[x.k].i}</span>`,iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:300})
+.bindPopup(`<div class="svpop"><b>${esc(x.n)}</b><small>${esc(_(SVC[x.k].n))}${x.cur&&x.tipo?' · '+x.tipo.map(s=>SVT[s]).join(' · '):''}${x.h?' · '+esc(x.h):''}</small>${x.tel?`<a href="tel:${esc(x.tel.replace(/\s/g,''))}">${_('Llamar')}</a>`:''}${x.web?`<a href="${esc(x.web)}" target="_blank" rel="noopener">Web</a>`:''}<a href="https://www.google.com/maps/dir/?api=1&destination=${x.ll[0]},${x.ll[1]}" target="_blank" rel="noopener">${_('Cómo llegar')}</a></div>`).addTo(svL))};
+const svLayOn=(on,cats)=>{SVLAY.on=on;SVLAY.cats=cats||null;svLay()};
+const svPaint=()=>{svLay();const nn=svNear(nav&&nav.stage==='run'?['comer','tienda','bici']:svDef().filter(k=>k!=='agua'),1)[0];const p=$('#svpill'),r=$('#rbsv');
 if(!nn){p.hidden=true;r.hidden=true;return}const txt=`${SVC[nn.k].i} ${esc(_(nn.n))} · ${fmtD(nn.d)}`;p.hidden=false;p.innerHTML=txt+' <b style="color:var(--blue)">›</b>';r.hidden=false;r.innerHTML=`<span>${txt}</span><b>${_('Servicios ›')}</b>`};
-const svSheet=()=>{sheet.classList.remove('short');if(!SV.on)SV.on=svDef();const it=svNear(SV.on,25);sheet.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">${_('Servicios cerca')}</h2><button type="button" class="b ol" style="flex:none;min-height:36px" data-svx aria-label="${_('Cerrar')}">✕</button></div>
+const svSheet=()=>{sheet.classList.remove('short');if(!SV.on)SV.on=svDef();svLayOn(true,SV.on);const it=svNear(SV.on,25);sheet.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">${_('Servicios cerca')}</h2><button type="button" class="b ol" style="flex:none;min-height:36px" data-svx aria-label="${_('Cerrar')}">✕</button></div>
 <div class="svchips">${Object.entries(SVC).map(([k,v])=>`<button type="button" data-svk="${k}"${SV.on.includes(k)?' class="on"':''}>${v.i} ${v.n}</button>`).join('')}</div>
 <div class="svlist">${it.length?it.map(x=>`<div class="svit"><span style="font-size:20px">${SVC[x.k].i}</span><div><b>${esc(x.n)}</b>${x.cur?`<small>${esc(x.loc)}${x.dir?', '+esc(x.dir):''} · ${x.tipo.map(s=>SVT[s]).join(' · ')}</small>`:''}<small>${fmtD(x.d)} en línea recta${x.h?' · '+esc(x.h):''}</small></div><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">${x.web?`<a href="${esc(x.web)}" target="_blank" rel="noopener">Web</a>`:''}${x.tel?`<a href="tel:${esc(x.tel.replace(/\s/g,''))}">Llamar</a>`:''}<a href="https://www.google.com/maps/dir/?api=1&destination=${x.ll[0]},${x.ll[1]}" target="_blank" rel="noopener">Cómo llegar</a></div></div>`).join(''):'<p class="small">No hay servicios de este tipo cerca.</p>'}</div>
 ${SV.on.includes('bici')?(SV.on.length>1?`<button type="button" class="b ol" style="margin-top:8px" data-svbici>🔧 Ver las ${SVB.length} tiendas y talleres de bici del Bierzo</button>`:''):''}
 <p class="small" style="margin:8px 0 0">${SV.on.includes('bici')?'Tiendas de bici: datos públicos de cada negocio (dic. 2026), aún sin acuerdo con Guiana. ':''}Resto de datos de OpenStreetMap. Pronto, los establecimientos colaboradores de Guiana con reembolso en tu consumo.</p>`;sheet.classList.add('on')};
 document.addEventListener('click',e=>{const k=e.target.closest('[data-svk]');if(k){const c=k.dataset.svk;SV.on=SV.on.includes(c)?SV.on.filter(x=>x!==c):[...SV.on,c];svSheet();return}
 if(e.target.closest('[data-svbici]')){SV.on=['bici'];svSheet();return}if(e.target.closest('[data-svx]'))sheet.classList.remove('on');if(e.target.closest('#svpill')){SV.on=null;svSheet()}if(e.target.closest('#rbsv')){SV.on=null;rbShow(false);svSheet()}});
-const svInit=()=>{svFetch(curDest);map.on('moveend',()=>{if(!ME.ll)svPaint()});setInterval(()=>{if(Date.now()-SV.last>15000){SV.last=Date.now();svFetch(curDest);svPaint()}},5000)};
+const svInit=()=>{svFetch(curDest);map.on('moveend',()=>{if(!ME.ll)svPaint();else svLay()});setInterval(()=>{if(Date.now()-SV.last>15000){SV.last=Date.now();svFetch(curDest);svPaint()}},5000)};
 
 /* mi posición en el mapa (siempre que el mapa esté abierto y la app visible) */
 const ME={w:null,ll:null,acc:null,mk:null,ring:null,circ:null,m3:null,warned:false,want:false};
@@ -1813,8 +1833,9 @@ const capSheet=()=>{if(!map||!MAPL)return;const base=map.hasLayer(MAPL.orto)?'or
 const B=[['topo',_('Topográfico')],['ignmap',_('Mapa IGN (sin conexión)')],['orto',_('Ortofoto')]];
 sheet.classList.remove('short');sheet.innerHTML=`<div class="fsh" style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;align-items:center"><h2>${_('Capas')}</h2><button type="button" class="b ol" style="flex:none;min-height:36px" data-shx aria-label="${_('Cerrar')}">✕</button></div>
 <div class="fbox"><div class="fhd">${_('Mapa base')}</div><div class="fch">${B.map(([k,n])=>`<button type="button" data-capb="${k}" aria-pressed="${k===base}">${esc(n)}</button>`).join('')}</div></div>
-<div class="fbox"><div class="fhd">${_('Capas encima')}</div><div class="fch"><button type="button" data-capc aria-pressed="${map.hasLayer(MAPL.cotosWms)}">🦌 ${_('Cotos de caza')}</button></div><p class="small" style="margin:8px 0 0">${_('Límites informativos de la Junta de Castilla y León. Toca dentro de un coto para ver cuál es.')}</p></div></div>`;sheet.classList.add('on')};
+<div class="fbox"><div class="fhd">${_('Capas encima')}</div><div class="fch"><button type="button" data-capsv aria-pressed="${SVLAY.on}">📍 ${_('Servicios')}</button><button type="button" data-capc aria-pressed="${map.hasLayer(MAPL.cotosWms)}">🦌 ${_('Cotos de caza')}</button></div><p class="small" style="margin:8px 0 0">${_('Límites informativos de la Junta de Castilla y León. Toca dentro de un coto para ver cuál es.')}</p></div></div>`;sheet.classList.add('on')};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-capb]');if(b&&MAPL){['topo','ignmap','orto'].forEach(k=>{if(map.hasLayer(MAPL[k]))map.removeLayer(MAPL[k])});MAPL[b.dataset.capb].addTo(map).bringToBack();capSheet();return}
+const sv=e.target.closest('[data-capsv]');if(sv){svFetch(curDest);svLayOn(!SVLAY.on);capSheet();return}
 const c=e.target.closest('[data-capc]');if(c&&MAPL){const w=MAPL.cotosWms;if(map.hasLayer(w)){map.removeLayer(w);map.fire('overlayremove',{layer:w})}else{w.addTo(map);map.fire('overlayadd',{layer:w})}capSheet()}});
 $('#capbtn').onclick=capSheet;
 /* ===== filtros (distancia, desnivel, nivel, estado) ===== */
