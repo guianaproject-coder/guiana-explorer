@@ -1,5 +1,5 @@
 // Guiana Explorer v5: app siempre actualizada; mapas descargados (IGN) servidos desde el móvil
-const C='ge-v11',TILES='ge-tiles';
+const C='ge-v13',TILES='ge-tiles';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./manifest.json','./icon-192.png','./estado.json'])))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==TILES).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);

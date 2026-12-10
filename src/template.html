@@ -259,6 +259,7 @@ button.ah-pill{min-height:44px;padding:0 14px;font-family:inherit}
 .steps div::before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:13px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
 .steps b{display:block;font-size:15px;margin-bottom:2px}
 .navbanner.ready{background:var(--orange);color:#10202B}.navbanner.ready button{color:#10202B}
+.navbanner.ww{background:#B3261E!important;color:#fff!important;animation:wwp 1s infinite alternate}.navbanner.ww button{color:#B3261E!important}@keyframes wwp{to{background:#7A1712}}
 @media (prefers-reduced-motion:no-preference){.sheet.on{animation:up .2s ease-out}@keyframes up{from{transform:translate(-50%,20px);opacity:.4}}}
 /* ===== Dos entornos: Explorador (fuera de destino) y En destino (mapa y navegación) ===== */
 :root{--paper:light-dark(#F3EEE4,#0B2233);--ink2:light-dark(#0E2E44,#EEF3F6);--pline:light-dark(#0E2E44,#5C82A0);--h1c:light-dark(#E3D9C7,#163A54);--h2c:light-dark(#EDE5D6,#12324A)}
@@ -604,7 +605,7 @@ details.dl .dico{background:light-dark(#EDE7FE,#2A2350);color:var(--c-plan-t)}de
 
 <section class="view" id="v-mapa">
   <div class="mapbar" role="group" aria-label="Ver trails o rutas"><button type="button" id="mT" class="on">Trails</button><button type="button" id="mR">Rutas sugeridas</button></div>
-  <div class="navbanner" id="navb" role="status"><span id="navt">Navegación simulada</span><button type="button" id="navgo" hidden>Empezar navegación</button><button type="button" id="navrb" hidden>Roadbook</button><button type="button" id="navx" aria-label="Salir de la ruta y volver al mapa general">✕ Salir</button></div>
+  <div class="navbanner" id="navb" role="status"><span id="navt">Navegación simulada</span><button type="button" id="navgo" hidden>Empezar navegación</button><button type="button" id="navrev" hidden aria-label="Cambiar el sentido de la ruta">⇄ Sentido</button><button type="button" id="navrb" hidden>Roadbook</button><button type="button" id="navx" aria-label="Salir de la ruta y volver al mapa general">✕ Salir</button></div>
   <div class="mact"><button type="button" class="rc" id="rcbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3.5 3.5 0 000-7H9a3.5 3.5 0 010-7h6.5"/></svg>Rutas cerca</button><button type="button" class="sv" id="svbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9a3 3 0 100 6M8 11h5M8 13h5"/></svg>Servicios</button></div>
   <button type="button" class="svpill" id="svpill" hidden aria-label="Servicios cercanos"></button>
   <div class="mapfab" role="group" aria-label="Controles del mapa"><button type="button" id="capbtn" aria-label="Capas del mapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button><button type="button" id="locme" aria-label="Centrar en mi posición"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></button><button type="button" id="to3d" aria-label="Ver en 3D">3D</button><button type="button" id="filbtn" aria-label="Filtros"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><i class="fdot" hidden></i></button></div>
@@ -1435,13 +1436,26 @@ const fmtH=d=>d.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'});
 const secs=s=>{if(!s)return 300;const[h,m,x]=s.split(':').map(Number);return h*3600+m*60+x};
 const fmtD=m=>m<1000?Math.round(m)+' m':dec((m/1000).toFixed(1))+' km';
 const appEl=document.querySelector('.app');
-const startNav=(ids,gps)=>{stopNav(true);const ts=ids.map(i=>byId[i]);const pts=[];ts.forEach((t,k)=>t.c.forEach(p=>pts.push({ll:[p[0],p[1]],e:p[2],k})));
-let d=[0];for(let i=1;i<pts.length;i++)d.push(d[i-1]+hav(pts[i-1].ll,pts[i].ll));
+/* sentido de marcha: doble sentido se puede invertir; sentido único avisa si vas al revés */
+const navPts=ts=>{const pts=[];ts.forEach((t,k)=>t.c.forEach(p=>pts.push({ll:[p[0],p[1]],e:p[2],k})));const d=[0];for(let i=1;i<pts.length;i++)d.push(d[i-1]+hav(pts[i-1].ll,pts[i].ll));return[pts,d]};
+const isBoth=t=>/ambos/.test(t.sentido||'');
+const navBoth=()=>!!nav&&nav.ts.every(isBoth);
+const navRev=()=>{const n=nav.pts.length,i=n-1-nav.i;nav.ts=nav.ts.slice().reverse().map(t=>Object.assign({},t,{c:t.c.slice().reverse()}));[nav.pts,nav.d]=navPts(nav.ts);nav.i=i;nav.mx=nav.d[i];nav.ww=0;nav.hb=0;nav.rev=!nav.rev;nav.sd=null;
+if(nav.stage==='run'){npBuild();$('#rbname').textContent=nav.ts.map(nm).join(' → ');$('#rbprof').innerHTML=pwHTML(nav.ts,'',{});nav.rbp=$('#rbprof [data-pw]');pwDraw(nav.rbp);npPaint();AG.R=nav;AG.msgs=agBuild(nav);AG.msgs.forEach(m=>{if(m.at<nav.d[nav.i]-30)m.done=1})}};
+const navDir=pos=>{const s=nav.d[nav.i],t=nav.ts[nav.pts[nav.i].k];if(nav.mx==null)nav.mx=s;
+const h=pos&&pos.coords.heading,sp=pos&&pos.coords.speed;if(typeof h==='number'&&!isNaN(h)&&sp>1.5){const q=agAhead(nav,nav.i,30);if(q>nav.i){let df=Math.abs(brg(nav.pts[nav.i].ll,nav.pts[q].ll)-h)%360;if(df>180)df=360-df;nav.hb=df>140?(nav.hb||0)+1:0;nav.hf=df<45?(nav.hf||0)+1:0}}
+if(!nav.ww){if(s>nav.mx)nav.mx=s;if(nav.mx-s>40||nav.hb>=3){
+if(navBoth()){navRev();agSay({t:'dir',txt:_('Vas en sentido contrario. Es de doble sentido: la ruta se ha dado la vuelta.')});toast(nav.rev?_('⇄ Sentido cambiado: haces la ruta al revés'):_('Sentido original de la ruta'));return}
+if(isBoth(t)){nav.mx=s;nav.hb=0;return}
+nav.ww=1;nav.ref=s;nav.wwT=0}}
+else{if(s<nav.ref)nav.ref=s;if(s>nav.ref+15||nav.hf>=2){nav.ww=0;nav.mx=s;nav.hb=0;toast(_('Sentido correcto. Sigue.'))}}
+if(nav.ww&&Date.now()-(nav.wwT||0)>20000){nav.wwT=Date.now();agSay({t:'seg',txt:_('Atención: vas en sentido contrario. {n} es de sentido único. Da la vuelta.',{n:nm(t)})});if(navigator.vibrate)navigator.vibrate([300,150,300,150,300])}};
+const startNav=(ids,gps)=>{stopNav(true);const ts=ids.map(i=>byId[i]);const[pts,d]=navPts(ts);
 nav={ts,pts,d,i:0,gps:!!gps,stage:gps?'approach':'ready',total:ts.reduce((a,t)=>a+secs(t.tiempo_medio),0)};
 if(gps){if(!navigator.geolocation){nav=null;toast(_('Este navegador no da acceso al GPS. Usa "Simular llegada".'));return}
-gpsW=navigator.geolocation.watchPosition(onPos,err=>{const n=nav;stopNav(true);toast(err.code===1?_('Permiso de ubicación denegado. Actívalo o usa "Simular llegada".'):_('No llega la señal GPS. Prueba al aire libre o usa "Simular llegada".'))},{enableHighAccuracy:true,maximumAge:2000,timeout:20000})}
+gpsW=navigator.geolocation.watchPosition(onPos,err=>{if(err.code!==1&&nav&&nav.fix){if(Date.now()-(nav.gw||0)>30000){nav.gw=Date.now();toast(_('Señal GPS débil: sigo con la última posición'))}return}stopNav(true);toast(err.code===1?_('Permiso de ubicación denegado. Actívalo o usa "Simular llegada".'):_('No llega la señal GPS. Prueba al aire libre o usa "Simular llegada".'))},{enableHighAccuracy:true,maximumAge:2000,timeout:20000})}
 location.hash='#mapa'};
-const stopNav=quiet=>{agStop();if(gpsW!==null){navigator.geolocation.clearWatch(gpsW);gpsW=null}$('#navprof').classList.remove('on');$('#rb').hidden=true;$('#navrb').hidden=true;wake(false);if(!nav)return;clearInterval(nav.tm);if(nav.mk&&map)map.removeLayer(nav.mk);if(nav.acc&&map)map.removeLayer(nav.acc);nav=null;slides=BASE.map(x=>x.slice());$('#navb').classList.remove('on','ready');appEl.classList.remove('navmode');sheet.classList.remove('on');if(typeof avL!=='undefined'&&avL)avL.clearLayers();map&&setTimeout(()=>{map.invalidateSize();lastFit=null;fitDest()},300);$('#navgo').hidden=true;slide=0;paintCar();if(!quiet)toast(_('Navegación terminada'))};
+const stopNav=quiet=>{agStop();if(gpsW!==null){navigator.geolocation.clearWatch(gpsW);gpsW=null}$('#navprof').classList.remove('on');$('#rb').hidden=true;$('#navrb').hidden=true;wake(false);if(!nav)return;clearInterval(nav.tm);if(nav.mk&&map)map.removeLayer(nav.mk);if(nav.acc&&map)map.removeLayer(nav.acc);nav=null;slides=BASE.map(x=>x.slice());$('#navb').classList.remove('on','ready');appEl.classList.remove('navmode');sheet.classList.remove('on');if(typeof avL!=='undefined'&&avL)avL.clearLayers();map&&setTimeout(()=>{map.invalidateSize();lastFit=null;fitDest()},300);$('#navgo').hidden=true;$('#navrev').hidden=true;$('#navb').classList.remove('ww');slide=0;paintCar();if(!quiet)toast(_('Navegación terminada'))};
 /* perfil durante la navegación */
 let npOpen=false;
 const npBuild=()=>{const P=nav.pts;$('#npw').innerHTML=pwHTML(nav.ts,nav.ts.map(nm).join(' → '),{map:1});nav.np=$('#npw [data-pw]');pwDraw(nav.np);$('#npl0').textContent=_('Salida')+' '+Math.round(P[0].e)+' m';$('#npl2').textContent=_('Llegada')+' '+Math.round(P[P.length-1].e)+' m';$('#navprof').classList.add('on')};
@@ -1453,22 +1467,24 @@ $('#npt').onclick=()=>{npOpen=!npOpen;$('#navprof').classList.toggle('open',npOp
 const paintNav=(ll,alt,off)=>{const p=nav.pts[nav.i],L=nav.d[nav.d.length-1],rem=L-nav.d[nav.i],t=nav.ts[p.k],nx=nav.ts[p.k+1];
 nav.mk.setLatLng(ll);if(nav.gps||nav.i%8===0)map.panTo(ll,{animate:true});
 const end=nav.pts[nav.pts.length-1].e,eta=new Date(Date.now()+nav.total*1000*rem/L),e=alt??p.e;
-{const al=$('#rbal');if(off>35){al.hidden=false;al.className='rbal w';al.textContent=_('⚠ Fuera del trazado: estás a {d} de {n}',{d:fmtD(off),n:nm(t)})}else if(huntInside){al.hidden=false;al.className='rbal';al.textContent=_('⛔ Coto {c} con cacería hoy: sal de la zona',{c:huntInside})}else al.hidden=true}
-slides[0]=off>35?[_('⚠ Fuera del trazado'),esc(_('A {d} de {n}',{d:fmtD(off),n:nm(t)}))]:['▲ '+esc(nm(t)),_('Quedan {d}',{d:fmtD(rem)})];
+$('#navb').classList.toggle('ww',!!nav.ww);{const al=$('#rbal');if(nav.ww){al.hidden=false;al.className='rbal';al.textContent=_('⛔ Sentido contrario: {n} es de sentido único ({s}). Da la vuelta',{n:nm(t),s:t.sentido||'—'})}else if(off>35){al.hidden=false;al.className='rbal w';al.textContent=_('⚠ Fuera del trazado: estás a {d} de {n}',{d:fmtD(off),n:nm(t)})}else if(huntInside){al.hidden=false;al.className='rbal';al.textContent=_('⛔ Coto {c} con cacería hoy: sal de la zona',{c:huntInside})}else al.hidden=true}
+slides[0]=nav.ww?[_('⛔ Sentido contrario'),_('Da la vuelta')]:off>35?[_('⚠ Fuera del trazado'),esc(_('A {d} de {n}',{d:fmtD(off),n:nm(t)}))]:['▲ '+esc(nm(t)),_('Quedan {d}',{d:fmtD(rem)})];
 slides[1]=[_('Puesta de sol')+' '+SUNSET,_('Llegada estimada')+' '+fmtH(eta)];slides[2]=[_('Después'),nx?esc(nm(nx)):_('Fin de la ruta')];paintCar();
-setAlt(e,(e>end?'↓ ':'↑ ')+_('{m} m al final',{m:Math.abs(Math.round(e-end))}));$('#navt').textContent=(nav.gps?_('Navegando con GPS:'):_('Navegando (simulado):'))+' '+nm(t);
+setAlt(e,(e>end?'↓ ':'↑ ')+_('{m} m al final',{m:Math.abs(Math.round(e-end))}));$('#navt').textContent=nav.ww?_('⛔ Sentido contrario: da la vuelta'):(nav.gps?_('Navegando con GPS:'):_('Navegando (simulado):'))+' '+nm(t);
 npPaint(alt);turnInfo();agTick(off);if(rem<15){const id=t.id;stopNav(true);agSay({t:'dir',txt:_('Has llegado al final de la ruta.')});toast(_('Has llegado. ¿Cómo estaba la ruta?'));location.hash='#trail-'+id;return true}};
 const stepNav=()=>{if(!nav)return;const D=nav.d,P=nav.pts;if(nav.sd==null)nav.sd=D[nav.i];let v=0;if(!AG.hold&&!AG.pause){const g=agGrade(nav,nav.i);v=g<-8?24:g<-3?20:g>8?8:g>3?11:15}AG.v=v;$('#rbspd').textContent=Math.round(v);nav.sd+=v/3.6*.25*AG.mult;while(nav.i<P.length-1&&D[nav.i+1]<=nav.sd)nav.i++;paintNav(P[nav.i].ll,null,0)};
 const nearest=(ll,from,to)=>{let bi=from,bd=1e9;for(let i=Math.max(0,from);i<=Math.min(nav.pts.length-1,to);i++){const dd=hav(ll,nav.pts[i].ll);if(dd<bd){bd=dd;bi=i}}return[bi,bd]};
-function onPos(pos){if(!nav||!map)return;const ll=[pos.coords.latitude,pos.coords.longitude],acc=pos.coords.accuracy,alt=pos.coords.altitude;ME.ll=ll;ME.acc=acc;cotoLookup();AG.acc=acc;{const now=Date.now();let v=null;if(typeof pos.coords.speed==='number'&&pos.coords.speed>=0)v=pos.coords.speed*3.6;else if(AG.lp&&now>AG.lp.t){v=hav(AG.lp.ll,ll)/((now-AG.lp.t)/1000)*3.6}AG.lp={ll,t:now};if(v!=null){AG.v=v;$('#rbspd').textContent=Math.round(v)}}
+function onPos(pos){if(!nav||!map)return;nav.fix=1;const ll=[pos.coords.latitude,pos.coords.longitude],acc=pos.coords.accuracy,alt=pos.coords.altitude;ME.ll=ll;ME.acc=acc;cotoLookup();AG.acc=acc;{const now=Date.now();let v=null;if(typeof pos.coords.speed==='number'&&pos.coords.speed>=0)v=pos.coords.speed*3.6;else if(AG.lp&&now>AG.lp.t){v=hav(AG.lp.ll,ll)/((now-AG.lp.t)/1000)*3.6}AG.lp={ll,t:now};if(v!=null){AG.v=v;$('#rbspd').textContent=Math.round(v)}}
 if(!nav.mk)nav.mk=L.circleMarker(ll,{radius:9,color:'#fff',weight:3,fillColor:'#1F6FD1',fillOpacity:1}).addTo(map);
 if(!nav.acc)nav.acc=L.circle(ll,{radius:acc,color:'#1F6FD1',weight:1,fillOpacity:.1}).addTo(map);nav.acc.setLatLng(ll).setRadius(acc);
-if(nav.stage==='approach'){const dS=hav(ll,nav.pts[0].ll);nav.mk.setLatLng(ll);$('#navb').classList.add('on');
-if(dS<=30){nav.stage='ready';runNav();return}
-$('#navt').textContent=_('Dirígete a la salida de {n}',{n:nm(nav.ts[0])})+' · '+fmtD(dS)+(acc>30?' (GPS ±'+Math.round(acc)+' m)':'');setAlt(alt??null,'GPS');
-if(!nav.fit){nav.fit=1;map.fitBounds(L.latLngBounds([ll,nav.pts[0].ll]),{padding:[80,80],maxZoom:17})}return}
-if(nav.stage!=='run'){nav.mk.setLatLng(ll);return}
-let lo=nav.i,hi=nav.i;while(lo>0&&nav.d[nav.i]-nav.d[lo-1]<20)lo--;while(hi<nav.pts.length-1&&nav.d[hi+1]-nav.d[nav.i]<80)hi++;let[i,dd]=nearest(ll,lo,hi);if(dd>=60){const[j,dj]=nearest(ll,0,nav.pts.length-1);if(dj<25){i=j;dd=dj}}if(dd<60)nav.i=i;paintNav(ll,alt,dd)}
+if(nav.stage==='approach'){const n=nav.pts.length;if(navBoth()&&!nav.dirSet){nav.dirSet=1;if(hav(ll,nav.pts[n-1].ll)<hav(ll,nav.pts[0].ll))navRev()}
+const dS=hav(ll,nav.pts[0].ll),[j,dj]=nearest(ll,0,n-1);nav.mk.setLatLng(ll);$('#navb').classList.add('on');
+if(dS<=30){nav.i=0;nav.mx=0;nav.stage='ready';runNav();return}
+if(dj<=40){nav.i=nav.d[j]<30?0:j;nav.mx=nav.d[nav.i];nav.stage='ready';runNav();return}
+const far=dj<dS-20;$('#navt').textContent=(far?_('Dirígete al trazado de {n}',{n:nm(nav.ts[nav.pts[j].k])})+' · '+fmtD(dj):_('Dirígete a la salida de {n}',{n:nm(nav.ts[0])})+' · '+fmtD(dS))+(acc>30?' (GPS ±'+Math.round(acc)+' m)':'');setAlt(alt??null,'GPS');
+if(!nav.fit){nav.fit=1;map.fitBounds(L.latLngBounds([ll,nav.pts[far?j:0].ll]),{padding:[80,80],maxZoom:17})}return}
+if(nav.stage!=='run'){nav.mk.setLatLng(ll);const[j,dj]=nearest(ll,0,nav.pts.length-1);if(dj<=40&&Math.abs(nav.d[j]-nav.d[nav.i])>15){nav.i=j;nav.mx=nav.d[j];if(nav.stage==='ready')runNav()}return}
+let lo=nav.i,hi=nav.i;while(lo>0&&(lo>nav.i-2||nav.d[nav.i]-nav.d[lo-1]<20))lo--;while(hi<nav.pts.length-1&&(hi<nav.i+2||nav.d[hi+1]-nav.d[nav.i]<80))hi++;let[i,dd]=nearest(ll,lo,hi);if(dd>=60){const[j,dj]=nearest(ll,0,nav.pts.length-1);if(dj<25){i=j;dd=dj}}if(dd<60){nav.i=i;navDir(pos);if(!nav)return}paintNav(ll,alt,dd)}
 let rbOn=true,wakeL=null;
 const rbShow=on=>{rbOn=on;$('#rb').hidden=!on||!nav||nav.stage!=='run';$('#navrb').hidden=on||!nav||nav.stage!=='run';$('#navprof').classList.toggle('on',!on&&!!(nav&&nav.np));if(!on&&map)setTimeout(()=>map.invalidateSize(),50)};
 $('#rbmap').onclick=()=>rbShow(false);$('#navrb').onclick=()=>rbShow(true);$('#rbx').onclick=()=>stopNav();
@@ -1477,12 +1493,13 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 const runNav=()=>{if(!nav||!map||nav.tm)return;sheet.classList.remove('on');$('#navb').classList.add('on');
 if(!nav.mk)nav.mk=L.circleMarker(nav.pts[0].ll,{radius:9,color:'#fff',weight:3,fillColor:'#1F6FD1',fillOpacity:1}).addTo(map);
 if(nav.stage==='approach'){$('#navt').textContent=_('Buscando tu posición GPS…');return}
-if(nav.stage==='ready'){map.setView(nav.pts[0].ll,17);$('#navb').classList.add('ready');$('#navt').textContent=_('Estás en la salida de {n}',{n:nm(nav.ts[0])});$('#navgo').hidden=false;setAlt(nav.pts[0].e,_('en la salida'));slides[0]=[_('Listo para salir'),nav.ts.map(nm).join(' → ')];slide=0;paintCar();if(nav.gps&&navigator.vibrate)navigator.vibrate(200);return}
-appEl.classList.add('navmode');npBuild();$('#rbname').textContent=nav.ts.map(nm).join(' → ');$('#rbprof').innerHTML=pwHTML(nav.ts,'',{});nav.rbp=$('#rbprof [data-pw]');pwDraw(nav.rbp);$('#navprof').classList.toggle('open',npOpen);rbShow(rbOn);wake(true);npPaint();setTimeout(()=>map.invalidateSize(),300);$('#navb').classList.remove('ready');$('#navgo').hidden=true;
+if(nav.stage==='ready'){const P=nav.pts[nav.i],t=nav.ts[P.k];map.setView(P.ll,17);$('#navb').classList.add('ready');$('#navt').textContent=nav.i>0?_('Empiezas aquí: {n}, a {d} de la salida',{n:nm(t),d:fmtD(nav.d[nav.i])}):_('Estás en la salida de {n}',{n:nm(nav.ts[0])});$('#navgo').hidden=false;$('#navrev').hidden=!navBoth();if(nav.i>0&&!isBoth(t)&&!nav.sw){nav.sw=1;toast(_('{n} es de sentido único ({s}): síguelo en ese sentido',{n:nm(t),s:t.sentido||'—'}))}setAlt(P.e,nav.i>0?_('en el trazado'):_('en la salida'));slides[0]=[_('Listo para salir'),nav.ts.map(nm).join(' → ')];slide=0;paintCar();if(nav.gps&&navigator.vibrate)navigator.vibrate(200);return}
+appEl.classList.add('navmode');npBuild();$('#rbname').textContent=nav.ts.map(nm).join(' → ');$('#rbprof').innerHTML=pwHTML(nav.ts,'',{});nav.rbp=$('#rbprof [data-pw]');pwDraw(nav.rbp);$('#navprof').classList.toggle('open',npOpen);rbShow(rbOn);wake(true);npPaint();setTimeout(()=>map.invalidateSize(),300);$('#navb').classList.remove('ready');$('#navgo').hidden=true;$('#navrev').hidden=!navBoth();
 if(nav.gps){map.setView(nav.mk.getLatLng(),18);return}
 map.fitBounds(L.latLngBounds(nav.pts.map(p=>p.ll)),{padding:[60,60]});nav.tm=setInterval(stepNav,250)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nav],[data-gps]');if(b){e.preventDefault();b.dataset.gps?startNav(b.dataset.gps.split(','),true):startNav(b.dataset.nav.split(','))}});
 $('#navx').onclick=()=>stopNav();
+$('#navrev').onclick=()=>{if(!navBoth())return;navRev();nav.dirSet=1;toast(nav.rev?_('⇄ Sentido cambiado: haces la ruta al revés'):_('Sentido original de la ruta'));if(nav.stage==='ready')runNav();else if(nav.stage==='run')paintNav(nav.mk.getLatLng?[nav.mk.getLatLng().lat,nav.mk.getLatLng().lng]:nav.pts[nav.i].ll,null,0)};
 $('#navgo').onclick=()=>{if(!nav)return;agUnlock();nav.stage='run';runNav();agStart()};
 /* ===== audioguía (demo) ===== */
 const AGT={seg:{n:_('Seguridad'),p:1,c:'#D23B2E',i:'⛔',lead:9,tone:[[880,.12],[0,.06],[880,.12],[0,.06],[880,.12]]},
@@ -1573,20 +1590,20 @@ if(!AG.voice||!window.speechSynthesis){agDone(m,Math.min(6000,1500+w*120));retur
 const u=new SpeechSynthesisUtterance(m.txt);u.lang=LOC;if(AG.vo)u.voice=AG.vo;u.rate=1.05;u.onend=u.onerror=()=>agDone(m,0);try{speechSynthesis.cancel()}catch(e){}speechSynthesis.speak(u);
 clearTimeout(AG.sf);AG.sf=setTimeout(()=>agDone(m,0),2500+w*520)},dt)};
 const agDone=(m,delay)=>setTimeout(()=>{if(AG.cur!==m)return;AG.cur=null;clearTimeout(AG.sf);if(m.brief)AG.hold=false;agHide();
-while(AG.q.length){const n=AG.q.shift();if(nav&&n.at!=null&&/dir|pil|ser/.test(n.t)&&n.at<nav.d[nav.i]-30)continue;agPlay(n);return}},delay);
+while(AG.q.length){const n=AG.q.shift();if(nav&&n.at!=null&&/dir|pil|ser/.test(n.t)&&(nav.ww||n.at<nav.d[nav.i]-30))continue;agPlay(n);return}},delay);
 const agSay=m=>{if(AG.cur){if(AGT[m.t].p<AGT[AG.cur.t].p){const c=AG.cur;AG.cur=null;clearTimeout(AG.tt);clearTimeout(AG.sf);try{speechSynthesis.cancel()}catch(e){}if(c.brief)AG.hold=false;if(c.t==='his'||c.t==='brf')AG.q.push(c)}else{AG.q.push(m);AG.q.sort((a,b)=>AGT[a.t].p-AGT[b.t].p);return}}agPlay(m)};
 const agCut=()=>{const c=AG.cur;if(!c){agFl().hidden=true;return}AG.cur=null;clearTimeout(AG.tt);clearTimeout(AG.sf);try{speechSynthesis.cancel()}catch(e){}if(c.brief)AG.hold=false;if(c.first){AG.brf=false;agSave();toast(_('Briefing saltado. No sonará al empezar; 📋 Briefing para oírlo'))}agFl().hidden=true;const n=AG.q.shift();if(n)agPlay(n)};
 const agStop=()=>{AG.q=[];AG.msgs=[];AG.hold=false;AG.pause=false;const c=AG.cur;AG.cur=null;clearTimeout(AG.tt);clearTimeout(AG.sf);try{speechSynthesis.cancel()}catch(e){}if(agFl())agFl().hidden=true;if(c)void 0};
 
 /* en ruta */
 const agStart=()=>{agUnlock();AG.R=nav;AG.msgs=agBuild(nav);AG.q=[];AG.offW=0;AG.hunt=null;AG.st=0;AG.pause=false;agBar();
-const b=agBriefTxt(nav,AG.msgs,0,true);if(b&&AG.brf!==false){AG.hold=!nav.gps;agSay({t:'brf',txt:b,brief:1,first:1})}else if(b)toast(_('Briefing apagado · 📋 Briefing para oírlo'))};
+AG.msgs.forEach(m=>{if(m.at<nav.d[nav.i]-30)m.done=1});const b=agBriefTxt(nav,AG.msgs,nav.i,nav.i===0);if(b&&AG.brf!==false){AG.hold=!nav.gps;agSay({t:'brf',txt:b,brief:1,first:1})}else if(b)toast(_('Briefing apagado · 📋 Briefing para oírlo'))};
 const agTick=off=>{if(!nav||nav.stage!=='run'||!AG.msgs)return;const s=nav.d[nav.i],now=Date.now(),v=AG.v||0,ve=v*(nav.gps?1:AG.mult);
 if(AG.hold||AG.cur&&AG.cur.brief)AG.st=0;else if(v<2){if(!AG.st)AG.st=now}else AG.st=0;const stopped=AG.st&&(now-AG.st)>(nav.gps?5000:1200);
 const g=agGrade(nav,nav.i),fast=v>25||g<-8;
 if(off>35&&!AG.offW){AG.offW=1;agSay({t:'seg',txt:_('Te has salido de la ruta. Vuelve al trazado.')})}else if(off<15)AG.offW=0;
 if(huntInside&&AG.hunt!==huntInside){AG.hunt=huntInside;agSay({t:'seg',txt:_('Atención: estás dentro del coto {c} y hoy hay cacería. Sal de la zona.',{c:huntInside})})}
-const inBrief=AG.cur&&AG.cur.brief;for(const m of AG.msgs){if(m.done)continue;if(inBrief&&m.t!=='seg')continue;if(!agLvlOk(m)){continue}const ah=m.at-s;
+if(nav.ww)return;const inBrief=AG.cur&&AG.cur.brief;for(const m of AG.msgs){if(m.done)continue;if(inBrief&&m.t!=='seg')continue;if(!agLvlOk(m)){continue}const ah=m.at-s;
 if(m.t==='his'||m.t==='brf'){if(stopped&&Math.abs(ah)<400&&!AG.cur){m.done=1;agSay(m)}else if(ah<-600)m.done=1;continue}
 if(ah<-30){m.done=1;continue}
 if(ah<=Math.max(20,ve/3.6*AGT[m.t].lead)){if(m.t==='ser'&&fast)continue;if(m.t==='pil'&&nav.gps&&AG.acc>25){m.done=1;continue}m.done=1;agSay(m)}}

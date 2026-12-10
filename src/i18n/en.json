@@ -781,5 +781,21 @@
  "Capas del mapa": "Map layers",
  "Controles del mapa": "Map controls",
  "✕ Salir": "✕ Exit",
- "Salir de la ruta y volver al mapa general": "Exit the route and go back to the main map"
+ "Salir de la ruta y volver al mapa general": "Exit the route and go back to the main map",
+ "Vas en sentido contrario. Es de doble sentido: la ruta se ha dado la vuelta.": "You're riding the other way. It's a two-way trail: the route has been reversed.",
+ "⇄ Sentido cambiado: haces la ruta al revés": "⇄ Direction changed: you're riding the route in reverse",
+ "Sentido correcto. Sigue.": "Right direction. Carry on.",
+ "Atención: vas en sentido contrario. {n} es de sentido único. Da la vuelta.": "Warning: you're riding the wrong way. {n} is one-way. Turn around.",
+ "Dirígete al trazado de {n}": "Head to the {n} trail",
+ "en el trazado": "on the trail",
+ "Sentido original de la ruta": "Original route direction",
+ "⛔ Sentido contrario: {n} es de sentido único ({s}). Da la vuelta": "⛔ Wrong way: {n} is one-way ({s}). Turn around",
+ "⛔ Sentido contrario": "⛔ Wrong way",
+ "Da la vuelta": "Turn around",
+ "⛔ Sentido contrario: da la vuelta": "⛔ Wrong way: turn around",
+ "⇄ Sentido": "⇄ Direction",
+ "Cambiar el sentido de la ruta": "Reverse the route direction",
+ "Señal GPS débil: sigo con la última posición": "Weak GPS signal: keeping the last position",
+ "Empiezas aquí: {n}, a {d} de la salida": "Start here: {n}, {d} from the start",
+ "{n} es de sentido único ({s}): síguelo en ese sentido": "{n} is one-way ({s}): ride it in that direction"
 }
