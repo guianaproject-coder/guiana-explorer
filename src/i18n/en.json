@@ -416,7 +416,6 @@
  "Ir a la salida": "Directions to start",
  "Navegar con mi GPS": "Navigate with my GPS",
  "⬇ Descargar track (GPX)": "⬇ Download track (GPX)",
- "Con el GPS, la app te lleva a la salida y al llegar aparece \"Empezar navegación\". Fuera del parque, usa la simulación.": "With GPS, the app takes you to the start and \"Start navigation\" appears when you get there. Away from the park, use the simulation.",
  "Audioguía": "Audio guide",
  "🔊 Escuchar briefing": "🔊 Play briefing",
  "✎ Editar audioguía": "✎ Edit audio guide",
@@ -797,5 +796,12 @@
  "Cambiar el sentido de la ruta": "Reverse the route direction",
  "Señal GPS débil: sigo con la última posición": "Weak GPS signal: keeping the last position",
  "Empiezas aquí: {n}, a {d} de la salida": "Start here: {n}, {d} from the start",
- "{n} es de sentido único ({s}): síguelo en ese sentido": "{n} is one-way ({s}): ride it in that direction"
+ "{n} es de sentido único ({s}): síguelo en ese sentido": "{n} is one-way ({s}): ride it in that direction",
+ "Este sendero forma parte de la ruta": "This trail is part of the route",
+ "Con el GPS, si ya estás en el sendero empiezas desde ahí; si no, la app te lleva a la salida y al llegar aparece \"Empezar navegación\". Fuera del parque, usa la simulación.": "With GPS, if you're already on the trail you start from there; otherwise the app guides you to the start and \"Start navigation\" appears when you arrive. Outside the park, use the simulation.",
+ "Estás en {o}: síguelo {d} hasta la salida de {n}": "You're on {o}: follow it for {d} to the start of {n}",
+ "Ruta": "Route",
+ "Después: {n}": "Next: {n}",
+ "Último tramo de la ruta": "Last section of the route",
+ "ruta": "route"
 }
