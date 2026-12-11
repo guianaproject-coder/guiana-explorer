@@ -1070,6 +1070,15 @@ main{padding-bottom:0}
 .mact{position:fixed;left:50%;right:auto;transform:translateX(-50%);width:calc(min(480px,100%) - 24px);bottom:calc(env(safe-area-inset-bottom) + 22px)}
 .mact button{min-height:46px;font-size:15px;border-radius:14px;padding:0 14px}
 .mact button svg{width:18px;height:18px}
+/* Marcos (12 dic 2026): en el iPhone se comían los bordes y parecían un pegote: más margen, más separación y botones más bajos (mismo tamaño de letra) */
+.mact{width:calc(min(480px,100%) - 56px);gap:14px;bottom:calc(env(safe-area-inset-bottom) + 26px)}
+.mact button{min-height:40px;font-size:15px;border-radius:12px;padding:0 16px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.mact button svg{width:17px;height:17px}
+/* destello en Servicios: un brillo que cruza el botón cada pocos segundos */
+.mact .sv{position:relative;overflow:hidden}
+.mact .sv::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:svshine 6s ease-in-out 2s infinite;pointer-events:none}
+@keyframes svshine{0%{left:-60%}14%,100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.mact .sv::after{animation:none;display:none}}
 .mapfab,.mapfab.m3,.navbanner.on~.mapfab{position:fixed;top:auto;right:calc(50% - min(240px,50%) + 12px);bottom:calc(env(safe-area-inset-bottom) + 84px)}
 .mapfab.m3{bottom:calc(env(safe-area-inset-bottom) + 28px)}
 .app.navmode .mapfab{bottom:calc(env(safe-area-inset-bottom) + 96px)}
