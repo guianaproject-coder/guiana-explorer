@@ -797,5 +797,17 @@
  "Cambiar el sentido de la ruta": "Reverse the route direction",
  "Señal GPS débil: sigo con la última posición": "Weak GPS signal: keeping the last position",
  "Empiezas aquí: {n}, a {d} de la salida": "Start here: {n}, {d} from the start",
- "{n} es de sentido único ({s}): síguelo en ese sentido": "{n} is one-way ({s}): ride it in that direction"
+ "{n} es de sentido único ({s}): síguelo en ese sentido": "{n} is one-way ({s}): ride it in that direction",
+ "Mando del pulgar": "Thumb control",
+ "Mano": "Hand",
+ "Diestro": "Right-handed",
+ "Zurdo": "Left-handed",
+ "Pantalla anterior": "Previous screen",
+ "Pantalla siguiente": "Next screen",
+ "Senderos, zonas o pantallas": "Trails, areas or screens",
+ "Pantalla": "Screen",
+ "Destino": "Destination",
+ "No hay resultados": "No results",
+ "Mando del pulgar a la izquierda": "Thumb control on the left",
+ "Mando del pulgar a la derecha": "Thumb control on the right"
 }
