@@ -322,6 +322,13 @@ main{padding-bottom:0}
 .thero .tb{position:absolute;left:12px;top:12px;width:44px;height:44px;border-radius:12px;background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .thero .seal{position:absolute;right:12px;top:12px;padding:6px 10px;border-radius:10px;background:var(--navy);color:var(--mint);font-size:12px;font-weight:700}
 .thero .ph{position:absolute;right:12px;bottom:8px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:6px}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;margin-top:14px;padding:0;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:#0B2233 center/cover;cursor:pointer;color:#fff;font:inherit;text-align:left}
+.yt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,34,51,0) 45%,rgba(11,34,51,.85))}
+.yt .ytp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:#C6F432;color:#0B2233;display:grid;place-items:center;box-shadow:0 4px 16px rgba(0,0,0,.4);z-index:1}
+.yt .ytp svg{margin-left:3px}
+.yt .ytc{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;display:flex;flex-direction:column;font-size:12px;color:#C9D6E0}
+.yt .ytc b{font-size:15px;color:#fff}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
 .tpromo{margin-top:14px;padding:12px;border-radius:14px;background:light-dark(#FBE7CF,#3a2a12);border:1.5px solid var(--orange)}
 .tpromo b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:light-dark(#8A4A12,#F2B36B)}.tpromo p{margin:6px 0 0;font-size:14px;line-height:1.5}
 .trow{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.trow span{flex:1}.trow em{font-style:normal;color:var(--muted);font-size:13px}
@@ -530,6 +537,7 @@ details.dl .dico{background:light-dark(#EDE7FE,#2A2350);color:var(--c-plan-t)}de
     <h1 style="font-size:28px;color:var(--ink2)">Ride Bierzo</h1>
     <p class="small" style="margin:2px 0 0" id="terrmeta">El Bierzo · León</p>
     <div class="chips xchips" role="group" aria-label="Actividades"><button type="button" class="on">MTB</button><button type="button">E-bike</button></div>
+    <button type="button" class="yt" data-yt="G_2m0Pong3A" style="background-image:url(https://i.ytimg.com/vi/G_2m0Pong3A/hqdefault.jpg)" aria-label="Ver vídeo: Así se rueda en Ride Bierzo"><span class="ytp" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="ytc"><b>Así se rueda en Ride Bierzo</b><span>Vídeo · toca para verlo</span></span></button>
     <div class="tpromo"><b>Promociones</b><p>Descuentos y cashback en los comercios adheridos del territorio.<br>Puntos extra en las zonas más tranquilas (ejemplo).</p></div>
     <div id="terrrows"></div>
     <a class="gcard" href="#programas" style="text-decoration:none;color:inherit;flex-direction:row;align-items:center"><span style="font-size:26px">🗓️</span><span style="flex:1"><b>Programas de 2 a 5 días</b><span class="small" style="display:block">Bici, coche, autocaravana, moto y combinados, con plan de lluvia</span></span>›</a>
@@ -625,6 +633,7 @@ details.dl .dico{background:light-dark(#EDE7FE,#2A2350);color:var(--c-plan-t)}de
     <h1>Ride Center Puerta de Ancares</h1>
     <p style="margin:8px 0 0"><span id="pdast"></span> <span class="small" id="pdaupd"></span></p></div>
     <div class="warn" id="pdanota" style="display:none"></div>
+    <button type="button" class="yt" data-yt="NpzXPbpZ9jY" style="background-image:url(https://i.ytimg.com/vi/NpzXPbpZ9jY/hqdefault.jpg)" aria-label="Ver vídeo: Ride Center Puerta de Ancares"><span class="ytp" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="ytc"><b>Ride Center Puerta de Ancares</b><span>Vídeo · toca para verlo</span></span></button>
     <div class="counts" id="pdacounts"></div>
     <div class="ctafix"><a class="b gr" href="#mapa">Abrir el mapa</a></div>
     <details class="gcard dl"><summary><span class="dico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span style="flex:1"><b>Mapa sin conexión</b><span class="small" data-offsum>Para rodar sin cobertura en el monte</span></span><span class="chev" aria-hidden="true">›</span></summary><div class="offrow" data-off="puerta-de-ancares" data-offn="Puerta de Ancares"><b>Puerta de Ancares</b><span class="small" data-os></span><div class="btns"><button class="b pl" type="button" data-odl>⬇ Descargar mapa</button><button class="b ol" type="button" data-gpxd="puerta-de-ancares">⬇ Tracks (GPX)</button></div><button class="lnk" type="button" data-odel hidden>Borrar mapa descargado</button></div></details>
@@ -1124,6 +1133,11 @@ renderLists();
 document.addEventListener('click',e=>{const c=e.target.closest('.chips button');if(!c)return;c.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===c))});
 $('#chipdest').addEventListener('click',()=>toast(_('Por ahora Guiana Explorer tiene un destino: Ride Bierzo')));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-toast]');if(b)toast(_(b.dataset.toast))});
+/* vídeos de YouTube ligeros: solo la miniatura hasta que se toca; entonces carga el reproductor (sin cookies) */
+document.addEventListener('click',e=>{const b=e.target.closest('.yt[data-yt]');if(!b||b.querySelector('iframe'))return;
+if(!navigator.onLine){toast(_('Sin conexión: el vídeo se verá cuando tengas cobertura'));return}
+const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.title=b.getAttribute('aria-label')||'Vídeo';
+f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.appendChild(f)});
 document.addEventListener('click',e=>{const j=e.target.closest('[data-zj]');if(j){const el=document.getElementById('z-'+j.dataset.zj);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-110,behavior:'smooth'})}
 const z=e.target.closest('[data-zona]');if(z){curZona=z.dataset.zona;lastFit=null}});
 
