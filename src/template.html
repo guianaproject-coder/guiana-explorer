@@ -443,15 +443,19 @@ details.dl .dico{background:light-dark(#EDE7FE,#2A2350);color:var(--c-plan-t)}de
 .rtchip{display:flex;align-items:center;gap:10px;margin:10px 0 2px;padding:10px 12px;border:1.5px solid #F2B705;border-radius:14px;background:light-dark(#FFF7DB,rgba(242,183,5,.13));color:inherit;text-decoration:none}.rtchip>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:1px;min-width:0}.rtchip small{font-size:12px;opacity:.8}.rtchip b{font-size:15px}.rtchip em{font-style:normal;font-size:13px;opacity:.85}.rtchip u{text-decoration:none;font-weight:700;color:light-dark(#8A6500,#F2B705)}.rtchip .rti{font-size:20px}.rtchip>span:last-child{font-size:22px;font-weight:700;color:#F2B705}
 
 /* ===== Mando del pulgar (dic 2026): buscar, pantallas y menú a media altura en el borde derecho ===== */
-.gcross{--gx:calc(50% - min(240px,50%) + 8px);position:fixed;right:var(--gx);bottom:calc(env(safe-area-inset-bottom) + 330px);z-index:940;width:156px;height:156px;border-radius:50%;border:2px solid var(--lima,#C6F432);background:rgba(7,26,40,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);box-shadow:0 4px 14px rgba(0,0,0,.35);display:none;pointer-events:none}
-.app[data-env=destino] .gcross{display:block}
-.app[data-env=destino]:not([data-v=mapa]):not([data-v=mapa3d]) .gcross{bottom:calc(50% - 78px)}
-.app.navmode .gcross,.app:has(.sheet.on:not(.min)) .gcross{display:none}
-.gcross button{position:absolute;width:56px;height:56px;border-radius:18px;border:0;background:transparent;color:#fff;display:grid;place-items:center;pointer-events:auto;touch-action:manipulation;transition:transform .15s,background .15s,color .15s;-webkit-tap-highlight-color:transparent}
-.gcross .gc-u{left:48px;top:2px}.gcross .gc-d{left:48px;bottom:2px}.gcross .gc-l{left:2px;top:48px}.gcross .gc-r{right:2px;top:48px}
-.gcross .gc-c{position:absolute;left:72px;top:72px;width:8px;height:8px;border-radius:50%;background:var(--lima,#C6F432);opacity:.7}
-.gcross button:active,.gcross button.on{background:var(--lima,#C6F432);color:#0B2233;transform:scale(1.14)}
-.gcross button:disabled{opacity:.3}
+.gcross{--gx:calc(50% - min(240px,50%) + 6px);position:fixed;right:var(--gx);bottom:calc(50% - 78px);z-index:940;width:156px;height:156px;pointer-events:none}
+.app[data-v=mapa] .gcross,.app[data-v=mapa3d] .gcross{bottom:calc(env(safe-area-inset-bottom) + 330px)}
+.app.navmode .gcross,.app:has(.sheet.on:not(.min)) .gcross,.app:has(.drw.on) .gcross{display:none}
+/* en reposo solo un punto discreto en el borde; al tocarlo aparecen los iconos */
+.gcross .gc-h{position:absolute;right:-6px;top:46px;width:40px;height:64px;border:0;background:none;padding:0;pointer-events:auto;display:grid;place-items:center;touch-action:none;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
+.gcross .gc-h::before{content:"";width:6px;height:34px;border-radius:3px;background:rgba(198,244,50,.55);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.app.zurdo .gcross .gc-h{right:auto;left:-6px}
+.gcross.open .gc-h,.gcross.hid .gc-h{opacity:0;pointer-events:none}
+.gcross .gi{position:absolute;width:54px;height:54px;border-radius:50%;border:0;background:rgba(7,26,40,.28);color:#fff;display:grid;place-items:center;pointer-events:none;opacity:0;transform:scale(.6);touch-action:manipulation;transition:transform .18s,opacity .18s,background .15s;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 1px 2px rgba(0,0,0,.9)) drop-shadow(0 0 6px rgba(0,0,0,.55))}
+.gcross.open .gi{opacity:1;transform:none;pointer-events:auto}
+.gcross .gc-u{left:51px;top:0}.gcross .gc-d{left:51px;bottom:0}.gcross .gc-l{left:0;top:51px}.gcross .gc-r{right:0;top:51px}
+.gcross.open .gi:active,.gcross.open .gi.on{background:rgba(198,244,50,.2);color:#E6FF9A;transform:scale(1.12)}
+.gcross.open .gi:disabled{opacity:.3}
 .app.zurdo .gcross{right:auto;left:var(--gx)}
 .app.zurdo .mapfab,.app.zurdo .mapfab.m3,.app.zurdo .navbanner.on~.mapfab{right:auto;left:calc(50% - min(240px,50%) + 12px)}
 /* menú y buscador como hoja que sube desde abajo */
@@ -480,7 +484,7 @@ details.dl .dico{background:light-dark(#EDE7FE,#2A2350);color:var(--c-plan-t)}de
 
 <div class="dbar" role="toolbar" aria-label="Barra del destino"><button type="button" class="act" id="actbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l-1.5-3H6M15 9l-3 7"/></svg><span>Ride Bierzo · <span id="actn">MTB</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><a href="#ayuda" class="hlp" aria-label="Ayuda y emergencia"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M12 8v5M12 16h.01"/></svg></a></div>
 <div class="swipehint" id="swh" aria-hidden="true"></div>
-<div class="gcross" id="gcross" role="toolbar" aria-label="Mando del pulgar"><button type="button" class="gc-u" id="gcs" aria-label="Buscar"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg></button><button type="button" class="gc-l" id="gcb" aria-label="Pantalla anterior"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><i class="gc-c" aria-hidden="true"></i><button type="button" class="gc-r" id="gcf" aria-label="Pantalla siguiente"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="gc-d" id="gcm" data-menu aria-label="Abrir menú"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+<div class="gcross" id="gcross" role="toolbar" aria-label="Mando del pulgar"><button type="button" class="gi gc-u" id="gcs" aria-label="Buscar"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg></button><button type="button" class="gi gc-l" id="gcb" aria-label="Pantalla anterior"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="gc-h" id="gch" aria-label="Mostrar el mando del pulgar" aria-expanded="false"></button><button type="button" class="gi gc-r" id="gcf" aria-label="Pantalla siguiente"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="gi gc-d" id="gcm" data-menu aria-label="Abrir menú"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 <div class="drw bsh" id="srch" role="dialog" aria-label="Buscar"><button type="button" class="ov" aria-label="Cerrar"></button><div class="pn"><i class="bgrab" aria-hidden="true"></i><div class="srow"><input type="text" id="sq" placeholder="Senderos, zonas o pantallas" aria-label="Buscar" autocomplete="off" enterkeyhint="search"><button type="button" class="b ol" data-bshx aria-label="Cerrar">✕</button></div><div id="sres" class="sres"></div></div></div>
 
 <div class="alertbar" id="alertbar" role="status"></div>
@@ -1698,6 +1702,13 @@ const gcPaint=()=>{const f=$('#gcf');if(f)f.disabled=!(H.p<H.st.length-1)};
 addEventListener('hashchange',()=>setTimeout(gcPaint,0));
 $('#gcb').onclick=()=>{if(nav&&nav.stage!=='run'&&/^#mapa/.test(location.hash)){stopNav();return}if(goH(-1)){gcPaint();return}if(history.state&&history.state.d>1)history.back();else location.hash=bkTo()};
 $('#gcf').onclick=()=>{goH(1);gcPaint()};
+/* el mando se abre al tocar el punto (o deslizarlo hacia dentro) y se esconde solo */
+const GCX=$('#gcross');const gcOpen=o=>{GCX.classList.toggle('open',o);$('#gch').setAttribute('aria-expanded',String(o));clearTimeout(gcOpen.t);if(o){gcPaint();gcOpen.t=setTimeout(()=>gcOpen(false),4000)}};
+$('#gch').addEventListener('pointerdown',e=>{e.preventDefault();gcOpen(true)});
+GCX.addEventListener('click',e=>{if(e.target.closest('.gi')){clearTimeout(gcOpen.t);gcOpen.t=setTimeout(()=>gcOpen(false),1200)}});
+/* como Safari o Instagram: al bajar se esconde, al subir o al pararte vuelve */
+let gcY=scrollY,gcT=0;addEventListener('scroll',()=>{const y=scrollY,d=y-gcY;gcY=y;if(GCX.classList.contains('open'))gcOpen(false);if(d>4)GCX.classList.add('hid');else if(d<-4)GCX.classList.remove('hid');clearTimeout(gcT);gcT=setTimeout(()=>GCX.classList.remove('hid'),700)},{passive:true});
+document.addEventListener('pointerdown',e=>{if(GCX.classList.contains('open')&&!e.target.closest('#gcross'))gcOpen(false)},true);
 /* hojas inferiores: se cierran tocando fuera, con ✕ o deslizando hacia abajo */
 const bshClose=d=>{d.classList.remove('on');d.querySelector('.pn').style.transform='';document.querySelectorAll('.gcross button.on').forEach(b=>b.classList.remove('on'))};
 document.querySelectorAll('.drw.bsh').forEach(d=>{const pn=d.querySelector('.pn');let y0=null,dy=0;
