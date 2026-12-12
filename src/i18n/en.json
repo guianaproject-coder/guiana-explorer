@@ -818,5 +818,7 @@
  "Zona": "Area",
  "{n} trails · {z} sectores": "{n} trails · {z} sectors",
  "{n} trails en {d} zonas": "{n} trails in {d} areas",
- "Sin conexión: usa la capa «Mapa IGN» si descargaste la zona": "Offline: use the \"IGN map\" layer if you downloaded the area"
+ "Sin conexión: usa la capa «Mapa IGN» si descargaste la zona": "Offline: use the \"IGN map\" layer if you downloaded the area",
+ "Panel del destino": "Destination dashboard",
+ "Para administraciones y gestores: uso, gasto que queda en el territorio y km de sendero mantenidos y patrocinados": "For public bodies and managers: usage, spending that stays in the area, and km of trail maintained and sponsored"
 }
