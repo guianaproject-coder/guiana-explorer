@@ -440,6 +440,17 @@ main{padding-bottom:0}
 .app .gx.gx-cert{background:linear-gradient(135deg,#0E2E44 0%,#4A4020 60%,#7A5C12 100%)}
 .dhead{border-radius:18px;padding:16px;margin:0 0 12px}
 .dhead .stc.abierto{color:#8FD19E}
+
+/* ===== Créditos del mapa compactos (dic 2026): botón «i» que despliega la atribución; escala al lado ===== */
+.mapinfo{position:fixed;left:calc(50% - min(240px,50%) + 12px);bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:904;display:flex;align-items:flex-end;gap:8px;max-width:calc(min(480px,100%) - 100px)}
+.app.navmode .mapinfo{bottom:calc(env(safe-area-inset-bottom) + 96px)}
+.mapinfo .mib{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(11,34,51,.82);color:#fff;font:italic 700 14px Georgia,serif;display:grid;place-items:center;padding:0}
+.mapinfo .misc .leaflet-control-scale{margin:0;float:none}
+.mapinfo .misc .leaflet-control-scale-line{background:rgba(11,34,51,.7);color:#fff;border-color:rgba(255,255,255,.7);font-size:11px;line-height:1.4}
+.mapinfo .miat{display:none;position:absolute;left:0;bottom:36px;width:max-content;max-width:calc(min(480px,100vw) - 100px)}
+.mapinfo.open .miat{display:block}
+.mapinfo .miat .leaflet-control-attribution{float:none;margin:0;background:rgba(11,34,51,.92);color:#E6EEF4;border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.mapinfo .miat .leaflet-control-attribution a{color:#C6F432}
 /* ===== Azul noche + lima (dic 2026): estados seleccionados, planificar en púrpura, guantes ===== */
 .chips button.on,.chips.zchips button.on,.zonebar button.on,.mapbar button.on,.svchips button.on,.langsel button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:var(--seltx)}
 .hero{background:light-dark(var(--navy),#0F2A3E)}
@@ -664,6 +675,7 @@ details.dl .dico{background:light-dark(#EDE7FE,#2A2350);color:var(--c-plan-t)}de
   <div class="mapfab" role="group" aria-label="Controles del mapa"><button type="button" id="capbtn" aria-label="Capas del mapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button><button type="button" id="locme" aria-label="Centrar en mi posición"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></button><button type="button" id="to3d" aria-label="Ver en 3D">3D</button><button type="button" id="filbtn" aria-label="Filtros"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><i class="fdot" hidden></i></button></div>
   <div class="zonebar" id="zonebar" role="group" aria-label="Sectores de la zona"></div>
   <div class="cotochip" id="cotochip" role="status" hidden onclick="this.classList.toggle('open')"></div>
+  <div class="mapinfo" id="mapinfo"><button type="button" class="mib" aria-label="Créditos del mapa">i</button><span class="misc"></span><div class="miat" role="note"></div></div>
   <div id="map" aria-label="Mapa del destino"></div>
 </section>
 
@@ -1234,10 +1246,10 @@ const initMap=()=>{if(map||!window.L)return;const coarse=!!(window.matchMedia&&m
 const topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxNativeZoom:17,maxZoom:19,attribution:'© OSM · OpenTopoMap'});
 const ignmap=L.tileLayer(IGN_MTN,{maxNativeZoom:17,maxZoom:19,attribution:'Mapa © IGN España'});
 (navigator.onLine?topo:ignmap).addTo(map);
-L.control.scale({imperial:false,position:'bottomleft',maxWidth:140}).addTo(map);map.attributionControl.setPosition('bottomleft');
+const scl=L.control.scale({imperial:false,position:'bottomleft',maxWidth:110}).addTo(map);{const mi=$('#mapinfo');if(mi){mi.querySelector('.misc').append(scl.getContainer());mi.querySelector('.miat').append(map.attributionControl.getContainer());let tm=null;mi.querySelector('.mib').onclick=()=>{const on=mi.classList.toggle('open');clearTimeout(tm);if(on)tm=setTimeout(()=>mi.classList.remove('open'),6000)}}}
 const orto=L.tileLayer(IGN_ORTO,{maxNativeZoom:19,maxZoom:19,attribution:'PNOA © IGN España'});
 const cotosWms=L.tileLayer.wms('https://idecyl.jcyl.es/geoserver/caza/wms',{layers:'caza:caza_cyl_cotos_tc',format:'image/png',transparent:true,version:'1.3.0',opacity:.55,attribution:'Cotos © JCyL (informativo)'});
-if(!coarse)L.control.zoom({position:'bottomleft'}).addTo(map);
+if(!coarse)L.control.zoom({position:'topright'}).addTo(map);
 L.control.layers({[_('Topográfico')]:topo,[_('Mapa IGN (sin conexión)')]:ignmap,[_('Ortofoto')]:orto},{[_('Cotos de caza')]:cotosWms},{position:'topright'}).addTo(map);MAPL={topo,ignmap,orto,cotosWms};
 cotoInit(cotosWms);svInit();
 const all=T.flatMap(t=>t.c.map(p=>[p[0],p[1]]));map.fitBounds(all,{padding:[30,30]});
