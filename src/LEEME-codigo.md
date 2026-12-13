@@ -61,3 +61,14 @@ Vistas: `#programas`, `#programa`, `#autor`, `#certificado`, `#fondo`, `#guardia
 Ficha inferior del mapa (`#sheet`): lleva un asa arriba («▾ Ver mapa» / «▴ Ver detalle»). Tocarla o deslizarla pliega la ficha y deja ver el mapa; al arrastrar el mapa, la ficha se pliega sola.
 
 - **Tiendas de bici del Bierzo** (`data/servicios/bici-bierzo.json`): listado de muestra de tiendas, talleres y alquiler de bici que `build.py` incrusta en `__BICI__`. Se suman a los servicios de OpenStreetMap en la categoría «Bici» (quitando duplicados a menos de 250 m). Ninguna tiene acuerdo con Guiana. Campo `fuente`: `web` (confirmado en su web) o `directorio`; `aprox`: coordenadas de la calle, no del portal.
+
+## Modo prueba de la audioguía (`#prueba`, dic 2026)
+
+Pantalla privada para probar la audioguía con tracks propios. Se abre con `…/guiana-explorer/#prueba`; desde ese momento aparece «Pruebas de audioguía» en el menú de ese aparato.
+
+- **Privacidad**: el track se guarda solo en el aparato (`localStorage`, clave `ge-prueba`). No se sube al repositorio ni a ningún servidor. Para generar la audioguía se consulta la altitud (Open-Meteo, si el archivo no la trae) y los puntos de interés a menos de 80 m (OpenStreetMap vía Overpass, y el resumen de Wikipedia en español si el punto lo enlaza). **No subir nunca tracks personales a `data/`.**
+- **Carga**: GPX, KML o KMZ (el KMZ se descomprime en el navegador). También un paquete `.json` exportado desde otro aparato (track + avisos editados), para pasar el trabajo del ordenador al móvil.
+- **Automático**: los tracks de prueba se añaden a `T` al arrancar (marcados `prueba`), así que usan la misma ficha, navegación, simulación y audioguía que los senderos. Además de las reglas de siempre, `agBuild` añade giros (45-150°, media vuelta en las idas y vueltas) solo en tracks de prueba, y puntos de interés (`t.poi`): aviso corto en marcha («A tu derecha: …») y la historia larga cuando paras.
+- **Editar**: en la ficha, «✎ Editar audioguía». Con ✎ se cambia texto, tipo, punto (metros desde la salida) o se quita cualquier aviso. Un automático editado se guarda como aviso del guía y el automático queda quitado (`ge-ag-ov-<id>`); «Restaurar» lo devuelve.
+- **Ida y vuelta**: crea una copia que va hasta el punto más lejano de la salida y vuelve por el mismo camino.
+- **Registro**: cada aviso que suena (posición prevista, posición real, precisión del GPS, velocidad) se guarda en `ge-ag-log` y se descarga en CSV desde `#prueba`.
