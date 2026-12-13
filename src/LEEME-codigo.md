@@ -81,3 +81,10 @@ Pantalla privada para probar la audioguía con tracks propios. Se abre con `…/
 - **Rutas de prueba** (`ge-prueba-rutas`): segmentos en orden con nombre. Se simulan, navegan con GPS, dan briefing y GPX con las mismas funciones que las rutas de la app. Avisa si hay saltos entre segmentos o si uno parece ir al revés. Los avisos editados en cada segmento se aplican también dentro de la ruta.
 - **Ida y vuelta**: crea una copia que va hasta el punto más lejano de la salida y vuelve por el mismo camino.
 - **Registro**: cada aviso que suena (posición prevista, posición real, precisión del GPS, velocidad) se guarda en `ge-ag-log` y se descarga en CSV desde `#prueba`.
+
+## Trazador, cruces y órdenes sobre el terreno (dic 2026)
+
+- **Trazador** (`#trazar`, pantalla completa en PC): grafo de caminos de OpenStreetMap (Overpass, se carga por zonas) y ruta por A* con preferencia por pistas y sendas (`OGFX`). Puntos arrastrables, línea recta para sendas que no están en el mapa, cerrar vuelta, invertir. Guarda como segmento de prueba con `t.cruces`.
+- **Cruces** (`ogCruces`): nodos con 3 o más ramas por los que pasa el track. Orden si el giro es de 35° o más; «sigue recto / mantente a la…» si otra rama sale parecida o cambias de vía; si no, el cruce queda sin orden. «✚ Detectar cruces» lo hace con cualquier segmento cargado (GPX/KMZ).
+- **Roadbook y voz**: `jn()` usa los cruces (`t.cruces` y avisos del guía con `an`) además de los cambios de sendero, así la flecha y la voz apuntan al mismo cruce. En la audioguía, los cruces sustituyen a los giros geométricos de los tracks de prueba.
+- **Sobre el terreno**: botón «✚ Marcar» durante la navegación y pantalla `#grabar` (graba con GPS, guarda en `ge-grab` por si se cierra). Panel de 12 botones grandes (`MKB`): flechas, giros cerrados, media vuelta, peligro, interés, agua, parada. Navegando, la orden se guarda como aviso del guía del sendero (`terreno:1`, con `an` para la flecha); grabando, las flechas van a `t.cruces` y el resto a avisos del guía.
