@@ -226,3 +226,7 @@ svg .fill-s1 { fill: var(--s1); } svg .fill-s2 { fill: var(--s2); } svg .fill-s3
 svg [hidden] { display: none; }
 .leaflet-tooltip.zona-tt { font-size: 13px; border-width: 2px; }
 .leaflet-tooltip.zona-tt.crit { border-color: #dc3c3d; } .leaflet-tooltip.zona-tt.warn { border-color: #e0a000; } .leaflet-tooltip.zona-tt.good { border-color: #0aac23; }
+
+/* Salida a la app: en el móvil instalado no hay barra del navegador */
+.login .volver-app.arriba { width: 100%; margin: 0 0 14px; }
+.side .who a.volver-side { display: block; margin-top: 10px; padding: 9px 0 0; border-top: 1px solid rgba(255,255,255,.1); color: var(--side-act); font-weight: 600; text-decoration: none; }

@@ -141,6 +141,7 @@
     const demo = S.mode === 'demo';
     $('#app').innerHTML = `<div class="login"><div class="card">
       <div class="brand"><img src="../icon-192.png" alt=""><div>Guiana Explorer<small>Panel de editores</small></div></div>
+      <a class="b ol volver-app arriba" href="../">← Volver a la app</a>
       ${demo ? `<p><span class="badge demo">Modo demo</span></p><p class="small muted">Los cambios se guardan solo en este navegador. Elige con qué perfil quieres entrar para ver qué puede hacer cada uno.</p>
         <div class="roles">
           <button type="button" data-demo="demo-admin"><b>Marcos · Administrador</b><span class="small muted">Ve todos los destinos, crea destinos y gestiona el equipo</span></button>
@@ -174,7 +175,7 @@
   function pantallaPendiente() {
     $('#app').innerHTML = `<div class="login"><div class="card"><div class="brand"><img src="../icon-192.png" alt=""><div>Guiana Explorer<small>Panel de editores</small></div></div>
       <h2>Tu cuenta está pendiente</h2><p>Ya estás registrado como <b>${esc(S.profile.email)}</b>. Falta que un coordinador o el administrador te asigne un rol y un destino.</p>
-      <button class="b ol" type="button" id="salir">Salir</button></div></div>`;
+      <div class="row"><button class="b ol" type="button" id="salir">Cerrar sesión</button><span class="spacer"></span><a class="b" href="../">← Volver a la app</a></div></div></div>`;
     $('#salir').onclick = async () => { await S.logout(); pintar(); };
   }
 
@@ -189,12 +190,12 @@
     return `<div class="shell"><nav class="side" id="side" aria-label="Secciones">
       <div class="brand"><img src="../icon-192.png" alt=""><div>Guiana<small>Editores</small></div></div>
       ${MENU.filter(m => !esInst() || (m !== '-' && ['monitor', 'ayuda'].includes(m[0]))).map(m => m === '-' ? '<hr>' : (m[3] === 'coord' && !esCoord()) ? '' : `<a href="#/${m[0]}" class="${seccion === m[0] ? 'on' : ''}"><span class="ico" aria-hidden="true">${m[1]}</span>${m[2]}</a>`).join('')}
-      <div class="who"><b>${esc(S.profile.nombre || S.profile.email)}</b>${esc(ROLES[rol()])}<br><button type="button" id="salir">Cerrar sesión</button></div>
+      <div class="who"><b>${esc(S.profile.nombre || S.profile.email)}</b>${esc(ROLES[rol()])}<br><button type="button" id="salir">Cerrar sesión</button><a class="volver-side" href="../">← Volver a la app</a></div>
     </nav><div class="main">
       <header class="top"><button type="button" class="b ol sm menu-btn" id="menu" aria-label="Abrir menú">☰</button>
         ${st.destinos.length ? `<label class="row"><span class="small muted">Destino</span><select id="sel-destino">${st.destinos.map(x => `<option value="${esc(x.id)}" ${x.id === st.destino ? 'selected' : ''}>${esc(x.nombre)}</option>`).join('')}</select></label>` : ''}
         ${d ? `<span class="badge ${d.estado}">${ESTADOS[d.estado] || d.estado}</span>${d.publicado ? '' : '<span class="badge borrador">Sin publicar</span>'}` : ''}
-        <span class="spacer"></span>${S.mode === 'demo' ? '<span class="badge demo" title="Los cambios solo se guardan en este navegador">Modo demo</span>' : ''}
+        <span class="spacer"></span>${S.mode === 'demo' ? '<span class="badge demo" title="Los cambios solo se guardan en este navegador">Modo demo</span>' : ''}<a class="b ol sm" href="../" title="Volver a la app de Guiana Explorer">← App</a>
       </header><main class="content" id="vista"></main></div></div>`;
   }
 
