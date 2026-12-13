@@ -1713,8 +1713,8 @@ gs.forEach(g=>{M.push(g)});
 if(!M.some(g=>g.t==='his'))add('his',Math.min(300,L/3),_('Punto de interés de ejemplo: aquí el guía local contará la historia o lo que merece la pena ver. Solo suena cuando estás parado.'),{ex:1});
 /* briefings intermedios en rutas largas: en los cambios de sendero, cada 5 km como mínimo, si la ruta supera 10 km */
 if(L>10000){let lb=0;const st=R.ts.map((t,k)=>P.findIndex(p=>p.k===k));st.slice(1).forEach((ix,n)=>{if(D[ix]-lb>=5000){lb=D[ix];M.push({t:'brf',at:D[ix],mid:1,from:ix,src:'auto'})}})}
-/* cambios del guía sobre los automáticos (solo en rutas de un sendero): se quitan aquí y su versión editada vive como aviso del guía */
-if(R.ts.length===1){const ov=agOv(R.ts[0].id);for(let i=M.length-1;i>=0;i--){const m=M[i];if(m.src==='auto'&&m.t!=='brf'){m.key=agKey(m);if(ov[m.key])M.splice(i,1)}}}
+/* cambios del guía sobre los automáticos (por sendero, también dentro de rutas): se quitan aquí y su versión editada vive como aviso del guía */
+{const st=R.ts.map((t,k)=>D[P.findIndex(p=>p.k===k)]),ovs=R.ts.map(t=>agOv(t.id));for(let i=M.length-1;i>=0;i--){const m=M[i];if(m.src!=='auto'||m.t==='brf')continue;let j=0;while(j<P.length-1&&D[j]<m.at)j++;const k=P[j].k;m.key=agKey({t:m.t,at:m.at-st[k]});if(ovs[k][m.key])M.splice(i,1)}}
 M.sort((a,b)=>a.at-b.at);return M};
 const agKey=m=>m.t+'@'+Math.round(m.at);
 const agOv=tid=>{try{return JSON.parse(localStorage.getItem('ge-ag-ov-'+tid)||'{}')}catch(e){return{}}};
