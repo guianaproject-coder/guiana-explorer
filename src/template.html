@@ -1556,11 +1556,16 @@ if(Math.abs(a)>35){out.push({t:'turn',a:Math.max(-135,Math.min(135,a)),dist:D[k]
 if(out.length<n)out.push({t:'end',dist:L-D[i]});return out.slice(0,n)};
 const mTxt=m=>m.t==='end'?'Final de la ruta':m.t==='trail'?'Enlaza con '+m.name:(Math.abs(m.a)>90?'Curva muy cerrada a la ':Math.abs(m.a)>65?'Curva cerrada a la ':'Curva a la ')+(m.a>0?'derecha':'izquierda');
 const mRot=m=>m.t==='turn'?m.a:0;const fmtM=d=>d<1000?Math.round(d/5)*5+' m':fmtD(d);
-const jn=(i,n=2)=>{const P=nav.pts,D=nav.d,L=D[D.length-1],out=[];for(let b=i+1;b<P.length&&out.length<n;b++)if(P[b].k!==P[b-1].k){const sd=agSide(nav,b);out.push({t:'trail',a:Math.max(-135,Math.min(135,sd.an)),dist:D[b]-D[i],name:nm(nav.ts[P[b].k])})}if(out.length<n)out.push({t:'end',dist:L-D[i]});return out};
-const jTxt=m=>m.t==='end'?(nav.ts.length>1?_('Final de la ruta'):_('Final del sendero')):_(Math.abs(m.a)<30?'Recto por {n}':m.a>0?'A la derecha por {n}':'A la izquierda por {n}',{n:m.name});
-const turnInfo=()=>{const i=nav.i,ms=jn(i,2),m=ms[0],rot=m.t==='trail'?m.a:0,single=nav.ts.length===1;
+const jn=(i,n=2)=>{const P=nav.pts,D=nav.d,L=D[D.length-1],out=[];for(let b=i+1;b<P.length&&out.length<n;b++)if(P[b].k!==P[b-1].k){const sd=agSide(nav,b);out.push({t:'trail',a:Math.max(-135,Math.min(135,sd.an)),dist:D[b]-D[i],name:nm(nav.ts[P[b].k])})}
+/* cruces con orden (trazador o «Detectar cruces»): la flecha apunta al siguiente, igual que la voz */
+if(nav.ts.some(t=>t.cruces||agGuia(t.id).some(g=>g.an!=null))){if(!nav.crz){nav.crz=[];nav.ts.forEach((t,k)=>{const s0=D[P.findIndex(p=>p.k===k)];let cs=(t.cruces||[]).filter(c=>c.txt).map(c=>({at:s0+c.at,a:c.an,txt:c.txt,via:c.via}));nav.crz.push(...cs);
+ agGuia(t.id).filter(g=>g.an!=null&&g.ll).forEach(g=>{let bi=-1,bd=1e9;P.forEach((p,ix)=>{if(p.k!==k)return;const dd=hav(g.ll,p.ll);if(dd<bd){bd=dd;bi=ix}});if(bi>=0&&bd<60)nav.crz.push({at:D[bi],a:g.an,txt:g.txt,via:''})})})}
+ nav.crz.filter(c=>c.at>D[i]+2).forEach(c=>out.push({t:'turn',a:Math.max(-135,Math.min(135,c.a)),dist:c.at-D[i],name:c.via,txt:c.txt}));out.sort((x,y)=>x.dist-y.dist);out.length=Math.min(out.length,n)}
+if(out.length<n)out.push({t:'end',dist:L-D[i]});return out};
+const jTxt=m=>m.t==='turn'?m.txt.replace(/\.$/,''):m.t==='end'?(nav.ts.length>1?_('Final de la ruta'):_('Final del sendero')):_(Math.abs(m.a)<30?'Recto por {n}':m.a>0?'A la derecha por {n}':'A la izquierda por {n}',{n:m.name});
+const turnInfo=()=>{const i=nav.i,ms=jn(i,2),m=ms[0],rot=m.t==='trail'||m.t==='turn'?m.a:0,single=nav.ts.length===1;
 $('#tarr').style.transform='rotate('+Math.round(rot)+'deg)';$('#tdist').textContent=fmtM(m.dist);$('#ttxt').textContent=m.t==='end'&&single?_('Sigue el sendero hasta el final'):jTxt(m);
-$('#rbarr').style.transform='rotate('+Math.round(rot)+'deg)';$('#rbdist').textContent=fmtM(m.dist);$('#rbtxt').textContent=m.t==='end'&&single?_('Sigue el sendero')+' · '+nm(nav.ts[0]):(m.t==='trail'?_('Próximo cruce:')+' ':'')+jTxt(m);
+$('#rbarr').style.transform='rotate('+Math.round(rot)+'deg)';$('#rbdist').textContent=fmtM(m.dist);$('#rbtxt').textContent=m.t==='end'&&single?_('Sigue el sendero')+' · '+nm(nav.ts[0]):(m.t==='trail'||m.t==='turn'?_('Próximo cruce:')+' ':'')+jTxt(m);
 const nx=ms[1],na=(AG.msgs||[]).find(x=>!x.done&&agLvlOk(x)&&x.t!=='brf'&&x.at>=nav.d[i]);
 if(nx&&nx.t==='trail'){$('#rbnarr').style.transform='rotate('+Math.round(nx.a)+'deg)';$('#rbntxt').textContent=_('Después: {x} · a {d}',{x:lc1(jTxt(nx)),d:fmtM(nx.dist)})}
 else{$('#rbnarr').style.transform='rotate(0deg)';$('#rbntxt').textContent=na?_('Próximo aviso: {x} · a {d}',{x:lc1(na.txt.split('.')[0]),d:fmtM(Math.max(0,na.at-nav.d[i]))}):_('Sin más avisos hasta el final')}
@@ -1687,7 +1692,8 @@ for(let n=0;n<T.length;){let m=n;while(m+1<T.length&&T[m+1].at-T[m].at<130)m++;c
 if(c>=3)add('pil',T[n].at,_('Zona de {n} curvas muy cerradas en {d}. Controla la velocidad.',{n:c,d:agSp(T[m].at-T[n].at+30)}));
 else for(let q=n;q<=m;q++)add('pil',T[q].at,T[q].an>0?_('Curva muy cerrada a la derecha.'):_('Curva muy cerrada a la izquierda.'));n=m+1}}
 /* giros en tracks de prueba (calles y caminos sin senderos de la app): de 45 a 150 grados, y media vuelta en las idas y vueltas */
-if(R.ts.some(t=>t.prueba)){for(let i=1;i<P.length-1;i++){let a=i;while(a>0&&D[i]-D[a]<20)a--;const b=agAhead(R,i,20);if(a===i||b===i)continue;const an=dAng(brg(P[a].ll,P[i].ll),brg(P[i].ll,P[b].ll)),aa=Math.abs(an);
+{const st=R.ts.map((t,k)=>D[P.findIndex(p=>p.k===k)]);R.ts.forEach((t,k)=>(t.cruces||[]).forEach(c=>{if(c.txt)add('dir',st[k]+c.at,c.txt,{giro:1,cruce:1,via:c.via})}))}
+if(R.ts.some(t=>t.prueba&&!t.cruces)){for(let i=1;i<P.length-1;i++){if(R.ts[P[i].k].cruces)continue;let a=i;while(a>0&&D[i]-D[a]<20)a--;const b=agAhead(R,i,20);if(a===i||b===i)continue;const an=dAng(brg(P[a].ll,P[i].ll),brg(P[i].ll,P[b].ll)),aa=Math.abs(an);
 if(aa<45||near('dir',D[i],40)||near('pil',D[i],25))continue;add('dir',D[i],aa>150?_('Media vuelta: vuelves por el mismo camino.'):(an>0?_('Gira a la derecha'):_('Gira a la izquierda'))+(aa>100?_(', giro cerrado.'):'.'),{giro:1});i=agAhead(R,i,30)}}
 /* bajadas fuertes y subidas duras */
 for(let i=0;i<P.length-1;i++){const g=agGrade(R,i);
