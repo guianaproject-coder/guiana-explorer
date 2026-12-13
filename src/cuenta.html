@@ -1,0 +1,150 @@
+<!-- Cuenta del ciclista (registro sin contraseña). build.py mete las vistas donde está __CUENTA_VIEWS__
+     y el script donde está __CUENTA_JS__ (dentro del script principal: ve $, toast, cbMotor, SB...).
+     Motor: src/cuenta.js. Servidor: supabase/ciclistas.sql. Ver docs/CUENTAS.md. -->
+<!--VISTAS-->
+<style>
+.clchk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.35;cursor:pointer}
+.clchk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--green)}
+.clben{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none;font-size:14px}
+.clben li{display:flex;gap:10px;align-items:flex-start}.clben li::before{content:"✓";font-weight:700;color:var(--green);flex:none}
+.clcta{display:flex;flex-direction:row !important;gap:12px;align-items:center;text-decoration:none;color:inherit}
+.clcta b{display:block}.clcta .small{display:block}
+.clpriv h3{font-size:14px;margin:12px 0 2px}.clpriv p{margin:0}
+.clcod{font:700 26px "Space Grotesk",sans-serif !important;letter-spacing:.3em;text-align:center}
+</style>
+<section class="view" id="v-cuenta">
+  <div class="pad ah">
+    <p class="small" style="margin:0"><a href="#ahorro">‹ Tu cashback</a></p>
+    <div class="ah-row"><h1 id="cl-h">Tu cuenta</h1><span class="ah-pill" id="cl-modo" hidden>Modo prueba</span></div>
+    <div class="warn" id="cl-aviso" hidden></div>
+
+    <div id="cl-s1">
+      <p style="margin:6px 0 0">Crea tu cuenta para llevar contigo todo lo que consigues en la red.</p>
+      <div class="gcard">
+        <ul class="clben">
+          <li>No pierdes tus tokens ni tu ahorro si cambias de móvil o borras la app.</li>
+          <li>Tus sellos, rutas guardadas y tu contacto de seguridad, en cualquier móvil.</li>
+          <li>Te avisamos de lo que importa: senderos cerrados, cacerías, rutas nuevas.</li>
+          <li>La app sigue siendo gratis y funciona igual sin cobertura.</li>
+        </ul>
+      </div>
+      <form id="cl-f1" class="gcard" novalidate>
+        <label class="fld">Tu email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+        <button class="b gr" type="submit">Enviarme el código</button>
+        <span class="small">Sin contraseñas: te mandamos un código de 6 cifras a tu email.</span>
+      </form>
+    </div>
+
+    <div id="cl-s2" hidden>
+      <form id="cl-f2" class="gcard" novalidate>
+        <p style="margin:0">Hemos enviado un código a <b id="cl-em"></b>. Míralo en tu correo (y en «spam», por si acaso).</p>
+        <label class="fld">Código<input name="codigo" class="clcod" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required></label>
+        <span class="warn" id="cl-pr" hidden></span>
+        <button class="b gr" type="submit">Entrar</button>
+        <button class="ah-link" type="button" id="cl-otro">Cambiar el email o pedir otro código</button>
+      </form>
+    </div>
+
+    <div id="cl-s3" hidden>
+      <p class="small" style="margin:6px 0 0" id="cl-yo"></p>
+      <form id="cl-f3" class="gcard" novalidate>
+        <label class="fld">Nombre<input name="nombre" autocomplete="name" maxlength="80" required></label>
+        <label class="fld">Teléfono (opcional)<input name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="+34 600 000 000"></label>
+        <span class="small" style="margin-top:-6px">Solo para avisos de seguridad y del estado de los senderos.</span>
+        <label class="fld">Instagram (opcional)<input name="instagram" autocomplete="off" placeholder="@tuusuario" maxlength="60"></label>
+        <label class="fld">Strava (opcional)<input name="strava" autocomplete="off" placeholder="Enlace a tu perfil" maxlength="120"></label>
+        <span class="small" style="margin-top:-6px">Si nos dejas tus redes, te etiquetaremos cuando compartamos tus fotos o tus rutas.</span>
+        <label class="clchk" id="cl-m14"><input type="checkbox" name="mayor_14"><span>Tengo 14 años o más y he leído <a href="#cl-priv" id="cl-verpriv">qué hacéis con mis datos</a>.</span></label>
+        <label class="clchk"><input type="checkbox" name="novedades"><span>Quiero recibir novedades de Guiana: rutas nuevas, eventos y ofertas de la red. <span class="small">(Opcional)</span></span></label>
+        <label class="clchk"><input type="checkbox" name="prestadores"><span>Los locales donde compro con cashback pueden ver mi nombre y mi email para enviarme sus ofertas. <span class="small">(Opcional)</span></span></label>
+        <button class="b gr" type="submit" id="cl-ok">Crear mi cuenta</button>
+      </form>
+      <div id="cl-gest" hidden>
+        <button class="b ol" type="button" id="cl-datos" style="margin-top:14px">Descargar mis datos</button>
+        <p class="small" style="text-align:center;margin-top:10px"><button class="ah-link" type="button" id="cl-salir">Cerrar sesión</button> · <button class="ah-link" type="button" id="cl-borrar">Borrar mi cuenta</button></p>
+      </div>
+    </div>
+
+    <details class="gcard small clpriv" id="cl-priv" style="margin-top:18px"><summary><b>Qué hacemos con tus datos</b></summary>
+      <h3>Quién</h3><p><span id="cl-resp">Guiana Explorer</span> es responsable de tus datos.</p>
+      <h3>Qué datos</h3><p>Tu email y tu nombre. Tu teléfono y tus redes, solo si nos los das. Y las compras que haces con cashback en los locales de la red.</p>
+      <h3>Para qué</h3><p>Para tu cuenta y tu cashback (ahorro y tokens) en cualquier móvil, y para avisarte de lo que afecta a tu seguridad en los senderos. Para mandarte novedades, solo si marcas esa casilla.</p>
+      <h3>Por qué podemos</h3><p>Porque nos pides la cuenta y el cashback. Las novedades y lo que ven los locales, porque das tu consentimiento: lo puedes quitar aquí mismo cuando quieras, y no pierdes nada por no darlo.</p>
+      <h3>Con quién</h3><p>No vendemos tus datos. Los locales solo ven tu nombre y tu email si marcas esa casilla. Se guardan en servidores de la Unión Europea.</p>
+      <h3>Cuánto tiempo</h3><p>Mientras tengas la cuenta. Si la borras, borramos tu ficha; tus compras se quedan sin nombre, porque las necesita la factura del local.</p>
+      <h3>Tus derechos</h3><p>Desde aquí puedes ver y descargar tus datos, corregirlos y borrar tu cuenta. Si algo no te convence, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+    </details>
+  </div>
+</section>
+<!--SCRIPT-->
+<script>
+/* ===== Cuenta del ciclista ===== */
+const GCU=window.GECuenta;
+let CLK=null,clAviso='',clEmail='',clBorrarT=0;
+const clMotor=()=>{if(!CLK)CLK=(SB&&cbMotor().modo==='servidor')?GCU.servidor({url:SB.u,key:SB.k}):GCU.local();return CLK};
+// Si el servidor aún no tiene las cuentas, se pasa a modo prueba y se avisa.
+const clCall=async(fn,...a)=>{let r=await clMotor()[fn](...a);if(r&&r.error==='no_activado'&&CLK.modo==='servidor'){CLK=GCU.local();clAviso='El servidor aún no tiene las cuentas activadas: estás en modo prueba (todo se guarda en este móvil).';r=await CLK[fn](...a)}return r};
+// Lo último que sabemos de la cuenta, para pintar avisos sin cobertura.
+const clYo=()=>{try{return JSON.parse(localStorage.getItem('ge_cl_yo')||'null')}catch(e){return null}};
+const clYoSet=c=>{try{if(c&&c.perfil)localStorage.setItem('ge_cl_yo',JSON.stringify({nombre:c.perfil.nombre,email:c.email}));else localStorage.removeItem('ge_cl_yo')}catch(e){}};
+const clTiene=()=>!!clYo();
+const clPaso=n=>{['#cl-s1','#cl-s2','#cl-s3'].forEach((s,i)=>$(s).hidden=i!==n-1)};
+const clModo=()=>{const p=clMotor().modo==='prueba';$('#cl-modo').hidden=!p;$('#cl-aviso').hidden=!clAviso;$('#cl-aviso').textContent=clAviso};
+const clRellena=c=>{const f=$('#cl-f3'),p=c.perfil||{};f.nombre.value=p.nombre||'';f.telefono.value=p.telefono||'';f.instagram.value=p.instagram||'';f.strava.value=p.strava||'';
+ f.novedades.checked=!!p.novedades;f.prestadores.checked=!!p.prestadores;f.mayor_14.checked=false;
+ const nuevo=!c.perfil;$('#cl-m14').hidden=!nuevo;$('#cl-ok').textContent=nuevo?'Crear mi cuenta':'Guardar cambios';$('#cl-gest').hidden=nuevo;
+ $('#cl-h').textContent=nuevo?'Completa tu cuenta':'Hola, '+p.nombre;
+ $('#cl-yo').textContent=nuevo?'Has entrado con '+c.email+'. Solo falta tu nombre.':'Has entrado con '+c.email+'. Tus tokens y tu ahorro van con esta cuenta.'};
+const clRender=async()=>{clModo();clBorrarT=0;$('#cl-borrar').textContent='Borrar mi cuenta';
+ if(!clMotor().sesion()){clYoSet(null);$('#cl-h').textContent='Tu cuenta';clPaso(clEmail?2:1);return}
+ const r=await clCall('cuenta');clModo();
+ if(!r||!r.ok){if(r&&r.error==='sin_sesion'){clYoSet(null);clPaso(1);toast(GCU.error('sin_sesion'));return}
+  const y=clYo();if(y){clPaso(3);clRellena({email:y.email,perfil:{nombre:y.nombre}});$('#cl-aviso').hidden=false;$('#cl-aviso').textContent=GCU.error(r&&r.error||'red')}else{clPaso(1);toast(GCU.error(r&&r.error||'red'))}return}
+ clYoSet(r);clPaso(3);clRellena(r)};
+$('#cl-f1').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button'),em=f.email.value.trim();
+ if(!GCU.emailOk(em)){toast(GCU.error('email'));f.email.focus();return}
+ b.disabled=true;const r=await clCall('pedirCodigo',em);b.disabled=false;clModo();
+ if(!r||!r.ok){toast(GCU.error(r&&r.error||'red'));return}
+ clEmail=em;$('#cl-em').textContent=em;$('#cl-pr').hidden=!r.prueba;$('#cl-pr').textContent=r.prueba?'Modo prueba: no se envía ningún email. Tu código es '+r.prueba+'.':'';
+ $('#cl-f2').codigo.value='';clPaso(2);$('#cl-f2').codigo.focus()};
+$('#cl-otro').onclick=()=>{clEmail='';clPaso(1);$('#cl-f1').email.focus()};
+$('#cl-f2').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button[type=submit]'),c=f.codigo.value.replace(/\D/g,'');
+ if(c.length<6){toast('Escribe las cifras del código.');return}
+ b.disabled=true;const r=await clCall('verificar',clEmail,c);
+ if(!r||!r.ok){b.disabled=false;toast(GCU.error(r&&r.error||'red'));return}
+ const v=await clCall('vincular');b.disabled=false;clEmail='';CBK=null;
+ if(v&&v.ok&&v.fusion)toast('Hemos juntado en tu cuenta los tokens de este móvil.');
+ else if(v&&!v.ok&&v.error!=='red')toast(GCU.error(v.error));
+ clRender()};
+$('#cl-f3').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('#cl-ok'),nuevo=!$('#cl-m14').hidden;
+ if(!f.nombre.value.trim()){toast(GCU.error('nombre'));f.nombre.focus();return}
+ if(nuevo&&!f.mayor_14.checked){toast(GCU.error('privacidad'));f.mayor_14.focus();return}
+ b.disabled=true;const r=await clCall('guardar',{nombre:f.nombre.value,telefono:f.telefono.value,instagram:f.instagram.value,strava:f.strava.value,novedades:f.novedades.checked,prestadores:f.prestadores.checked,mayor_14:f.mayor_14.checked});b.disabled=false;
+ if(!r||!r.ok){toast(GCU.error(r&&r.error||'red'));return}
+ clYoSet(r);clRellena(r);toast(nuevo?'¡Cuenta creada! Tus tokens ya están a salvo.':'Cambios guardados.');
+ if(nuevo&&sessionStorage.getItem('ge-cl-vuelta')){const v=sessionStorage.getItem('ge-cl-vuelta');sessionStorage.removeItem('ge-cl-vuelta');location.hash=v}};
+$('#cl-verpriv').onclick=e=>{e.preventDefault();$('#cl-priv').open=true;$('#cl-priv').scrollIntoView({behavior:'smooth'})};
+$('#cl-datos').onclick=async()=>{const r=await clCall('misDatos');if(!r||!r.ok){toast(GCU.error(r&&r.error||'red'));return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));a.download='guiana-mis-datos.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+$('#cl-salir').onclick=async()=>{await clMotor().salir();clYoSet(null);CBK=null;toast('Has cerrado la sesión. Tus tokens siguen en tu cuenta.');clRender()};
+// Borrar: hay que pulsar dos veces (sin ventanas de confirmación del navegador).
+$('#cl-borrar').onclick=async()=>{const b=$('#cl-borrar');
+ if(!clBorrarT||Date.now()-clBorrarT>8000){clBorrarT=Date.now();b.textContent='¿Seguro? Pulsa otra vez para borrarla';return}
+ b.disabled=true;const r=await clCall('borrar');b.disabled=false;clBorrarT=0;
+ if(!r||!r.ok){b.textContent='Borrar mi cuenta';toast(GCU.error(r&&r.error||'red'));return}
+ clYoSet(null);CBK=null;toast('Cuenta borrada. Hemos eliminado tus datos.');clRender()};
+
+/* Avisos para registrarse: en el cashback, al ganar tokens y en «Ayuda y emergencia» */
+const clCta=(t,s,vuelta)=>{const a=document.createElement('a');a.className='ah-ok clcta';a.href='#cuenta';a.dataset.clcta='1';
+ a.innerHTML='<span style="font-size:26px" aria-hidden="true">🔒</span><span style="flex:1"><b></b><span class="small"></span></span><span aria-hidden="true">›</span>';
+ a.querySelector('b').textContent=t;a.querySelector('.small').textContent=s;if(vuelta)a.onclick=()=>{try{sessionStorage.setItem('ge-cl-vuelta',vuelta)}catch(e){}};return a};
+const clAhorro=()=>{const w=$('#cl-cta');if(!w)return;w.textContent='';
+ if(!clTiene()){w.appendChild(clCta('Crea tu cuenta y no pierdas tus tokens','Si cambias de móvil o borras la app, los recuperas. Sin contraseñas.','#ahorro'));return}
+ const y=clYo(),p=document.createElement('p');p.className='small';p.style.margin='10px 0 0';p.innerHTML='Cuenta: <b></b> · <a href="#cuenta">Ver</a>';p.querySelector('b').textContent=y.nombre;w.appendChild(p)};
+window.clTrasCompra=()=>{const r=$('#cf-res');if(!r||clTiene()||r.querySelector('[data-clcta]'))return;
+ r.insertBefore(clCta('Guarda tus tokens: crea tu cuenta','Así no los pierdes si cambias de móvil. Tardas un minuto.','#ahorro'),r.lastElementChild)};
+const clAyuda=()=>{const p=$('#v-ayuda .pad');if(!p)return;const o=p.querySelector('[data-clcta]');if(o)o.remove();if(clTiene())return;
+ const a=clCta('Tu contacto de seguridad, en tu cuenta','Crea tu cuenta para que el aviso de ayuda llegue a quien tú elijas.','#ayuda');a.style.marginTop='14px';p.appendChild(a)};
+const clOn=v=>{if(v==='cuenta')clRender();if(v==='ahorro')clAhorro();if(v==='ayuda')setTimeout(clAyuda,0)};
+window.clOn=clOn;clOn((location.hash.slice(1)||'explorer').split('?')[0]);
+</script>

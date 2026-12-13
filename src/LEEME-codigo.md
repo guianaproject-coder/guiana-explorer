@@ -19,6 +19,13 @@ Sistema base: QR del ciclista, modo prestador, confirmación y liquidación mens
 - Vistas de la app: `#ahorro`, `#miqr`, `#confirmar?op=…` (ciclista); `#cobrar`, `#cobrar-mes` (prestador). Bloque «Cashback: sistema base» en `src/template.html`.
 - Panel: sección «Liquidación cashback» y tarjeta «Modo prestador» en la ficha del comercio (`editor/app.js`).
 
+## Cuenta del ciclista (`#cuenta`)
+
+Registro sin contraseña (código por email) para no perder los tokens al cambiar de móvil. La app se sigue usando sin cuenta. Todo explicado en `docs/CUENTAS.md`.
+
+- `src/cuenta.js`: motor (servidor Supabase con `supabase/ciclistas.sql`, o modo prueba con el código 123456). Se incrusta donde está `__CUENTA__`.
+- `src/cuenta.html`: la pantalla «Tu cuenta» y las tarjetas que invitan a registrarse en `#ahorro`, `#confirmar` y `#ayuda`. `build.py` la mete igual que `extras.html` (`__CUENTA_VIEWS__` y `__CUENTA_JS__`).
+
 ## Dos entornos: Explorador y En destino
 
 La app tiene dos entornos (`.app[data-env]`, lo pone `envSet()` al cambiar de vista):
