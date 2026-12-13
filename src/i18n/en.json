@@ -314,6 +314,9 @@
  "┄ subida": "┄ uphill",
  "¿Qué vas a hacer?": "What are you doing today?",
  "Elegida": "Selected",
+ "En el mapa": "On the map",
+ "Mapa en {z}": "Map on {z}",
+ "Extremo Aquiliano: próximamente": "Extremo Aquiliano: coming soon",
  "Mountain bike": "Mountain bike",
  "Bicicleta eléctrica": "E-bike",
  "Moto trail": "Trail motorbike",
@@ -820,5 +823,16 @@
  "{n} trails en {d} zonas": "{n} trails in {d} areas",
  "Sin conexión: usa la capa «Mapa IGN» si descargaste la zona": "Offline: use the \"IGN map\" layer if you downloaded the area",
  "Panel del destino": "Destination dashboard",
- "Para administraciones y gestores: uso, gasto que queda en el territorio y km de sendero mantenidos y patrocinados": "For public bodies and managers: usage, spending that stays in the area, and km of trail maintained and sponsored"
+ "Para administraciones y gestores: uso, gasto que queda en el territorio y km de sendero mantenidos y patrocinados": "For public bodies and managers: usage, spending that stays in the area, and km of trail maintained and sponsored",
+ "PORTUGAL": "PORTUGAL",
+ "FRANCIA": "FRANCE",
+ "MARRUECOS": "MOROCCO",
+ "ESPAÑA": "SPAIN",
+ "PERÍMETRO · COMARCA DEL BIERZO": "PERIMETER · EL BIERZO COUNTY",
+ "‹ España": "‹ Spain",
+ "Gran Corta ›": "Gran Corta ›",
+ "Fabero · bike park": "Fabero · bike park",
+ "Puerta de Ancares ›": "Puerta de Ancares ›",
+ "Ver Ride Bierzo ›": "See Ride Bierzo ›",
+ "Ponferrada": "Ponferrada"
 }
