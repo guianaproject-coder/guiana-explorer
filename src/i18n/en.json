@@ -840,5 +840,16 @@
  "Fabero · bike park": "Fabero · bike park",
  "Puerta de Ancares ›": "Puerta de Ancares ›",
  "Ver Ride Bierzo ›": "See Ride Bierzo ›",
- "Ponferrada": "Ponferrada"
+ "Ponferrada": "Ponferrada",
+ "tu posición": "your position",
+ "sin permiso de ubicación": "no location permission",
+ "toca para activar": "tap to enable",
+ "sin GPS": "no GPS",
+ "buscando posición…": "finding position…",
+ "en el sendero": "on the trail",
+ "donde estás": "where you are",
+ "GPS ±{m} m": "GPS ±{m} m",
+ "calculando…": "calculating…",
+ "Activa la ubicación en los ajustes del navegador para ver tu altitud": "Turn on location in your browser settings to see your altitude",
+ "Altitud donde estás": "Altitude where you are"
 }

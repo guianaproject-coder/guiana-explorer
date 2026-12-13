@@ -121,7 +121,7 @@ details.dl.ok .dico{background:var(--green);color:#fff}details.dl .chev{font-siz
 .car .t1{font:700 15px "Space Grotesk",sans-serif;letter-spacing:.5px;display:flex;gap:6px;align-items:center}
 .car .t2{font-size:12px;color:#CFE0EA}
 .dots{display:flex;gap:5px}.dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.35)}.dots i.on{background:#fff}
-.alt{text-align:center;font-size:11px;color:#CFE0EA}.alt b{display:block;font:700 17px "Space Grotesk",sans-serif;color:#fff}
+.alt{text-align:center;font-size:11px;color:#CFE0EA;cursor:pointer}.alt b{display:block;font:700 17px "Space Grotesk",sans-serif;color:#fff}
 /* vistas */
 main{flex:1;padding-bottom:84px}
 .view{display:none}.view.on{display:block}
@@ -510,7 +510,7 @@ details.dl .dico{background:light-dark(#EDE7FE,#2A2350);color:var(--c-plan-t)}de
 <header class="nav" aria-label="Cabecera navegador">
   <button class="compass" id="compass" type="button" aria-label="Activar brújula"><svg width="54" height="54" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="#fff" stroke-width="2"/><g id="rose"><text x="32" y="13" text-anchor="middle" font-size="9" font-weight="700" fill="#E9922C">N</text><text x="54" y="35" text-anchor="middle" font-size="8" fill="#B8CCD8">E</text><text x="32" y="58" text-anchor="middle" font-size="8" fill="#B8CCD8">S</text><text x="10" y="35" text-anchor="middle" font-size="8" fill="#B8CCD8">O</text><path d="M32 16 L37 32 L32 30 L27 32 Z" fill="#E9922C"/><path d="M32 48 L37 32 L32 34 L27 32 Z" fill="#fff" fill-opacity=".5"/></g><path d="M32 1 L35 6 L29 6Z" fill="#fff"/></svg><span id="cmpt">Brújula</span></button>
   <div class="ctr"><div class="turn" id="turn" role="status" aria-live="polite"><svg id="tarr" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 L52 30 H40 V58 H24 V30 H12 Z" fill="#79FCB0"/></svg><div><b id="tdist">—</b><span id="ttxt">Sigue recto</span></div></div><button class="car" id="car" aria-label="Siguiente información"><span class="t1" id="c1"></span><span class="t2" id="c2"></span><span class="dots" id="dots"><i></i><i></i><i></i></span></button></div>
-  <div class="alt">Altitud<b id="altv">—</b><span id="alts">en la salida</span></div>
+  <div class="alt" id="altbox" role="button" tabindex="0" aria-label="Altitud donde estás">Altitud<b id="altv">—</b><span id="alts">tu posición</span></div>
 </header>
 
 <div class="dbar" role="toolbar" aria-label="Barra del destino"><button type="button" class="act" id="actbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l-1.5-3H6M15 9l-3 7"/></svg><span>Ride Bierzo · <span id="actn">MTB</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><a href="#ayuda" class="hlp" aria-label="Ayuda y emergencia"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M12 8v5M12 16h.01"/></svg></a></div>
@@ -1267,7 +1267,7 @@ ${ROUTES.filter(r=>r.trails.includes(t.id)).map(r=>`<a class="card" href="#mapa"
 <label class="add">${_('+ Añadir fotos')}<input type="file" accept="image/*" multiple data-gal="galtrail"></label>
 <div class="btns" style="margin-top:14px"><a class="b ol" href="#mapa" data-focus="${t.id}">${_('Ver en el mapa')}</a><a class="b ol" href="${esc(t.trailforks_url)}" target="_blank" rel="noopener">${_('Abrir en Trailforks')}</a></div>
 <div class="card" style="margin-top:16px;flex-direction:column;align-items:stretch"><b>${_('¿Cómo estaba el trail?')}</b><div class="btns"><button class="b gr" type="button" data-toast="Gracias. En la versión real llegará al gestor del destino.">${_('Todo bien')}</button><button class="b ol" type="button" style="color:var(--red)" data-toast="Demo: aquí podrás añadir foto y la posición se guarda sola.">${_('Hay un problema')}</button></div></div>`;
-setAlt(t.c[0][2],isUp(t)?_('en el inicio'):_('en la salida'));agFicha(t)};
+agFicha(t)};
 
 /* mapa */
 let map,layers={},halo=null,focusId=null;
@@ -1280,6 +1280,7 @@ new MutationObserver(()=>{if(sheet.firstElementChild&&sheet.firstElementChild.cl
  g.addEventListener('pointerup',()=>{if(y0!==null&&!moved)grabSet(!sheet.classList.contains('min'));y0=null});
  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();grabSet(!sheet.classList.contains('min'))}})}).observe(sheet,{childList:true});
 const showTrail=id=>{sheet.classList.remove('short');avMap([id]);const t=byId[id];sheet.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><span><span class="tag" style="background:${COL[t.dificultad]}">${esc(difN(t))}</span> ${stH(sT(id).estado)}</span><button type="button" class="b ol" style="flex:none;min-height:36px" aria-label="${_('Cerrar')}" id="xs">✕</button></div><h2>${esc(nm(t))}</h2><span class="meta">${km(t.distancia_km)} · ${desn(t)} · ${min(t.tiempo_medio)} · ${esc(tx(t,'tipo'))}</span>${rtChip(id)}<div class="btns"><a class="b ol" href="#trail-${id}">${_('Ver ficha')}</a><button class="b gr" type="button" data-gps="${id}">${_('Navegar con GPS')}</button></div><button class="b ol" type="button" style="min-height:36px;font-size:13px" data-nav="${id}">${_('Simular llegada (sin GPS)')}</button>${pwHTML([t],nm(t),{map:1})}`;sheet.classList.add('on');pwMount(sheet);setAlt(t.c[0][2],_('en la salida'));$('#xs').onclick=()=>{sheet.classList.remove('on');clearScrub()};};
+const showTrail=id=>{sheet.classList.remove('short');avMap([id]);const t=byId[id];sheet.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><span><span class="tag" style="background:${COL[t.dificultad]}">${esc(difN(t))}</span> ${stH(sT(id).estado)}</span><button type="button" class="b ol" style="flex:none;min-height:36px" aria-label="${_('Cerrar')}" id="xs">✕</button></div><h2>${esc(nm(t))}</h2><span class="meta">${km(t.distancia_km)} · ${desn(t)} · ${min(t.tiempo_medio)} · ${esc(tx(t,'tipo'))}</span>${ROUTE.trails.includes(id)?`<span class="small">${_('Rutas que pasan por aquí:')} <a href="#" id="gor">${esc(ROUTE.nombre)}</a></span>`:''}<div class="btns"><a class="b ol" href="#trail-${id}">${_('Ver ficha')}</a><button class="b gr" type="button" data-gps="${id}">${_('Navegar con GPS')}</button></div><button class="b ol" type="button" style="min-height:36px;font-size:13px" data-nav="${id}">${_('Simular llegada (sin GPS)')}</button>${pwHTML([t],nm(t),{map:1})}`;sheet.classList.add('on');pwMount(sheet);$('#xs').onclick=()=>{sheet.classList.remove('on');clearScrub()};const g=$('#gor');if(g)g.onclick=e=>{e.preventDefault();setMode('rutas')}};
 const showRoute=()=>{sheet.classList.remove("short");avMap(ROUTE.trails);const ts=ROUTE.trails.map(i=>byId[i]);const L=ts.reduce((a,t)=>a+t.distancia_km,0),up=ts.reduce((a,t)=>a+(t.desnivel_positivo_m||0),0),dn=ts.reduce((a,t)=>a+(t.desnivel_negativo_m||0),0);
 sheet.innerHTML=`<span><span class="tag" style="background:#C99A00">${_('RUTA SUGERIDA')}</span> <span class="small">${_('Lineal')}</span></span><h2>${esc(ROUTE.nombre)}</h2><span class="meta">${dec(L.toFixed(1))} km · +${up} m / −${dn} m · MTB</span><a href="#autor" class="small" style="font-weight:700">✦ Ruta de autor · firmada por los guías de Ride Bierzo ›</a><b style="font-size:13px">${_('Senderos que la componen')}</b>${ts.map(t=>`<a class="card" style="padding:8px" href="#trail-${t.id}"><span class="bar" style="background:${stripe(t)}"></span><span style="flex:1">${esc(nm(t))}</span><span class="small">${isUp(t)?_('subida'):_('▶ vídeo')}</span></a>`).join('')}<div class="btns"><a class="b ol" href="https://www.google.com/maps/dir/?api=1&destination=${ts[0].c[0][0]},${ts[0].c[0][1]}" target="_blank" rel="noopener">${_('Ir a la salida')}</a><button class="b gr" type="button" data-gps="${ROUTE.trails.join(',')}">${_('Navegar con GPS')}</button></div><button class="b ol" type="button" style="min-height:36px;font-size:13px" data-nav="${ROUTE.trails.join(',')}">${_('Simular llegada (sin GPS)')}</button><button class="b ol" type="button" style="min-height:36px;font-size:13px" data-gpx="${ROUTE.trails.join(',')}" data-gpxname="${esc(ROUTE.nombre)}">${_('⬇ Descargar ruta (GPX)')}</button>${pwHTML(ts,ROUTE.nombre,{map:1})}`;sheet.classList.add('on');pwMount(sheet)};
 const setMode=m=>{$('#mT').classList.toggle('on',m==='trails');$('#mR').classList.toggle('on',m==='rutas');if(halo){map.removeLayer(halo);halo=null}
@@ -1394,6 +1395,28 @@ const meStart=()=>{ME.want=true;if(ME.w!==null||!navigator.geolocation||document
 ME.w=navigator.geolocation.watchPosition(p=>{ME.ll=[p.coords.latitude,p.coords.longitude];ME.acc=p.coords.accuracy;meDraw();cotoLookup()},e=>{if(e.code===1&&!ME.warned){ME.warned=true;toast(_('Activa la ubicación para verte en el mapa'))}},{enableHighAccuracy:true,maximumAge:5000,timeout:30000})};
 const meStop=()=>{if(ME.w!==null){navigator.geolocation.clearWatch(ME.w);ME.w=null}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')meStop();else if(ME.want)meStart()});
+// Altitud de la cabecera: siempre la del sitio donde está el móvil.
+// 1) sobre un sendero (≤35 m): la cota del perfil; 2) modelo de elevación de Open-Meteo (Copernicus 90 m); 3) sin red: la del GPS si es fiable.
+const ALT={w:null,ll:null,q:null,dem:null,demLL:null,gps:null,gacc:null,st:'',busy:false};
+const altPaint=()=>{if(nav&&nav.stage&&nav.stage!=='approach')return;const ll=ALT.ll;
+if(!ll){setAlt(null,ALT.st==='denied'?_('sin permiso de ubicación'):ALT.st==='prompt'?_('toca para activar'):ALT.st==='off'?_('sin GPS'):_('buscando posición…'));return}
+let b=null,bd=35;for(const t of T){if(!t.c)continue;for(const p of t.c){if(p[2]==null||Math.abs(p[0]-ll[0])>.0005||Math.abs(p[1]-ll[1])>.0007)continue;const d=hav(ll,p);if(d<bd){bd=d;b=p}}}
+if(b){setAlt(b[2],_('en el sendero'));return}
+if(ALT.dem!=null&&ALT.demLL&&hav(ALT.demLL,ll)<150){setAlt(ALT.dem,_('donde estás'));return}
+if(ALT.gps!=null&&(ALT.gacc==null||ALT.gacc<=40)){setAlt(ALT.gps,ALT.gacc?_('GPS ±{m} m',{m:Math.round(ALT.gacc)}):'GPS');return}
+setAlt(null,_('calculando…'))};
+const altDem=()=>{const ll=ALT.ll;if(!ll||ALT.busy||!navigator.onLine)return;if(ALT.q&&hav(ALT.q,ll)<40)return;ALT.busy=true;const q=ll.slice();
+fetch('https://api.open-meteo.com/v1/elevation?latitude='+q[0].toFixed(5)+'&longitude='+q[1].toFixed(5)).then(r=>r.ok?r.json():Promise.reject()).then(j=>{const e=j.elevation&&j.elevation[0];if(typeof e==='number'&&!isNaN(e)){ALT.dem=e;ALT.demLL=q;ALT.q=q}}).catch(()=>{}).finally(()=>{ALT.busy=false;altPaint()})};
+const altFix=p=>{ALT.ll=[p.coords.latitude,p.coords.longitude];ALT.gps=p.coords.altitude;ALT.gacc=p.coords.altitudeAccuracy;ALT.st='ok';altPaint();altDem()};
+const altStart=()=>{if(!navigator.geolocation){ALT.st='off';altPaint();return}if(ALT.w!==null||document.visibilityState==='hidden')return;
+ALT.w=navigator.geolocation.watchPosition(altFix,e=>{if(e.code===1){ALT.st='denied';ALT.ll=null;altStop()}altPaint()},{enableHighAccuracy:true,maximumAge:15000,timeout:60000})};
+const altStop=()=>{if(ALT.w!==null){navigator.geolocation.clearWatch(ALT.w);ALT.w=null}};
+const altInit=()=>{if(!navigator.geolocation){ALT.st='off';altPaint();return}
+if(navigator.permissions&&navigator.permissions.query)navigator.permissions.query({name:'geolocation'}).then(r=>{const go=()=>{ALT.st=r.state==='granted'?'':r.state;if(r.state==='granted')altStart();else altPaint()};go();r.onchange=go}).catch(()=>altStart());else altStart()};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')altStop();else if(ALT.st!=='denied'&&ALT.st!=='prompt')altStart()});
+window.addEventListener('online',altDem);
+{const ab=$('#altbox'),tap=()=>{if(ALT.st==='denied'){toast(_('Activa la ubicación en los ajustes del navegador para ver tu altitud'));return}ALT.st='';altStart();altPaint()};ab.onclick=tap;ab.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}}}
+setTimeout(altInit,0);
 const meCenter=m=>{if(!ME.ll){meStart();toast(_('Buscando tu posición…'));return}
 if(m==='3d'&&m3)m3.easeTo({center:[ME.ll[1],ME.ll[0]],zoom:16,duration:800});else if(map)map.setView(ME.ll,Math.max(map.getZoom(),16))};
 
@@ -1573,6 +1596,7 @@ if(gps){if(!navigator.geolocation){nav=null;toast(_('Este navegador no da acceso
 gpsW=navigator.geolocation.watchPosition(onPos,err=>{if(err.code!==1&&nav&&nav.fix){if(Date.now()-(nav.gw||0)>30000){nav.gw=Date.now();toast(_('Señal GPS débil: sigo con la última posición'))}return}stopNav(true);toast(err.code===1?_('Permiso de ubicación denegado. Actívalo o usa "Simular llegada".'):_('No llega la señal GPS. Prueba al aire libre o usa "Simular llegada".'))},{enableHighAccuracy:true,maximumAge:2000,timeout:20000})}
 location.hash='#mapa'};
 const stopNav=quiet=>{agStop();if(gpsW!==null){navigator.geolocation.clearWatch(gpsW);gpsW=null}$('#navprof').classList.remove('on');$('#rb').hidden=true;$('#navrb').hidden=true;wake(false);if(!nav)return;clearInterval(nav.tm);if(nav.mk&&map)map.removeLayer(nav.mk);if(nav.acc&&map)map.removeLayer(nav.acc);if(nav.hl&&map)map.removeLayer(nav.hl);nav=null;slides=BASE.map(x=>x.slice());$('#navb').classList.remove('on','ready');appEl.classList.remove('navmode');sheet.classList.remove('on');if(typeof avL!=='undefined'&&avL)avL.clearLayers();map&&setTimeout(()=>{map.invalidateSize();if(nav)return;lastFit=null;fitDest()},300);$('#navgo').hidden=true;$('#navrev').hidden=true;$('#navb').classList.remove('ww');slide=0;paintCar();if(!quiet)toast(_('Navegación terminada'))};
+const stopNav=quiet=>{agStop();if(gpsW!==null){navigator.geolocation.clearWatch(gpsW);gpsW=null}$('#navprof').classList.remove('on');$('#rb').hidden=true;$('#navrb').hidden=true;wake(false);if(!nav)return;clearInterval(nav.tm);if(nav.mk&&map)map.removeLayer(nav.mk);if(nav.acc&&map)map.removeLayer(nav.acc);nav=null;slides=BASE.map(x=>x.slice());$('#navb').classList.remove('on','ready');appEl.classList.remove('navmode');sheet.classList.remove('on');if(typeof avL!=='undefined'&&avL)avL.clearLayers();map&&setTimeout(()=>{map.invalidateSize();lastFit=null;fitDest()},300);$('#navgo').hidden=true;$('#navrev').hidden=true;$('#navb').classList.remove('ww');slide=0;paintCar();altPaint();if(!quiet)toast(_('Navegación terminada'))};
 /* perfil durante la navegación */
 let npOpen=false;
 const npBuild=()=>{const P=nav.pts;$('#npw').innerHTML=pwHTML(nav.ts,nav.ts.map(nm).join(' → '),{map:1});nav.np=$('#npw [data-pw]');pwDraw(nav.np);$('#npl0').textContent=_('Salida')+' '+Math.round(P[0].e)+' m';$('#npl2').textContent=_('Llegada')+' '+Math.round(P[P.length-1].e)+' m';$('#navprof').classList.add('on')};
@@ -1599,6 +1623,7 @@ const dS=hav(ll,nav.pts[0].ll),[j,dj]=nearest(ll,0,n-1);nav.mk.setLatLng(ll);$('
 if(dS<=30){nav.i=0;nav.mx=0;nav.stage='ready';runNav();return}
 if(dj<=40){nav.i=nav.d[j]<30?0:j;nav.mx=nav.d[nav.i];nav.stage='ready';runNav();return}
 const far=dj<dS-20,ids=nav.ts.map(x=>x.id),on=T.find(x=>!ids.includes(x.id)&&x.dest===nav.ts[0].dest&&x.c.some(c=>hav(ll,c)<30));$('#navt').textContent=(on&&!far?_('Estás en {o}: síguelo {d} hasta la salida de {n}',{o:nm(on),d:fmtD(dS),n:nm(nav.ts[0])}):far?_('Dirígete al trazado de {n}',{n:nm(nav.ts[nav.pts[j].k])})+' · '+fmtD(dj):_('Dirígete a la salida de {n}',{n:nm(nav.ts[0])})+' · '+fmtD(dS))+(acc>30?' (GPS ±'+Math.round(acc)+' m)':'');setAlt(alt??null,'GPS');
+const far=dj<dS-20;$('#navt').textContent=(far?_('Dirígete al trazado de {n}',{n:nm(nav.ts[nav.pts[j].k])})+' · '+fmtD(dj):_('Dirígete a la salida de {n}',{n:nm(nav.ts[0])})+' · '+fmtD(dS))+(acc>30?' (GPS ±'+Math.round(acc)+' m)':'');
 if(!nav.fit){nav.fit=1;map.fitBounds(L.latLngBounds([ll,nav.pts[far?j:0].ll]),{padding:[80,80],maxZoom:17})}return}
 if(nav.stage!=='run'){nav.mk.setLatLng(ll);const[j,dj]=nearest(ll,0,nav.pts.length-1);if(dj<=40&&Math.abs(nav.d[j]-nav.d[nav.i])>15){nav.i=j;nav.mx=nav.d[j];if(nav.stage==='ready')runNav()}return}
 let lo=nav.i,hi=nav.i;while(lo>0&&(lo>nav.i-2||nav.d[nav.i]-nav.d[lo-1]<20))lo--;while(hi<nav.pts.length-1&&(hi<nav.i+2||nav.d[hi+1]-nav.d[nav.i]<80))hi++;let[i,dd]=nearest(ll,lo,hi);if(dd>=60){const[j,dj]=nearest(ll,0,nav.pts.length-1);if(dj<25){i=j;dd=dj}}if(dd<60){nav.i=i;navDir(pos);if(!nav)return}paintNav(ll,alt,dd)}
@@ -2135,6 +2160,8 @@ if(v==='mapa3d'){init3d();meStart()}
 if(v==='gestor')gShow();
 if(v==='mapa'){initMap();setTimeout(()=>{map&&map.invalidateSize();if(!nav)fitDest();meStart();meDraw();if(nav){runNav();return}if(routeFocus){routeFocus=null;setMode('rutas');return}if(focusId&&layers[focusId]){map.fitBounds(L.featureGroup(layers[focusId].getLayers()).getBounds(),{padding:[60,60]});showTrail(focusId);focusId=null}},50)}
 if(v==='inicio'||v==='gran-corta'||v==='explorer')setAlt(byId['next-level'].c[0][2],_('salida superior'));
+if(v==='mapa'){initMap();setTimeout(()=>{map&&map.invalidateSize();fitDest();meStart();meDraw();if(nav){runNav();return}if(routeFocus){routeFocus=null;setMode('rutas');return}if(focusId&&layers[focusId]){map.fitBounds(L.featureGroup(layers[focusId].getLayers()).getBounds(),{padding:[60,60]});showTrail(focusId);focusId=null}},50)}
+
 cbOn(v,h);if(window.exOn)exOn(v);if(window.clOn)clOn(v);
 window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);
