@@ -752,6 +752,7 @@ details.dl .dico{background:light-dark(#EDE7FE,#2A2350);color:var(--c-plan-t)}de
     <div class="ah-row"><div><p class="small" style="margin:0">Guiana Explorer</p><h1>Tu cashback</h1></div><span class="ah-pill" id="cb-modo">Modo prueba</span></div>
     <div class="warn" id="cb-aviso" hidden></div>
     <div id="cb-pend"></div>
+    <div id="cl-cta"></div>
     <a class="b sv" href="#miqr" style="margin-top:14px">Enseñar mi QR</a>
     <p class="small" style="margin:6px 0 0;text-align:center">Enséñalo antes de pagar en un local adherido. Funciona sin cobertura.</p>
     <div class="ah-hero"><small>Has ahorrado</small><div class="ah-big" id="cb-ahorro">0,00 €</div><small id="cb-compras">Aún no has registrado compras</small></div>
@@ -911,6 +912,7 @@ details.dl .dico{background:light-dark(#EDE7FE,#2A2350);color:var(--c-plan-t)}de
   </div>
 </section>
 __EXTRAS_VIEWS__
+__CUENTA_VIEWS__
 </main>
 
 <div class="sheet" id="sheet" role="dialog" aria-label="Detalle"></div>
@@ -939,6 +941,7 @@ __EXTRAS_VIEWS__
   <a class="it" href="#gran-corta" id="drwtr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Trails del destino</a>
   <a class="it" href="#inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Zonas de Ride Bierzo</a>
   <a class="it" href="#ahorro"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.5 13.5 20.5a2 2 0 0 1-2.8 0L3 12.8V4h8.8l8.7 8.7a2 2 0 0 1 0 .8z"/><circle cx="7.5" cy="8" r="1.2"/></svg>Cashback</a>
+  <a class="it" href="#cuenta"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Tu cuenta</a>
   <a class="it" href="#autor"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Ruta de autor</a>
   <a class="it" href="#fondo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4-3-7-6.5-7-10a7 7 0 0114 0c0 3.5-3 7-7 10z"/><path d="M12 8v6M9 11h6"/></svg>Fondo de Senderos</a>
   <a class="it" href="#certificado"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 21l5-3 5 3-1.5-7"/></svg>Destino Certificado</a>
@@ -976,6 +979,7 @@ __EXTRAS_VIEWS__
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" crossorigin="anonymous"></script>
 <script>__QR__</script>
 <script>__CASHBACK__</script>
+<script>__CUENTA__</script>
 <script src="editor/config.js"></script>
 <script>
 {
@@ -1895,7 +1899,7 @@ $('#cf-tok').textContent='+'+cbTok(o.tokens);$('#cf-sen').textContent=o.prestado
 const cfResponder=async(si,motivo)=>{const o=cfOp;if(!o)return;document.querySelectorAll('#cf-ok button').forEach(b=>b.disabled=true);
 const r=await cbCall('responder',o.id,si,motivo);document.querySelectorAll('#cf-ok button').forEach(b=>b.disabled=false);
 if(!r||!r.ok){if(r&&r.error==='red'){toast(GC.error('red'));return}return cfRes(false,GC.error(r&&r.error||'red'))}cfOp=null;
-if(si)cfRes(true,'Paga '+cbEur(r.op.pagar)+' a '+r.op.prestador,'Ahorras '+cbEur(r.op.descuento)+' y sumas '+cbTok(r.op.tokens)+' para los senderos. Paga como siempre: tarjeta, efectivo o Bizum.');
+if(si){cfRes(true,'Paga '+cbEur(r.op.pagar)+' a '+r.op.prestador,'Ahorras '+cbEur(r.op.descuento)+' y sumas '+cbTok(r.op.tokens)+' para los senderos. Paga como siempre: tarjeta, efectivo o Bizum.');if(window.clTrasCompra)clTrasCompra()}
 else cfRes(false,'Avisado: no se ha registrado nada.',motivo==='no_compra'?'Díselo al prestador.':'Díselo al prestador: corregirá el importe y te llegará de nuevo.')};
 $('#cf-yes').onclick=()=>cfResponder(true);
 $('#cf-no').onclick=()=>{$('#cf-why').hidden=false;$('#cf-why button').focus()};
@@ -2117,7 +2121,7 @@ const tl=document.querySelector('.tabs a[data-t="gran-corta"]');if(tl)tl.setAttr
 if(h==='explorer'||h==='guia'||h==='gestor')tab='inicio';
 if(h==='mapa3d')tab='mapa';
 if(h==='info'){toast(_('Info: normas, cómo llegar y contacto · próximamente'));v=curDest;tab='info'}
-if(/^(ahorro|miqr|confirmar|cobrar|cobrar-mes)$/.test(v))tab='ahorro';
+if(/^(ahorro|miqr|confirmar|cobrar|cobrar-mes|cuenta)$/.test(v))tab='ahorro';
 if(!document.getElementById('v-'+v)){v='explorer';tab='inicio'}
 document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));envSet(v);if(v==='ayuda')ayRender();if(v==='territorio'||v==='explorer')terrPaint();
 document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===tab));
@@ -2127,7 +2131,7 @@ if(v==='mapa3d'){init3d();meStart()}
 if(v==='gestor')gShow();
 if(v==='mapa'){initMap();setTimeout(()=>{map&&map.invalidateSize();fitDest();meStart();meDraw();if(nav){runNav();return}if(routeFocus){routeFocus=null;setMode('rutas');return}if(focusId&&layers[focusId]){map.fitBounds(L.featureGroup(layers[focusId].getLayers()).getBounds(),{padding:[60,60]});showTrail(focusId);focusId=null}},50)}
 if(v==='inicio'||v==='gran-corta'||v==='explorer')setAlt(byId['next-level'].c[0][2],_('salida superior'));
-cbOn(v,h);if(window.exOn)exOn(v);
+cbOn(v,h);if(window.exOn)exOn(v);if(window.clOn)clOn(v);
 window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);
 envBoot();paintCar();route();loadE();if(appEl.dataset.env==='explorer')arriveCheck();document.querySelectorAll('[data-off]').forEach(offPaint);
@@ -2136,6 +2140,8 @@ if('serviceWorker' in navigator){let rl=false;navigator.serviceWorker.addEventLi
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>r&&r.update())});
 /* funciones nuevas: src/extras.html */
 __EXTRAS_JS__
+/* cuenta del ciclista: src/cuenta.html */
+__CUENTA_JS__
 }
 </script>
 </body>

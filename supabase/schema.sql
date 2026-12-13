@@ -35,6 +35,8 @@ create table if not exists public.perfiles (
 create or replace function public.crear_perfil() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
+  -- Los ciclistas (alta con código por email desde la app) no son gestores: ver supabase/ciclistas.sql.
+  if coalesce(new.raw_user_meta_data->>'tipo', '') = 'ciclista' then return new; end if;
   insert into public.perfiles (id, email, nombre)
   values (new.id, new.email, coalesce(new.raw_user_meta_data->>'nombre', split_part(new.email,'@',1)))
   on conflict (id) do nothing;

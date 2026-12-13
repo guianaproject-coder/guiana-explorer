@@ -39,6 +39,8 @@
     if (!id || !id.s) { const s = uuid(); id = { s, ref: await refDe(s) }; lsSet(ID_KEY, id); }
     return id;
   }
+  // Al entrar en su cuenta desde otro móvil, el ciclista recupera la llave de la cuenta (y con ella sus tokens).
+  async function adoptar(s) { const id = { s: String(s), ref: await refDe(s) }; lsSet(ID_KEY, id); return id; }
   async function miQR(base) {
     const id = await yo(), w = ventana(), c = await codigoQR(id.s, id.ref, w);
     const texto = id.ref + '-' + c;
@@ -272,5 +274,5 @@
   };
   const error = e => ERRORES[e] || ('Error: ' + e);
 
-  g.GECashback = { local, servidor, leerQR, miQR, yo, refDe, codigoQR, ventana, error, CFG };
+  g.GECashback = { local, servidor, leerQR, miQR, yo, adoptar, refDe, codigoQR, ventana, error, CFG };
 })(typeof window !== 'undefined' ? window : globalThis);
