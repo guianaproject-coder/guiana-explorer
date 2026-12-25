@@ -1090,14 +1090,16 @@ DEST['puerta-de-ancares'].zonas=[
   pendientes:[]}];
 const SECT={},ZOF={};Object.entries(DEST).forEach(([did,D])=>D.zonas.forEach(z=>z.sectores.forEach(sc=>{SECT[sc.id]={dest:did,zona:z,sector:sc};ZOF[sc.id]=z.id})));
 const ZONA=Object.fromEntries(Object.entries(SECT).map(([k,v])=>[k,v.zona.nombre+(v.sector.nombre?' · '+v.sector.nombre.toLowerCase():'')]));
-const TZ=zid=>T.filter(t=>ZOF[t.zona]===zid);
+const TZ=zid=>T.filter(t=>!t.lejos&&ZOF[t.zona]===zid);
 let curZona=null;
-let curDest='gran-corta';const TD=d=>T.filter(t=>t.dest===(d||curDest));
+let curDest='gran-corta';const TD=d=>T.filter(t=>!t.lejos&&t.dest===(d||curDest));
 const km=v=>v<1?Math.round(v*1000)+' m':dec(v)+' km';
 const min=s=>{if(!s)return '';const[h,m,x]=s.split(':').map(Number);return Math.max(1,Math.round(h*60+m+x/60))+' min'};
 const isUp=t=>/subida/.test(t.sentido||'');
 const desn=t=>(isUp(t)||(!t.desnivel_negativo_m&&t.desnivel_positivo_m))?'+'+(t.desnivel_positivo_m||0)+' m':'−'+(t.desnivel_negativo_m||0)+' m';
 const hav=(a,b)=>{const R=6371000,r=Math.PI/180,d1=(b[0]-a[0])*r,d2=(b[1]-a[1])*r,x=Math.sin(d1/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(d2/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+/* tracks de prueba a más de 30 km de cualquier sendero: no cuentan como parte del destino (encuadre, servicios, mapa sin conexión), porque estirarían su zona cientos de km */
+T.forEach(t=>{if(t.prueba&&t.c&&t.c.length)t.lejos=!T.some(o=>!o.prueba&&o.c&&o.c.length&&hav(o.c[0],t.c[0])<30000)});
 const toast=m=>{const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)};
 const stripe=t=>isUp(t)?`repeating-linear-gradient(180deg,${COL[t.dificultad]} 0 6px,transparent 6px 10px)`:COL[t.dificultad];
 
@@ -1290,7 +1292,7 @@ const cotosWms=L.tileLayer.wms('https://idecyl.jcyl.es/geoserver/caza/wms',{laye
 if(!coarse)L.control.zoom({position:'bottomleft'}).addTo(map);
 L.control.layers({[_('Topográfico')]:topo,[_('Mapa IGN (sin conexión)')]:ignmap,[_('Ortofoto')]:orto},{[_('Cotos de caza')]:cotosWms},{position:'topright'}).addTo(map);MAPL={topo,ignmap,orto,cotosWms};
 cotoInit(cotosWms);svInit();
-const all=T.flatMap(t=>t.c.map(p=>[p[0],p[1]]));map.fitBounds(all,{padding:[30,30]});
+const all=T.filter(t=>!t.lejos).flatMap(t=>t.c.map(p=>[p[0],p[1]]));map.fitBounds(all,{padding:[30,30]});
 T.forEach(drawT)};
 /* dibuja (o vuelve a dibujar) un trail en el mapa; la marca de salida va en su grupo para poder quitarlo entero */
 const drawT=t=>{if(!map)return;if(layers[t.id])map.removeLayer(layers[t.id]);if(!t.c||t.c.length<2||!filPass(t)){delete layers[t.id];return}const ll=t.c.map(p=>[p[0],p[1]]);const g=L.layerGroup([L.polyline(ll,{color:'#fff',weight:10,opacity:.9}),L.polyline(ll,{color:COL[t.dificultad],weight:5,opacity:sT(t.id).estado==='cerrado'?.3:1,dashArray:isUp(t)?'8 6':null})]).addTo(map);
