@@ -454,6 +454,7 @@ body:has(.navr:not([hidden]),.navq:not([hidden]),.mkp) .toast{bottom:auto;top:ca
 .navr>span,.navq>b{font-weight:700;font-size:17px}.navr small{color:#B8CCD8;font-weight:500;font-size:13px}
 .nr2,.navq div{display:grid;grid-template-columns:1fr 1fr;gap:10px}.navq div button:only-child{grid-column:1/-1}
 .nr2 button,.navq button{min-height:68px;border-radius:14px;border:2px solid #2c5470;background:#163d57;color:#fff;font:600 16px Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 8px;touch-action:manipulation}
+.nr2 b i{display:inline-block;font-style:normal;color:#C6F432}
 .nr2.s button{min-height:54px;font-size:14px}.nr2 button.on{border-color:#C6F432;background:#24503a}.nr2 button.on small{color:#fff}
 .navr .go,.navq .p{background:#C6F432;color:#0E2E44;border:0}.navr .go{min-height:62px;border-radius:14px;font:700 20px "Space Grotesk",sans-serif}.navr .go:disabled{background:#2c5470;color:#B8CCD8;font-size:15px}
 .app:has(.navr:not([hidden])) :is(.mact,.mapfab,.zonebar,.svpill){display:none!important}
@@ -974,7 +975,7 @@ __CUENTA_VIEWS__
   <a class="exp" href="#explorer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Explorador de destinos</a>
   <div class="sp"></div>
   <a class="sos" href="#ayuda"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M12 8v5M12 16h.01"/></svg><span style="flex:1">Ayuda y emergencia</span>›</a>
-</nav></div>
+<p class="small" id="ver" style="margin:10px 0 0;text-align:center"></p></nav></div>
 <div class="lleg" id="lleg" role="dialog" aria-labelledby="llegt"><div class="bx">
   <span class="small" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green)" id="llege">Entras en el destino</span>
   <h2 id="llegt">Bienvenido a Ride Bierzo</h2>
@@ -1644,6 +1645,9 @@ if(nav.hb>=2&&!nav.ww){const j=navFind(nav.pts,nav.d,ll,nav.d[nav.i],h),b=navHea
 if(b!=null&&hav(ll,nav.pts[j].ll)<30&&Math.abs(dAng(b,h))<60){nav.i=j;nav.hb=0;return}
 nav.ww=1;nav.wwT=0;if(!nav.mute)navAsk(true)}
 if(nav.ww&&!nav.mute&&(nav.both?!nav.wwq:Date.now()-nav.wwT>30000)){nav.wwq=1;nav.wwT=Date.now();const t=nav.ts[nav.pts[nav.i].k];agSay({t:nav.both?'dir':'seg',txt:nav.both?_('Vas al revés de como está puesta la ruta. Puedes cambiar el sentido en la pantalla.'):_('Atención: vas en sentido contrario. {n} es de sentido único. Da la vuelta.',{n:nm(t)})});try{navigator.vibrate&&navigator.vibrate(nav.both?200:[300,150,300,150,300])}catch(e){}}};
+/* antes de empezar: la app no supone el sentido. Si el ciclista ya se mueve, lo propone por su rumbo; si no, lo elige él */
+const navMove=(ll,acc)=>{if(acc>30)return;if(!nav.hp){nav.hp=ll;return}const m=hav(nav.hp,ll);if(m<Math.max(15,2*acc))return;if(m<200)nav.mh=brg(nav.hp,ll);nav.hp=ll};
+const navGuess=()=>{if(!nav.both||nav.pick&&!nav.mv||nav.mh==null)return;const f=navInfo(),a=f.now.h==null?180:Math.abs(dAng(f.now.h,nav.mh)),b=f.alt.h==null?180:Math.abs(dAng(f.alt.h,nav.mh));if(Math.min(a,b)>60||Math.abs(a-b)<45)return;if(b<a){navRev();if(nav.stage!=='ready')return}nav.pick=nav.mv=1};
 const navAsk=on=>{const q=$('#navq');q.hidden=!on;if(!on)return;const b=nav.both;q.innerHTML=`<b>${b?_('Vas al revés de como está puesta la ruta'):_('⛔ Vas en sentido contrario')}</b><span>${b?_('¿Quieres hacerla en este sentido?'):_('Este tramo es de sentido único: puede venir gente de frente.')}</span><div>${b?`<button type="button" class="p" data-nq="flip">⇄ ${_('Cambiar el sentido')}</button>`:''}<button type="button" data-nq="mute">${_('No avisar más')}</button></div>`};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nq]');if(!b||!nav)return;if(b.dataset.nq==='flip')navTurn();else{nav.mute=1;navAsk(false);if(AG.cur&&/dir|seg/.test(AG.cur.t))agCut();toast(_('Hecho: no te aviso más del sentido'));trSave()}});
 /* panel de salida: sentido, final y empezar */
@@ -1651,19 +1655,19 @@ const NRUMBO=['el norte','el noreste','el este','el sureste','el sur','el suroes
 const cardN=h=>_('hacia {x}',{x:_(NRUMBO[Math.round(((h%360)+360)%360/45)%8])});
 const navInfo=()=>{const i=nav.i,P=nav.pts,D=nav.d,n=P.length;let h=navHead(i,60),j=i===0&&nav.loop?n-1:i,q=j;while(q>0&&D[j]-D[q]<60)q--;const back=q<j?brg(P[j].ll,P[q].ll):null;
 return{now:{h,m:nav.L-D[i]},alt:{h:back,m:nav.loop?(nav.fin==='orig'||nav.res?D[i]||nav.L:nav.L):D[i]}}};
-const navPanel=msg=>{const e=$('#navr');if(!nav||nav.stage==='run'){e.hidden=true;return}const rd=nav.stage==='ready',f=navInfo(),opt=r=>{const x=!!nav.rev===r?f.now:f.alt;return `<button type="button" data-nr="${r?1:0}" class="${!!nav.rev===r?'on':''}" aria-pressed="${!!nav.rev===r}"><b>${r?'⇄ '+_('Al revés'):'➜ '+_('Como está puesta')}</b><small>${!rd?_('sigue las flechas del mapa'):x.m<30&&!nav.loop?_('empieza en el otro extremo'):(x.h!=null?cardN(x.h)+' · ':'')+fmtD(x.m)}</small></button>`};
+const navPanel=msg=>{const e=$('#navr');if(!nav||nav.stage==='run'){e.hidden=true;return}const rd=nav.stage==='ready',f=navInfo(),sel=nav.pick||!nav.both,opt=r=>{const c=!!nav.rev===r,x=c?f.now:f.alt,on=sel&&c,far=rd&&x.m<30&&!nav.loop,h=rd&&!far?x.h:null;return `<button type="button" data-nr="${r?1:0}" class="${on?'on':''}" aria-pressed="${on}"><b>${h!=null?`<i style="transform:rotate(${Math.round(h)}deg)">⬆</i> `+cardN(h).replace(/^./,m=>m.toUpperCase()):r?_('Sentido contrario'):_('Sentido del track')}</b><small>${!rd?_('tócalo para ver las flechas'):far?_('empieza en el otro extremo'):fmtD(x.m)+' · '+(r?_('contrario al track'):_('el del track'))}</small></button>`};
 e.innerHTML=`<span>${msg||(nav.loop&&nav.i===0&&!nav.cut?_('Estás en la salida'):nav.i>0||nav.cut?_('Empiezas aquí, en mitad de la ruta'):_('Estás en la salida'))}</span>
-${nav.both?`<div class="nr2" role="group" aria-label="${_('Sentido de la ruta')}">${opt(false)}${opt(true)}</div>`:`<small>${_('Ruta de sentido único: sigue las flechas del mapa.')}</small>`}
-${rd&&nav.loop&&!nav.res&&(nav.cut||nav.fin==='orig')?`<div class="nr2 s" role="group" aria-label="${_('Dónde acaba')}"><button type="button" data-nf="loop" class="${nav.fin==='orig'?'':'on'}">${_('Vuelta entera')}<small>${_('acabas aquí mismo')}</small></button><button type="button" data-nf="orig" class="${nav.fin==='orig'?'on':''}">${_('Hasta la salida')}<small>${_('acabas donde empieza la ruta')}</small></button></div>`:''}
-<button type="button" class="go" id="nrgo"${rd?'':' disabled'}>${rd?'▶ '+_('Empezar'):_('Acércate al trazado para empezar')}</button>`;e.hidden=false};
-document.addEventListener('click',e=>{const r=e.target.closest('[data-nr]'),f=e.target.closest('[data-nf]');if(!nav)return;if(r){if(!!+r.dataset.nr!==!!nav.rev){navRev();navRefresh()}nav.dirSet=1}
+${nav.both&&rd?`<small>${nav.mv&&sel?_('Elegido según hacia dónde te mueves. Cámbialo si no es así.'):sel?_('El mapa tiene el norte arriba.'):_('¿Hacia dónde vas? El mapa tiene el norte arriba.')}</small>`:''}${nav.both?`<div class="nr2" role="group" aria-label="${_('Sentido de la ruta')}">${opt(false)}${opt(true)}</div>`:`<small>${_('Ruta de sentido único: sigue las flechas del mapa.')}</small>`}
+${rd&&sel&&nav.loop&&!nav.res&&(nav.cut||nav.fin==='orig')?`<div class="nr2 s" role="group" aria-label="${_('Dónde acaba')}"><button type="button" data-nf="loop" class="${nav.fin==='orig'?'':'on'}">${_('Vuelta entera')}<small>${_('acabas aquí mismo')}</small></button><button type="button" data-nf="orig" class="${nav.fin==='orig'?'on':''}">${_('Hasta la salida')}<small>${_('acabas donde empieza la ruta')}</small></button></div>`:''}
+<button type="button" class="go" id="nrgo"${rd&&sel?'':' disabled'}>${!rd?_('Acércate al trazado para empezar'):sel?'▶ '+_('Empezar'):_('Elige hacia dónde vas')}</button>`;e.hidden=false};
+document.addEventListener('click',e=>{const r=e.target.closest('[data-nr]'),f=e.target.closest('[data-nf]');if(!nav)return;if(r){nav.pick=1;nav.mv=0;nav.dirSet=1;if(!!+r.dataset.nr!==!!nav.rev)navRev();navRefresh()}
 else if(f){nav.fin=f.dataset.nf;nav.want=navHead(nav.i,25);nav.tg=null;nav.cut=null;navMake();navPlace(navLL());navRefresh()}else if(e.target.closest('#nrgo'))navGo()});
 /* la ruta que navegas, con flechas de sentido, y encima tu traza */
 const NL={g:null,ar:null};
 const navClear=()=>{if(map){if(NL.g)map.removeLayer(NL.g);if(NL.ar)map.removeLayer(NL.ar)}NL.g=NL.ar=null};
 const navDraw=()=>{if(!map||!nav)return;navClear();const ll=nav.pts.map(p=>p.ll);NL.g=L.layerGroup([L.polyline(ll,{color:'#0E2E44',weight:14,opacity:.95,interactive:false}),L.polyline(ll,{color:'#C6F432',weight:8,interactive:false})]).addTo(map);NL.ar=L.layerGroup().addTo(map);
 if(!NL.on){NL.on=1;map.on('moveend zoomend',navArrows)}navArrows();trDraw();if(nav.acc)nav.acc.bringToFront();if(nav.mk)nav.mk.bringToFront()};
-const navArrows=()=>{if(!nav||!NL.ar||!map)return;NL.ar.clearLayers();const P=nav.pts,D=nav.d,mp=40075016*Math.cos(P[0].ll[0]*Math.PI/180)/256/2**map.getZoom(),st=Math.max(12,85*mp),B=map.getBounds().pad(.1),run=nav.stage==='run',a=D[nav.i]+(run?45*mp:st/3),z=run?Math.min(nav.L,a+Math.max(1500,12*st)):nav.L;let i=nav.i,n=0;const px=[];
+const navArrows=()=>{if(!nav||!NL.ar||!map)return;NL.ar.clearLayers();if(nav.both&&!nav.pick)return;const P=nav.pts,D=nav.d,mp=40075016*Math.cos(P[0].ll[0]*Math.PI/180)/256/2**map.getZoom(),st=Math.max(12,85*mp),B=map.getBounds().pad(.1),run=nav.stage==='run',a=D[nav.i]+(run?45*mp:st/3),z=run?Math.min(nav.L,a+Math.max(1500,12*st)):nav.L;let i=nav.i,n=0;const px=[];
 for(let s=a;s<z&&n<70;s+=st){while(i<P.length-2&&D[i+1]<s)i++;if(!P[i+1])break;const f=D[i+1]>D[i]?Math.min(1,(s-D[i])/(D[i+1]-D[i])):0,p=[P[i].ll[0]+(P[i+1].ll[0]-P[i].ll[0])*f,P[i].ll[1]+(P[i+1].ll[1]-P[i].ll[1])*f];if(!B.contains(p))continue;
 const q=map.latLngToLayerPoint(p);if(px.some(o=>o.distanceTo(q)<34))continue;px.push(q);n++;
 L.marker(p,{interactive:false,keyboard:false,icon:L.divIcon({className:'navarr',iconSize:[32,32],html:`<svg viewBox="0 0 32 32" style="transform:rotate(${Math.round(brg(P[i].ll,P[i+1].ll))}deg)"><circle cx="16" cy="16" r="14.5" fill="#0E2E44" stroke="#fff" stroke-width="2"/><path d="M16 5 L25 21 L16 17 L7 21Z" fill="#C6F432"/></svg>`})}).addTo(NL.ar)}};
@@ -1680,7 +1684,7 @@ const trDraw=()=>{if(!map)return;if(TRL.g){map.removeLayer(TRL.g);TRL.g=null}if(
 const trEnd=()=>{if(TRL.g&&map)map.removeLayer(TRL.g);TRL.g=null;if(!TRK)return;trSave();const o=TRK;TRK=null;salFin(o)};
 ['pagehide','visibilitychange'].forEach(ev=>(ev==='pagehide'?window:document).addEventListener(ev,()=>{if(ev==='pagehide'||document.visibilityState==='hidden')trSave()}));
 const startNav=(ids,gps,res)=>{stopNav(true,!!res);const ts=ids.map(i=>byId[i]);const Q=$('#navq');Q.hidden=true;
-nav={ids,base:ts,i:0,rev:false,cut:null,gps:!!gps,stage:gps?'approach':'ready',both:ts.every(isBoth),total:ts.reduce((a,t)=>a+secs(t.tiempo_medio),0)};
+nav={ids,base:ts,i:0,rev:false,pick:gps&&!res?0:1,cut:null,gps:!!gps,stage:gps?'approach':'ready',both:ts.every(isBoth),total:ts.reduce((a,t)=>a+secs(t.tiempo_medio),0)};
 {const[p,d]=navPts(ts);nav.loop=d[d.length-1]>300&&hav(p[0].ll,p[p.length-1].ll)<60}
 if(res){const n=res.nav||{};TRK=res;Object.assign(nav,{res:1,dirSet:1,rev:!!n.rev,cut:n.cut||null,want:n.want,fin:n.fin,tg:n.s||0,mute:n.mute})}
 navMake();
@@ -1711,12 +1715,12 @@ if(!nav.mk)nav.mk=L.circleMarker(ll,{radius:9,color:'#fff',weight:3,fillColor:'#
 if(!nav.acc)nav.acc=L.circle(ll,{radius:acc,color:'#1F6FD1',weight:1,fillOpacity:.1}).addTo(map);nav.acc.setLatLng(ll).setRadius(acc);
 if(nav.stage==='approach'){const n=nav.pts.length;nav.mk.setLatLng(ll);$('#navb').classList.add('on');
 /* en una lineal de doble sentido, si nadie ha elegido, se sale por el extremo más cercano */
-if(navBoth()&&!nav.dirSet&&!nav.loop){nav.dirSet=1;const a=hav(ll,nav.pts[0].ll),b=hav(ll,nav.pts[n-1].ll);if(b<a&&(b<=60||nearest(ll,0,n-1)[1]>60)){nav.rev=true;navMake();navDraw()}}
-const dS=hav(ll,nav.pts[0].ll),[j,dj]=nearest(ll,0,nav.pts.length-1);
-if(dj<=60){navPlace(ll);if(nav.loop||nav.L-nav.d[nav.i]>=30){nav.stage='ready';navDraw();runNav();return}nav.i=0}
+if(navBoth()&&!nav.dirSet&&!nav.loop){nav.dirSet=1;const a=hav(ll,nav.pts[0].ll),b=hav(ll,nav.pts[n-1].ll);if(b<a&&(b<=60||nearest(ll,0,n-1)[1]>60)){nav.rev=true;navMake();navDraw()}if(a<=60||b<=60)nav.pick=1}
+navMove(ll,acc);const dS=hav(ll,nav.pts[0].ll),[j,dj]=nearest(ll,0,nav.pts.length-1);
+if(dj<=60){navPlace(ll);if(nav.loop||nav.L-nav.d[nav.i]>=30){nav.stage='ready';navGuess();navDraw();runNav();return}nav.i=0}
 const far=dj>60&&dj<dS-20,m=(far?_('Dirígete al trazado')+' · '+fmtD(dj):_('Dirígete a la salida')+' · '+fmtD(dS))+(acc>30?' (GPS ±'+Math.round(acc)+' m)':'');$('#navt').textContent=m;if(nav.am!==m){nav.am=m;navPanel(m)}
 if(!nav.fit){nav.fit=1;map.fitBounds(L.latLngBounds([ll,nav.pts[far?j:0].ll]),{paddingTopLeft:[60,150],paddingBottomRight:[60,300],maxZoom:17})}return}
-if(nav.stage!=='run'){nav.mk.setLatLng(ll);if(nearest(ll,0,nav.pts.length-1)[1]<=60&&hav(ll,nav.pts[nav.i].ll)>25&&hav(ll,nav.pl||[0,0])>10){nav.pl=ll;navPlace(ll);navDraw();navPanel()}return}
+if(nav.stage!=='run'){nav.mk.setLatLng(ll);navMove(ll,acc);if(nearest(ll,0,nav.pts.length-1)[1]<=60&&hav(ll,nav.pts[nav.i].ll)>25&&hav(ll,nav.pl||[0,0])>10){nav.pl=ll;navPlace(ll);if(!nav.loop&&nav.pick&&nav.L-nav.d[nav.i]<30){nav.stage='approach';return}navGuess();navDraw();navPanel()}return}
 trAdd(ll,alt,acc,pos.coords.speed);if(hav(ll,nav.pts[nav.pts.length-1].ll)>80)nav.far=1;/* en una circular no se «llega» sin haberse alejado antes */
 let lo=nav.i,hi=nav.i;while(lo>0&&(lo>nav.i-2||nav.d[nav.i]-nav.d[lo-1]<20))lo--;while(hi<nav.pts.length-1&&(hi<nav.i+2||nav.d[hi+1]-nav.d[nav.i]<80))hi++;let[i,dd]=nearest(ll,lo,hi);if(dd>=35){const[j,dj]=nearest(ll,0,nav.pts.length-1);if(dj<25){i=j;dd=dj}}if(dd<60){nav.i=i;navDir(ll,acc,dd)}paintNav(ll,alt,dd)}
 let rbOn=true,wakeL=null;
@@ -1735,7 +1739,7 @@ map.fitBounds(L.latLngBounds(nav.pts.map(p=>p.ll)),{padding:[60,60]});nav.tm=set
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nav],[data-gps]');if(b){e.preventDefault();b.dataset.gps?startNav(b.dataset.gps.split(','),true):startNav(b.dataset.nav.split(','))}});
 $('#navx').onclick=()=>stopNav();
 $('#navrev').onclick=$('#rbrev').onclick=()=>{if(nav)navTurn()};
-const navGo=()=>{if(!nav||nav.stage!=='ready')return;agUnlock();if(nav.gps)trStart();nav.hp=null;nav.stage='run';runNav();agStart();trSave()};
+const navGo=()=>{if(!nav||nav.stage!=='ready'||nav.both&&!nav.pick)return;agUnlock();if(nav.gps)trStart();nav.hp=null;nav.stage='run';runNav();agStart();trSave()};
 /* ===== audioguía (demo) ===== */
 const AGT={seg:{n:_('Seguridad'),p:1,c:'#D23B2E',i:'⛔',lead:9,tone:[[880,.12],[0,.06],[880,.12],[0,.06],[880,.12]]},
 pil:{n:_('Pilotaje'),p:2,c:'#E9922C',i:'⚠',lead:7,tone:[[660,.1],[0,.05],[990,.16]]},
@@ -2264,6 +2268,10 @@ window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);
 envBoot();paintCar();route();loadE();if(appEl.dataset.env==='explorer')arriveCheck();document.querySelectorAll('[data-off]').forEach(offPaint);
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
+/* versión nueva: además del service worker, se compara la publicada saltando la caché de GitHub Pages (hasta 10 min). Nunca a mitad de ruta y una sola vez por versión */
+const VER=__VER__;{const e=$('#ver');if(e)e.textContent=_('Versión {n}',{n:VER})}
+const verCheck=()=>{if(!location.hostname.endsWith('github.io')||nav)return;fetch('sw.js?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const n=+(/ge-v(\d+)/.exec(t)||[])[1];if(!n||n<=VER||nav||sessionStorage.getItem('ge-ver')===String(n))return;sessionStorage.setItem('ge-ver',n);const u=new URL(location.href);u.searchParams.set('v',n);location.replace(u.href)}).catch(()=>{})};
+verCheck();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')verCheck()});
 if('serviceWorker' in navigator){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl||(nav&&nav.gps))return;rl=true;location.reload()})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>r&&r.update())});
 /* funciones nuevas: src/extras.html */

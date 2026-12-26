@@ -941,5 +941,15 @@
  "Ligeramente a la derecha.": "Slight right.",
  "Ligeramente a la izquierda.": "Slight left.",
  "Giro cerrado a la derecha.": "Sharp right.",
- "Giro cerrado a la izquierda.": "Sharp left."
+ "Giro cerrado a la izquierda.": "Sharp left.",
+ "Sentido contrario": "Opposite direction",
+ "Sentido del track": "Track direction",
+ "tócalo para ver las flechas": "tap to see the arrows",
+ "contrario al track": "against the track",
+ "el del track": "track direction",
+ "Elige hacia dónde vas": "Choose which way you're going",
+ "Elegido según hacia dónde te mueves. Cámbialo si no es así.": "Chosen from the way you're moving. Change it if it's wrong.",
+ "El mapa tiene el norte arriba.": "North is up on the map.",
+ "¿Hacia dónde vas? El mapa tiene el norte arriba.": "Which way are you going? North is up on the map.",
+ "Versión {n}": "Version {n}"
 }
