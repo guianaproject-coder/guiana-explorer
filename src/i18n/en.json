@@ -951,5 +951,17 @@
  "Elegido según hacia dónde te mueves. Cámbialo si no es así.": "Chosen from the way you're moving. Change it if it's wrong.",
  "El mapa tiene el norte arriba.": "North is up on the map.",
  "¿Hacia dónde vas? El mapa tiene el norte arriba.": "Which way are you going? North is up on the map.",
- "Versión {n}": "Version {n}"
+ "Versión {n}": "Version {n}",
+ "Sin señal GPS. No te doy órdenes hasta recuperarla.": "No GPS signal. I'll stop giving directions until it's back.",
+ "Sin GPS desde hace {n} s: no te fíes de la flecha": "No GPS for {n} s: don't trust the arrow",
+ "GPS recuperado. Quedan {d}.": "GPS is back. {d} to go.",
+ "GPS recuperado. Estás fuera del trazado: mira el mapa.": "GPS is back. You're off the route: check the map.",
+ "Sin señal": "No signal",
+ "No la bloquees con el botón del móvil: se pararía el GPS.": "Don't lock it with the phone's button: GPS would stop.",
+ "Tu móvil no deja mantener la pantalla encendida: quita el bloqueo automático en sus ajustes.": "Your phone won't let the app keep the screen on: turn off auto-lock in its settings.",
+ "Bolsillo": "Pocket",
+ "Modo bolsillo": "Pocket mode",
+ "Modo bolsillo: la guía sigue por voz y la pantalla no responde a toques.": "Pocket mode: voice guidance continues and the screen ignores touches.",
+ "Desliza para volver": "Slide to go back",
+ "Sin más avisos cerca": "Nothing else nearby"
 }

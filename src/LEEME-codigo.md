@@ -99,3 +99,5 @@ Pantalla privada para probar la audioguía con tracks propios. Se abre con `…/
 - El service worker no recarga la app mientras se navega con GPS.
 - **Elegir sentido al arrancar**: la app no supone ninguno (el orden del track no dice hacia dónde va el ciclista). Los botones muestran el rumbo; si ya se mueve, `navGuess` propone el suyo.
 - **Versión**: `VER` sale de `sw.js` al montar (subir `ge-vNN` antes de `build.py`) y se ve al final del menú. `verCheck` busca una más nueva al abrir o volver a la app.
+- **GPS perdido** (`gpsDog`, `navBack`): con la pantalla bloqueada el navegador no da GPS. A los 12 s sin posición se callan las órdenes y se apaga la flecha; al volver se reinicia el GPS, se busca el punto del trazado y se da por pasado lo de atrás.
+- **Modo bolsillo** (`#pk`): pantalla negra que ignora toques (se sale deslizando) con la pantalla encendida, para llevar el móvil guardado. Seguir con la pantalla bloqueada exige app nativa.
