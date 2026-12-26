@@ -97,3 +97,5 @@ Pantalla privada para probar la audioguía con tracks propios. Se abre con `…/
 - **Traza** (`TRK`): se graba siempre al navegar con GPS, en azul sobre la ruta. En curso vive en `localStorage` (`ge-salida`), con el estado de la navegación, y al reabrir la app se ofrece «Seguir desde aquí» (16 h). Al acabar pasa a IndexedDB (`ge-diario`, almacenes `sal` y `med`) y se ve en `#salidas` (mapa, GPX, borrar).
 - **Puntos** («✚ Añadir»): «Para mí» se queda en la salida; «Para la guía» además se guarda como aviso del guía en el sendero, en ese aparato. Fotos (2048 px) y notas de voz (3 min) van a `med`. **Nada de esto sale del aparato ni debe subirse al repositorio.**
 - El service worker no recarga la app mientras se navega con GPS.
+- **Elegir sentido al arrancar**: la app no supone ninguno (el orden del track no dice hacia dónde va el ciclista). Los botones muestran el rumbo; si ya se mueve, `navGuess` propone el suyo.
+- **Versión**: `VER` sale de `sw.js` al montar (subir `ge-vNN` antes de `build.py`) y se ve al final del menú. `verCheck` busca una más nueva al abrir o volver a la app.

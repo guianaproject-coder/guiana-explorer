@@ -15,6 +15,7 @@ for f in sorted(glob.glob('i18n/*.json')):
 t = t.replace('__BICI__', json.dumps(json.load(open('../data/servicios/bici-bierzo.json', encoding='utf-8'))['tiendas'], ensure_ascii=False, separators=(',', ':')), 1)
 t = t.replace('__COTOS__', json.dumps(CZ['cotos'], ensure_ascii=False), 1)
 out = t.replace('__LEAFLETCSS__', css, 1).replace('__DATA__', json.dumps(T, ensure_ascii=False, separators=(',', ':')), 1)
+out = out.replace('__VER__', re.search(r'ge-v(\d+)', open('../sw.js').read())[1], 1)
 out = out.replace('__I18N__', json.dumps(I18N, ensure_ascii=False, separators=(',', ':')), 1)
 out = out.replace('__QR__', open('qrcode.min.js', encoding='utf-8').read(), 1)
 out = out.replace('__CASHBACK__', open('cashback.js', encoding='utf-8').read(), 1)
