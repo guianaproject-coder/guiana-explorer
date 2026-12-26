@@ -262,6 +262,7 @@ input.xrg{width:100%;accent-color:var(--green)}
 #mkfab{display:none;position:fixed;left:max(12px,calc(50% - 228px));bottom:calc(150px + env(safe-area-inset-bottom));z-index:1200;min-width:84px;min-height:64px;border-radius:18px;border:0;background:#C6F432;color:#0E2E44;font:800 15px sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 body:has(.app.navmode) #mkfab{display:block}
 body:has(.navq:not([hidden])) #mkfab{display:none}
+.czb{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;border:2px solid #7A4FB5;border-radius:14px;padding:8px 10px;font-weight:600;font-size:14px}.czb small{display:block;color:#9fc0d4;font-weight:500}.czb button{min-height:48px;border-radius:12px;border:2px solid #2c5470;background:#163d57;color:#fff;font:700 14px Inter,sans-serif;padding:0 10px}
 .mkm{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mkm button{min-height:44px;border-radius:12px;border:2px solid #2c5470;background:none;color:#fff;font:600 14px Inter,sans-serif}.mkm button.on{border-color:#C6F432;background:#24503a}
 .mkc{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mkc button{min-height:60px;border-radius:14px;border:0;background:#C6F432;color:#0E2E44;font:700 17px Inter,sans-serif;touch-action:manipulation}.mkc button.rec{background:#D23B2E;color:#fff}
 .salpin span{display:grid;place-items:center;width:30px;height:30px;border-radius:50% 50% 50% 4px;background:#fff;border:2.5px solid #0E2E44;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.4);color:#0E2E44}.salpin span.g{border-color:#7A4FB5}
@@ -409,7 +410,7 @@ const prAdd=async(name,c)=>{prSt('Leyendo el track… '+c.length+' puntos.');con
  let poi=[],perr='';try{poi=await prPOI(c)}catch(e){perr=' Puntos de interés: '+e.message+'. Puedes repetir la búsqueda luego.'}
  const t=prTrail(name,c,poi),a=prAll();a.push(t);prSave(a);localStorage.setItem('ge-prueba-on','1');prSt('Listo: '+poi.length+' puntos de interés.'+perr+' Abriendo la ficha…');setTimeout(()=>{location.hash='#trail-'+t.id;location.reload()},900)};
 const prImportPkg=j=>{if(!j||j.tipo!=='guiana-prueba'||!j.track)throw new Error('Este .json no es un paquete de prueba de Guiana');const a=prAll().filter(t=>t.id!==j.track.id);a.push(j.track);prSave(a);
- localStorage.setItem('ge-ag-'+j.track.id,JSON.stringify(j.avisos||[]));localStorage.setItem('ge-ag-ov-'+j.track.id,JSON.stringify(j.quitados||{}));localStorage.setItem('ge-prueba-on','1');prSt('Paquete cargado con '+(j.avisos||[]).length+' avisos del guía. Abriendo…');setTimeout(()=>{location.hash='#trail-'+j.track.id;location.reload()},900)};
+ localStorage.setItem('ge-ag-'+j.track.id,JSON.stringify(j.avisos||[]));localStorage.setItem('ge-ag-ov-'+j.track.id,JSON.stringify(j.quitados||{}));localStorage.setItem('ge-cz-'+j.track.id,JSON.stringify(j.cruces_rev||{}));localStorage.setItem('ge-prueba-on','1');prSt('Paquete cargado con '+(j.avisos||[]).length+' avisos del guía. Abriendo…');setTimeout(()=>{location.hash='#trail-'+j.track.id;location.reload()},900)};
 const prFile=async f=>{try{prSt('Abriendo '+f.name+'…');const buf=await f.arrayBuffer(),u8=new Uint8Array(buf);
  if(u8[0]===0x50&&u8[1]===0x4b){const r=prParse(await prUnzip(buf));await prAdd(r.name||f.name.replace(/\.\w+$/,''),r.c);return}
  const txt=new TextDecoder().decode(u8);if(/^\s*\{/.test(txt)){prImportPkg(JSON.parse(txt));return}const r=prParse(txt);await prAdd(r.name||f.name.replace(/\.\w+$/,''),r.c)}catch(e){prSt('⚠ '+e.message)}};
@@ -421,7 +422,7 @@ const OG={n:new Map(),w:[],boxes:[],v:0};
 const ogHas=(s,w,n,e)=>OG.boxes.some(b=>b[0]<=s&&b[1]<=w&&b[2]>=n&&b[3]>=e);
 const ogLoad=async(s,w,n,e)=>{if(ogHas(s,w,n,e))return 0;const pad=.004;s-=pad;w-=pad;n+=pad;e+=pad;
  const q='[out:json][timeout:30];way["highway"]["highway"!~"^(motorway|motorway_link|trunk|trunk_link|proposed|construction|platform|elevator|corridor|raceway|bus_stop)$"]["access"!~"^(private|no)$"]('+[s,w,n,e].map(x=>x.toFixed(5)).join(',')+')->.w;.w out body qt;node(w.w);out skel qt;';
- const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:new URLSearchParams({data:q})});if(!r.ok)throw new Error('OpenStreetMap no responde ('+r.status+')');const j=await r.json();
+ const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:new URLSearchParams({data:q})});if(!r.ok)throw new Error('OpenStreetMap no responde ('+r.status+')');const j=await r.json();if(j.remark&&/error|timed out/i.test(j.remark))throw new Error('OpenStreetMap no ha terminado la consulta');
  const N=new Map();j.elements.forEach(x=>{if(x.type==='node')N.set(x.id,[x.lat,x.lon])});let added=0;
  j.elements.forEach(x=>{if(x.type!=='way'||OG.w.some(y=>y.id===x.id))return;const wi=OG.w.length,t=x.tags||{};OG.w.push({id:x.id,hw:t.highway,name:t.name||t.ref||'',ow:t.oneway==='yes'&&!/track|path|footway|cycleway/.test(t.highway)});added++;
   for(let i=0;i<x.nodes.length;i++){const id=x.nodes[i];if(!N.has(id))continue;if(!OG.n.has(id))OG.n.set(id,{ll:N.get(id),adj:[]})}
@@ -450,17 +451,20 @@ const ogCruces=c=>{const D=[0];for(let i=1;i<c.length;i++)D.push(D[i-1]+hav(c[i-
  const at=(d)=>{let i=0;while(i<c.length-1&&D[i+1]<d)i++;const f=D[i+1]>D[i]?(d-D[i])/(D[i+1]-D[i]):0;return[c[i][0]+(c[i+1]?(c[i+1][0]-c[i][0])*f:0),c[i][1]+(c[i+1]?(c[i+1][1]-c[i][1])*f:0)]};
  const la=c.map(p=>p[0]),lo=c.map(p=>p[1]),s=Math.min(...la)-.001,n=Math.max(...la)+.001,w=Math.min(...lo)-.0013,e=Math.max(...lo)+.0013,kx=Math.cos(c[0][0]*Math.PI/180);
  const J=[];OG.n.forEach((a,id)=>{if(a.ll[0]<s||a.ll[0]>n||a.ll[1]<w||a.ll[1]>e)return;const nb=new Set(a.adj.map(x=>x.to));if(nb.size<3)return;
-  let bd=1e9,bat=0;for(let i=1;i<c.length;i++){const ax=c[i-1][1]*kx,ay=c[i-1][0],bx=c[i][1]*kx,by=c[i][0],px=a.ll[1]*kx,py=a.ll[0],dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy;let t=L2?((px-ax)*dx+(py-ay)*dy)/L2:0;t=Math.max(0,Math.min(1,t));const d=hav(a.ll,[ay+dy*t,(ax+dx*t)/kx]);if(d<bd){bd=d;bat=D[i-1]+t*(D[i]-D[i-1])}}
-  if(bd<10&&bat>15&&bat<L-15)J.push({id,ll:a.ll,at:bat,adj:a.adj})});
+  const ps=[],py=a.ll[0],px=a.ll[1]*kx;for(let i=1;i<c.length;i++){const ay=c[i-1][0],by=c[i][0];if(Math.min(ay,by)>py+.0002||Math.max(ay,by)<py-.0002)continue;const ax=c[i-1][1]*kx,bx=c[i][1]*kx,dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy;let t=L2?((px-ax)*dx+(py-ay)*dy)/L2:0;t=Math.max(0,Math.min(1,t));const d=hav(a.ll,[ay+dy*t,(ax+dx*t)/kx]);if(d>=10)continue;
+   const q=D[i-1]+t*(D[i]-D[i-1]),l=ps[ps.length-1];if(l&&q-l.at<40){if(d<l.d){l.d=d;l.at=q}}else ps.push({d,at:q})}
+  /* un track puede pasar dos veces por el mismo cruce (ida y vuelta, ochos) */
+  ps.forEach(q=>{if(q.at>15&&q.at<L-15)J.push({id,ll:a.ll,at:q.at,adj:a.adj})})});
  J.sort((x,y)=>x.at-y.at);const out=[];
  J.forEach(j=>{if(out.length&&j.at-out[out.length-1].at<15)return;const pin=at(Math.max(0,j.at-20)),pout=at(Math.min(L,j.at+20)),bin=brg(pin,j.ll),bout=brg(j.ll,pout),an=dAng(bin,bout);
   const br=[];const seen=new Set();j.adj.forEach(x=>{if(seen.has(x.to))return;seen.add(x.to);const B=OG.n.get(x.to);if(B)br.push({b:brg(j.ll,B.ll),w:x.w})});
   const outB=br.reduce((m,x)=>Math.abs(dAng(bout,x.b))<Math.abs(dAng(bout,m.b))?x:m,br[0]),inB=br.reduce((m,x)=>Math.abs(dAng(bin+180,x.b))<Math.abs(dAng(bin+180,m.b))?x:m,br[0]);
-  const alt=br.filter(x=>x!==outB&&x!==inB),via=ogVia(outB.w),mismo=OG.w[outB.w]&&OG.w[inB.w]&&(OG.w[outB.w].id===OG.w[inB.w].id||OG.w[outB.w].name&&OG.w[outB.w].name===OG.w[inB.w].name);
-  const aa=Math.abs(an),duda=alt.some(x=>Math.abs(dAng(bout,x.b))<45);let txt='',tipo='';
-  if(aa>=35){tipo='giro';txt=(aa>=110?(an>0?'Giro cerrado a la derecha':'Giro cerrado a la izquierda'):aa<60?(an>0?'Ligeramente a la derecha':'Ligeramente a la izquierda'):(an>0?'Gira a la derecha':'Gira a la izquierda'))+' por '+via+'.'}
-  else if(duda||!mismo&&alt.length){tipo='recto';const al=alt.find(x=>Math.abs(dAng(bout,x.b))<45);txt=(al?(dAng(bout,al.b)>0?'Mantente a la izquierda':'Mantente a la derecha'):'Sigue recto')+' por '+via+'.'}
-  out.push({at:Math.round(j.at),ll:[+j.ll[0].toFixed(6),+j.ll[1].toFixed(6)],an:Math.round(an),tipo:tipo||'nada',txt,via})});
+  const alt=br.filter(x=>x!==outB&&x!==inB),mismo=OG.w[outB.w]&&OG.w[inB.w]&&(OG.w[outB.w].id===OG.w[inB.w].id||OG.w[outB.w].name&&OG.w[outB.w].name===OG.w[inB.w].name);
+  const ord=(an,bo,via)=>{const aa=Math.abs(an),al=alt.find(x=>Math.abs(dAng(bo,x.b))<45);if(!alt.length)return['nada',''];
+   if(aa>=35)return['giro',(aa>=110?(an>0?'Giro cerrado a la derecha':'Giro cerrado a la izquierda'):aa<60?(an>0?'Ligeramente a la derecha':'Ligeramente a la izquierda'):(an>0?'Gira a la derecha':'Gira a la izquierda'))+' por '+via+'.'];
+   if(al||!mismo)return['recto',(al?(dAng(bo,al.b)>0?'Mantente a la izquierda':'Mantente a la derecha'):'Sigue recto')+' por '+via+'.'];return['nada','']};
+  const via=ogVia(outB.w),rvia=ogVia(inB.w),[tipo,txt]=ord(an,bout,via),[,rtxt]=ord(-an,bin+180,rvia);
+  out.push({at:Math.round(j.at),ll:[+j.ll[0].toFixed(6),+j.ll[1].toFixed(6)],an:Math.round(an),tipo,txt,via,rtxt,rvia})});
  return out};
 /* --- pantalla del trazador --- */
 const TRZ={m:null,wps:[],legs:[],mode:'osm',lay:null,net:null,cl:null,busy:false,cr:[]};
@@ -509,6 +513,17 @@ document.addEventListener('click',async e=>{const m=e.target.closest('[data-tzm]
 /* cruces para un segmento que ya existe (cargado de GPX/KMZ) */
 const prCruces=async t=>{const la=t.c.map(p=>p[0]),lo=t.c.map(p=>p[1]);await ogLoad(Math.min(...la),Math.min(...lo),Math.max(...la),Math.max(...lo));return ogCruces(t.c)};
 
+/* parte del track (0 a 1) que va por caminos del mapa, a menos de 25 m */
+const ogCover=c=>{const kx=Math.cos(c[0][0]*Math.PI/180),E=[];const la=c.map(p=>p[0]),lo=c.map(p=>p[1]),s=Math.min(...la)-.001,n=Math.max(...la)+.001,w=Math.min(...lo)-.0013,e=Math.max(...lo)+.0013;
+ OG.n.forEach((a,id)=>a.adj.forEach(x=>{const b=OG.n.get(x.to);if(!b||id>x.to)return;if(Math.max(a.ll[0],b.ll[0])<s||Math.min(a.ll[0],b.ll[0])>n||Math.max(a.ll[1],b.ll[1])<w||Math.min(a.ll[1],b.ll[1])>e)return;E.push([a.ll,b.ll])}));
+ let ok=0,m=0,ac=1e9;for(let i=0;i<c.length;i++){if(i)ac+=hav(c[i-1],c[i]);if(ac<25)continue;ac=0;m++;const y=c[i][0],x=c[i][1]*kx;
+  if(E.some(([p,q])=>{if(Math.min(p[0],q[0])>y+.0004||Math.max(p[0],q[0])<y-.0004)return false;const ax=p[1]*kx,dx=q[1]*kx-ax,dy=q[0]-p[0],L2=dx*dx+dy*dy,t=L2?Math.max(0,Math.min(1,((x-ax)*dx+(y-p[0])*dy)/L2)):0;return hav(c[i],[p[0]+dy*t,(ax+dx*t)/kx])<25}))ok++}return m?ok/m:0};
+/* al navegar un track propio que aún no tiene cruces, (lo marcado grabando en el terreno no se toca) se buscan solos (OpenStreetMap, necesita conexión). Son una base: el guía la revisa en el terreno */
+const czAuto=async()=>{if(!nav)return;const me=nav,ts=nav.base.filter(t=>t.prueba&&t.czv!==2&&!(t.cruces||[]).some(x=>x.terreno)),falta=ts.some(t=>!t.cruces);if(!ts.length)return;if(!navigator.onLine){if(falta)toast(_('Sin conexión: no puedo buscar los cruces de la ruta'));return}nav.czl=1;let n=0,ok=0;
+ for(const t of ts){try{const c=await prCruces(t),z={cruces:c,czv:2,czp:ogCover(t.c)<.85?1:0};Object.assign(t,z);n+=c.filter(x=>x.txt).length;ok++;const a=prAll(),x=a.find(y=>y.id===t.id);if(x){Object.assign(x,z);prSave(a)}}catch(e){}}
+ if(nav!==me)return;nav.czl=0;if(!ok){if(falta)toast(_('No he podido cargar los cruces de la ruta'));if(nav.stage==='run')turnInfo();return}
+ const i=nav.i,f=nav.far,ww=nav.ww;navMake();nav.i=i;nav.far=f;nav.ww=ww;if(nav.stage==='run'){agRe();agCalm()}toast(_('{n} cruces encontrados en la ruta. Los revisa el guía en el terreno.',{n}))};
+
 /* ===== Panel de órdenes sobre el terreno: botones grandes (guantes) al grabar o al navegar ===== */
 const MKB=[['↰','Izquierda',-90,'dir'],['↑','Recto',0,'dir'],['↱','Derecha',90,'dir'],['↖','Ligera izq.',-45,'dir'],['⮌','Media vuelta',180,'dir'],['↗','Ligera der.',45,'dir'],['⤺','Cerrada izq.',-135,'dir'],['⚠','Peligro',null,'seg'],['⤻','Cerrada der.',135,'dir'],['✦','Interés',null,'his'],['💧','Agua',null,'ser'],['🅿','Parada',null,'ser']];
 const mkTxt=(an,k)=>k==='seg'?'Atención: peligro.':k==='his'?'Punto de interés.':k==='ser'?'Servicio junto al camino.':an===0?'Sigue recto.':Math.abs(an)===180?'Media vuelta.':(Math.abs(an)>=120?'Giro cerrado a la ':Math.abs(an)<60?'Ligeramente a la ':'Gira a la ')+(an>0?'derecha.':'izquierda.');
@@ -530,10 +545,15 @@ const salPin=m=>L.marker(m.ll,{keyboard:false,icon:L.divIcon({className:'salpin'
 const mkModo=()=>localStorage.getItem('ge-mk-modo')||(localStorage.getItem('ge-prueba-on')?'guia':'mio');
 const mkPos=()=>{const l=navLL();return[+l[0].toFixed(6),+l[1].toFixed(6)]};
 const mkSave=m=>{m.id='m'+Date.now().toString(36);m.h=Date.now();m.modo=m.modo||mkModo();if(TRK){TRK.mk.push(m);trSave();if(TRL.g)salPin(m).addTo(TRL.g)}return m};
-const mkNav=()=>{if(!nav||!nav.pts)return;const md=mkModo(),ext=`<div class="mkm" role="group" aria-label="${_('Para quién es')}"><button type="button" data-mm="mio" class="${md==='mio'?'on':''}">${_('Para mí')}</button><button type="button" data-mm="guia" class="${md==='guia'?'on':''}">${_('Para la guía')}</button></div>
+/* el cruce automático más cercano, para que el guía lo dé por bueno o lo quite. Poner una flecha encima lo sustituye */
+const czNear=()=>{let b=null;const ll=navLL();nav.base.forEach(t=>czs(t).forEach(c=>{if(!c.ll)return;const d=hav(ll,c.ll);if(d<150&&(!b||d<b.d))b={t,c,d}}));return b};
+const czBox=()=>{const b=czNear();if(!b)return'';const v=nav.ts.find(t=>t.id===b.t.id),c=(v.cruces||[]).find(x=>czKey(x)===czKey(b.c))||b.c,all=b.t.cruces.filter(x=>x.txt),r=czRev(b.t.id),n=all.filter(x=>r[czKey(x)]).length;
+ return `<div class="czb"><span>${_('Cruce a {d}: {x}',{d:fmtM(b.d),x:lc1(c.txt||b.c.txt)})}<small>${r[czKey(b.c)]==='ok'?'✓ '+_('Revisado')+' · ':''}${_('{n} de {m} cruces revisados',{n,m:all.length})}</small></span><button type="button" data-cz="ok" data-t="${b.t.id}" data-k="${czKey(b.c)}">✓ ${_('Está bien')}</button><button type="button" data-cz="no" data-t="${b.t.id}" data-k="${czKey(b.c)}">✕ ${_('Quitar')}</button></div>`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cz]');if(!b)return;const r=czRev(b.dataset.t);r[b.dataset.k]=b.dataset.cz;localStorage.setItem('ge-cz-'+b.dataset.t,JSON.stringify(r));const p=$('#mkp');if(p)p.remove();agRe();toast(b.dataset.cz==='ok'?_('Cruce revisado'):_('Cruce quitado: ya no se avisa'))});
+const mkNav=()=>{if(!nav||!nav.pts)return;const md=mkModo(),ext=czBox()+`<div class="mkm" role="group" aria-label="${_('Para quién es')}"><button type="button" data-mm="mio" class="${md==='mio'?'on':''}">${_('Para mí')}</button><button type="button" data-mm="guia" class="${md==='guia'?'on':''}">${_('Para la guía')}</button></div>
   <div class="mkc"><button type="button" data-mc="foto">📷 ${_('Foto')}</button><button type="button" data-mc="voz">🎤 ${_('Nota de voz')}</button></div>`;
  mkPanel(o=>{const ll=mkPos(),guia=mkModo()==='guia'||!TRK;mkSave({ll,ico:o.ico,txt:_(o.txt),t:o.t,modo:guia?'guia':'mio'});let ok=true;
-  if(guia){const t=nav.ts[nav.pts[nav.i].k],a=agLocal(t.id),r=t._rev,g={id:'g'+Date.now(),ll,t:o.t,txt:r?swLR(o.txt):o.txt,terreno:1};if(o.an!=null)g.an=r?flA(o.an):o.an;if(o.t==='his')g.mov=1;a.push(g);try{localStorage.setItem('ge-ag-'+t.id,JSON.stringify(a))}catch(e){ok=false}nav.crz=null}
+  if(guia){const t=nav.ts[nav.pts[nav.i].k],a=agLocal(t.id),r=t._rev,g={id:'g'+Date.now(),ll,t:o.t,txt:r?swLR(o.txt):o.txt,terreno:1};if(o.an!=null)g.an=r?flA(o.an):o.an;if(o.t==='his')g.mov=1;a.push(g);try{localStorage.setItem('ge-ag-'+t.id,JSON.stringify(a))}catch(e){ok=false}agRe()}
   const n=TRK?TRK.mk.length:0;toast(ok?o.ico+' '+_(o.txt)+' '+_('Punto guardado.')+(n?' '+_('Llevas {n} en esta salida.',{n}):''):_('No se ha podido guardar: no queda sitio en el móvil'))},_('Añadir un punto aquí'),ext)};
 /* foto: se reduce a 2048 px para no llenar el móvil */
 const salImg=async f=>{const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,2048/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return await new Promise((ok,ko)=>c.toBlob(b=>b?ok(b):ko(new Error('foto')),'image/jpeg',.85))}catch(e){return f}finally{URL.revokeObjectURL(u)}};
@@ -639,14 +659,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('#prrnew,[data-pr
  const a=prAll(),t=a.find(x=>x.id===(b.dataset.prf||b.dataset.prrev));if(!t)return;
  if(b.dataset.prf)return prFSheet(t);
  if(agLocal(t.id).length||Object.keys(agOv(t.id)).length){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Toca otra vez: se borran sus avisos editados';return}}
- t.c.reverse();const s=prStats(t.c);t.desnivel_positivo_m=s.up;t.desnivel_negativo_m=s.dn;prSave(a);['ge-ag-','ge-ag-ov-'].forEach(k=>localStorage.removeItem(k+t.id));toast('Sentido invertido');setTimeout(()=>location.reload(),500)});
+ if(t.cruces)t.cruces=flipT(t).cruces;t.c.reverse();const s=prStats(t.c);t.desnivel_positivo_m=s.up;t.desnivel_negativo_m=s.dn;prSave(a);['ge-ag-','ge-ag-ov-'].forEach(k=>localStorage.removeItem(k+t.id));toast('Sentido invertido');setTimeout(()=>location.reload(),500)});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-prv],[data-prpoi],[data-prexp],[data-prdel],#prlogcsv,#prlogdel');if(!b)return;const a=prAll();
  if(b.id==='prlogdel'){localStorage.removeItem('ge-ag-log');prDraw();toast('Registro borrado');return}
  if(b.id==='prlogcsv'){const rows=[['hora','ruta','tipo','aviso','punto_m','tu_posicion_m','diferencia_m','gps','precision_m','km_h']].concat(prLog().map(x=>[new Date(x.h).toISOString(),x.r,x.t,x.x,x.at,x.s,x.at-x.s,x.gps?'si':'simulacion',x.acc??'',x.v]));
   const u=URL.createObjectURL(new Blob([rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\n')],{type:'text/csv'}));const l=document.createElement('a');l.href=u;l.download='registro-audioguia.csv';document.body.appendChild(l);l.click();l.remove();return}
  const id=b.dataset.prv||b.dataset.prpoi||b.dataset.prexp||b.dataset.prdel,t=a.find(x=>x.id===id);if(!t)return;
- if(b.dataset.prdel){prSave(a.filter(x=>x.id!==id));['ge-ag-','ge-ag-ov-'].forEach(k=>localStorage.removeItem(k+id));toast('Track borrado de este aparato');setTimeout(()=>location.reload(),600);return}
- if(b.dataset.prexp){const j={tipo:'guiana-prueba',v:1,track:t,avisos:agLocal(id),quitados:agOv(id)};const u=URL.createObjectURL(new Blob([JSON.stringify(j)],{type:'application/json'}));const l=document.createElement('a');l.href=u;l.download=slug(t.nombre)+'.json';document.body.appendChild(l);l.click();l.remove();toast('Paquete descargado: cárgalo en el otro aparato');return}
+ if(b.dataset.prdel){prSave(a.filter(x=>x.id!==id));['ge-ag-','ge-ag-ov-','ge-cz-'].forEach(k=>localStorage.removeItem(k+id));toast('Track borrado de este aparato');setTimeout(()=>location.reload(),600);return}
+ if(b.dataset.prexp){const j={tipo:'guiana-prueba',v:1,track:t,avisos:agLocal(id),quitados:agOv(id),cruces_rev:czRev(id)};const u=URL.createObjectURL(new Blob([JSON.stringify(j)],{type:'application/json'}));const l=document.createElement('a');l.href=u;l.download=slug(t.nombre)+'.json';document.body.appendChild(l);l.click();l.remove();toast('Paquete descargado: cárgalo en el otro aparato');return}
  if(b.dataset.prpoi){b.disabled=true;prSt('Buscando puntos de interés…');try{t.poi=await prPOI(t.c);prSave(a);prSt(t.poi.length+' puntos de interés. Recargando…');setTimeout(()=>location.reload(),700)}catch(x){prSt('⚠ '+x.message);b.disabled=false}return}
  if(b.dataset.prv){let far=0,fd=0;t.c.forEach((p,i)=>{const dd=hav(t.c[0],p);if(dd>fd){fd=dd;far=i}});const ida=t.c.slice(0,far+1),c=ida.concat(ida.slice(0,-1).reverse().map(p=>p.slice()));
   const n=prTrail(t.nombre.replace(/^Prueba · /,'')+' (ida y vuelta)',c,(t.poi||[]).slice());n.descripcion+=' Ida hasta el punto más lejano de la salida ('+Math.round(fd)+' m) y vuelta por el mismo camino.';a.push(n);prSave(a);toast('Ida y vuelta creada');setTimeout(()=>{location.hash='#trail-'+n.id;location.reload()},700)}});

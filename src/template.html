@@ -1597,23 +1597,34 @@ const mTxt=m=>m.t==='end'?'Final de la ruta':m.t==='trail'?'Enlaza con '+m.name:
 const mRot=m=>m.t==='turn'?m.a:0;const fmtM=d=>d<1000?Math.round(d/5)*5+' m':fmtD(d);
 const jn=(i,n=2)=>{const P=nav.pts,D=nav.d,L=D[D.length-1],out=[];for(let b=i+1;b<P.length&&out.length<n;b++)if(P[b].k!==P[b-1].k){const sd=agSide(nav,b);out.push({t:'trail',a:Math.max(-135,Math.min(135,sd.an)),dist:D[b]-D[i],name:nm(nav.ts[P[b].k])})}
 /* cruces con orden (trazador o «Detectar cruces»): la flecha apunta al siguiente, igual que la voz */
-if(nav.ts.some(t=>t.cruces||agGuiaR(t).some(g=>g.an!=null))){if(!nav.crz){nav.crz=[];nav.ts.forEach((t,k)=>{const s0=D[P.findIndex(p=>p.k===k)];let cs=(t.cruces||[]).filter(c=>c.txt).map(c=>({at:s0+c.at,a:c.an,txt:c.txt,via:c.via}));nav.crz.push(...cs);
+if(nav.ts.some(t=>t.cruces||agGuiaR(t).some(g=>g.an!=null))){if(!nav.crz){nav.crz=[];nav.ts.forEach((t,k)=>{const s0=D[P.findIndex(p=>p.k===k)];let cs=czs(t).map(c=>({at:s0+c.at,a:c.an,txt:c.txt,via:c.via}));nav.crz.push(...cs);
  agGuiaR(t).filter(g=>g.an!=null&&g.ll).forEach(g=>{let bi=-1,bd=1e9;P.forEach((p,ix)=>{if(p.k!==k)return;const dd=hav(g.ll,p.ll);if(dd<bd){bd=dd;bi=ix}});if(bi>=0&&bd<60)nav.crz.push({at:D[bi],a:g.an,txt:g.txt,via:''})})})}
  nav.crz.filter(c=>c.at>D[i]+2).forEach(c=>out.push({t:'turn',a:Math.max(-135,Math.min(135,c.a)),dist:c.at-D[i],name:c.via,txt:c.txt}));out.sort((x,y)=>x.dist-y.dist);out.length=Math.min(out.length,n)}
 if(out.length<n)out.push({t:'end',dist:L-D[i]});return out};
 const jTxt=m=>m.t==='turn'?m.txt.replace(/\.$/,''):m.t==='end'?(nav.ts.length>1?_('Final de la ruta'):_('Final del sendero')):_(Math.abs(m.a)<30?'Recto por {n}':m.a>0?'A la derecha por {n}':'A la izquierda por {n}',{n:m.name});
-/* lo siguiente que viene, sea cruce, giro o aviso de la guía, por orden. Lo que queda de ruta no va aquí: está arriba en pequeño y en el perfil (Marcos, 26 dic 2026) */
-const nextUp=()=>{const i=nav.i,s=nav.d[i],o=[];jn(i,4).forEach(m=>{if(m.t!=='end')o.push({d:m.dist,a:m.a,x:jTxt(m)})});
-(AG.msgs||[]).forEach(m=>{if(m.at<=s+2||m.t==='brf'||!m.txt||m.ex||m.larga||!agLvlOk(m))return;const d=m.at-s;if(m.t==='dir'&&o.some(q=>q.a!=null&&Math.abs(q.d-d)<30))return;const x=(m.txt.length<=70?m.txt:m.txt.split('.')[0]).replace(/\.$/,'');
-o.push(m.t==='dir'?{d,a:/media vuelta|u-turn/i.test(x)?180:m.alt?0:/derecha|right/i.test(x)?90:/izquierda|left/i.test(x)?-90:0,x}:{d,ico:AGT[m.t].i==='☕'&&m.agua?'💧':AGT[m.t].i,x})});
-/* sin nada cerca, la próxima curva marcada del trazado */
-if(!o.some(q=>q.d<500)){const c=manv(i,1)[0];if(c&&c.t==='turn')o.push({d:c.dist,a:c.a,x:mTxt(c)})}
-const L=nav.L-s;if(L<1000||!o.length&&L<2000)o.push({d:L,ico:'🏁',x:nav.ts.length>1?_('Final de la ruta'):_('Final del sendero')});return o.sort((a,b)=>a.d-b.d)};
+/* tiempo estimado hasta dentro de m metros: ritmo según la pendiente, ajustado con el tuyo de hoy */
+const paceV=g=>g>8?6:g>3?9:g<-3?18:14;
+const etaS=m=>{const D=nav.d,z=nav.d[nav.i]+m;let t=0;for(let i=nav.i;i<D.length-1&&D[i]<z;){const q=Math.min(agAhead(nav,i,40),D.length-1),j=q>i?q:i+1,d=Math.min(z,D[j])-D[i];t+=d/1000/paceV(agGrade(nav,i))*3600;i=j}const f=nav.pm>120?Math.max(.5,Math.min(3,nav.pr/nav.pm)):1;return t*f};
+const minTx=x=>{const m=Math.max(1,Math.round(x/60));return m<60?m+' min':Math.floor(m/60)+' h '+m%60+' min'};
+const minSp=x=>{const m=Math.max(1,Math.round(x/60));return m===1?_('un minuto'):_('{n} minutos',{n:m})};
+const nextCz=()=>jn(nav.i,1).find(m=>m.t!=='end')||null;
+const czKnown=()=>nav.ts.every(t=>t.cruces||!t.prueba);
+const calmTxt=()=>{const c=nextCz(),d=c?c.dist:nav.L-nav.d[nav.i];if(d<350||!czFull(nav))return'';return c?_('Sin cruces marcados durante {d}, unos {t}.',{d:agSp(d),t:minSp(etaS(d))}):_('Sin más cruces marcados hasta el final, unos {t}.',{t:minSp(etaS(d))})};
+/* roadbook: lo que importa es el próximo cruce y cuánto rato vas tranquilo; un aviso (fuente, peligro…) pasa a grande cuando está a menos de 300 m. Las curvas no salen. Los km que quedan van arriba en pequeño */
+const nextUp=()=>{const s=nav.d[nav.i],c=nextCz(),o=[];
+(AG.msgs||[]).forEach(m=>{if(m.at<=s+2||m.t==='brf'||!m.txt||m.ex||m.larga||m.calm||m.pre||m.t==='dir'&&!m.alt||!agLvlOk(m))return;const x=(m.txt.length<=70?m.txt:m.txt.split('.')[0]).replace(/\.$/,'');
+o.push(m.t==='dir'?{d:m.at-s,a:0,x}:{d:m.at-s,ico:m.agua?'💧':AGT[m.t].i,x})});o.sort((a,b)=>a.d-b.d);
+const L=nav.L-s,far=c&&c.dist>500;let k;
+if(c)k=far?{d:c.dist,a:0,x:(czFull(nav)?_('sin cruces, unos {t}',{t:minTx(etaS(c.dist))}):_('hasta el próximo cruce, unos {t}',{t:minTx(etaS(c.dist))})),n:_('Luego: {x}',{x:lc1(jTxt(c))}),na:c.a}:{d:c.dist,a:c.a,x:jTxt(c)};
+else if(L<500)k={d:L,ico:'🏁',x:nav.ts.length>1?_('Final de la ruta'):_('Final del sendero')};
+else k={a:0,x:!czKnown()?(nav.czl?_('Buscando los cruces de la ruta…'):_('Cruces sin cargar: guíate por la línea del mapa')):czFull(nav)?_('Sin más cruces hasta el final, unos {t}',{t:minTx(etaS(L))}):_('Sigue el sendero')};
+const av=o[0];if(av&&av.d<300&&(k.d==null||av.d<k.d))return[av,k.d!=null&&!far?k:c?{d:c.dist,a:c.a,x:jTxt(c)}:o[1]];
+return[k,k.n?(av&&av.d<c.dist?av:{t:k.n,a:k.na}):av&&av.d<3000?av:null]};
 const rbBig=(sv,ic,m)=>{sv.style.display=m&&m.ico?'none':'';ic.hidden=!(m&&m.ico);ic.textContent=m&&m.ico||'';sv.style.transform='rotate('+Math.round(m&&m.a||0)+'deg)'};
 const turnInfo=()=>{const i=nav.i,o=nextUp(),m=o[0],n=o[1];
-$('#tarr').style.transform='rotate('+Math.round(m&&m.a||0)+'deg)';$('#tdist').textContent=m?fmtM(m.d):'';$('#ttxt').textContent=m?(m.ico?m.ico+' ':'')+m.x:_('Sigue el sendero');
-rbBig($('#rbarr'),$('#rbico'),m);$('#rbdist').textContent=m?fmtM(m.d):'';$('#rbtxt').textContent=m?m.x:_('Sigue el sendero');
-rbBig($('#rbnarr'),$('#rbnico'),n);$('#rbntxt').textContent=n?_('Después: {x} · a {d}',{x:lc1(n.x),d:fmtM(n.d)}):_('Sin más avisos cerca');
+$('#tarr').style.transform='rotate('+Math.round(m&&m.a||0)+'deg)';$('#tdist').textContent=m&&m.d!=null?fmtM(m.d):'';$('#ttxt').textContent=m?(m.ico?m.ico+' ':'')+m.x:_('Sigue el sendero');
+rbBig($('#rbarr'),$('#rbico'),m);$('#rbdist').textContent=m&&m.d!=null?fmtM(m.d):'';$('#rbtxt').textContent=m?m.x:_('Sigue el sendero');
+rbBig($('#rbnarr'),$('#rbnico'),n);$('#rbntxt').textContent=n&&n.t?n.t:n?_('Después: {x} · a {d}',{x:lc1(n.x),d:fmtM(n.d)}):_('Sin más avisos cerca');
 const P=nav.pts,D=nav.d;let q=i;while(q<P.length-1&&D[q]-D[i]<30)q++;const tb=q>i?brg(P[i].ll,P[q].ll):0,h=(typeof hdg==='number'&&hdg!==null)?hdg:0;
 $('#rbrose').style.transform='rotate('+(-h).toFixed(1)+'deg)';$('#rbtrk').style.transform='rotate('+((tb-h+360)%360).toFixed(1)+'deg)'};
 let nav=null,gpsW=null;
@@ -1630,7 +1641,7 @@ const flA=a=>a==null||Math.abs(a)===180?a:-a;
 const trkL=c=>{let L=0;for(let i=1;i<c.length;i++)L+=hav(c[i-1],c[i]);return L};
 const hms=x=>[x/3600|0,(x/60|0)%60,Math.round(x%60)].join(':');
 /* sendero al revés: puntos, cruces y sus flechas. El nombre de la vía se quita porque era el del otro sentido */
-const flipT=t=>{const c=t.c.slice().reverse(),L=trkL(c);return Object.assign({},t,{c,_rev:!t._rev,cruces:t.cruces?t.cruces.map(x=>Object.assign({},x,{at:L-x.at,an:flA(x.an),txt:swLR(x.txt).replace(/ por .*$/,'.'),via:''})).reverse():t.cruces})};
+const flipT=t=>{const c=t.c.slice().reverse(),L=trkL(c);return Object.assign({},t,{c,_rev:!t._rev,cruces:t.cruces?t.cruces.map(x=>Object.assign({},x,{at:L-x.at,an:flA(x.an),txt:x.rtxt!=null?x.rtxt:swLR(x.txt).replace(/ por .*$/,'.'),via:x.rvia||'',rtxt:x.rtxt!=null?x.txt:null,rvia:x.via})).reverse():t.cruces})};
 /* índice del trazado para una posición. tg: metros donde se espera estar; want: rumbo con el que se quiere salir (desempata donde el trazado se pisa) */
 const navFind=(P,D,ll,tg,want)=>{let bi=0,bs=1e9;for(let i=0;i<P.length;i++){let x=hav(ll,P[i].ll);if(x>bs)continue;if(tg!=null)x+=.03*Math.abs(D[i]-tg);
 if(want!=null){let q=i;while(q<P.length-1&&D[q]-D[i]<25)q++;x+=q===i||Math.abs(dAng(brg(P[i].ll,P[q].ll),want))>90?40:0}if(x<bs){bs=x;bi=i}}return bi};
@@ -1659,7 +1670,7 @@ if(nav.loop&&nav.L-nav.d[nav.i]<nav.L/2){nav.cut=hav(ll,navS())<40?null:ll;navMa
 nav.tg=nav.d[nav.i]};
 /* tras cambiar el sentido: mapa, perfil, roadbook y audioguía */
 const navRefresh=()=>{navDraw();if(nav.stage!=='run'){runNav();return}npBuild();$('#navprof').classList.toggle('on',!rbOn);$('#rbname').textContent=nav.ts.map(nm).join(' → ');$('#rbprof').innerHTML=pwHTML(nav.ts,'',{});nav.rbp=$('#rbprof [data-pw]');pwDraw(nav.rbp);
-AG.R=nav;AG.msgs=agBuild(nav);AG.q=AG.q.filter(m=>m.at==null);AG.msgs.forEach(m=>{if(m.at<nav.d[nav.i]-30)m.done=1});navAsk(false);paintNav(navLL(),null,0);trSave()};
+AG.R=nav;AG.msgs=agBuild(nav);AG.q=AG.q.filter(m=>m.at==null);AG.msgs.forEach(m=>{if(m.at<nav.d[nav.i]-30)m.done=1});agCalm();navAsk(false);paintNav(navLL(),null,0);trSave()};
 const navTurn=()=>{if(!navBoth()){toast(_('Esta ruta tiene tramos de sentido único: no se puede invertir'));return}navRev();navRefresh();toast(_('⇄ Sentido cambiado')+(nav&&nav.stage==='run'?' · '+_('Quedan {d}',{d:fmtD(nav.L-nav.d[nav.i])}):''))};
 /* ¿vas al revés? Se mira el rumbo real, medido entre posiciones separadas 20 m o más (según la precisión del GPS, para que el ruido al estar parado no cuente); hacen falta dos seguidas. La app avisa una vez y decide el ciclista: nunca da la vuelta a la ruta sola */
 const navDir=(ll,acc,off)=>{if(acc>30||off>25)return;if(!nav.hp){nav.hp=ll;return}const m=hav(nav.hp,ll);if(m<Math.max(20,2.5*acc))return;const h=brg(nav.hp,ll);nav.hp=ll;if(m>120)return;const a=navHead(nav.i,25);if(a==null)return;const df=Math.abs(dAng(a,h));
@@ -1716,7 +1727,7 @@ const gpsDog=()=>{if(!nav||!nav.gps||document.visibilityState==='hidden')return;
 if(nav.stage!=='run')return;const st=a>12000;if(st&&!nav.stale){nav.stale=1;agHush();if((AG.v||0)>5)agSay({t:'seg',txt:_('Sin señal GPS. No te doy órdenes hasta recuperarla.')})}
 $('#rb').classList.toggle('stale',!!nav.stale);if(nav.stale){const m=_('Sin GPS desde hace {n} s: no te fíes de la flecha',{n:Math.round(a/1000)}),al=$('#rbal');al.hidden=false;al.className='rbal w';al.textContent='⚠ '+m;$('#navt').textContent='⚠ '+m}pkPaint()};
 /* primera posición tras un hueco: situarse de nuevo y dar por pasado lo que quedó atrás */
-const navBack=ll=>{nav.stale=0;$('#rb').classList.remove('stale');agHush();nav.hp=null;nav.hb=nav.hf=0;AG.lp=null;const[,dj]=nearest(ll,0,nav.pts.length-1);if(dj<60)nav.i=navFind(nav.pts,nav.d,ll,nav.d[nav.i],null);AG.msgs.forEach(m=>{m.done=m.at<nav.d[nav.i]-5?1:m.done});
+const navBack=ll=>{nav.stale=0;$('#rb').classList.remove('stale');agHush();nav.hp=null;nav.hb=nav.hf=0;AG.lp=null;const[,dj]=nearest(ll,0,nav.pts.length-1);if(dj<60)nav.i=navFind(nav.pts,nav.d,ll,nav.d[nav.i],null);AG.msgs.forEach(m=>{m.done=m.at<nav.d[nav.i]-5?1:m.done});if(dj<60)agCalm();
 agSay({t:'dir',txt:dj<60?_('GPS recuperado. Quedan {d}.',{d:agSp(nav.L-nav.d[nav.i])}):_('GPS recuperado. Estás fuera del trazado: mira el mapa.')})};
 document.addEventListener('visibilitychange',()=>{if(!nav||!nav.gps||nav.stage!=='run')return;if(document.visibilityState==='hidden')agHush();else{nav.rw=Date.now();gpsOn()}});
 /* modo bolsillo: pantalla en negro y sin toques, pero encendida, para que el GPS y la voz sigan */
@@ -1734,7 +1745,7 @@ if(res){const n=res.nav||{};TRK=res;Object.assign(nav,{res:1,dirSet:1,rev:!!n.re
 navMake();
 if(gps){if(!navigator.geolocation){nav=null;TRK=null;toast(_('Este navegador no da acceso al GPS. Usa "Simular llegada".'));return}
 gpsOn();gpsT=setInterval(gpsDog,2000)}
-if(location.hash==='#mapa'&&map)runNav();else location.hash='#mapa'};
+if(location.hash==='#mapa'&&map)runNav();else location.hash='#mapa';czAuto()};
 const stopNav=(quiet,keep)=>{agStop();clearInterval(gpsT);pkOff();$('#rb').classList.remove('stale');navClear();$('#navr').hidden=true;$('#navq').hidden=true;if(keep){trSave();TRK=null;if(TRL.g&&map)map.removeLayer(TRL.g);TRL.g=null;setTimeout(salAsk,0)}else trEnd();if(gpsW!==null){navigator.geolocation.clearWatch(gpsW);gpsW=null}$('#navprof').classList.remove('on');$('#rb').hidden=true;$('#navrb').hidden=true;wake(false);if(!nav)return;clearInterval(nav.tm);if(nav.mk&&map)map.removeLayer(nav.mk);if(nav.acc&&map)map.removeLayer(nav.acc);nav=null;slides=BASE.map(x=>x.slice());$('#navb').classList.remove('on','ready');appEl.classList.remove('navmode');sheet.classList.remove('on');if(typeof avL!=='undefined'&&avL)avL.clearLayers();map&&setTimeout(()=>{map.invalidateSize();lastFit=null;if(!nav)fitDest()},300);$('#navrev').hidden=true;$('#navb').classList.remove('ww');slide=0;paintCar();altPaint();if(!quiet)toast(_('Navegación terminada'))};
 /* perfil durante la navegación */
 let npOpen=false;
@@ -1765,6 +1776,7 @@ if(dj<=60){navPlace(ll);if(nav.loop||nav.L-nav.d[nav.i]>=30){nav.stage='ready';n
 const far=dj>60&&dj<dS-20,m=(far?_('Dirígete al trazado')+' · '+fmtD(dj):_('Dirígete a la salida')+' · '+fmtD(dS))+(acc>30?' (GPS ±'+Math.round(acc)+' m)':'');$('#navt').textContent=m;if(nav.am!==m){nav.am=m;navPanel(m)}
 if(!nav.fit){nav.fit=1;map.fitBounds(L.latLngBounds([ll,nav.pts[far?j:0].ll]),{paddingTopLeft:[60,150],paddingBottomRight:[60,300],maxZoom:17})}return}
 if(nav.stage!=='run'){nav.mk.setLatLng(ll);navMove(ll,acc);if(nearest(ll,0,nav.pts.length-1)[1]<=60&&hav(ll,nav.pts[nav.i].ll)>25&&hav(ll,nav.pl||[0,0])>10){nav.pl=ll;navPlace(ll);if(!nav.loop&&nav.pick&&nav.L-nav.d[nav.i]<30){nav.stage='approach';return}navGuess();navDraw();navPanel()}return}
+if(nav.pt&&nav.lt&&AG.v>2&&Date.now()-nav.lt<15000){const m=hav(nav.pt,ll);if(m>3){nav.pr=(nav.pr||0)+(Date.now()-nav.lt)/1000;nav.pm=(nav.pm||0)+m/1000/paceV(agGrade(nav,nav.i))*3600;nav.pt=ll;nav.lt=Date.now()}}else{nav.pt=ll;nav.lt=Date.now()}
 trAdd(ll,alt,acc,pos.coords.speed);if(hav(ll,nav.pts[nav.pts.length-1].ll)>80)nav.far=1;/* en una circular no se «llega» sin haberse alejado antes */
 let lo=nav.i,hi=nav.i;while(lo>0&&(lo>nav.i-2||nav.d[nav.i]-nav.d[lo-1]<20))lo--;while(hi<nav.pts.length-1&&(hi<nav.i+2||nav.d[hi+1]-nav.d[nav.i]<80))hi++;let[i,dd]=nearest(ll,lo,hi);if(dd>=35){const[j,dj]=nearest(ll,0,nav.pts.length-1);if(dj<25){i=j;dd=dj}}if(dd<60){nav.i=i;navDir(ll,acc,dd)}paintNav(ll,alt,dd)}
 let rbOn=true,wakeL=null;
@@ -1813,6 +1825,12 @@ const agSide=(R,a)=>{let x=a;while(x>0&&R.d[a]-R.d[x]<25)x--;const y=agAhead(R,a
 return Math.abs(an)<30?{pre:_(', recto'),now:_('Sigue recto por '),an}:{pre:an>0?_(', a la derecha'):_(', a la izquierda'),now:an>0?_('A la derecha: '):_('A la izquierda: '),an}};
 const agLocal=tid=>{try{return JSON.parse(localStorage.getItem('ge-ag-'+tid)||'[]')}catch(e){return[]}};
 /* avisos del guía: los publicados en el panel de editores (LIVE.ag) más los que se añaden en este móvil */
+/* cruces de un sendero que cuentan: los automáticos menos los que el guía ha quitado en el terreno o ha sustituido con su propia marca (a menos de 35 m) */
+const czKey=c=>c.ll?c.ll[0].toFixed(5)+','+c.ll[1].toFixed(5):'@'+Math.round(c.at);
+const czRev=tid=>{try{return JSON.parse(localStorage.getItem('ge-cz-'+tid)||'{}')}catch(e){return{}}};
+/* ¿se conocen todos los cruces? No, si faltan o si buena parte del track va por sendas que no están en el mapa (czp): entonces nunca se dice «sin cruces» */
+const czFull=R=>R.ts.every(t=>t.cruces&&!t.czp);
+const czs=t=>{if(!t.cruces)return[];const r=czRev(t.id),g=agGuia(t.id).filter(x=>x.an!=null&&x.ll);return t.cruces.filter(c=>c.txt&&r[czKey(c)]!=='no'&&!(c.ll&&g.some(x=>hav(x.ll,c.ll)<35)))};
 const agGuia=tid=>(LIVE.ag[tid]||[]).concat(agLocal(tid));
 /* los mismos avisos vistos en el sentido en que se rueda: al revés, la izquierda es la derecha */
 const agGuiaR=t=>t._rev?agGuia(t.id).map(g=>Object.assign({},g,{an:flA(g.an),txt:swLR(g.txt)})):agGuia(t.id);
@@ -1832,14 +1850,14 @@ if(R.ts.length>1){const ids=R.ts.map(t=>t.id);TD(R.ts[0].dest).filter(o=>!ids.in
 if(bd<25&&!M.some(m=>m.cruce&&Math.abs(m.at-D[bi])<60))add('dir',D[bi],_('Cruce con {a}. No lo cojas: tú sigues por {b}.',{a:nm(o),b:nm(R.ts[P[bi].k])}),{cruce:1,alt:1})}))}
 /* curvas muy cerradas (peligro, no navegación) */
 {const T=[];for(let i=1;i<P.length-1;i++){let a=i;while(a>0&&D[i]-D[a]<15)a--;const b=agAhead(R,i,15);if(a===i||b===i)continue;const an=dAng(brg(P[a].ll,P[i].ll),brg(P[i].ll,P[b].ll));
-if(Math.abs(an)>100){T.push({at:D[i],an});i=agAhead(R,i,30)}}
+if(Math.abs(an)>100&&agGrade(R,i)<-6){T.push({at:D[i],an});i=agAhead(R,i,30)}}
 for(let n=0;n<T.length;){let m=n;while(m+1<T.length&&T[m+1].at-T[m].at<130)m++;const c=m-n+1;
 if(c>=3)add('pil',T[n].at,_('Zona de {n} curvas muy cerradas en {d}. Controla la velocidad.',{n:c,d:agSp(T[m].at-T[n].at+30)}));
 else for(let q=n;q<=m;q++)add('pil',T[q].at,T[q].an>0?_('Curva muy cerrada a la derecha.'):_('Curva muy cerrada a la izquierda.'));n=m+1}}
-/* giros en tracks de prueba (calles y caminos sin senderos de la app): de 45 a 150 grados, y media vuelta en las idas y vueltas */
-{const st=R.ts.map((t,k)=>D[P.findIndex(p=>p.k===k)]);R.ts.forEach((t,k)=>(t.cruces||[]).forEach(c=>{if(c.txt)add('dir',st[k]+c.at,c.txt,{giro:1,cruce:1,via:c.via})}))}
-if(R.ts.some(t=>t.prueba&&!t.cruces)){for(let i=1;i<P.length-1;i++){if(R.ts[P[i].k].cruces)continue;let a=i;while(a>0&&D[i]-D[a]<20)a--;const b=agAhead(R,i,20);if(a===i||b===i)continue;const an=dAng(brg(P[a].ll,P[i].ll),brg(P[i].ll,P[b].ll)),aa=Math.abs(an);
-if(aa<45||near('dir',D[i],40)||near('pil',D[i],25))continue;add('dir',D[i],aa>150?_('Media vuelta: vuelves por el mismo camino.'):(an>0?_('Gira a la derecha'):_('Gira a la izquierda'))+(aa>100?_(', giro cerrado.'):'.'),{giro:1});i=agAhead(R,i,30)}}
+/* órdenes en los cruces y media vuelta en las idas y vueltas. Las curvas del camino NO se cantan (Marcos, 26 dic 2026) */
+{const st=R.ts.map((t,k)=>D[P.findIndex(p=>p.k===k)]);R.ts.forEach((t,k)=>czs(t).forEach(c=>{if(c.txt)add('dir',st[k]+c.at,c.txt,{giro:1,cruce:1,via:c.via})}))}
+if(R.ts.some(t=>t.prueba)){for(let i=1;i<P.length-1;i++){if(!R.ts[P[i].k].prueba)continue;let a=i;while(a>0&&D[i]-D[a]<20)a--;const b=agAhead(R,i,20);if(a===i||b===i)continue;const an=dAng(brg(P[a].ll,P[i].ll),brg(P[i].ll,P[b].ll)),aa=Math.abs(an);
+if(aa<=150||near('dir',D[i],40)||near('pil',D[i],25))continue;add('dir',D[i],_('Media vuelta: vuelves por el mismo camino.'),{giro:1});i=agAhead(R,i,30)}}
 /* bajadas fuertes y subidas duras */
 for(let i=0;i<P.length-1;i++){const g=agGrade(R,i);
 if(g<-18){let j=i,mx=g;while(j<P.length-1&&agGrade(R,j)<-12){mx=Math.min(mx,agGrade(R,j));j++}const len=D[j]-D[i];if(len>=30&&!near('pil',D[i],40))add('pil',D[i],_('Bajada fuerte de {d}, hasta el {p} por ciento. Controla la velocidad.',{d:agSp(len),p:Math.round(-mx)}));i=j;continue}
@@ -1860,6 +1878,10 @@ gs.forEach(g=>{M.push(g)});
 if(!M.some(g=>g.t==='his'))add('his',Math.min(300,L/3),_('Punto de interés de ejemplo: aquí el guía local contará la historia o lo que merece la pena ver. Solo suena cuando estás parado.'),{ex:1});
 /* briefings intermedios en rutas largas: en los cambios de sendero, cada 5 km como mínimo, si la ruta supera 10 km */
 if(L>10000){let lb=0;const st=R.ts.map((t,k)=>P.findIndex(p=>p.k===k));st.slice(1).forEach((ix,n)=>{if(D[ix]-lb>=5000){lb=D[ix];M.push({t:'brf',at:D[ix],mid:1,from:ix,src:'auto'})}})}
+/* entre cruces: preaviso a 150 m y, al pasar uno, cuánto queda sin cruces. Solo si se conocen los cruces de toda la ruta */
+{const K=M.filter(m=>m.t==='dir'&&!m.alt&&(m.giro||m.an!=null||m.tramo&&m.at>0)).sort((a,b)=>a.at-b.at),kn=czFull(R);let a=0;K.concat([{at:L,fin:1}]).forEach(k=>{const g=k.at-a;
+if(!k.fin&&!k.tramo&&g>400)add('dir',k.at-150,_('En {d}, cruce: {x}',{d:agSp(150),x:lc1(k.txt)}),{pre:lc1(k.txt)});
+if(kn&&g>500)add('dir',a+60,k.fin?_('Sin más cruces marcados hasta el final.'):_('Sin cruces marcados durante {d}.',{d:agSp(g-60)}),{calm:1});a=k.at})}
 /* cambios del guía sobre los automáticos (por sendero, también dentro de rutas): se quitan aquí y su versión editada vive como aviso del guía */
 {const st=R.ts.map((t,k)=>D[P.findIndex(p=>p.k===k)]),ovs=R.ts.map(t=>t._rev||t._pc||t._cut?{}:agOv(t.id));for(let i=M.length-1;i>=0;i--){const m=M[i];if(m.src!=='auto'||m.t==='brf')continue;let j=0;while(j<P.length-1&&D[j]<m.at)j++;const k=P[j].k;m.key=agKey({t:m.t,at:m.at-st[k]});if(ovs[k][m.key])M.splice(i,1)}}
 M.sort((a,b)=>a.at-b.at);return M};
@@ -1894,13 +1916,16 @@ const agDone=(m,delay)=>setTimeout(()=>{if(AG.cur!==m)return;AG.cur=null;clearTi
 while(AG.q.length){const n=AG.q.shift();if(nav&&n.at!=null&&/dir|pil|ser/.test(n.t)&&(nav.ww||n.at<nav.d[nav.i]-30))continue;agPlay(n);return}},delay);
 const agSay=m=>{/* la misma orden dos veces en el mismo sitio (cruce y marca del guía): solo una */if(m.at!=null){const l=AG.ls;if(l&&l.txt===m.txt&&Math.abs(l.at-m.at)<30&&Date.now()-l.h<20000)return;AG.ls={txt:m.txt,at:m.at,h:Date.now()}}if(AG.cur){if(AGT[m.t].p<AGT[AG.cur.t].p){const c=AG.cur;AG.cur=null;clearTimeout(AG.tt);clearTimeout(AG.sf);try{speechSynthesis.cancel()}catch(e){}if(c.brief)AG.hold=false;if(c.t==='his'||c.t==='brf')AG.q.push(c)}else{AG.q.push(m);AG.q.sort((a,b)=>AGT[a.t].p-AGT[b.t].p);return}}agPlay(m)};
 const agCut=()=>{const c=AG.cur;if(!c){agFl().hidden=true;return}AG.cur=null;clearTimeout(AG.tt);clearTimeout(AG.sf);try{speechSynthesis.cancel()}catch(e){}if(c.brief)AG.hold=false;if(c.first){AG.brf=false;agSave();toast(_('Briefing saltado. No sonará al empezar; 📋 Briefing para oírlo'))}agFl().hidden=true;const n=AG.q.shift();if(n)agPlay(n)};
+/* al empezar (o tras cambiar algo) en mitad de un tramo: decir cuánto queda sin cruces */
+const agCalm=()=>{const s=nav.d[nav.i];if(!AG.msgs.some(m=>m.calm&&!m.done&&m.at<s+150))AG.msgs.push({t:'dir',at:s+40,txt:'·',calm:1,src:'auto'})};
+const agRe=()=>{if(!nav||nav.stage!=='run')return;const s=nav.d[nav.i],o=AG.msgs;nav.crz=null;AG.R=nav;AG.msgs=agBuild(nav);AG.msgs.forEach(m=>{if(m.at<s+5||o.some(x=>x.done&&x.txt===m.txt&&Math.abs(x.at-m.at)<5))m.done=1});turnInfo()};
 /* corta lo que suena y vacía la cola */
 const agHush=()=>{AG.q=[];AG.hold=false;AG.cur=null;clearTimeout(AG.tt);clearTimeout(AG.sf);try{speechSynthesis.cancel()}catch(e){}agFl().hidden=true};
 const agStop=()=>{AG.q=[];AG.msgs=[];AG.hold=false;AG.pause=false;const c=AG.cur;AG.cur=null;clearTimeout(AG.tt);clearTimeout(AG.sf);try{speechSynthesis.cancel()}catch(e){}if(agFl())agFl().hidden=true;if(c)void 0};
 
 /* en ruta */
 const agStart=()=>{agUnlock();AG.R=nav;AG.msgs=agBuild(nav);AG.q=[];AG.offW=0;AG.hunt=null;AG.st=0;AG.pause=false;agBar();
-AG.msgs.forEach(m=>{if(m.at<nav.d[nav.i]-30)m.done=1});const b=agBriefTxt(nav,AG.msgs,nav.i,nav.i===0);if(b&&AG.brf!==false){AG.hold=!nav.gps;agSay({t:'brf',txt:b,brief:1,first:1})}else if(b)toast(_('Briefing apagado · 📋 Briefing para oírlo'))};
+AG.msgs.forEach(m=>{if(m.at<nav.d[nav.i]-30)m.done=1});agCalm();const b=agBriefTxt(nav,AG.msgs,nav.i,nav.i===0);if(b&&AG.brf!==false){AG.hold=!nav.gps;agSay({t:'brf',txt:b,brief:1,first:1})}else if(b)toast(_('Briefing apagado · 📋 Briefing para oírlo'))};
 const agTick=off=>{if(!nav||nav.stage!=='run'||!AG.msgs)return;const s=nav.d[nav.i],now=Date.now(),v=AG.v||0,ve=v*(nav.gps?1:AG.mult);
 if(AG.hold||AG.cur&&AG.cur.brief)AG.st=0;else if(v<2){if(!AG.st)AG.st=now}else AG.st=0;const stopped=AG.st&&(now-AG.st)>(nav.gps?5000:1200);
 const g=agGrade(nav,nav.i),fast=v>25||g<-8;
@@ -1908,8 +1933,8 @@ if(off>35&&!AG.offW){AG.offW=1;agSay({t:'seg',txt:_('Te has salido de la ruta. V
 if(huntInside&&AG.hunt!==huntInside){AG.hunt=huntInside;agSay({t:'seg',txt:_('Atención: estás dentro del coto {c} y hoy hay cacería. Sal de la zona.',{c:huntInside})})}
 if(nav.ww)return;const inBrief=AG.cur&&AG.cur.brief;for(const m of AG.msgs){if(m.done)continue;if(inBrief&&m.t!=='seg')continue;if(!agLvlOk(m)){continue}const ah=m.at-s;
 if((m.t==='his'&&!m.mov)||m.t==='brf'){if(stopped&&Math.abs(ah)<400&&!AG.cur){m.done=1;agSay(m)}else if(ah<-600)m.done=1;continue}
-if(ah<-30){m.done=1;continue}
-if(ah<=Math.max(20,ve/3.6*AGT[m.t].lead)){if(m.t==='ser'&&fast)continue;if(m.t==='pil'&&nav.gps&&AG.acc>25){m.done=1;continue}m.done=1;agSay(m)}}
+if(ah<(m.calm?-400:m.pre?-90:-30)){m.done=1;continue}
+if((m.calm||m.pre)?ah<=0:ah<=Math.max(20,ve/3.6*AGT[m.t].lead)){if(m.t==='ser'&&fast)continue;if(m.t==='pil'&&nav.gps&&AG.acc>25){m.done=1;continue}m.done=1;if(m.calm&&m.src==='auto'){const x=calmTxt();if(!x)continue;m.txt=x}if(m.pre&&m.src==='auto')m.txt=_('En {d}, cruce: {x}',{d:agSp(150+ah),x:m.pre});agSay(m)}}
 const nx=AG.msgs.find(m=>!m.done&&agLvlOk(m)&&m.t!=='his'&&m.t!=='brf');const e=$('#agnx');if(e)e.textContent=nx?AGT[nx.t].i+' '+agSp(Math.max(0,nx.at-s))+': '+nx.txt.split('.')[0]:_('Sin más avisos')};
 const agBar=()=>{const b=$('#agbar');if(!b)return;$('#aglvl').textContent=AGL[AG.lvl];$('#agvoz').textContent=AG.voice?_('🔊 Voz'):_('🔇 Sin voz');$('#agsim').hidden=!!(nav&&nav.gps);$('#agnx').parentElement.style.display=nav&&nav.gps?'none':'';$('#agpau').textContent=AG.pause?_('▶ Seguir'):_('⏸ Parada');$('#agx').textContent='×'+AG.mult};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ag]');if(!b){if(e.target.closest('#agfl'))agCut();return}const a=b.dataset.ag;agUnlock();
