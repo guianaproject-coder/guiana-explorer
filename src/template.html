@@ -445,6 +445,20 @@ main{padding-bottom:0}
 .navbanner.on~.zonebar{display:none}
 .navbanner #navx{min-height:44px;padding:0 14px;font-size:15px}
 
+/* ===== Sentido, traza y punto de arranque (26 dic 2026) ===== */
+.toast{z-index:2600}/* por encima del roadbook y del panel de marcar: antes la confirmación quedaba tapada */
+body:has(.navr:not([hidden]),.navq:not([hidden]),.mkp) .toast{bottom:auto;top:calc(env(safe-area-inset-top) + 12px)}
+.navarr svg{display:block;width:32px;height:32px}
+.navr,.navq{position:fixed;left:50%;transform:translateX(-50%);width:min(480px,100%);bottom:0;background:#0E2E44;color:#fff;border-radius:18px 18px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;box-shadow:0 -6px 24px rgba(0,0,0,.4)}
+.navr{z-index:1010}.navq{z-index:1300;border-top:4px solid #C6F432}.navr[hidden],.navq[hidden]{display:none}
+.navr>span,.navq>b{font-weight:700;font-size:17px}.navr small{color:#B8CCD8;font-weight:500;font-size:13px}
+.nr2,.navq div{display:grid;grid-template-columns:1fr 1fr;gap:10px}.navq div button:only-child{grid-column:1/-1}
+.nr2 button,.navq button{min-height:68px;border-radius:14px;border:2px solid #2c5470;background:#163d57;color:#fff;font:600 16px Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 8px;touch-action:manipulation}
+.nr2.s button{min-height:54px;font-size:14px}.nr2 button.on{border-color:#C6F432;background:#24503a}.nr2 button.on small{color:#fff}
+.navr .go,.navq .p{background:#C6F432;color:#0E2E44;border:0}.navr .go{min-height:62px;border-radius:14px;font:700 20px "Space Grotesk",sans-serif}.navr .go:disabled{background:#2c5470;color:#B8CCD8;font-size:15px}
+.app:has(.navr:not([hidden])) :is(.mact,.mapfab,.zonebar,.svpill){display:none!important}
+.rbtop span.rbtr{color:#8FC2FF;font-weight:700;margin-left:8px}.rbtop span{display:inline}.rbtop .rbtr[hidden],.rbtop button[hidden]{display:none}
+
 /* ===== Degradados con moderación (dic 2026): solo tarjetas destacadas, con el color de su función ===== */
 .app .gx{color:#fff;border:0!important;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .gx h1,.gx h2{color:#fff!important}
@@ -699,13 +713,14 @@ details.dl .dico{background:light-dark(#EDE7FE,#2A2350);color:var(--c-plan-t)}de
 
 <section class="view" id="v-mapa">
   <div class="mapbar" role="group" aria-label="Ver trails o rutas"><button type="button" id="mT" class="on">Trails</button><button type="button" id="mR">Rutas sugeridas</button></div>
-  <div class="navbanner" id="navb" role="status"><span id="navt">Navegación simulada</span><button type="button" id="navgo" hidden>Empezar navegación</button><button type="button" id="navrev" hidden aria-label="Cambiar el sentido de la ruta">⇄ Sentido</button><button type="button" id="navrb" hidden>Roadbook</button><button type="button" id="navx" aria-label="Salir de la ruta y volver al mapa general">✕ Salir</button></div>
+  <div class="navbanner" id="navb" role="status"><span id="navt">Navegación simulada</span><button type="button" id="navrev" hidden aria-label="Cambiar el sentido de la ruta">⇄</button><button type="button" id="navrb" hidden>Roadbook</button><button type="button" id="navx" aria-label="Salir de la ruta y volver al mapa general">✕ Salir</button></div>
   <div class="mact"><button type="button" class="rc" id="rcbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3.5 3.5 0 000-7H9a3.5 3.5 0 010-7h6.5"/></svg>Rutas cerca</button><button type="button" class="sv" id="svbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9a3 3 0 100 6M8 11h5M8 13h5"/></svg>Servicios</button></div>
   <button type="button" class="svpill" id="svpill" hidden aria-label="Servicios cercanos"></button>
   <div class="mapfab" role="group" aria-label="Controles del mapa"><button type="button" id="capbtn" aria-label="Capas del mapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button><button type="button" id="locme" aria-label="Centrar en mi posición"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></button><button type="button" id="to3d" aria-label="Ver en 3D">3D</button><button type="button" id="filbtn" aria-label="Filtros"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><i class="fdot" hidden></i></button></div>
   <div class="zonebar" id="zonebar" role="group" aria-label="Sectores de la zona"></div>
   <div class="cotochip" id="cotochip" role="status" hidden onclick="this.classList.toggle('open')"></div>
   <div id="map" aria-label="Mapa del destino"></div>
+  <div class="navr" id="navr" hidden></div>
 </section>
 
 <section class="view" id="v-mapa3d">
@@ -918,7 +933,7 @@ __CUENTA_VIEWS__
 <div class="sheet" id="sheet" role="dialog" aria-label="Detalle"></div>
 <div class="agfl" id="agfl" hidden role="alert" aria-live="assertive"></div>
 <div class="rb" id="rb" hidden role="region" aria-label="Roadbook de navegación">
-  <div class="rbtop"><div><b id="rbname">—</b><span id="rbrem"></span></div><button type="button" id="rbmap">Mapa</button><button type="button" class="x" id="rbx">Salir</button></div>
+  <div class="rbtop"><div><b id="rbname">—</b><span id="rbrem"></span><span id="rbtr" class="rbtr" hidden aria-label="Traza grabada"></span></div><button type="button" id="rbrev" hidden aria-label="Cambiar el sentido de la ruta">⇄</button><button type="button" id="rbmap">Mapa</button><button type="button" class="x" id="rbx">Salir</button></div>
   <div class="rbal" id="rbal" hidden role="alert"></div>
   <div class="rbmain" role="status" aria-live="polite"><svg id="rbarr" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 L56 30 H41 V60 H23 V30 H8 Z" fill="#79FCB0"/></svg><b id="rbdist">—</b><span id="rbtxt">Sigue el trazado</span></div>
   <div class="rbnext" id="rbnext"><svg id="rbnarr" width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 L56 30 H41 V60 H23 V30 H8 Z" fill="#B8CCD8"/></svg><span id="rbntxt">Después: —</span></div>
@@ -932,6 +947,7 @@ __CUENTA_VIEWS__
   <button type="button" class="rbsv" id="rbsv" hidden aria-label="Servicios cercanos"></button>
   <div class="rbprof" id="rbprof"></div>
 </div>
+<div class="navq" id="navq" role="alert" hidden></div>
 <div class="navprof" id="navprof"><button type="button" class="np" id="npt" aria-expanded="false" aria-controls="npb"><span id="nps">Perfil</span><span id="npa">▲ Ver perfil</span></button><div class="npb" id="npb"><div id="npw"></div><div class="npl"><span id="npl0"></span><span id="npl1"></span><span id="npl2"></span></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -941,6 +957,7 @@ __CUENTA_VIEWS__
   <a class="it" href="#gran-corta" id="drwtr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Trails del destino</a>
   <a class="it" href="#inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Zonas de Ride Bierzo</a>
   <a class="it" href="#ahorro"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.5 13.5 20.5a2 2 0 0 1-2.8 0L3 12.8V4h8.8l8.7 8.7a2 2 0 0 1 0 .8z"/><circle cx="7.5" cy="8" r="1.2"/></svg>Cashback</a>
+  <a class="it" href="#salidas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c4 0 3-7 7-7s3-7 9-7"/><circle cx="4" cy="19" r="1.5"/><circle cx="20" cy="5" r="1.5"/></svg>Mis salidas</a>
   <a class="it" href="#cuenta"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Tu cuenta</a>
   <a class="it" href="#autor"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Ruta de autor</a>
   <a class="it" href="#fondo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4-3-7-6.5-7-10a7 7 0 0114 0c0 3.5-3 7-7 10z"/><path d="M12 8v6M9 11h6"/></svg>Fondo de Senderos</a>
@@ -1220,7 +1237,7 @@ loadMeteo();setInterval(loadMeteo,15*60*1000);
 
 /* brújula */
 let hdg=null,rot=0,cmpOn=false;
-const CARD=WDIR;
+const RUMBO=WDIR;
 const setHdg=h=>{if(h==null||isNaN(h))return;h=(h%360+360)%360;const target=-h;let d=((target-rot)%360+540)%360-180;rot+=d;hdg=h;
 $('#rose').style.transform='rotate('+rot.toFixed(1)+'deg)';$('#cmpt').textContent=CARD[Math.round(h/45)%8]+' '+Math.round(h)+'°'};
 const onOri=e=>{let h=null;if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)h=360-e.alpha;
@@ -1560,8 +1577,8 @@ const mTxt=m=>m.t==='end'?'Final de la ruta':m.t==='trail'?'Enlaza con '+m.name:
 const mRot=m=>m.t==='turn'?m.a:0;const fmtM=d=>d<1000?Math.round(d/5)*5+' m':fmtD(d);
 const jn=(i,n=2)=>{const P=nav.pts,D=nav.d,L=D[D.length-1],out=[];for(let b=i+1;b<P.length&&out.length<n;b++)if(P[b].k!==P[b-1].k){const sd=agSide(nav,b);out.push({t:'trail',a:Math.max(-135,Math.min(135,sd.an)),dist:D[b]-D[i],name:nm(nav.ts[P[b].k])})}
 /* cruces con orden (trazador o «Detectar cruces»): la flecha apunta al siguiente, igual que la voz */
-if(nav.ts.some(t=>t.cruces||agGuia(t.id).some(g=>g.an!=null))){if(!nav.crz){nav.crz=[];nav.ts.forEach((t,k)=>{const s0=D[P.findIndex(p=>p.k===k)];let cs=(t.cruces||[]).filter(c=>c.txt).map(c=>({at:s0+c.at,a:c.an,txt:c.txt,via:c.via}));nav.crz.push(...cs);
- agGuia(t.id).filter(g=>g.an!=null&&g.ll).forEach(g=>{let bi=-1,bd=1e9;P.forEach((p,ix)=>{if(p.k!==k)return;const dd=hav(g.ll,p.ll);if(dd<bd){bd=dd;bi=ix}});if(bi>=0&&bd<60)nav.crz.push({at:D[bi],a:g.an,txt:g.txt,via:''})})})}
+if(nav.ts.some(t=>t.cruces||agGuiaR(t).some(g=>g.an!=null))){if(!nav.crz){nav.crz=[];nav.ts.forEach((t,k)=>{const s0=D[P.findIndex(p=>p.k===k)];let cs=(t.cruces||[]).filter(c=>c.txt).map(c=>({at:s0+c.at,a:c.an,txt:c.txt,via:c.via}));nav.crz.push(...cs);
+ agGuiaR(t).filter(g=>g.an!=null&&g.ll).forEach(g=>{let bi=-1,bd=1e9;P.forEach((p,ix)=>{if(p.k!==k)return;const dd=hav(g.ll,p.ll);if(dd<bd){bd=dd;bi=ix}});if(bi>=0&&bd<60)nav.crz.push({at:D[bi],a:g.an,txt:g.txt,via:''})})})}
  nav.crz.filter(c=>c.at>D[i]+2).forEach(c=>out.push({t:'turn',a:Math.max(-135,Math.min(135,c.a)),dist:c.at-D[i],name:c.via,txt:c.txt}));out.sort((x,y)=>x.dist-y.dist);out.length=Math.min(out.length,n)}
 if(out.length<n)out.push({t:'end',dist:L-D[i]});return out};
 const jTxt=m=>m.t==='turn'?m.txt.replace(/\.$/,''):m.t==='end'?(nav.ts.length>1?_('Final de la ruta'):_('Final del sendero')):_(Math.abs(m.a)<30?'Recto por {n}':m.a>0?'A la derecha por {n}':'A la izquierda por {n}',{n:m.name});
@@ -1581,23 +1598,96 @@ const appEl=document.querySelector('.app');
 /* sentido de marcha: doble sentido se puede invertir; sentido único avisa si vas al revés */
 const navPts=ts=>{const pts=[];ts.forEach((t,k)=>t.c.forEach(p=>pts.push({ll:[p[0],p[1]],e:p[2],k})));const d=[0];for(let i=1;i<pts.length;i++)d.push(d[i-1]+hav(pts[i-1].ll,pts[i].ll));return[pts,d]};
 const isBoth=t=>/ambos/.test(t.sentido||'');
-const navBoth=()=>!!nav&&nav.ts.every(isBoth);
-const navRev=()=>{const n=nav.pts.length,i=n-1-nav.i;nav.ts=nav.ts.slice().reverse().map(t=>Object.assign({},t,{c:t.c.slice().reverse()}));[nav.pts,nav.d]=navPts(nav.ts);nav.i=i;nav.mx=nav.d[i];nav.ww=0;nav.hb=0;nav.rev=!nav.rev;nav.sd=null;
-if(nav.stage==='run'){npBuild();$('#rbname').textContent=nav.ts.map(nm).join(' → ');$('#rbprof').innerHTML=pwHTML(nav.ts,'',{});nav.rbp=$('#rbprof [data-pw]');pwDraw(nav.rbp);npPaint();AG.R=nav;AG.msgs=agBuild(nav);AG.msgs.forEach(m=>{if(m.at<nav.d[nav.i]-30)m.done=1})}};
-const navDir=pos=>{const s=nav.d[nav.i],t=nav.ts[nav.pts[nav.i].k];if(nav.mx==null)nav.mx=s;
-const h=pos&&pos.coords.heading,sp=pos&&pos.coords.speed;if(typeof h==='number'&&!isNaN(h)&&sp>1.5){const q=agAhead(nav,nav.i,30);if(q>nav.i){let df=Math.abs(brg(nav.pts[nav.i].ll,nav.pts[q].ll)-h)%360;if(df>180)df=360-df;nav.hb=df>140?(nav.hb||0)+1:0;nav.hf=df<45?(nav.hf||0)+1:0}}
-if(!nav.ww){if(s>nav.mx)nav.mx=s;if(nav.mx-s>40||nav.hb>=3){
-if(navBoth()){navRev();agSay({t:'dir',txt:_('Vas en sentido contrario. Es de doble sentido: la ruta se ha dado la vuelta.')});toast(nav.rev?_('⇄ Sentido cambiado: haces la ruta al revés'):_('Sentido original de la ruta'));return}
-if(isBoth(t)){nav.mx=s;nav.hb=0;return}
-nav.ww=1;nav.ref=s;nav.wwT=0}}
-else{if(s<nav.ref)nav.ref=s;if(s>nav.ref+15||nav.hf>=2){nav.ww=0;nav.mx=s;nav.hb=0;toast(_('Sentido correcto. Sigue.'))}}
-if(nav.ww&&Date.now()-(nav.wwT||0)>20000){nav.wwT=Date.now();agSay({t:'seg',txt:_('Atención: vas en sentido contrario. {n} es de sentido único. Da la vuelta.',{n:nm(t)})});if(navigator.vibrate)navigator.vibrate([300,150,300,150,300])}};
-const startNav=(ids,gps)=>{stopNav(true);const ts=ids.map(i=>byId[i]);const[pts,d]=navPts(ts);
-nav={ts,pts,d,i:0,gps:!!gps,stage:gps?'approach':'ready',total:ts.reduce((a,t)=>a+secs(t.tiempo_medio),0)};
-if(gps){if(!navigator.geolocation){nav=null;toast(_('Este navegador no da acceso al GPS. Usa "Simular llegada".'));return}
-gpsW=navigator.geolocation.watchPosition(onPos,err=>{if(err.code!==1&&nav&&nav.fix){if(Date.now()-(nav.gw||0)>30000){nav.gw=Date.now();toast(_('Señal GPS débil: sigo con la última posición'))}return}stopNav(true);toast(err.code===1?_('Permiso de ubicación denegado. Actívalo o usa "Simular llegada".'):_('No llega la señal GPS. Prueba al aire libre o usa "Simular llegada".'))},{enableHighAccuracy:true,maximumAge:2000,timeout:20000})}
-location.hash='#mapa'};
-const stopNav=quiet=>{agStop();if(gpsW!==null){navigator.geolocation.clearWatch(gpsW);gpsW=null}$('#navprof').classList.remove('on');$('#rb').hidden=true;$('#navrb').hidden=true;wake(false);if(!nav)return;clearInterval(nav.tm);if(nav.mk&&map)map.removeLayer(nav.mk);if(nav.acc&&map)map.removeLayer(nav.acc);nav=null;slides=BASE.map(x=>x.slice());$('#navb').classList.remove('on','ready');appEl.classList.remove('navmode');sheet.classList.remove('on');if(typeof avL!=='undefined'&&avL)avL.clearLayers();map&&setTimeout(()=>{map.invalidateSize();lastFit=null;fitDest()},300);$('#navgo').hidden=true;$('#navrev').hidden=true;$('#navb').classList.remove('ww');slide=0;paintCar();altPaint();if(!quiet)toast(_('Navegación terminada'))};
+const navBoth=()=>!!nav&&nav.both;
+const swLR=x=>(x||'').replace(/izquierda|derecha|\bleft\b|\bright\b/gi,m=>{const y={izquierda:'derecha',derecha:'izquierda',left:'right',right:'left'}[m.toLowerCase()];return m[0]===m[0].toUpperCase()?y[0].toUpperCase()+y.slice(1):y});
+const flA=a=>a==null||Math.abs(a)===180?a:-a;
+const trkL=c=>{let L=0;for(let i=1;i<c.length;i++)L+=hav(c[i-1],c[i]);return L};
+const hms=x=>[x/3600|0,(x/60|0)%60,Math.round(x%60)].join(':');
+/* sendero al revés: puntos, cruces y sus flechas. El nombre de la vía se quita porque era el del otro sentido */
+const flipT=t=>{const c=t.c.slice().reverse(),L=trkL(c);return Object.assign({},t,{c,_rev:!t._rev,cruces:t.cruces?t.cruces.map(x=>Object.assign({},x,{at:L-x.at,an:flA(x.an),txt:swLR(x.txt).replace(/ por .*$/,'.'),via:''})).reverse():t.cruces})};
+/* índice del trazado para una posición. tg: metros donde se espera estar; want: rumbo con el que se quiere salir (desempata donde el trazado se pisa) */
+const navFind=(P,D,ll,tg,want)=>{let bi=0,bs=1e9;for(let i=0;i<P.length;i++){let x=hav(ll,P[i].ll);if(x>bs)continue;if(tg!=null)x+=.03*Math.abs(D[i]-tg);
+if(want!=null){let q=i;while(q<P.length-1&&D[q]-D[i]<25)q++;x+=q===i||Math.abs(dAng(brg(P[i].ll,P[q].ll),want))>90?40:0}if(x<bs){bs=x;bi=i}}return bi};
+/* ruta circular empezada en un punto cualquiera: se gira el trazado para que salga de ahí y vuelva ahí */
+const cutTs=(ts,ll,want)=>{const[P,D]=navPts(ts),j=navFind(P,D,ll,null,want);if(j===0||j===P.length-1)return ts;
+const k=P[j].k,a=P.findIndex(p=>p.k===k),m=j-a,t=ts[k],c=t.c,s0=D[j]-D[a],SL=trkL(c),X=t.cruces,x1=X&&X.filter(x=>x.at>=s0).map(x=>Object.assign({},x,{at:x.at-s0})),x0=X&&X.filter(x=>x.at<s0);
+if(ts.length===1){const g=hav(c[c.length-1],c[0]);return[Object.assign({},t,{_cut:1,c:c.slice(m).concat(c.slice(0,m+1)),cruces:X&&x1.concat(x0.map(x=>Object.assign({},x,{at:x.at+SL-s0+g})))})]}
+const pc=(cc,cr)=>Object.assign({},t,{c:cc,_pc:1,cruces:cr,tiempo_medio:hms(secs(t.tiempo_medio)*trkL(cc)/(SL||1))}),A=pc(c.slice(m),x1),B=pc(c.slice(0,m+1),x0);
+return(A.c.length>1?[A]:[]).concat(ts.slice(k+1),ts.slice(0,k),B.c.length>1?[B]:[])};
+/* (re)construye el trazado que se navega a partir de la ruta original, el sentido y el punto de arranque */
+const navMake=()=>{let ts=nav.rev?nav.base.map(flipT).reverse():nav.base;if(nav.cut)ts=cutTs(ts,nav.cut,nav.want);nav.ts=ts;[nav.pts,nav.d]=navPts(ts);nav.L=nav.d[nav.d.length-1];nav.i=Math.min(nav.i,nav.pts.length-1);nav.sd=null;nav.crz=null;nav.hb=nav.hf=0;nav.ww=0;nav.far=0};
+const navS=()=>nav.base[0].c[0];
+/* coloca el arranque en ll */
+const navPlace=ll=>{if(!nav.loop){const i=navFind(nav.pts,nav.d,ll,nav.tg,nav.want);nav.i=nav.d[i]<30?0:i}
+else if(!nav.res&&hav(ll,navS())<40){if(nav.cut){nav.cut=null;navMake()}nav.i=0}
+else if(nav.res||nav.fin==='orig')nav.i=navFind(nav.pts,nav.d,ll,nav.tg,nav.want);
+else{nav.cut=ll;navMake();nav.i=0}0};
+const navLL=()=>nav.gps&&ME.ll?ME.ll:nav.pts[nav.i].ll;
+const navHead=(i,m)=>{const P=nav.pts,D=nav.d;let q=i;while(q<P.length-1&&D[q]-D[i]<m)q++;return q>i?brg(P[i].ll,P[q].ll):null};
+const navRev=()=>{const h=navHead(nav.i,25),p=nav.L-nav.d[nav.i],ll=navLL(),mid=nav.stage==='run'||nav.res;nav.rev=!nav.rev;nav.dirSet=1;nav.want=h==null||nav.stage==='approach'?null:(h+180)%360;navMake();
+if(nav.stage==='approach'){nav.i=0;return}
+if(!mid){navPlace(ll);if(!nav.loop&&nav.L-nav.d[nav.i]<30){nav.stage='approach';nav.i=0}return}
+nav.i=navFind(nav.pts,nav.d,ll,p,nav.want);
+/* media vuelta en una circular con poco hecho: se hace la vuelta entera en el otro sentido, no los metros que faltan hasta la salida */
+if(nav.loop&&nav.L-nav.d[nav.i]<nav.L/2){nav.cut=hav(ll,navS())<40?null:ll;navMake();nav.i=0}
+nav.tg=nav.d[nav.i]};
+/* tras cambiar el sentido: mapa, perfil, roadbook y audioguía */
+const navRefresh=()=>{navDraw();if(nav.stage!=='run'){runNav();return}npBuild();$('#navprof').classList.toggle('on',!rbOn);$('#rbname').textContent=nav.ts.map(nm).join(' → ');$('#rbprof').innerHTML=pwHTML(nav.ts,'',{});nav.rbp=$('#rbprof [data-pw]');pwDraw(nav.rbp);
+AG.R=nav;AG.msgs=agBuild(nav);AG.q=AG.q.filter(m=>m.at==null);AG.msgs.forEach(m=>{if(m.at<nav.d[nav.i]-30)m.done=1});navAsk(false);paintNav(navLL(),null,0);trSave()};
+const navTurn=()=>{if(!navBoth()){toast(_('Esta ruta tiene tramos de sentido único: no se puede invertir'));return}navRev();navRefresh();toast(_('⇄ Sentido cambiado')+(nav&&nav.stage==='run'?' · '+_('Quedan {d}',{d:fmtD(nav.L-nav.d[nav.i])}):''))};
+/* ¿vas al revés? Se mira el rumbo real, medido entre posiciones separadas 20 m o más (según la precisión del GPS, para que el ruido al estar parado no cuente); hacen falta dos seguidas. La app avisa una vez y decide el ciclista: nunca da la vuelta a la ruta sola */
+const navDir=(ll,acc,off)=>{if(acc>30||off>25)return;if(!nav.hp){nav.hp=ll;return}const m=hav(nav.hp,ll);if(m<Math.max(20,2.5*acc))return;const h=brg(nav.hp,ll);nav.hp=ll;if(m>120)return;const a=navHead(nav.i,25);if(a==null)return;const df=Math.abs(dAng(a,h));
+if(df<70){nav.hb=0;nav.hf++;if(nav.ww&&nav.hf>=1){nav.ww=0;nav.wwq=0;if(!nav.both)nav.mute=0;navAsk(false);toast(_('Sentido correcto. Sigue.'))}}
+else if(df>120){nav.hf=0;nav.hb++}
+if(nav.hb>=2&&!nav.ww){const j=navFind(nav.pts,nav.d,ll,nav.d[nav.i],h),b=navHead(j,25);
+/* el trazado también pasa por aquí en este sentido (ida y vuelta, ochos): se sigue por ese tramo */
+if(b!=null&&hav(ll,nav.pts[j].ll)<30&&Math.abs(dAng(b,h))<60){nav.i=j;nav.hb=0;return}
+nav.ww=1;nav.wwT=0;if(!nav.mute)navAsk(true)}
+if(nav.ww&&!nav.mute&&(nav.both?!nav.wwq:Date.now()-nav.wwT>30000)){nav.wwq=1;nav.wwT=Date.now();const t=nav.ts[nav.pts[nav.i].k];agSay({t:nav.both?'dir':'seg',txt:nav.both?_('Vas al revés de como está puesta la ruta. Puedes cambiar el sentido en la pantalla.'):_('Atención: vas en sentido contrario. {n} es de sentido único. Da la vuelta.',{n:nm(t)})});try{navigator.vibrate&&navigator.vibrate(nav.both?200:[300,150,300,150,300])}catch(e){}}};
+const navAsk=on=>{const q=$('#navq');q.hidden=!on;if(!on)return;const b=nav.both;q.innerHTML=`<b>${b?_('Vas al revés de como está puesta la ruta'):_('⛔ Vas en sentido contrario')}</b><span>${b?_('¿Quieres hacerla en este sentido?'):_('Este tramo es de sentido único: puede venir gente de frente.')}</span><div>${b?`<button type="button" class="p" data-nq="flip">⇄ ${_('Cambiar el sentido')}</button>`:''}<button type="button" data-nq="mute">${_('No avisar más')}</button></div>`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nq]');if(!b||!nav)return;if(b.dataset.nq==='flip')navTurn();else{nav.mute=1;navAsk(false);if(AG.cur&&/dir|seg/.test(AG.cur.t))agCut();toast(_('Hecho: no te aviso más del sentido'));trSave()}});
+/* panel de salida: sentido, final y empezar */
+const NRUMBO=['el norte','el noreste','el este','el sureste','el sur','el suroeste','el oeste','el noroeste'];
+const cardN=h=>_('hacia {x}',{x:_(NRUMBO[Math.round(((h%360)+360)%360/45)%8])});
+const navInfo=()=>{const i=nav.i,P=nav.pts,D=nav.d,n=P.length;let h=navHead(i,60),j=i===0&&nav.loop?n-1:i,q=j;while(q>0&&D[j]-D[q]<60)q--;const back=q<j?brg(P[j].ll,P[q].ll):null;
+return{now:{h,m:nav.L-D[i]},alt:{h:back,m:nav.loop?(nav.fin==='orig'||nav.res?D[i]||nav.L:nav.L):D[i]}}};
+const navPanel=msg=>{const e=$('#navr');if(!nav||nav.stage==='run'){e.hidden=true;return}const rd=nav.stage==='ready',f=navInfo(),opt=r=>{const x=!!nav.rev===r?f.now:f.alt;return `<button type="button" data-nr="${r?1:0}" class="${!!nav.rev===r?'on':''}" aria-pressed="${!!nav.rev===r}"><b>${r?'⇄ '+_('Al revés'):'➜ '+_('Como está puesta')}</b><small>${!rd?_('sigue las flechas del mapa'):x.m<30&&!nav.loop?_('empieza en el otro extremo'):(x.h!=null?cardN(x.h)+' · ':'')+fmtD(x.m)}</small></button>`};
+e.innerHTML=`<span>${msg||(nav.loop&&nav.i===0&&!nav.cut?_('Estás en la salida'):nav.i>0||nav.cut?_('Empiezas aquí, en mitad de la ruta'):_('Estás en la salida'))}</span>
+${nav.both?`<div class="nr2" role="group" aria-label="${_('Sentido de la ruta')}">${opt(false)}${opt(true)}</div>`:`<small>${_('Ruta de sentido único: sigue las flechas del mapa.')}</small>`}
+${rd&&nav.loop&&!nav.res&&(nav.cut||nav.fin==='orig')?`<div class="nr2 s" role="group" aria-label="${_('Dónde acaba')}"><button type="button" data-nf="loop" class="${nav.fin==='orig'?'':'on'}">${_('Vuelta entera')}<small>${_('acabas aquí mismo')}</small></button><button type="button" data-nf="orig" class="${nav.fin==='orig'?'on':''}">${_('Hasta la salida')}<small>${_('acabas donde empieza la ruta')}</small></button></div>`:''}
+<button type="button" class="go" id="nrgo"${rd?'':' disabled'}>${rd?'▶ '+_('Empezar'):_('Acércate al trazado para empezar')}</button>`;e.hidden=false};
+document.addEventListener('click',e=>{const r=e.target.closest('[data-nr]'),f=e.target.closest('[data-nf]');if(!nav)return;if(r){if(!!+r.dataset.nr!==!!nav.rev){navRev();navRefresh()}nav.dirSet=1}
+else if(f){nav.fin=f.dataset.nf;nav.want=navHead(nav.i,25);nav.tg=null;nav.cut=null;navMake();navPlace(navLL());navRefresh()}else if(e.target.closest('#nrgo'))navGo()});
+/* la ruta que navegas, con flechas de sentido, y encima tu traza */
+const NL={g:null,ar:null};
+const navClear=()=>{if(map){if(NL.g)map.removeLayer(NL.g);if(NL.ar)map.removeLayer(NL.ar)}NL.g=NL.ar=null};
+const navDraw=()=>{if(!map||!nav)return;navClear();const ll=nav.pts.map(p=>p.ll);NL.g=L.layerGroup([L.polyline(ll,{color:'#0E2E44',weight:14,opacity:.95,interactive:false}),L.polyline(ll,{color:'#C6F432',weight:8,interactive:false})]).addTo(map);NL.ar=L.layerGroup().addTo(map);
+if(!NL.on){NL.on=1;map.on('moveend zoomend',navArrows)}navArrows();trDraw();if(nav.acc)nav.acc.bringToFront();if(nav.mk)nav.mk.bringToFront()};
+const navArrows=()=>{if(!nav||!NL.ar||!map)return;NL.ar.clearLayers();const P=nav.pts,D=nav.d,mp=40075016*Math.cos(P[0].ll[0]*Math.PI/180)/256/2**map.getZoom(),st=Math.max(12,85*mp),B=map.getBounds().pad(.1),run=nav.stage==='run',a=D[nav.i]+(run?45*mp:st/3),z=run?Math.min(nav.L,a+Math.max(1500,12*st)):nav.L;let i=nav.i,n=0;const px=[];
+for(let s=a;s<z&&n<70;s+=st){while(i<P.length-2&&D[i+1]<s)i++;if(!P[i+1])break;const f=D[i+1]>D[i]?Math.min(1,(s-D[i])/(D[i+1]-D[i])):0,p=[P[i].ll[0]+(P[i+1].ll[0]-P[i].ll[0])*f,P[i].ll[1]+(P[i+1].ll[1]-P[i].ll[1])*f];if(!B.contains(p))continue;
+const q=map.latLngToLayerPoint(p);if(px.some(o=>o.distanceTo(q)<34))continue;px.push(q);n++;
+L.marker(p,{interactive:false,keyboard:false,icon:L.divIcon({className:'navarr',iconSize:[32,32],html:`<svg viewBox="0 0 32 32" style="transform:rotate(${Math.round(brg(P[i].ll,P[i+1].ll))}deg)"><circle cx="16" cy="16" r="14.5" fill="#0E2E44" stroke="#fff" stroke-width="2"/><path d="M16 5 L25 21 L16 17 L7 21Z" fill="#C6F432"/></svg>`})}).addTo(NL.ar)}};
+/* ===== Traza: se graba siempre al navegar con GPS. En curso va a localStorage (ge-salida) para sobrevivir a recargas; al acabar pasa a «Mis salidas» (src/extras.html). Nunca sale del aparato ===== */
+let TRK=null;const TRS='ge-salida';
+const trRead=()=>{try{return JSON.parse(localStorage.getItem(TRS)||'null')}catch(e){return null}};
+const trSave=()=>{if(!TRK)return;if(nav&&nav.stage==='run')TRK.nav={rev:nav.rev?1:0,cut:nav.cut,want:nav.want,fin:nav.fin,s:nav.d[nav.i],mute:nav.mute};TRK.t1=Date.now();TRK.n=0;try{localStorage.setItem(TRS,JSON.stringify(TRK))}catch(e){if(!TRK.full){TRK.full=1;toast(_('No queda sitio en el móvil para guardar la traza'))}}};
+const trStart=()=>{const o=trRead();if(o&&!TRK)salFin(o);if(TRK)return;const t0=Date.now();TRK={id:'s'+t0.toString(36),ids:nav.ids,name:nav.base.map(nm).join(' → '),t0,t1:t0,d:0,seg:[[]],mk:[]};trSave()};
+const trAdd=(ll,alt,acc,sp)=>{if(!TRK||acc>35||typeof sp==='number'&&sp>=0&&sp<.4)return;let g=TRK.seg[TRK.seg.length-1];const l=g[g.length-1];if(l){const dd=hav(l,ll);if(dd<Math.max(5,.8*acc))return;if(dd>150){g=[];TRK.seg.push(g)}else TRK.d+=dd}
+g.push([+ll[0].toFixed(6),+ll[1].toFixed(6),alt==null?null:Math.round(alt),Math.round((Date.now()-TRK.t0)/1000)]);TRK.n=(TRK.n||0)+1;if(TRK.n>=5||g.length<3)trSave();if(TRL.g){const x=trLL(TRK);TRL.a.setLatLngs(x);TRL.b.setLatLngs(x)}$('#rbtr').textContent='● '+fmtD(TRK.d)};
+const TRL={g:null,a:null,b:null};
+const trLL=o=>o.seg.map(g=>g.map(p=>[p[0],p[1]]));
+const trDraw=()=>{if(!map)return;if(TRL.g){map.removeLayer(TRL.g);TRL.g=null}if(!TRK)return;const l=trLL(TRK);TRL.a=L.polyline(l,{color:'#fff',weight:8,interactive:false});TRL.b=L.polyline(l,{color:'#1F6FD1',weight:5,interactive:false});TRL.g=L.layerGroup([TRL.a,TRL.b]).addTo(map);TRK.mk.forEach(m=>salPin(m).addTo(TRL.g))};
+const trEnd=()=>{if(TRL.g&&map)map.removeLayer(TRL.g);TRL.g=null;if(!TRK)return;trSave();const o=TRK;TRK=null;salFin(o)};
+['pagehide','visibilitychange'].forEach(ev=>(ev==='pagehide'?window:document).addEventListener(ev,()=>{if(ev==='pagehide'||document.visibilityState==='hidden')trSave()}));
+const startNav=(ids,gps,res)=>{stopNav(true,!!res);const ts=ids.map(i=>byId[i]);const Q=$('#navq');Q.hidden=true;
+nav={ids,base:ts,i:0,rev:false,cut:null,gps:!!gps,stage:gps?'approach':'ready',both:ts.every(isBoth),total:ts.reduce((a,t)=>a+secs(t.tiempo_medio),0)};
+{const[p,d]=navPts(ts);nav.loop=d[d.length-1]>300&&hav(p[0].ll,p[p.length-1].ll)<60}
+if(res){const n=res.nav||{};TRK=res;Object.assign(nav,{res:1,dirSet:1,rev:!!n.rev,cut:n.cut||null,want:n.want,fin:n.fin,tg:n.s||0,mute:n.mute})}
+navMake();
+if(gps){if(!navigator.geolocation){nav=null;TRK=null;toast(_('Este navegador no da acceso al GPS. Usa "Simular llegada".'));return}
+gpsW=navigator.geolocation.watchPosition(onPos,err=>{if(err.code!==1&&nav&&(nav.fix||nav.res||nav.stage==='approach')){if(Date.now()-(nav.gw||0)>30000){nav.gw=Date.now();toast(nav.fix?_('Señal GPS débil: sigo con la última posición'):_('Buscando señal GPS…'))}return}stopNav(true,true);toast(err.code===1?_('Permiso de ubicación denegado. Actívalo o usa "Simular llegada".'):_('No llega la señal GPS. Prueba al aire libre o usa "Simular llegada".'))},{enableHighAccuracy:true,maximumAge:2000,timeout:20000})}
+if(location.hash==='#mapa'&&map)runNav();else location.hash='#mapa'};
+const stopNav=(quiet,keep)=>{agStop();navClear();$('#navr').hidden=true;$('#navq').hidden=true;if(keep){trSave();TRK=null;if(TRL.g&&map)map.removeLayer(TRL.g);TRL.g=null;setTimeout(salAsk,0)}else trEnd();if(gpsW!==null){navigator.geolocation.clearWatch(gpsW);gpsW=null}$('#navprof').classList.remove('on');$('#rb').hidden=true;$('#navrb').hidden=true;wake(false);if(!nav)return;clearInterval(nav.tm);if(nav.mk&&map)map.removeLayer(nav.mk);if(nav.acc&&map)map.removeLayer(nav.acc);nav=null;slides=BASE.map(x=>x.slice());$('#navb').classList.remove('on','ready');appEl.classList.remove('navmode');sheet.classList.remove('on');if(typeof avL!=='undefined'&&avL)avL.clearLayers();map&&setTimeout(()=>{map.invalidateSize();lastFit=null;if(!nav)fitDest()},300);$('#navrev').hidden=true;$('#navb').classList.remove('ww');slide=0;paintCar();altPaint();if(!quiet)toast(_('Navegación terminada'))};
 /* perfil durante la navegación */
 let npOpen=false;
 const npBuild=()=>{const P=nav.pts;$('#npw').innerHTML=pwHTML(nav.ts,nav.ts.map(nm).join(' → '),{map:1});nav.np=$('#npw [data-pw]');pwDraw(nav.np);$('#npl0').textContent=_('Salida')+' '+Math.round(P[0].e)+' m';$('#npl2').textContent=_('Llegada')+' '+Math.round(P[P.length-1].e)+' m';$('#navprof').classList.add('on')};
@@ -1607,26 +1697,28 @@ const ahead=P.slice(i);let up=0,dn=0;for(let j=1;j<ahead.length;j++){const dd=ah
 $('#nps').textContent=_('{e} m · quedan {d}',{e:Math.round(e??P[i].e),d:fmtD(L-D[i])});$('#npl1').textContent=_('Por delante: +{u} m / −{d} m',{u:Math.round(up),d:Math.round(dn)})};
 $('#npt').onclick=()=>{npOpen=!npOpen;$('#navprof').classList.toggle('open',npOpen);$('#npt').setAttribute('aria-expanded',npOpen);$('#npa').textContent=npOpen?_('▼ Ocultar'):_('▲ Ver perfil')};
 const paintNav=(ll,alt,off)=>{const p=nav.pts[nav.i],L=nav.d[nav.d.length-1],rem=L-nav.d[nav.i],t=nav.ts[p.k],nx=nav.ts[p.k+1];
-nav.mk.setLatLng(ll);if(nav.gps||nav.i%8===0)map.panTo(ll,{animate:true});
+nav.mk.setLatLng(ll);if(!nav.gps||nav.i!==nav.ai){if(nav.gps||nav.i%8===0){nav.ai=nav.i;navArrows()}}if(nav.gps||nav.i%8===0)map.panTo(ll,{animate:true});
 const end=nav.pts[nav.pts.length-1].e,eta=new Date(Date.now()+nav.total*1000*rem/L),e=alt??p.e;
-$('#navb').classList.toggle('ww',!!nav.ww);{const al=$('#rbal');if(nav.ww){al.hidden=false;al.className='rbal';al.textContent=_('⛔ Sentido contrario: {n} es de sentido único ({s}). Da la vuelta',{n:nm(t),s:t.sentido||'—'})}else if(off>35){al.hidden=false;al.className='rbal w';al.textContent=_('⚠ Fuera del trazado: estás a {d} de {n}',{d:fmtD(off),n:nm(t)})}else if(huntInside){al.hidden=false;al.className='rbal';al.textContent=_('⛔ Coto {c} con cacería hoy: sal de la zona',{c:huntInside})}else al.hidden=true}
-slides[0]=nav.ww?[_('⛔ Sentido contrario'),_('Da la vuelta')]:off>35?[_('⚠ Fuera del trazado'),esc(_('A {d} de {n}',{d:fmtD(off),n:nm(t)}))]:['▲ '+esc(nm(t)),_('Quedan {d}',{d:fmtD(rem)})];
+$('#navb').classList.toggle('ww',!!nav.ww&&!nav.both);{const al=$('#rbal');if(nav.ww&&nav.both){al.hidden=false;al.className='rbal w';al.textContent=_('⇄ Vas al revés de como está puesta la ruta')}else if(nav.ww){al.hidden=false;al.className='rbal';al.textContent=_('⛔ Sentido contrario: {n} es de sentido único ({s}). Da la vuelta',{n:nm(t),s:t.sentido||'—'})}else if(off>35){al.hidden=false;al.className='rbal w';al.textContent=_('⚠ Fuera del trazado: estás a {d} de {n}',{d:fmtD(off),n:nm(t)})}else if(huntInside){al.hidden=false;al.className='rbal';al.textContent=_('⛔ Coto {c} con cacería hoy: sal de la zona',{c:huntInside})}else al.hidden=true}
+slides[0]=nav.ww?(nav.both?[_('⇄ Vas al revés'),_('Puedes cambiar el sentido')]:[_('⛔ Sentido contrario'),_('Da la vuelta')]):off>35?[_('⚠ Fuera del trazado'),esc(_('A {d} de {n}',{d:fmtD(off),n:nm(t)}))]:['▲ '+esc(nm(t)),_('Quedan {d}',{d:fmtD(rem)})];
 slides[1]=[_('Puesta de sol')+' '+SUNSET,_('Llegada estimada')+' '+fmtH(eta)];slides[2]=[_('Después'),nx?esc(nm(nx)):_('Fin de la ruta')];paintCar();
-setAlt(e,(e>end?'↓ ':'↑ ')+_('{m} m al final',{m:Math.abs(Math.round(e-end))}));$('#navt').textContent=nav.ww?_('⛔ Sentido contrario: da la vuelta'):(nav.gps?_('Navegando con GPS:'):_('Navegando (simulado):'))+' '+nm(t);
-npPaint(alt);turnInfo();agTick(off);if(rem<15){const id=t.id;stopNav(true);agSay({t:'dir',txt:_('Has llegado al final de la ruta.')});toast(_('Has llegado. ¿Cómo estaba la ruta?'));location.hash='#trail-'+id;return true}};
+setAlt(e,(e>end?'↓ ':'↑ ')+_('{m} m al final',{m:Math.abs(Math.round(e-end))}));$('#navt').textContent=nav.ww?(nav.both?_('⇄ Vas al revés'):_('⛔ Sentido contrario: da la vuelta')):(nav.gps?_('Navegando con GPS:'):_('Navegando (simulado):'))+' '+nm(t);
+npPaint(alt);turnInfo();agTick(off);if(rem<15&&(!nav.gps||nav.far)){const id=t.id;stopNav(true);agSay({t:'dir',txt:_('Has llegado al final de la ruta.')});toast(_('Has llegado. ¿Cómo estaba la ruta?'));location.hash='#trail-'+id;return true}};
 const stepNav=()=>{if(!nav)return;const D=nav.d,P=nav.pts;if(nav.sd==null)nav.sd=D[nav.i];let v=0;if(!AG.hold&&!AG.pause){const g=agGrade(nav,nav.i);v=g<-8?24:g<-3?20:g>8?8:g>3?11:15}AG.v=v;$('#rbspd').textContent=Math.round(v);nav.sd+=v/3.6*.25*AG.mult;while(nav.i<P.length-1&&D[nav.i+1]<=nav.sd)nav.i++;paintNav(P[nav.i].ll,null,0)};
-const nearest=(ll,from,to)=>{let bi=from,bd=1e9;for(let i=Math.max(0,from);i<=Math.min(nav.pts.length-1,to);i++){const dd=hav(ll,nav.pts[i].ll);if(dd<bd){bd=dd;bi=i}}return[bi,bd]};
+const nearest=(ll,from,to)=>{const P=nav.pts,kx=Math.cos(ll[0]*Math.PI/180),M=111195;from=Math.max(0,from);to=Math.min(P.length-1,to);let bi=from,bd=hav(ll,P[from].ll);for(let i=from;i<to;i++){const ax=(P[i].ll[1]-ll[1])*kx*M,ay=(P[i].ll[0]-ll[0])*M,dx=(P[i+1].ll[1]-P[i].ll[1])*kx*M,dy=(P[i+1].ll[0]-P[i].ll[0])*M,q=dx*dx+dy*dy,f=q?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/q)):0,dd=Math.hypot(ax+dx*f,ay+dy*f);if(dd<bd){bd=dd;bi=f<.5?i:i+1}}return[bi,bd]};
 function onPos(pos){if(!nav||!map)return;nav.fix=1;const ll=[pos.coords.latitude,pos.coords.longitude],acc=pos.coords.accuracy,alt=pos.coords.altitude;ME.ll=ll;ME.acc=acc;cotoLookup();AG.acc=acc;{const now=Date.now();let v=null;if(typeof pos.coords.speed==='number'&&pos.coords.speed>=0)v=pos.coords.speed*3.6;else if(AG.lp&&now>AG.lp.t){v=hav(AG.lp.ll,ll)/((now-AG.lp.t)/1000)*3.6}AG.lp={ll,t:now};if(v!=null){AG.v=v;$('#rbspd').textContent=Math.round(v)}}
 if(!nav.mk)nav.mk=L.circleMarker(ll,{radius:9,color:'#fff',weight:3,fillColor:'#1F6FD1',fillOpacity:1}).addTo(map);
 if(!nav.acc)nav.acc=L.circle(ll,{radius:acc,color:'#1F6FD1',weight:1,fillOpacity:.1}).addTo(map);nav.acc.setLatLng(ll).setRadius(acc);
-if(nav.stage==='approach'){const n=nav.pts.length;if(navBoth()&&!nav.dirSet){nav.dirSet=1;if(hav(ll,nav.pts[n-1].ll)<hav(ll,nav.pts[0].ll))navRev()}
-const dS=hav(ll,nav.pts[0].ll),[j,dj]=nearest(ll,0,n-1);nav.mk.setLatLng(ll);$('#navb').classList.add('on');
-if(dS<=30){nav.i=0;nav.mx=0;nav.stage='ready';runNav();return}
-if(dj<=40){nav.i=nav.d[j]<30?0:j;nav.mx=nav.d[nav.i];nav.stage='ready';runNav();return}
-const far=dj<dS-20;$('#navt').textContent=(far?_('Dirígete al trazado de {n}',{n:nm(nav.ts[nav.pts[j].k])})+' · '+fmtD(dj):_('Dirígete a la salida de {n}',{n:nm(nav.ts[0])})+' · '+fmtD(dS))+(acc>30?' (GPS ±'+Math.round(acc)+' m)':'');
-if(!nav.fit){nav.fit=1;map.fitBounds(L.latLngBounds([ll,nav.pts[far?j:0].ll]),{padding:[80,80],maxZoom:17})}return}
-if(nav.stage!=='run'){nav.mk.setLatLng(ll);const[j,dj]=nearest(ll,0,nav.pts.length-1);if(dj<=40&&Math.abs(nav.d[j]-nav.d[nav.i])>15){nav.i=j;nav.mx=nav.d[j];if(nav.stage==='ready')runNav()}return}
-let lo=nav.i,hi=nav.i;while(lo>0&&(lo>nav.i-2||nav.d[nav.i]-nav.d[lo-1]<20))lo--;while(hi<nav.pts.length-1&&(hi<nav.i+2||nav.d[hi+1]-nav.d[nav.i]<80))hi++;let[i,dd]=nearest(ll,lo,hi);if(dd>=60){const[j,dj]=nearest(ll,0,nav.pts.length-1);if(dj<25){i=j;dd=dj}}if(dd<60){nav.i=i;navDir(pos);if(!nav)return}paintNav(ll,alt,dd)}
+if(nav.stage==='approach'){const n=nav.pts.length;nav.mk.setLatLng(ll);$('#navb').classList.add('on');
+/* en una lineal de doble sentido, si nadie ha elegido, se sale por el extremo más cercano */
+if(navBoth()&&!nav.dirSet&&!nav.loop){nav.dirSet=1;const a=hav(ll,nav.pts[0].ll),b=hav(ll,nav.pts[n-1].ll);if(b<a&&(b<=60||nearest(ll,0,n-1)[1]>60)){nav.rev=true;navMake();navDraw()}}
+const dS=hav(ll,nav.pts[0].ll),[j,dj]=nearest(ll,0,nav.pts.length-1);
+if(dj<=60){navPlace(ll);if(nav.loop||nav.L-nav.d[nav.i]>=30){nav.stage='ready';navDraw();runNav();return}nav.i=0}
+const far=dj>60&&dj<dS-20,m=(far?_('Dirígete al trazado')+' · '+fmtD(dj):_('Dirígete a la salida')+' · '+fmtD(dS))+(acc>30?' (GPS ±'+Math.round(acc)+' m)':'');$('#navt').textContent=m;if(nav.am!==m){nav.am=m;navPanel(m)}
+if(!nav.fit){nav.fit=1;map.fitBounds(L.latLngBounds([ll,nav.pts[far?j:0].ll]),{paddingTopLeft:[60,150],paddingBottomRight:[60,300],maxZoom:17})}return}
+if(nav.stage!=='run'){nav.mk.setLatLng(ll);if(nearest(ll,0,nav.pts.length-1)[1]<=60&&hav(ll,nav.pts[nav.i].ll)>25&&hav(ll,nav.pl||[0,0])>10){nav.pl=ll;navPlace(ll);navDraw();navPanel()}return}
+trAdd(ll,alt,acc,pos.coords.speed);if(hav(ll,nav.pts[nav.pts.length-1].ll)>80)nav.far=1;/* en una circular no se «llega» sin haberse alejado antes */
+let lo=nav.i,hi=nav.i;while(lo>0&&(lo>nav.i-2||nav.d[nav.i]-nav.d[lo-1]<20))lo--;while(hi<nav.pts.length-1&&(hi<nav.i+2||nav.d[hi+1]-nav.d[nav.i]<80))hi++;let[i,dd]=nearest(ll,lo,hi);if(dd>=35){const[j,dj]=nearest(ll,0,nav.pts.length-1);if(dj<25){i=j;dd=dj}}if(dd<60){nav.i=i;navDir(ll,acc,dd)}paintNav(ll,alt,dd)}
 let rbOn=true,wakeL=null;
 const rbShow=on=>{rbOn=on;$('#rb').hidden=!on||!nav||nav.stage!=='run';$('#navrb').hidden=on||!nav||nav.stage!=='run';$('#navprof').classList.toggle('on',!on&&!!(nav&&nav.np));if(!on&&map)setTimeout(()=>map.invalidateSize(),50)};
 $('#rbmap').onclick=()=>rbShow(false);$('#navrb').onclick=()=>rbShow(true);$('#rbx').onclick=()=>stopNav();
@@ -1634,15 +1726,16 @@ const wake=async on=>{try{if(on&&'wakeLock' in navigator&&!wakeL){wakeL=await na
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&nav&&nav.stage==='run')wake(true)});
 const runNav=()=>{if(!nav||!map||nav.tm)return;sheet.classList.remove('on');$('#navb').classList.add('on');
 if(!nav.mk)nav.mk=L.circleMarker(nav.pts[0].ll,{radius:9,color:'#fff',weight:3,fillColor:'#1F6FD1',fillOpacity:1}).addTo(map);
-if(nav.stage==='approach'){$('#navt').textContent=_('Buscando tu posición GPS…');return}
-if(nav.stage==='ready'){const P=nav.pts[nav.i],t=nav.ts[P.k];map.setView(P.ll,17);$('#navb').classList.add('ready');$('#navt').textContent=nav.i>0?_('Empiezas aquí: {n}, a {d} de la salida',{n:nm(t),d:fmtD(nav.d[nav.i])}):_('Estás en la salida de {n}',{n:nm(nav.ts[0])});$('#navgo').hidden=false;$('#navrev').hidden=!navBoth();if(nav.i>0&&!isBoth(t)&&!nav.sw){nav.sw=1;toast(_('{n} es de sentido único ({s}): síguelo en ese sentido',{n:nm(t),s:t.sentido||'—'}))}setAlt(P.e,nav.i>0?_('en el trazado'):_('en la salida'));slides[0]=[_('Listo para salir'),nav.ts.map(nm).join(' → ')];slide=0;paintCar();if(nav.gps&&navigator.vibrate)navigator.vibrate(200);return}
-appEl.classList.add('navmode');npBuild();$('#rbname').textContent=nav.ts.map(nm).join(' → ');$('#rbprof').innerHTML=pwHTML(nav.ts,'',{});nav.rbp=$('#rbprof [data-pw]');pwDraw(nav.rbp);$('#navprof').classList.toggle('open',npOpen);rbShow(rbOn);wake(true);npPaint();setTimeout(()=>map.invalidateSize(),300);$('#navb').classList.remove('ready');$('#navgo').hidden=true;$('#navrev').hidden=!navBoth();
-if(nav.gps){map.setView(nav.mk.getLatLng(),18);return}
+if(!NL.g)navDraw();if(nav.stage==='approach'){const m=nav.fix&&nav.am||_('Buscando tu posición GPS…');$('#navt').textContent=m;navPanel(m);if(!nav.fix)map.fitBounds(nav.pts.map(p=>p.ll),{paddingTopLeft:[40,150],paddingBottomRight:[40,300]});return}
+if(nav.stage==='ready'){const P=nav.pts[nav.i],t=nav.ts[P.k],ll=navLL();if(!nav.shown){nav.shown=1;map.setView(ll,16,{animate:false});map.panBy([0,130],{animate:false});if(nav.gps&&navigator.vibrate)navigator.vibrate(200)}$('#navb').classList.add('ready');$('#navt').textContent=nav.base.map(nm).join(' → ');if(!nav.gps)nav.mk.setLatLng(P.ll);navPanel();if(nav.i>0&&!isBoth(t)&&!nav.sw){nav.sw=1;toast(_('{n} es de sentido único ({s}): síguelo en ese sentido',{n:nm(t),s:t.sentido||'—'}))}setAlt(P.e,nav.i>0?_('en el trazado'):_('en la salida'));slides[0]=[_('Listo para salir'),nav.ts.map(nm).join(' → ')];slide=0;paintCar();return}
+navPanel();$('#rbrev').hidden=!navBoth();$('#rbtr').hidden=!nav.gps;$('#rbtr').textContent='● '+fmtD(TRK?TRK.d:0);
+appEl.classList.add('navmode');npBuild();$('#rbname').textContent=nav.ts.map(nm).join(' → ');$('#rbprof').innerHTML=pwHTML(nav.ts,'',{});nav.rbp=$('#rbprof [data-pw]');pwDraw(nav.rbp);$('#navprof').classList.toggle('open',npOpen);rbShow(rbOn);wake(true);npPaint();navDraw();setTimeout(()=>map.invalidateSize(),300);$('#navb').classList.remove('ready');$('#navrev').hidden=!navBoth();
+if(nav.gps){map.setView(nav.mk.getLatLng(),17);return}
 map.fitBounds(L.latLngBounds(nav.pts.map(p=>p.ll)),{padding:[60,60]});nav.tm=setInterval(stepNav,250)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nav],[data-gps]');if(b){e.preventDefault();b.dataset.gps?startNav(b.dataset.gps.split(','),true):startNav(b.dataset.nav.split(','))}});
 $('#navx').onclick=()=>stopNav();
-$('#navrev').onclick=()=>{if(!navBoth())return;navRev();nav.dirSet=1;toast(nav.rev?_('⇄ Sentido cambiado: haces la ruta al revés'):_('Sentido original de la ruta'));if(nav.stage==='ready')runNav();else if(nav.stage==='run')paintNav(nav.mk.getLatLng?[nav.mk.getLatLng().lat,nav.mk.getLatLng().lng]:nav.pts[nav.i].ll,null,0)};
-$('#navgo').onclick=()=>{if(!nav)return;agUnlock();nav.stage='run';runNav();agStart()};
+$('#navrev').onclick=$('#rbrev').onclick=()=>{if(nav)navTurn()};
+const navGo=()=>{if(!nav||nav.stage!=='ready')return;agUnlock();if(nav.gps)trStart();nav.hp=null;nav.stage='run';runNav();agStart();trSave()};
 /* ===== audioguía (demo) ===== */
 const AGT={seg:{n:_('Seguridad'),p:1,c:'#D23B2E',i:'⛔',lead:9,tone:[[880,.12],[0,.06],[880,.12],[0,.06],[880,.12]]},
 pil:{n:_('Pilotaje'),p:2,c:'#E9922C',i:'⚠',lead:7,tone:[[660,.1],[0,.05],[990,.16]]},
@@ -1673,6 +1766,8 @@ return Math.abs(an)<30?{pre:_(', recto'),now:_('Sigue recto por '),an}:{pre:an>0
 const agLocal=tid=>{try{return JSON.parse(localStorage.getItem('ge-ag-'+tid)||'[]')}catch(e){return[]}};
 /* avisos del guía: los publicados en el panel de editores (LIVE.ag) más los que se añaden en este móvil */
 const agGuia=tid=>(LIVE.ag[tid]||[]).concat(agLocal(tid));
+/* los mismos avisos vistos en el sentido en que se rueda: al revés, la izquierda es la derecha */
+const agGuiaR=t=>t._rev?agGuia(t.id).map(g=>Object.assign({},g,{an:flA(g.an),txt:swLR(g.txt)})):agGuia(t.id);
 
 /* primera versión automática (la "IA interna" de la demo: reglas sobre trazado, desnivel, dificultad, caza y servicios) */
 const agBuild=R=>{const P=R.pts,D=R.d,L=D[D.length-1],M=[],hoy=todayISO();
@@ -1712,13 +1807,13 @@ const q=agAhead(R,bi,20),an=q>bi?dAng(brg(P[bi].ll,P[q].ll),brg(P[bi].ll,p.ll)):
 add('his',D[bi]-15,sd+' '+p.n+(p.kind?', '+p.kind:'')+'.'+(p.txt?' '+_('Si paras, te cuento más.'):''),{mov:1,poi:p.id});
 if(p.txt)add('his',D[bi],p.txt,{poi:p.id,larga:1})}));
 /* mensajes del guía (editor) */
-const gs=[];R.ts.forEach((t,k)=>agGuia(t.id).forEach(g=>{let bi=-1,bd=1e9;P.forEach((p,i)=>{if(p.k!==k)return;const dd=hav(g.ll,p.ll);if(dd<bd){bd=dd;bi=i}});if(bi>=0&&bd<120)gs.push(Object.assign({},g,{at:D[bi],src:'guia',tid:t.id}))}));
+const gs=[];R.ts.forEach((t,k)=>agGuiaR(t).forEach(g=>{let bi=-1,bd=1e9;P.forEach((p,i)=>{if(p.k!==k)return;const dd=hav(g.ll,p.ll);if(dd<bd){bd=dd;bi=i}});if(bi>=0&&bd<(t._pc?25:120))gs.push(Object.assign({},g,{at:D[bi],src:'guia',tid:t.id}))}));
 gs.forEach(g=>{M.push(g)});
 if(!M.some(g=>g.t==='his'))add('his',Math.min(300,L/3),_('Punto de interés de ejemplo: aquí el guía local contará la historia o lo que merece la pena ver. Solo suena cuando estás parado.'),{ex:1});
 /* briefings intermedios en rutas largas: en los cambios de sendero, cada 5 km como mínimo, si la ruta supera 10 km */
 if(L>10000){let lb=0;const st=R.ts.map((t,k)=>P.findIndex(p=>p.k===k));st.slice(1).forEach((ix,n)=>{if(D[ix]-lb>=5000){lb=D[ix];M.push({t:'brf',at:D[ix],mid:1,from:ix,src:'auto'})}})}
 /* cambios del guía sobre los automáticos (por sendero, también dentro de rutas): se quitan aquí y su versión editada vive como aviso del guía */
-{const st=R.ts.map((t,k)=>D[P.findIndex(p=>p.k===k)]),ovs=R.ts.map(t=>agOv(t.id));for(let i=M.length-1;i>=0;i--){const m=M[i];if(m.src!=='auto'||m.t==='brf')continue;let j=0;while(j<P.length-1&&D[j]<m.at)j++;const k=P[j].k;m.key=agKey({t:m.t,at:m.at-st[k]});if(ovs[k][m.key])M.splice(i,1)}}
+{const st=R.ts.map((t,k)=>D[P.findIndex(p=>p.k===k)]),ovs=R.ts.map(t=>t._rev||t._pc||t._cut?{}:agOv(t.id));for(let i=M.length-1;i>=0;i--){const m=M[i];if(m.src!=='auto'||m.t==='brf')continue;let j=0;while(j<P.length-1&&D[j]<m.at)j++;const k=P[j].k;m.key=agKey({t:m.t,at:m.at-st[k]});if(ovs[k][m.key])M.splice(i,1)}}
 M.sort((a,b)=>a.at-b.at);return M};
 const agKey=m=>m.t+'@'+Math.round(m.at);
 const agOv=tid=>{try{return JSON.parse(localStorage.getItem('ge-ag-ov-'+tid)||'{}')}catch(e){return{}}};
@@ -1744,7 +1839,7 @@ const agHide=()=>{clearTimeout(AG.hf);AG.hf=setTimeout(()=>{if(!AG.cur)agFl().hi
 const agPlay=m=>{AG.cur=m;AG.last=m;agLog(m);if(!m.txt&&m.t==='brf')m.txt=agBriefTxt(AG.R,AG.msgs,m.from??0,false);agShow(m);agTone(m.t);
 const dt=AGT[m.t].tone.reduce((a,x)=>a+x[1],0)*1000+180;clearTimeout(AG.tt);
 AG.tt=setTimeout(()=>{if(AG.cur!==m)return;const w=m.txt.split(/\s+/).length;
-if(!AG.voice||!window.speechSynthesis){agDone(m,Math.min(6000,1500+w*120));return}
+if(!AG.voice||AG.rec||!window.speechSynthesis){agDone(m,Math.min(6000,1500+w*120));return}
 const u=new SpeechSynthesisUtterance(m.txt);u.lang=LOC;if(AG.vo)u.voice=AG.vo;u.rate=1.05;u.onend=u.onerror=()=>agDone(m,0);try{speechSynthesis.cancel()}catch(e){}speechSynthesis.speak(u);
 clearTimeout(AG.sf);AG.sf=setTimeout(()=>agDone(m,0),2500+w*520)},dt)};
 const agDone=(m,delay)=>setTimeout(()=>{if(AG.cur!==m)return;AG.cur=null;clearTimeout(AG.sf);if(m.brief)AG.hold=false;agHide();
@@ -2169,7 +2264,7 @@ window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);
 envBoot();paintCar();route();loadE();if(appEl.dataset.env==='explorer')arriveCheck();document.querySelectorAll('[data-off]').forEach(offPaint);
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
-if('serviceWorker' in navigator){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})}
+if('serviceWorker' in navigator){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl||(nav&&nav.gps))return;rl=true;location.reload()})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>r&&r.update())});
 /* funciones nuevas: src/extras.html */
 __EXTRAS_JS__

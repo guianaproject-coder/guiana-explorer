@@ -259,8 +259,14 @@ input.xrg{width:100%;accent-color:var(--green)}
 .mkg button small{font:600 12px/1.1 sans-serif;color:#9fc0d4}
 .mkg button:active{background:#C6F432;color:#0E2E44}
 .mkg .sg{border-color:#D23B2E}.mkg .hi{border-color:#7A4FB5}.mkg .sv{border-color:#1F6FD1}
-#mkfab{display:none;position:fixed;right:12px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:1200;min-width:84px;min-height:64px;border-radius:18px;border:0;background:#C6F432;color:#0E2E44;font:800 15px sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#mkfab{display:none;position:fixed;left:max(12px,calc(50% - 228px));bottom:calc(150px + env(safe-area-inset-bottom));z-index:1200;min-width:84px;min-height:64px;border-radius:18px;border:0;background:#C6F432;color:#0E2E44;font:800 15px sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 body:has(.app.navmode) #mkfab{display:block}
+body:has(.navq:not([hidden])) #mkfab{display:none}
+.mkm{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mkm button{min-height:44px;border-radius:12px;border:2px solid #2c5470;background:none;color:#fff;font:600 14px Inter,sans-serif}.mkm button.on{border-color:#C6F432;background:#24503a}
+.mkc{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mkc button{min-height:60px;border-radius:14px;border:0;background:#C6F432;color:#0E2E44;font:700 17px Inter,sans-serif;touch-action:manipulation}.mkc button.rec{background:#D23B2E;color:#fff}
+.salpin span{display:grid;place-items:center;width:30px;height:30px;border-radius:50% 50% 50% 4px;background:#fff;border:2.5px solid #0E2E44;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.4);color:#0E2E44}.salpin span.g{border-color:#7A4FB5}
+.slmd{display:flex;flex-direction:column;gap:10px}.slmd img{width:100%;border-radius:12px;display:block}.slmd audio{width:100%}
+.slmap{height:260px;border-radius:14px;border:1px solid var(--line)}
 .grb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.grb b{display:block;font:700 22px "Space Grotesk",sans-serif}.grb span{font-size:12px;color:var(--muted)}
 #grmap{height:34vh;min-height:200px;border-radius:14px;border:1px solid var(--line)}
 </style>
@@ -273,6 +279,12 @@ body:has(.app.navmode) #mkfab{display:block}
    <div class="xg2"><button type="button" class="b gr" id="grgo">● Empezar a grabar</button><button type="button" class="b ol" id="grmk" disabled>✚ Marcar orden</button><button type="button" class="b ol" id="grpa" disabled>⏸ Pausa</button><button type="button" class="b ol" id="grend" disabled>■ Terminar</button></div>
    <div class="small" id="grst" aria-live="polite"></div></div>
   <div class="xc"><div class="xr sp"><b>Órdenes marcadas</b><button type="button" class="lnk" id="grundo">Deshacer la última</button></div><div id="grl" class="small">Ninguna todavía.</div></div>
+</div></section>
+<section class="view" id="v-salidas"><div class="pad xv">
+  <a class="xback" href="#mapa">‹ Mapa</a>
+  <h1>Mis salidas</h1>
+  <p class="small" style="margin:0">Cada ruta que navegas con GPS queda grabada con tus puntos, fotos y notas de voz. Solo están en este aparato: nadie más las ve.</p>
+  <div id="sllist" class="xv"></div>
 </div></section>
 <!--SCRIPT-->
 <script>
@@ -500,14 +512,69 @@ const prCruces=async t=>{const la=t.c.map(p=>p[0]),lo=t.c.map(p=>p[1]);await ogL
 /* ===== Panel de órdenes sobre el terreno: botones grandes (guantes) al grabar o al navegar ===== */
 const MKB=[['↰','Izquierda',-90,'dir'],['↑','Recto',0,'dir'],['↱','Derecha',90,'dir'],['↖','Ligera izq.',-45,'dir'],['⮌','Media vuelta',180,'dir'],['↗','Ligera der.',45,'dir'],['⤺','Cerrada izq.',-135,'dir'],['⚠','Peligro',null,'seg'],['⤻','Cerrada der.',135,'dir'],['✦','Interés',null,'his'],['💧','Agua',null,'ser'],['🅿','Parada',null,'ser']];
 const mkTxt=(an,k)=>k==='seg'?'Atención: peligro.':k==='his'?'Punto de interés.':k==='ser'?'Servicio junto al camino.':an===0?'Sigue recto.':Math.abs(an)===180?'Media vuelta.':(Math.abs(an)>=120?'Giro cerrado a la ':Math.abs(an)<60?'Ligeramente a la ':'Gira a la ')+(an>0?'derecha.':'izquierda.');
-const mkPanel=(onMark,title)=>{const old=$('#mkp');if(old)old.remove();const d=document.createElement('div');d.id='mkp';d.className='mkp';
- d.innerHTML=`<div class="xr sp"><b>${title||'Marcar orden aquí'}</b><button type="button" class="b ol" style="min-height:44px;color:#fff;border-color:#2c5470" data-mkx>Cerrar</button></div><div class="mkg">${MKB.map((b,i)=>`<button type="button" data-mkb="${i}" class="${b[3]==='seg'?'sg':b[3]==='his'?'hi':b[3]==='ser'?'sv':''}">${b[0]}<small>${b[1]}</small></button>`).join('')}</div>`;
+const mkPanel=(onMark,title,ext)=>{const old=$('#mkp');if(old)old.remove();const d=document.createElement('div');d.id='mkp';d.className='mkp';
+ d.innerHTML=`<div class="xr sp"><b>${title||_('Marcar orden aquí')}</b><button type="button" class="b ol" style="min-height:44px;color:#fff;border-color:#2c5470" data-mkx>${_('Cerrar')}</button></div>${ext||''}<div class="mkg">${MKB.map((b,i)=>`<button type="button" data-mkb="${i}" class="${b[3]==='seg'?'sg':b[3]==='his'?'hi':b[3]==='ser'?'sv':''}">${b[0]}<small>${_(b[1])}</small></button>`).join('')}</div>`;
  document.body.appendChild(d);d.onclick=e=>{if(e.target.closest('[data-mkx]')){d.remove();return}const b=e.target.closest('[data-mkb]');if(!b)return;const m=MKB[+b.dataset.mkb];try{navigator.vibrate&&navigator.vibrate(60)}catch(x){}
-  onMark({an:m[2],t:m[3],txt:mkTxt(m[2],m[3]),ico:m[0]});if(m[3]==='dir')setTimeout(()=>d.remove(),350)}};
-/* navegando una ruta: la orden se guarda como aviso del guía del sendero donde estás (con su flecha para el roadbook) */
-const mkNav=()=>{if(!nav||!nav.pts)return;mkPanel(o=>{const P=nav.pts[nav.i],t=nav.ts[P.k],ll=nav.gps&&ME.ll?ME.ll:P.ll,a=agLocal(t.id),g={id:'g'+Date.now(),ll:[+ll[0].toFixed(6),+ll[1].toFixed(6)],t:o.t,txt:o.txt,terreno:1};if(o.an!=null)g.an=o.an;if(o.t==='his')g.mov=1;
- a.push(g);localStorage.setItem('ge-ag-'+t.id,JSON.stringify(a));nav.crz=null;toast(o.ico+' '+o.txt+' Guardada en '+nm(t)+'. Edítala luego en la ficha.')},'Marcar orden en este punto')};
-{const f=document.createElement('button');f.type='button';f.id='mkfab';f.innerHTML='✚<br>Marcar';f.onclick=mkNav;document.body.appendChild(f)}
+  onMark({an:m[2],t:m[3],txt:m[3]==='ser'?(m[1]==='Agua'?'Agua junto al camino.':'Parada junto al camino.'):mkTxt(m[2],m[3]),ico:m[0]});if(ext||m[3]==='dir')setTimeout(()=>d.remove(),350)}};
+
+/* ===== Mis salidas: trazas, puntos, fotos y notas de voz. IndexedDB «ge-diario», solo en este aparato ===== */
+let salP=null;const salDB=()=>salP||(salP=new Promise((ok,ko)=>{const r=indexedDB.open('ge-diario',1);r.onupgradeneeded=()=>{r.result.createObjectStore('sal',{keyPath:'id'});r.result.createObjectStore('med',{keyPath:'id'}).createIndex('sal','sal')};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)}).catch(e=>{salP=null;throw e}));
+const salTx=async(st,mode,f)=>{const db=await salDB();return new Promise((ok,ko)=>{const t=db.transaction(st,mode),q=f(t.objectStore(st));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>ko(t.error)})};
+/* al acabar: primero una copia en localStorage y, cuando está en la base de datos, se quita */
+const salFin=o=>{delete o.n;delete o.full;const k='ge-fin-'+o.id;localStorage.removeItem(TRS);if(o.d<20&&!o.mk.length)return;try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}
+ salTx('sal','readwrite',s=>s.put(o)).then(()=>localStorage.removeItem(k)).catch(()=>{});setTimeout(()=>toast(_('Salida guardada en el menú, «Mis salidas»: {d}',{d:fmtD(o.d)})),2700)};
+const salOld=()=>Object.keys(localStorage).filter(k=>k.startsWith('ge-fin-')).map(k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}).filter(Boolean);
+salOld().forEach(o=>salTx('sal','readwrite',s=>s.put(o)).then(()=>localStorage.removeItem('ge-fin-'+o.id)).catch(()=>{}));
+const salPin=m=>L.marker(m.ll,{keyboard:false,icon:L.divIcon({className:'salpin',iconSize:[30,30],iconAnchor:[4,30],html:`<span class="${m.modo==='guia'?'g':''}">${esc(m.ico)}</span>`})}).bindTooltip(esc(m.txt));
+/* puntos durante la ruta. «Para mí»: solo en la salida. «Para la guía»: además, aviso del guía en el sendero (en este aparato, hasta que se revise) */
+const mkModo=()=>localStorage.getItem('ge-mk-modo')||(localStorage.getItem('ge-prueba-on')?'guia':'mio');
+const mkPos=()=>{const l=navLL();return[+l[0].toFixed(6),+l[1].toFixed(6)]};
+const mkSave=m=>{m.id='m'+Date.now().toString(36);m.h=Date.now();m.modo=m.modo||mkModo();if(TRK){TRK.mk.push(m);trSave();if(TRL.g)salPin(m).addTo(TRL.g)}return m};
+const mkNav=()=>{if(!nav||!nav.pts)return;const md=mkModo(),ext=`<div class="mkm" role="group" aria-label="${_('Para quién es')}"><button type="button" data-mm="mio" class="${md==='mio'?'on':''}">${_('Para mí')}</button><button type="button" data-mm="guia" class="${md==='guia'?'on':''}">${_('Para la guía')}</button></div>
+  <div class="mkc"><button type="button" data-mc="foto">📷 ${_('Foto')}</button><button type="button" data-mc="voz">🎤 ${_('Nota de voz')}</button></div>`;
+ mkPanel(o=>{const ll=mkPos(),guia=mkModo()==='guia'||!TRK;mkSave({ll,ico:o.ico,txt:_(o.txt),t:o.t,modo:guia?'guia':'mio'});let ok=true;
+  if(guia){const t=nav.ts[nav.pts[nav.i].k],a=agLocal(t.id),r=t._rev,g={id:'g'+Date.now(),ll,t:o.t,txt:r?swLR(o.txt):o.txt,terreno:1};if(o.an!=null)g.an=r?flA(o.an):o.an;if(o.t==='his')g.mov=1;a.push(g);try{localStorage.setItem('ge-ag-'+t.id,JSON.stringify(a))}catch(e){ok=false}nav.crz=null}
+  const n=TRK?TRK.mk.length:0;toast(ok?o.ico+' '+_(o.txt)+' '+_('Punto guardado.')+(n?' '+_('Llevas {n} en esta salida.',{n}):''):_('No se ha podido guardar: no queda sitio en el móvil'))},_('Añadir un punto aquí'),ext)};
+/* foto: se reduce a 2048 px para no llenar el móvil */
+const salImg=async f=>{const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,2048/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return await new Promise((ok,ko)=>c.toBlob(b=>b?ok(b):ko(new Error('foto')),'image/jpeg',.85))}catch(e){return f}finally{URL.revokeObjectURL(u)}};
+const salMed=async(sal,blob,m)=>{const id='f'+Date.now().toString(36);try{await salTx('med','readwrite',s=>s.put({id,sal,blob,tipo:blob.type}));if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});m.med=id;mkSave(m);toast(m.ico+' '+m.txt+' '+_('guardada en este punto'))}catch(e){toast(_('No se ha podido guardar: no queda sitio en el móvil'))}};
+const REC={r:null,ch:[],s:null,tm:null};
+const recStop=()=>{if(REC.r&&REC.r.state!=='inactive')REC.r.stop()};
+const recGo=async b=>{if(REC.r){recStop();return}if(!window.MediaRecorder||!navigator.mediaDevices){toast(_('Este navegador no permite grabar voz'));return}
+ const ll=mkPos(),sal=TRK.id,modo=mkModo();let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast(_('Permite el micrófono para grabar notas de voz'));return}
+ try{speechSynthesis.cancel()}catch(e){}AG.rec=1;REC.ch=[];const r=REC.r=new MediaRecorder(st),t0=Date.now();const lab=()=>{const x=Math.round((Date.now()-t0)/1000);b.textContent='■ '+_('Parar')+' · '+(x/60|0)+':'+String(x%60).padStart(2,'0');if(x>=180)recStop()};
+ r.ondataavailable=e=>{if(e.data&&e.data.size)REC.ch.push(e.data)};
+ r.onstop=()=>{clearInterval(REC.tm);st.getTracks().forEach(t=>t.stop());REC.r=null;AG.rec=0;const x=Math.max(1,Math.round((Date.now()-t0)/1000)),bl=new Blob(REC.ch,{type:r.mimeType||'audio/mp4'}),p=$('#mkp');if(p)p.remove();
+  if(!bl.size||!TRK||TRK.id!==sal){toast(_('La nota de voz no se ha guardado'));return}salMed(sal,bl,{ll,ico:'🎤',txt:_('Nota de voz')+' ('+x+' s)',t:'voz',modo})};
+ r.start(1000);b.classList.add('rec');lab();REC.tm=setInterval(lab,500)};
+{const f=document.createElement('input');f.type='file';f.accept='image/*';f.setAttribute('capture','environment');f.hidden=true;f.id='mkfoto';document.body.appendChild(f);let ll=null,modo='mio';
+ f.onchange=async()=>{const x=f.files[0];f.value='';if(!x)return;if(!TRK){toast(_('La foto no se ha guardado: no hay ninguna ruta en marcha'));return}const p=$('#mkp');if(p)p.remove();const sal=TRK.id;toast(_('Guardando la foto…'));salMed(sal,await salImg(x),{ll:ll||mkPos(),ico:'📷',txt:_('Foto'),t:'foto',modo})};
+ document.addEventListener('click',e=>{const m=e.target.closest('[data-mm]');if(m){localStorage.setItem('ge-mk-modo',m.dataset.mm);document.querySelectorAll('[data-mm]').forEach(b=>b.classList.toggle('on',b===m));return}
+  const c=e.target.closest('[data-mc]');if(!c)return;if(!TRK){toast(_('Las fotos y las notas de voz necesitan navegar con GPS'));return}if(c.dataset.mc==='foto'){ll=mkPos();modo=mkModo();f.click()}else recGo(c)})}
+/* al cerrar el panel o acabar la ruta, la nota en curso se termina y se guarda */
+document.addEventListener('click',e=>{if(e.target.closest('[data-mkx]'))recStop()},true);
+{const f=document.createElement('button');f.type='button';f.id='mkfab';f.innerHTML='✚<br>'+_('Añadir');f.onclick=mkNav;document.body.appendChild(f)}
+
+/* retomar una ruta a medias tras cerrar o recargar la app */
+const salAsk=()=>{const o=trRead(),q=$('#navq');if(!o||nav||TRK)return;if(Date.now()-(o.t1||o.t0)>16*36e5||!o.ids.every(i=>byId[i])){salFin(o);return}
+ q.innerHTML=`<b>${_('Tienes una ruta a medias')}</b><span>${esc(o.name)} · ${_('{d} grabados',{d:fmtD(o.d)})}</span><div><button type="button" class="p" data-sr="go">▶ ${_('Seguir desde aquí')}</button><button type="button" data-sr="fin">${_('Terminar y guardar')}</button></div>`;q.hidden=false};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sr]');if(!b)return;$('#navq').hidden=true;const o=trRead();if(!o)return;if(b.dataset.sr==='go'){agUnlock();startNav(o.ids,true,o)}else salFin(o)});
+setTimeout(salAsk,300);
+
+/* pantalla Mis salidas */
+const salAll=async()=>{let a=[];try{a=await salTx('sal','readonly',s=>s.getAll())||[]}catch(e){}salOld().forEach(o=>{if(!a.some(x=>x.id===o.id))a.push(o)});return a.sort((x,y)=>y.t0-x.t0)};
+const salGpx=o=>'<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Guiana Explorer" xmlns="http://www.topografix.com/GPX/1/1">\n'+o.mk.map(m=>`<wpt lat="${m.ll[0]}" lon="${m.ll[1]}"><time>${new Date(m.h).toISOString()}</time><name>${xe(m.txt)}</name></wpt>\n`).join('')+'<trk><name>'+xe(o.name)+'</name>'+o.seg.filter(g=>g.length>1).map(g=>'<trkseg>\n'+g.map(p=>`<trkpt lat="${p[0]}" lon="${p[1]}">${p[2]==null?'':`<ele>${p[2]}</ele>`}<time>${new Date(o.t0+p[3]*1000).toISOString()}</time></trkpt>`).join('\n')+'\n</trkseg>').join('')+'</trk></gpx>';
+const SLV={m:null,u:[]};
+const salDraw=async()=>{const e=$('#sllist');if(SLV.m){SLV.m.remove();SLV.m=null}SLV.u.forEach(u=>URL.revokeObjectURL(u));SLV.u=[];const a=await salAll();SLV.a=a;
+ e.innerHTML=a.length?a.map(o=>`<div class="xc" data-sl="${o.id}"><b>${esc(o.name)}</b><span class="small">${new Date(o.t0).toLocaleString(LOC,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${fmtD(o.d)} · ${Math.max(1,Math.round(((o.t1||o.t0)-o.t0)/60000))} min · ${_('{n} puntos',{n:o.mk.length})}</span><div data-slv></div><div class="xg3"><button type="button" class="b gr" data-sa="ver">${_('Ver')}</button><button type="button" class="b ol" data-sa="gpx">GPX</button><button type="button" class="b ol" data-sa="del">${_('Borrar')}</button></div></div>`).join(''):`<div class="xc">${_('Aún no hay ninguna. Navega una ruta con GPS y se grabará sola.')}</div>`};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-sa]');if(!b)return;const c=b.closest('[data-sl]'),o=SLV.a.find(x=>x.id===c.dataset.sl);if(!o)return;
+ if(b.dataset.sa==='gpx'){dlFile(salGpx(o),slug(o.name).slice(0,40)+'-'+new Date(o.t0).toISOString().slice(0,10)+'.gpx');return}
+ if(b.dataset.sa==='del'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent=_('¿Seguro?');return}try{for(const m of o.mk)if(m.med)await salTx('med','readwrite',s=>s.delete(m.med));await salTx('sal','readwrite',s=>s.delete(o.id))}catch(x){}localStorage.removeItem('ge-fin-'+o.id);salDraw();toast(_('Salida borrada de este aparato'));return}
+ const v=c.querySelector('[data-slv]');if(SLV.m){SLV.m.remove();SLV.m=null}document.querySelectorAll('[data-slv]').forEach(x=>x.innerHTML='');v.innerHTML='<div class="slmap"></div><div class="slmd"></div>';
+ if(window.L){const m=SLV.m=L.map(v.firstChild,{zoomControl:false,attributionControl:true});m.attributionControl.setPrefix(false);L.tileLayer(navigator.onLine?'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png':IGN_MTN,{maxNativeZoom:17,maxZoom:19,attribution:navigator.onLine?'© OSM · OpenTopoMap':'© IGN'}).addTo(m);
+  const l=trLL(o),f=[...l.flat(),...o.mk.map(k=>k.ll)];L.polyline(l,{color:'#fff',weight:8}).addTo(m);L.polyline(l,{color:'#1F6FD1',weight:5}).addTo(m);o.mk.forEach(k=>salPin(k).addTo(m));if(f.length)m.fitBounds(f,{padding:[24,24],maxZoom:17})}
+ const box=v.lastChild;for(const m of o.mk){const r=document.createElement('div');r.innerHTML=`<span class="small">${esc(m.ico)} ${esc(m.txt)} · ${fmtH(new Date(m.h))}${m.modo==='guia'?' · '+_('para la guía'):''}</span>`;box.appendChild(r);if(!m.med)continue;
+  try{const x=await salTx('med','readonly',s=>s.get(m.med));if(!x)continue;const u=URL.createObjectURL(x.blob);SLV.u.push(u);const el=document.createElement(m.t==='foto'?'img':'audio');if(m.t==='foto')el.alt=m.txt;else el.controls=true;el.src=u;r.appendChild(el)}catch(x){}}});
 /* grabar recorrido nuevo con órdenes */
 const GRB={on:false,pa:false,c:[],mk:[],d:0,t0:0,tp:0,w:null,m:null,ln:null,me:null,tm:null};
 const grSave=()=>{try{localStorage.setItem('ge-grab',JSON.stringify({c:GRB.c,mk:GRB.mk,d:GRB.d,t0:GRB.t0,tp:GRB.tp}))}catch(e){}};
@@ -587,7 +654,7 @@ if(/^#prueba/.test(location.hash))localStorage.setItem('ge-prueba-on','1');
 {const d=$('#drwprb');if(d)d.hidden=!(localStorage.getItem('ge-prueba-on')||prAll().length)}
 
 const exOn=v=>{if(v!=='fondo')cancelAnimationFrame(xfr);
- if(v==='prueba')prDraw();if(v==='trazar')setTimeout(tzInit,50);if(v==='grabar')setTimeout(grInit,50);if(v!=='mapa'){const k=$('#mkp');if(k)k.remove()}
+ if(v==='salidas')salDraw();if(v==='prueba')prDraw();if(v==='trazar')setTimeout(tzInit,50);if(v==='grabar')setTimeout(grInit,50);if(v!=='mapa'){const k=$('#mkp');if(k)k.remove()}
  if(v==='programas')xpDraw();if(v==='programa')xpCar();if(v==='autor')xRouteStats();if(v==='fondo')xFondo();if(v==='ayuda')xAyuda();if(v==='trail')setTimeout(xFicha,0);if(v==='gran-corta')xDestino()};
 window.exOn=exOn;exOn((location.hash.slice(1)||'explorer').split('?')[0]);
 </script>
