@@ -1250,17 +1250,25 @@ f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFulls
 document.addEventListener('click',e=>{const j=e.target.closest('[data-zj]');if(j){const el=document.getElementById('z-'+j.dataset.zj);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-110,behavior:'smooth'})}
 const z=e.target.closest('[data-zona]');if(z){curZona=z.dataset.zona;lastFit=null}});
 
-/* tiempo: viento y puesta de sol (Open-Meteo) */
+/* tiempo: viento (Open-Meteo) y puesta de sol (calculada en el móvil, sin conexión), siempre donde está el ciclista (Marcos, 28 dic 2026). Sin ubicación: la última conocida de hoy y, si no hay, Fabero, y se dice cuál es */
 let SUNSET='--:--';
+let WP=null;try{const x=JSON.parse(localStorage.getItem('ge-pos')||'null');if(x&&Date.now()-x.t<12*36e5)WP={ll:x.ll,old:1}}catch(e){}
+const FAB=byId['next-level'].c[0];const wpLL=()=>WP?WP.ll:FAB;
+const wpNm=()=>hav(wpLL(),FAB)<15000?'Fabero':WP.old?_('Tu última posición'):_('Donde estás');
+/* hora de la puesta de sol: ecuación de la NOAA, ±1 min; null si ese día no se pone */
+const sunset=(ll,day=new Date())=>{const R=Math.PI/180,z0=Date.UTC(day.getFullYear(),day.getMonth(),day.getDate(),12),n=z0/864e5+2440587.5-2451545-ll[1]/360,M=(357.5291+.98560028*n)%360,C=1.9148*Math.sin(M*R)+.02*Math.sin(2*M*R)+.0003*Math.sin(3*M*R),l=(M+C+282.9372)%360,tr=n+.0053*Math.sin(M*R)-.0069*Math.sin(2*l*R),sd=Math.sin(l*R)*Math.sin(23.4397*R),c=(Math.sin(-.833*R)-Math.sin(ll[0]*R)*sd)/(Math.cos(ll[0]*R)*Math.cos(Math.asin(sd)));return Math.abs(c)>1?null:new Date((tr+Math.acos(c)/R/360+2451545-2440587.5)*864e5)};
+const sunPaint=()=>{const d=sunset(wpLL());SUNSET=d?String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'):'--:--';BASE[1]=[_('Puesta de sol')+' '+SUNSET,wpNm()+' · '+_('hoy')];if(!nav){slides=BASE.map(x=>x.slice());paintCar()}};
+/* cada posición nueva: la hora se rehace al moverse 5 km (o la primera vez) y se pide el viento de ahí */
+const wpSet=ll=>{if(WP&&!WP.old&&hav(WP.ll,ll)<5000)return;WP={ll:ll.slice()};try{localStorage.setItem('ge-pos',JSON.stringify({t:Date.now(),ll:ll.map(x=>+x.toFixed(2))}))}catch(e){}loadMeteo()};
 const WDIR=['N','NE','E','SE','S','SO','O','NO'].map(x=>_(x));
-const loadMeteo=()=>{const c=byId['next-level'].c[0];
-fetch('https://api.open-meteo.com/v1/forecast?latitude='+c[0].toFixed(4)+'&longitude='+c[1].toFixed(4)+'&current=wind_speed_10m,wind_gusts_10m,wind_direction_10m&daily=sunset&timezone=auto&wind_speed_unit=kmh&forecast_days=1')
-.then(r=>r.ok?r.json():Promise.reject()).then(j=>{const w=j.current,g=Math.round(w.wind_gusts_10m),v=Math.round(w.wind_speed_10m),dir=WDIR[Math.round(w.wind_direction_10m/45)%8];
+let wpQ=0;const loadMeteo=()=>{const c=wpLL(),q=++wpQ;sunPaint();
+fetch('https://api.open-meteo.com/v1/forecast?latitude='+c[0].toFixed(2)+'&longitude='+c[1].toFixed(2)+'&current=wind_speed_10m,wind_gusts_10m,wind_direction_10m&wind_speed_unit=kmh&forecast_days=1')
+.then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(q!==wpQ)return;const w=j.current,g=Math.round(w.wind_gusts_10m),v=Math.round(w.wind_speed_10m),dir=WDIR[Math.round(w.wind_direction_10m/45)%8];
 const lvl=g>=40?['🔴',_('Saltos grandes desaconsejados')]:g>=25?['🟠',_('Precaución en los saltos')]:['🟢',_('Buen día para saltar')];
-SUNSET=(j.daily.sunset[0]||'').slice(11,16)||'--:--';
-BASE[1]=[_('Puesta de sol')+' '+SUNSET,'Fabero · '+_('hoy')];BASE[2]=[lvl[0]+' '+_('Viento {v} km/h',{v}),_('Rachas {g} km/h ({d})',{g,d:dir})+' · '+lvl[1]];
-if(!nav){slides=BASE.map(x=>x.slice());paintCar()}}).catch(()=>{BASE[1]=[_('Puesta de sol'),_('Sin datos ahora')];BASE[2]=[_('Viento'),_('Sin datos ahora')];if(!nav){slides=BASE.map(x=>x.slice());paintCar()}})};
-loadMeteo();setInterval(loadMeteo,15*60*1000);
+BASE[2]=[lvl[0]+' '+_('Viento {v} km/h',{v}),_('Rachas {g} km/h ({d})',{g,d:dir})+' · '+lvl[1]];
+if(!nav){slides=BASE.map(x=>x.slice());paintCar()}}).catch(()=>{if(q!==wpQ)return;BASE[2]=[_('Viento'),_('Sin datos ahora')];if(!nav){slides=BASE.map(x=>x.slice());paintCar()}})};
+setTimeout(loadMeteo,0);setInterval(loadMeteo,15*60*1000);
+if(navigator.permissions&&navigator.geolocation)navigator.permissions.query({name:'geolocation'}).then(p=>{if(p.state==='granted')navigator.geolocation.getCurrentPosition(g=>wpSet([g.coords.latitude,g.coords.longitude]),()=>{},{maximumAge:600000,timeout:20000})}).catch(()=>{});
 
 /* brújula */
 let hdg=null,rot=0,cmpOn=false;
@@ -1433,7 +1441,7 @@ if(hit&&prev!==hit.nombre){toast(_('⛔ Has entrado en el coto {c}: hoy hay cace
 cotoPos={fs,ch};cotoPaint();
 }).catch(()=>{})};
 const meStart=()=>{ME.want=true;if(ME.w!==null||!navigator.geolocation||document.visibilityState==='hidden')return;
-ME.w=navigator.geolocation.watchPosition(p=>{ME.ll=[p.coords.latitude,p.coords.longitude];ME.acc=p.coords.accuracy;meDraw();cotoLookup()},e=>{if(e.code===1&&!ME.warned){ME.warned=true;toast(_('Activa la ubicación para verte en el mapa'))}},{enableHighAccuracy:true,maximumAge:5000,timeout:30000})};
+ME.w=navigator.geolocation.watchPosition(p=>{ME.ll=[p.coords.latitude,p.coords.longitude];ME.acc=p.coords.accuracy;wpSet(ME.ll);meDraw();cotoLookup()},e=>{if(e.code===1&&!ME.warned){ME.warned=true;toast(_('Activa la ubicación para verte en el mapa'))}},{enableHighAccuracy:true,maximumAge:5000,timeout:30000})};
 const meStop=()=>{if(ME.w!==null){navigator.geolocation.clearWatch(ME.w);ME.w=null}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')meStop();else if(ME.want)meStart()});
 // Altitud de la cabecera: siempre la del sitio donde está el móvil.
@@ -1772,7 +1780,7 @@ setAlt(e,(e>end?'↓ ':'↑ ')+_('{m} m al final',{m:Math.abs(Math.round(e-end))
 npPaint(alt);turnInfo();pkPaint();agTick(off);if(rem<15&&(!nav.gps||nav.far)){const id=t.id;stopNav(true);agSay({t:'dir',txt:_('Has llegado al final de la ruta.')});toast(_('Has llegado. ¿Cómo estaba la ruta?'));location.hash='#trail-'+id;return true}};
 const stepNav=()=>{if(!nav)return;const D=nav.d,P=nav.pts;if(nav.sd==null)nav.sd=D[nav.i];let v=0;if(!AG.hold&&!AG.pause){const g=agGrade(nav,nav.i);v=g<-8?24:g<-3?20:g>8?8:g>3?11:15}AG.v=v;$('#rbspd').textContent=Math.round(v);nav.sd+=v/3.6*.25*AG.mult;while(nav.i<P.length-1&&D[nav.i+1]<=nav.sd)nav.i++;paintNav(P[nav.i].ll,null,0)};
 const nearest=(ll,from,to)=>{const P=nav.pts,kx=Math.cos(ll[0]*Math.PI/180),M=111195;from=Math.max(0,from);to=Math.min(P.length-1,to);let bi=from,bd=hav(ll,P[from].ll);for(let i=from;i<to;i++){const ax=(P[i].ll[1]-ll[1])*kx*M,ay=(P[i].ll[0]-ll[0])*M,dx=(P[i+1].ll[1]-P[i].ll[1])*kx*M,dy=(P[i+1].ll[0]-P[i].ll[0])*M,q=dx*dx+dy*dy,f=q?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/q)):0,dd=Math.hypot(ax+dx*f,ay+dy*f);if(dd<bd){bd=dd;bi=f<.5?i:i+1}}return[bi,bd]};
-function onPos(pos){if(!nav||!map)return;if(pos.timestamp&&Date.now()-pos.timestamp>15000)return;/* posición vieja que el móvil tenía guardada */nav.fix=1;const gap=gpsAge(),ll=[pos.coords.latitude,pos.coords.longitude];nav.last=Date.now();if(nav.stage==='run'&&(nav.stale||gap>12000))navBack(ll);const acc=pos.coords.accuracy,alt=pos.coords.altitude;ME.ll=ll;ME.acc=acc;cotoLookup();AG.acc=acc;{const now=Date.now();let v=null;if(typeof pos.coords.speed==='number'&&pos.coords.speed>=0)v=pos.coords.speed*3.6;else if(AG.lp&&now>AG.lp.t){v=hav(AG.lp.ll,ll)/((now-AG.lp.t)/1000)*3.6}AG.lp={ll,t:now};if(v!=null){AG.v=v;$('#rbspd').textContent=Math.round(v)}}
+function onPos(pos){if(!nav||!map)return;if(pos.timestamp&&Date.now()-pos.timestamp>15000)return;/* posición vieja que el móvil tenía guardada */nav.fix=1;const gap=gpsAge(),ll=[pos.coords.latitude,pos.coords.longitude];nav.last=Date.now();if(nav.stage==='run'&&(nav.stale||gap>12000))navBack(ll);const acc=pos.coords.accuracy,alt=pos.coords.altitude;ME.ll=ll;ME.acc=acc;wpSet(ll);cotoLookup();AG.acc=acc;{const now=Date.now();let v=null;if(typeof pos.coords.speed==='number'&&pos.coords.speed>=0)v=pos.coords.speed*3.6;else if(AG.lp&&now>AG.lp.t){v=hav(AG.lp.ll,ll)/((now-AG.lp.t)/1000)*3.6}AG.lp={ll,t:now};if(v!=null){AG.v=v;$('#rbspd').textContent=Math.round(v)}}
 if(!nav.mk)nav.mk=L.circleMarker(ll,{radius:9,color:'#fff',weight:3,fillColor:'#1F6FD1',fillOpacity:1}).addTo(map);
 if(!nav.acc)nav.acc=L.circle(ll,{radius:acc,color:'#1F6FD1',weight:1,fillOpacity:.1}).addTo(map);nav.acc.setLatLng(ll).setRadius(acc);
 if(nav.stage==='approach'){const n=nav.pts.length;nav.mk.setLatLng(ll);$('#navb').classList.add('on');
@@ -2200,7 +2208,7 @@ const cnt=k=>T.filter(t=>t.dificultad===k).length;
 $('#terrrows').innerHTML=`<div class="trow"><span>${_('Trails por dificultad')}</span><em><b style="color:${COL.verde}">${cnt('verde')}</b> · <b style="color:${COL.azul}">${cnt('azul')}</b> · <b style="color:${COL.rojo}">${cnt('rojo')}</b> · <b>${cnt('negro')}</b></em></div><div class="trow"><span>${_('Zonas')}</span><em>${Object.values(DEST).map(d=>esc(d.corto)).join(' · ')}</em></div><div class="trow"><span>${_('Mejor época')}</span><em>${_('primavera a otoño')}</em></div>`};
 /* llegada: al pulsar Entrar o si el GPS ya te sitúa en el destino */
 const llegShow=real=>{$('#llegt').textContent=real?_('Has llegado a Ride Bierzo'):_('Bienvenido a Ride Bierzo');$('#llege').textContent=real?_('Estás en el destino'):_('Entras en el destino');$('#lleg').classList.add('on');try{sessionStorage.setItem('ge-lleg','1')}catch(e){}};
-const inDest=ll=>T.some(t=>t.c&&t.c.length&&hav(ll,[t.c[0][0],t.c[0][1]])<15000);
+const inDest=ll=>T.some(t=>!t.prueba&&t.c&&t.c.length&&hav(ll,[t.c[0][0],t.c[0][1]])<15000);
 const arriveCheck=()=>{if(!navigator.permissions||!navigator.geolocation)return;navigator.permissions.query({name:'geolocation'}).then(p=>{if(p.state!=='granted')return;
 navigator.geolocation.getCurrentPosition(pos=>{const ll=[pos.coords.latitude,pos.coords.longitude];let seen=null;try{seen=sessionStorage.getItem('ge-lleg')}catch(e){}if(appEl.dataset.env==='explorer'&&!seen&&inDest(ll))llegShow(true)},()=>{},{maximumAge:6e5,timeout:8000})}).catch(()=>{})};
 document.addEventListener('click',e=>{if(e.target.closest('[data-enter]')){e.preventDefault();llegShow(false);return}
