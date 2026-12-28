@@ -985,5 +985,10 @@
  "{n} de {m} cruces revisados": "{n} of {m} junctions reviewed",
  "Está bien": "Correct",
  "Cruce revisado": "Junction reviewed",
- "Cruce quitado: ya no se avisa": "Junction removed: no more alerts for it"
+ "Cruce quitado: ya no se avisa": "Junction removed: no more alerts for it",
+ "Tus rutas cargadas": "Your loaded routes",
+ "Cargar otra o ver todas": "Load another or see all",
+ "Tu ruta": "Your route",
+ "Navegar": "Navigate",
+ "Solo en este aparato": "Only on this device"
 }

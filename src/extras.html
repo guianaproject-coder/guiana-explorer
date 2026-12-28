@@ -373,7 +373,12 @@ const xDestino=()=>{const s=$('#v-gran-corta .pad');if(!s||$('#xcertb'))return;c
 /* ===== Modo prueba privado (#prueba): tracks propios solo en este aparato y audioguía automática ===== */
 const PRK='ge-prueba';
 const prAll=()=>{try{return JSON.parse(localStorage.getItem(PRK)||'[]')}catch(e){return[]}};
-const prSave=a=>localStorage.setItem(PRK,JSON.stringify(a));
+const prSave=a=>{localStorage.setItem(PRK,JSON.stringify(a));prCopia()};
+/* segunda copia en IndexedDB («ge-rutas») de los tracks, rutas y avisos del guía. Si al abrir falta la clave principal (iOS la ha perdido), se recupera. Lista vacía «[]» = borrado por el usuario: no se recupera */
+const prDB=()=>new Promise((ok,ko)=>{const r=indexedDB.open('ge-rutas',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+const prCopia=async()=>{try{if(localStorage.getItem(PRK)==null)return;const o={};Object.keys(localStorage).forEach(k=>{if(/^ge-(prueba|ag-|cz-)/.test(k)&&k!=='ge-ag-log')o[k]=localStorage.getItem(k)});const db=await prDB();db.transaction('kv','readwrite').objectStore('kv').put(o,'copia');if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}};
+const prRecup=async()=>{try{if(localStorage.getItem(PRK)!=null){prCopia();return}const db=await prDB();const q=db.transaction('kv').objectStore('kv').get('copia');q.onsuccess=()=>{const o=q.result;if(!o||!o[PRK]||o[PRK]==='[]'||nav||localStorage.getItem(PRK)!=null)return;Object.keys(o).forEach(k=>{if(localStorage.getItem(k)==null)localStorage.setItem(k,o[k])});location.reload()}}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')prCopia()});
 const prSt=m=>{const e=$('#prst');if(e)e.textContent=m};
 /* KMZ = zip con un .kml dentro: se lee el directorio central y se descomprime con el navegador */
 const prUnzip=async buf=>{const v=new DataView(buf),u8=new Uint8Array(buf);let eo=-1;for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-66000);i--)if(v.getUint32(i,true)===0x06054b50){eo=i;break}
@@ -621,7 +626,7 @@ document.addEventListener('click',e=>{const id=e.target.id;if(!/^gr(go|mk|pa|end
  else if(id==='grundo'){const m=GRB.mk.pop();grSave();grPaint();if(m)toast('Quitada: '+m.txt)}});
 
 /* rutas de prueba: segmentos en orden, guardadas solo aquí */
-const PRR='ge-prueba-rutas';const prRutas=()=>{try{return JSON.parse(localStorage.getItem(PRR)||'[]')}catch(e){return[]}};const prRSave=a=>localStorage.setItem(PRR,JSON.stringify(a));
+const PRR='ge-prueba-rutas';const prRutas=()=>{try{return JSON.parse(localStorage.getItem(PRR)||'[]')}catch(e){return[]}};const prRSave=a=>{localStorage.setItem(PRR,JSON.stringify(a));prCopia()};
 const prGaps=ids=>{const ts=ids.map(i=>byId[i]),w=[];for(let k=1;k<ts.length;k++){const e=ts[k-1].c[ts[k-1].c.length-1],g=hav(e,ts[k].c[0]),gr=hav(e,ts[k].c[ts[k].c.length-1]);if(g>40)w.push(gr<g?nm(ts[k])+' parece ir al revés (su final está a '+Math.round(gr)+' m del anterior): usa «⇄ Invertir sentido» en el segmento.':'Entre '+nm(ts[k-1])+' y '+nm(ts[k])+' hay un salto de '+Math.round(g)+' m.')}return w};
 const prRDraw=()=>{const e=$('#prrutas');if(!e)return;const rs=prRutas().filter(r=>r.trails.every(i=>byId[i]));
  e.innerHTML=rs.length?rs.map(r=>{const ts=r.trails.map(i=>byId[i]),km=ts.reduce((a,t)=>a+(+t.distancia_km||0),0),up=ts.reduce((a,t)=>a+(t.desnivel_positivo_m||0),0),w=prGaps(r.trails);
@@ -671,6 +676,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-prv]
  if(b.dataset.prv){let far=0,fd=0;t.c.forEach((p,i)=>{const dd=hav(t.c[0],p);if(dd>fd){fd=dd;far=i}});const ida=t.c.slice(0,far+1),c=ida.concat(ida.slice(0,-1).reverse().map(p=>p.slice()));
   const n=prTrail(t.nombre.replace(/^Prueba · /,'')+' (ida y vuelta)',c,(t.poi||[]).slice());n.descripcion+=' Ida hasta el punto más lejano de la salida ('+Math.round(fd)+' m) y vuelta por el mismo camino.';a.push(n);prSave(a);toast('Ida y vuelta creada');setTimeout(()=>{location.hash='#trail-'+n.id;location.reload()},700)}});
 if(/^#prueba/.test(location.hash))localStorage.setItem('ge-prueba-on','1');
+prRecup();
 {const d=$('#drwprb');if(d)d.hidden=!(localStorage.getItem('ge-prueba-on')||prAll().length)}
 
 const exOn=v=>{if(v!=='fondo')cancelAnimationFrame(xfr);
