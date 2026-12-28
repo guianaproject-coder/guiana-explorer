@@ -998,5 +998,11 @@
  "Solo en este aparato": "Only on this device",
  "Donde estás": "Where you are",
  "Tu última posición": "Your last position",
- "◎ Centrar": "◎ Recentre"
+ "◎ Centrar": "◎ Recentre",
+ "Mapa según la marcha. Toca para poner el norte arriba": "Map follows your heading. Tap for north up",
+ "Norte arriba. Toca para orientar el mapa según la marcha": "North up. Tap to turn the map with your heading",
+ "Marcha": "Heading",
+ "Norte": "North",
+ "El mapa gira contigo": "The map turns with you",
+ "Norte arriba": "North up"
 }
