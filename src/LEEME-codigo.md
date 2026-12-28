@@ -105,3 +105,9 @@ Pantalla privada para probar la audioguía con tracks propios. Se abre con `…/
 - **Revisión del guía en el terreno**: en «✚ Añadir», el cruce más cercano se da por bueno o se quita (`ge-cz-<id>`), y una flecha «Para la guía» a menos de 35 m lo sustituye. Va en el paquete exportado.
 - **Rutas cargadas siempre a la vista** (Marcos, 28 dic 2026): los tracks propios a más de 30 km de un destino (`lejos`) no salen en el mapa general, y al reabrir la app parecía que se habían perdido. Ahora salen al abrir (`misRut`, con «Navegar») y los primeros en «Rutas cerca». Segunda copia en IndexedDB `ge-rutas` (`prCopia`/`prRecup`).
 - **Puesta de sol y viento donde estés** (Marcos, 28 dic 2026): `sunset` calcula la hora en el móvil; `wpSet` recibe cada posición. Sin ubicación usa la última de hoy (`ge-pos`, redondeada a ~1 km) o Fabero, y lo indica.
+
+## Zoom del perfil (28 dic 2026)
+
+- `d.v` es la ventana visible en metros (`[0, d.L]` = ruta entera). `pwView` la cambia y `pwAx` recoloca iconos, avisos (`data-at`) y kilómetros.
+- **Al planificar**: pellizcar amplía (mínimo 200 m), arrastrar mueve, un toque marca el punto, doble toque amplía ahí o vuelve a la ruta entera (también «Ver entera»). En ordenador, Ctrl + rueda. El tramo visible se resalta en el mapa (`pwHl`). La altura se ajusta al tramo, con 20 m como mínimo.
+- **Navegando** (`opt.nav`): sin pellizco. El botón (`npNear`) cambia entre la ruta entera y los próximos 2 km desde tu posición, en el roadbook y en el mapa a la vez. No sale en rutas de menos de 2 km.
