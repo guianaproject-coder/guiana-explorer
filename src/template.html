@@ -286,6 +286,11 @@ main{padding-bottom:0}
 .actl{display:flex;flex-direction:column}.actl button{display:flex;align-items:center;justify-content:space-between;min-height:50px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font-size:16px;text-align:left;padding:0 4px}.actl button.on{color:var(--green);font-weight:700}.actl small{font-size:13px}
 .zsel button{min-height:58px;gap:10px}.zsel button>span{display:flex;flex-direction:column;gap:2px}.zsel .zm{font-weight:400;color:var(--muted)}.zsel .zm .stc{font-weight:700}.zsel button.sub{padding-left:22px;min-height:52px}.zsel button.on{color:var(--c-go-t,var(--lima))}.zsel button.off{color:var(--muted)}.zsel .go{font-size:20px;color:var(--muted)}
 .rcleg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;font-weight:600;color:var(--muted)}.rcleg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.mrmap{position:absolute;left:10px;right:10px;top:calc(var(--hh) + var(--ab,0px) + 158px);z-index:900;display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--lima);border-radius:14px;padding:6px 6px 6px 12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.mrmap[hidden],.app.navmode .mrmap,.navbanner.on~.mrmap{display:none}
+.mrmap a{flex:1;min-width:0;color:var(--ink);text-decoration:none}.mrmap a.mrn{flex:none;min-width:44px;min-height:44px;display:grid;place-items:center;font-weight:700}.mrmap b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mrmap small{display:block;opacity:.75}.mrmap .b{flex:none;min-height:48px}
+.misrut{margin:14px 16px 0;border:2px solid var(--lima);border-radius:16px;padding:12px;background:var(--card);display:flex;flex-direction:column;gap:10px}.misrut[hidden]{display:none}
+.mrh{display:flex;justify-content:space-between;align-items:center;gap:10px}.mrh a{font-size:14px;font-weight:600;color:inherit;min-height:36px;display:flex;align-items:center}
+.mr{display:flex;align-items:center;gap:10px}.mr a{flex:1;min-width:0;color:inherit;text-decoration:none}.mr b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mr small{display:block;opacity:.75}.mr .b{flex:none;min-height:48px;order:-1}.app.zurdo .mr .b{order:0}
 .rci{display:grid;grid-template-columns:6px 1fr auto;gap:12px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-align:left;padding:10px 2px;font-size:15px}
 .rci .bar{width:6px;height:40px;border-radius:3px}.rci small{display:block;color:var(--muted);font-size:13px}.rci b{font-weight:600}
 .drw{position:fixed;inset:0;z-index:1300;display:none}.drw.on{display:block}
@@ -558,6 +563,7 @@ details.dl .dico{background:light-dark(#EDE7FE,#2A2350);color:var(--c-plan-t)}de
     <button class="search" type="button" data-search><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>Destino, zona o actividad</button>
     <div class="chips xchips" role="group" aria-label="Actividad"><button type="button" class="on">Todo</button><button type="button">MTB</button><button type="button">Gravel</button><button type="button">Senderismo</button><button type="button">Autocaravana</button></div>
   </div>
+  <div id="misrut" class="misrut" hidden></div>
   <div class="macro xmap" aria-label="Mapa de destinos" data-z="es">
     <!--mapa-es-->
 <svg viewBox="0 0 390 300" aria-hidden="true"><defs><pattern id="xdot" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.05" fill="#5C82A0" opacity=".55"/></pattern><pattern id="xdot2" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.15" fill="#8DB0CB" opacity=".7"/></pattern></defs><rect width="390" height="300" fill="#0A1E2E"/>
@@ -737,6 +743,7 @@ details.dl .dico{background:light-dark(#EDE7FE,#2A2350);color:var(--c-plan-t)}de
   <div class="mapfab" role="group" aria-label="Controles del mapa"><button type="button" id="capbtn" aria-label="Capas del mapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button><button type="button" id="locme" aria-label="Centrar en mi posición"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></button><button type="button" id="to3d" aria-label="Ver en 3D">3D</button><button type="button" id="filbtn" aria-label="Filtros"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><i class="fdot" hidden></i></button></div>
   <div class="zonebar" id="zonebar" role="group" aria-label="Sectores de la zona"></div>
   <div class="cotochip" id="cotochip" role="status" hidden onclick="this.classList.toggle('open')"></div>
+  <div id="mrmap" class="mrmap" hidden></div>
   <div id="map" aria-label="Mapa del destino"></div>
   <div class="navr" id="navr" hidden></div>
 </section>
@@ -1738,7 +1745,7 @@ const pkOff=()=>{clearTimeout(pkOn.t);$('#pk').hidden=true;$('#pk').classList.re
 p.addEventListener('pointerdown',()=>{p.classList.remove('dim');clearTimeout(pkOn.t);pkOn.t=setTimeout(()=>p.classList.add('dim'),4000)});
 h.addEventListener('pointerdown',e=>{x0=e.clientX;h.setPointerCapture(e.pointerId)});h.addEventListener('pointermove',e=>{if(x0===null)return;const mx=t.clientWidth-h.offsetWidth-8,d=Math.max(0,Math.min(mx,e.clientX-x0));h.style.transform='translateX('+d+'px)';if(d>=mx*.92){x0=null;pkOff()}});
 ['pointerup','pointercancel'].forEach(e=>h.addEventListener(e,()=>{x0=null;h.style.transform=''}));$('#pkfab').onclick=pkOn}
-const startNav=(ids,gps,res)=>{stopNav(true,!!res);const ts=ids.map(i=>byId[i]);const Q=$('#navq');Q.hidden=true;
+const startNav=(ids,gps,res)=>{stopNav(true,!!res);const ts=ids.map(i=>byId[i]);if(ts[0]&&ts[0].prueba)try{localStorage.setItem('ge-ult',ts[0].id)}catch(e){}const Q=$('#navq');Q.hidden=true;
 nav={ids,base:ts,i:0,rev:false,pick:gps&&!res?0:1,cut:null,gps:!!gps,stage:gps?'approach':'ready',both:ts.every(isBoth),total:ts.reduce((a,t)=>a+secs(t.tiempo_medio),0)};
 {const[p,d]=navPts(ts);nav.loop=d[d.length-1]>300&&hav(p[0].ll,p[p.length-1].ll)<60}
 if(res){const n=res.nav||{};TRK=res;Object.assign(nav,{res:1,dirSet:1,rev:!!n.rev,cut:n.cut||null,want:n.want,fin:n.fin,tg:n.s||0,mute:n.mute})}
@@ -2216,12 +2223,19 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(
 /* rutas cerca: dibujadas en el mapa por dificultad y lista en la hoja inferior */
 /* rutas de prueba (#prueba): solo existen en este aparato */
 const prRutasT=()=>{try{return JSON.parse(localStorage.getItem('ge-prueba-rutas')||'[]').filter(r=>r.trails&&r.trails.length&&r.trails.every(i=>byId[i]))}catch(e){return[]}};
+/* rutas cargadas por el usuario: siempre a mano al abrir la app y las primeras en «Rutas cerca», estén donde estén (las que quedan lejos de los destinos no salen en el mapa general) */
+const misOrd=()=>{const u=localStorage.getItem('ge-ult'),a=PRB.slice().reverse(),i=a.findIndex(t=>t.id===u);if(i>0)a.unshift(a.splice(i,1)[0]);return a};
+const misRut=()=>{const e=$('#misrut');const a=misOrd(),R=prRutasT().slice().reverse();const m=$('#mrmap');e.hidden=m.hidden=!a.length;if(!a.length)return;
+m.innerHTML=`<a href="#trail-${a[0].id}"><small>${_('Tu ruta')}</small><b>${esc(nm(a[0]).replace(/^Prueba · /,''))}</b></a>${a.length>1?`<a class="mrn" href="#prueba" aria-label="${_('Tus rutas cargadas')}">+${a.length-1}</a>`:''}<button type="button" class="b gr" data-gps="${a[0].id}">${_('Navegar')}</button>`;
+const f=(n,k,ids,h)=>`<div class="mr"><a href="${h}"><b>${esc(n.replace(/^Prueba · /,''))}</b><small>${k}</small></a><button type="button" class="b gr" data-gps="${ids}">${_('Navegar')}</button></div>`;
+e.innerHTML=`<div class="mrh"><b>${_('Tus rutas cargadas')}</b><a href="#prueba">${_('Cargar otra o ver todas')} ›</a></div>`+R.slice(0,2).map(r=>f(r.nombre,km(r.trails.reduce((x,i)=>x+(+byId[i].distancia_km||0),0))+' · '+_('Solo en este aparato'),r.trails.join(','),'#prueba')).concat(a.map(t=>f(nm(t),km(t.distancia_km)+' · '+desn(t)+' · '+_('Solo en este aparato'),t.id,'#trail-'+t.id))).slice(0,3).join('')};
 const rcSheet=()=>{if(!map)return;setMode('trails');const w=ME.ll||[map.getCenter().lat,map.getCenter().lng];
-const near=TD().filter(t=>t.c&&t.c.length>1&&filPass(t)).map(t=>({t,d:Math.min(...t.c.filter((_,i)=>i%4===0).map(p=>hav(w,[p[0],p[1]])))})).sort((a,b)=>a.d-b.d);
+const near=TD().filter(t=>!t.prueba&&t.c&&t.c.length>1&&filPass(t)).map(t=>({t,d:Math.min(...t.c.filter((_,i)=>i%4===0).map(p=>hav(w,[p[0],p[1]])))})).sort((a,b)=>a.d-b.d);
 sheet.classList.remove('short');sheet.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">${_('Rutas cerca')}</h2>${filOn()?`<button type="button" class="small" data-filopen style="border:0;background:none;color:var(--c-go-t,var(--lima));font-weight:700;min-height:36px">${_('Filtros activos')} ›</button>`:''}<button type="button" class="b ol" style="flex:none;min-height:36px" data-shx aria-label="${_('Cerrar')}">✕</button></div>
 <div class="rcleg"><span><i style="background:${COL.verde}"></i>${DIFN.verde}</span><span><i style="background:${COL.azul}"></i>${DIFN.azul}</span><span><i style="background:${COL.rojo}"></i>${DIFN.rojo}</span><span><i style="background:${COL.negro}"></i>${DIFN.negro}</span><span>┄ ${_('subida')}</span></div>
 ${curDest==='gran-corta'&&ROUTE&&ROUTE.trails?`<button type="button" class="rci" data-rsug><span class="bar" style="background:#F2B705"></span><span><b>${_('Ruta sugerida:')} ${esc(ROUTE.nombre)}</b><small>${_('Encadena {n} trails · recomendada por el experto local',{n:ROUTE.trails.length})}</small></span><span class="small">›</span></button>`:''}
 ${prRutasT().map(r=>{const ts=r.trails.map(i=>byId[i]);return`<button type="button" class="rci" data-rprb="${esc(r.id)}"><span class="bar" style="background:#7A4FB5"></span><span><b>🧪 ${esc(r.nombre)}</b><small>${_('Ruta de prueba · solo en este aparato')} · ${km(ts.reduce((a,t)=>a+(+t.distancia_km||0),0))} · ${ts.length} ${_('segmentos')}</small></span><span class="small">${ME.ll?fmtD(Math.min(...ts[0].c.map(p=>hav(ME.ll,[p[0],p[1]])))):'›'}</span></button>`}).join('')}
+${PRB.slice().reverse().map(t=>`<a class="rci" href="#trail-${t.id}"><span class="bar" style="background:#7A4FB5"></span><span><b>🧪 ${esc(nm(t).replace(/^Prueba · /,''))}</b><small>${_('Tu ruta')} · ${km(t.distancia_km)} · ${desn(t)}</small></span><span class="small">›</span></a>`).join('')}
 ${near.slice(0,12).map(({t,d})=>`<button type="button" class="rci" data-rc="${t.id}"><span class="bar" style="background:${stripe(t)}"></span><span><b>${esc(nm(t))}</b><small>${t.prueba?'🧪 '+_('prueba')+' · ':''}${DIFN[t.dificultad]||''} · ${km(t.distancia_km)} · ${desn(t)}${sT(t.id).estado==='cerrado'?' · '+_('cerrado'):''}</small></span><span class="small">${ME.ll?fmtD(d):''}</span></button>`).join('')}`;
 sheet.classList.add('on');const pts=near.slice(0,6).flatMap(x=>x.t.c.map(p=>[p[0],p[1]]));if(ME.ll)pts.push(ME.ll);
 if(pts.length)map.fitBounds(pts,{paddingTopLeft:[20,80],paddingBottomRight:[20,Math.min(sheet.offsetHeight,innerHeight*.5)+20],maxZoom:16})};
@@ -2326,7 +2340,7 @@ if(h==='mapa3d')tab='mapa';
 if(h==='info'){toast(_('Info: normas, cómo llegar y contacto · próximamente'));v=curDest;tab='info'}
 if(/^(ahorro|miqr|confirmar|cobrar|cobrar-mes|cuenta)$/.test(v))tab='ahorro';
 if(!document.getElementById('v-'+v)){v='explorer';tab='inicio'}
-document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));envSet(v);if(v==='ayuda')ayRender();if(v==='territorio'||v==='explorer')terrPaint();
+document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));envSet(v);if(v==='ayuda')ayRender();if(v==='territorio'||v==='explorer')terrPaint();if(v==='explorer'||v==='mapa')misRut();
 document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===tab));
 $('#navprof').classList.toggle('on',v==='mapa'&&!!(nav&&nav.np)&&!rbOn);if(v!=='mapa')$('#rb').hidden=true;else if(nav&&nav.stage==='run')rbShow(rbOn);
 if(v!=='mapa'){sheet.classList.remove('on');if(nav&&nav.tm)stopNav(true)}
