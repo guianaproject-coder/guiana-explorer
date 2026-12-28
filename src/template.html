@@ -95,7 +95,7 @@ details.dl.ok .dico{background:var(--green);color:#fff}details.dl .chev{font-siz
 .pw .pwnear{flex:1;min-width:0;height:auto;min-height:56px;padding:4px 6px;border:2px solid #C6F432;border-radius:14px;background:#0E2E44;color:#fff;font:700 15px/1.2 Inter,system-ui,sans-serif;touch-action:manipulation}.pw .pwnear[aria-pressed=true]{background:#C6F432;color:#0E2E44}
 /* en el roadbook el botón va al lado del perfil, a toda su altura, para no quitar sitio a la flecha */
 .rbprof .pw:has(>.pwnear){position:relative;padding-right:104px}.rbprof .pwnear{position:absolute;right:8px;top:8px;bottom:8px;width:86px;font-size:14px}
-body:has(.navprof.on.open) :is(#mkfab,#pkfab){display:none!important}
+body:has(.navprof.on.open) :is(#mkfab,#pkfab,#cenbtn){display:none!important}
 .pwy{position:absolute;left:-40px;font-size:10px;color:var(--muted);transform:translateY(-50%)}
 .pwx{display:flex;justify-content:space-between;margin-left:40px;font-size:11px;color:var(--muted)}
 .pwr{font-size:13px;min-height:18px;color:var(--ink)}
@@ -475,7 +475,16 @@ body:has(.navr:not([hidden]),.navq:not([hidden]),.mkp) .toast{bottom:auto;top:ca
 /* añadir y bolsillo van en su propia fila, sin tapar el perfil */
 .rb{padding-bottom:calc(env(safe-area-inset-bottom) + 74px)}.rbprof .pwr{display:none}.rbmain{min-height:150px}
 body:has(.rb:not([hidden])) :is(#mkfab,#pkfab){bottom:calc(env(safe-area-inset-bottom) + 8px);min-height:58px;min-width:140px}body:has(.rb:not([hidden])) #pkfab{left:calc(max(12px,50% - 228px) + 150px)}
-:is(#mkfab,#pkfab){touch-action:manipulation}
+:is(#mkfab,#pkfab,#cenbtn){touch-action:manipulation}
+/* en el mapa: columna a la derecha, encima de capas y centrar (a la izquierda para zurdos); con una hoja abierta se esconden para no taparla */
+body:not(:has(.rb:not([hidden]))) :is(#mkfab,#pkfab){left:auto;right:calc(50% - min(240px,50%) + 12px);min-width:0;width:80px;min-height:60px;font-size:14px;padding:0}
+body:not(:has(.rb:not([hidden]))) #pkfab{bottom:calc(env(safe-area-inset-bottom) + 238px)}body:not(:has(.rb:not([hidden]))) #mkfab{bottom:calc(env(safe-area-inset-bottom) + 308px)}
+body:has(.app.zurdo):not(:has(.rb:not([hidden]))) :is(#mkfab,#pkfab){right:auto;left:calc(50% - min(240px,50%) + 12px)}
+/* pantallas bajas: la columna no cabe entera, así que va al lado de la de capas */
+@media (max-height:760px){body:not(:has(.rb:not([hidden]))) :is(#mkfab,#pkfab){right:calc(50% - min(240px,50%) + 82px)}body:has(.app.zurdo):not(:has(.rb:not([hidden]))) :is(#mkfab,#pkfab){right:auto;left:calc(50% - min(240px,50%) + 82px)}body:not(:has(.rb:not([hidden]))) #pkfab{bottom:calc(env(safe-area-inset-bottom) + 96px)}body:not(:has(.rb:not([hidden]))) #mkfab{bottom:calc(env(safe-area-inset-bottom) + 166px)}}
+body:has(.sheet.on:not(.min)) :is(#mkfab,#pkfab,#cenbtn){display:none!important}body:has(.rb:not([hidden])) #cenbtn,body:not(:has(.app[data-v=mapa])) #cenbtn{display:none!important}
+#cenbtn{display:none;position:fixed;left:calc(50% - min(240px,50%) + 12px);bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:905;min-height:60px;padding:0 20px;border-radius:30px;border:0;background:#C6F432;color:#0E2E44;font:800 17px Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+body:has(.app.navmode) #cenbtn:not([hidden]){display:block}body:has(.app.zurdo) #cenbtn{left:auto;right:calc(50% - min(240px,50%) + 12px)}
 @media (max-height:720px){.rbsv{display:none}.rbprof .pwc{height:56px}.rbmain svg{height:min(40vw,90px)}}
 /* modo bolsillo y GPS perdido */
 #pkfab{display:none;position:fixed;left:calc(max(12px,50% - 228px) + 94px);bottom:calc(150px + env(safe-area-inset-bottom));z-index:1200;min-width:84px;min-height:64px;border-radius:18px;border:2px solid #C6F432;background:#0E2E44;color:#fff;font:800 14px sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.4)}
@@ -977,6 +986,7 @@ __CUENTA_VIEWS__
   <button type="button" class="rbsv" id="rbsv" hidden aria-label="Servicios cercanos"></button>
   <div class="rbprof" id="rbprof"></div>
 </div>
+<button type="button" id="cenbtn" hidden>◎ Centrar</button>
 <button type="button" id="pkfab">🔒<br>Bolsillo</button>
 <div class="pk" id="pk" hidden role="dialog" aria-label="Modo bolsillo"><svg id="pkarr" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 L56 30 H41 V60 H23 V30 H8 Z" fill="#79FCB0"/></svg><i class="rbico" id="pkico" hidden></i><b id="pkd">—</b><span id="pkt"></span><small>Modo bolsillo: la guía sigue por voz y la pantalla no responde a toques.</small><small id="pkw"></small><div class="pks" id="pks"><i id="pkh">›</i><em>Desliza para volver</em></div></div>
 <div class="navq" id="navq" role="alert" hidden></div>
@@ -1340,6 +1350,8 @@ sheet.innerHTML=`<span>${RT.prueba?`<span class="tag" style="background:#7A4FB5"
 const setMode=(m,RT=ROUTE)=>{$('#mT').classList.toggle('on',m==='trails');$('#mR').classList.toggle('on',m==='rutas');if(halo){map.removeLayer(halo);halo=null}
 if(m==='rutas'){halo=L.layerGroup(RT.trails.map(i=>L.polyline(byId[i].c.map(p=>[p[0],p[1]]),{color:'#F2B705',weight:16,opacity:.55,lineCap:'round'}))).addTo(map);halo.eachLayer(l=>l.bringToBack());if(RT.prueba)map.fitBounds(halo.getLayers().flatMap(l=>l.getLatLngs()),{paddingTopLeft:[20,80],paddingBottomRight:[20,innerHeight*.5],maxZoom:17});showRoute(RT)}else sheet.classList.remove('on')};
 const initMap=()=>{if(map||!window.L)return;const coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);map=L.map('map',{zoomControl:false,attributionControl:true,renderer:L.svg(),maxZoom:19});map.on('dragstart',()=>{if(sheet.classList.contains('on'))grabSet(true)});map.attributionControl.setPrefix(false);
+/* navegando, si el ciclista mueve o amplía el mapa con los dedos, deja de seguirle hasta que toque «Centrar» */
+map.on('dragstart',()=>navFree(1));{const c=map.getContainer();c.addEventListener('touchstart',e=>{if(e.touches.length>1)navFree(1)},{passive:true,capture:true});['wheel','dblclick'].forEach(k=>c.addEventListener(k,()=>navFree(1),{passive:true}))}
 const topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxNativeZoom:17,maxZoom:19,attribution:'© OSM · OpenTopoMap'});
 const ignmap=L.tileLayer(IGN_MTN,{maxNativeZoom:17,maxZoom:19,attribution:'Mapa © IGN España'});
 (navigator.onLine?topo:ignmap).addTo(map);
@@ -1471,7 +1483,9 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 window.addEventListener('online',altDem);
 {const ab=$('#altbox'),tap=()=>{if(ALT.st==='denied'){toast(_('Activa la ubicación en los ajustes del navegador para ver tu altitud'));return}ALT.st='';altStart();altPaint()};ab.onclick=tap;ab.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}}}
 setTimeout(altInit,0);
-const meCenter=m=>{if(!ME.ll){meStart();toast(_('Buscando tu posición…'));return}
+const navFree=v=>{if(!nav||nav.stage!=='run')return;nav.free=v;$('#cenbtn').hidden=!v};
+const meCenter=m=>{if(m==='2d'&&map&&nav&&nav.stage==='run'){navFree(0);map.setView(nav.mk.getLatLng(),Math.max(map.getZoom(),16));return}
+if(!ME.ll){meStart();toast(_('Buscando tu posición…'));return}
 if(m==='3d'&&m3)m3.easeTo({center:[ME.ll[1],ME.ll[0]],zoom:16,duration:800});else if(map)map.setView(ME.ll,Math.max(map.getZoom(),16))};
 
 /* mapa 3D (MapLibre, se carga al abrirlo) */
@@ -1496,7 +1510,7 @@ m3.on('load',()=>{m3.easeTo({pitch:65,bearing:-25,duration:0});meDraw()});
 m3.on('click','trl',e=>{const f=e.features[0];location.hash='#trail-'+f.properties.id});
 m3.on('mouseenter','trl',()=>m3.getCanvas().style.cursor='pointer');m3.on('mouseleave','trl',()=>m3.getCanvas().style.cursor='')}).catch(()=>toast(_('No se pudo cargar el mapa 3D. Revisa la conexión.')))};
 $('#exm').onclick=()=>setExg(EXG-.5);$('#exp').onclick=()=>setExg(EXG+.5);
-$('#locme').onclick=()=>meCenter('2d');$('#locme3').onclick=()=>meCenter('3d');
+$('#locme').onclick=$('#cenbtn').onclick=()=>meCenter('2d');$('#locme3').onclick=()=>meCenter('3d');
 $('#to3d').onclick=()=>{location.hash='#mapa3d'};$('#to2d').onclick=()=>{location.hash='#mapa'};
 
 /* panel del gestor */
@@ -1826,7 +1840,7 @@ const ahead=P.slice(i);let up=0,dn=0;for(let j=1;j<ahead.length;j++){const dd=ah
 $('#nps').textContent=_('{e} m · quedan {d}',{e:Math.round(e??P[i].e),d:fmtD(L-D[i])});$('#npl1').textContent=_('Por delante: +{u} m / −{d} m',{u:Math.round(up),d:Math.round(dn)})};
 $('#npt').onclick=()=>{npOpen=!npOpen;$('#navprof').classList.toggle('open',npOpen);$('#npt').setAttribute('aria-expanded',npOpen);$('#npa').textContent=npOpen?_('▼ Ocultar'):_('▲ Ver perfil')};
 const paintNav=(ll,alt,off)=>{const p=nav.pts[nav.i],L=nav.d[nav.d.length-1],rem=L-nav.d[nav.i],t=nav.ts[p.k],nx=nav.ts[p.k+1];
-nav.mk.setLatLng(ll);if(!nav.gps||nav.i!==nav.ai){if(nav.gps||nav.i%8===0){nav.ai=nav.i;navArrows()}}if(nav.gps||nav.i%8===0)map.panTo(ll,{animate:true});
+nav.mk.setLatLng(ll);if(!nav.gps||nav.i!==nav.ai){if(nav.gps||nav.i%8===0){nav.ai=nav.i;navArrows()}}if((nav.gps||nav.i%8===0)&&!nav.free)map.panTo(ll,{animate:true});
 const end=nav.pts[nav.pts.length-1].e,eta=new Date(Date.now()+nav.total*1000*rem/L),e=alt??p.e;
 $('#navb').classList.toggle('ww',!!nav.ww&&!nav.both);{const al=$('#rbal');if(nav.ww&&nav.both){al.hidden=false;al.className='rbal w';al.textContent=_('⇄ Vas al revés de como está puesta la ruta')}else if(nav.ww){al.hidden=false;al.className='rbal';al.textContent=_('⛔ Sentido contrario: {n} es de sentido único ({s}). Da la vuelta',{n:nm(t),s:t.sentido||'—'})}else if(off>35){al.hidden=false;al.className='rbal w';al.textContent=_('⚠ Fuera del trazado: estás a {d} de {n}',{d:fmtD(off),n:nm(t)})}else if(huntInside){al.hidden=false;al.className='rbal';al.textContent=_('⛔ Coto {c} con cacería hoy: sal de la zona',{c:huntInside})}else al.hidden=true}
 slides[0]=nav.ww?(nav.both?[_('⇄ Vas al revés'),_('Puedes cambiar el sentido')]:[_('⛔ Sentido contrario'),_('Da la vuelta')]):off>35?[_('⚠ Fuera del trazado'),esc(_('A {d} de {n}',{d:fmtD(off),n:nm(t)}))]:['▲ '+esc(nm(t)),_('Quedan {d}',{d:fmtD(rem)})];
@@ -1860,7 +1874,7 @@ if(!NL.g)navDraw();if(nav.stage==='approach'){const m=nav.fix&&nav.am||_('Buscan
 if(nav.stage==='ready'){const P=nav.pts[nav.i],t=nav.ts[P.k],ll=navLL();if(!nav.shown){nav.shown=1;map.setView(ll,16,{animate:false});map.panBy([0,130],{animate:false});if(nav.gps&&navigator.vibrate)navigator.vibrate(200)}$('#navb').classList.add('ready');$('#navt').textContent=nav.base.map(nm).join(' → ');if(!nav.gps)nav.mk.setLatLng(P.ll);navPanel();if(nav.i>0&&!isBoth(t)&&!nav.sw){nav.sw=1;toast(_('{n} es de sentido único ({s}): síguelo en ese sentido',{n:nm(t),s:t.sentido||'—'}))}setAlt(P.e,nav.i>0?_('en el trazado'):_('en la salida'));slides[0]=[_('Listo para salir'),nav.ts.map(nm).join(' → ')];slide=0;paintCar();return}
 navPanel();$('#rbrev').hidden=!navBoth();$('#rbtr').hidden=!nav.gps;$('#rbtr').textContent='● '+fmtD(TRK?TRK.d:0);
 appEl.classList.add('navmode');npBuild();$('#rbname').textContent=nav.ts.map(nm).join(' → ');$('#rbprof').innerHTML=pwHTML(nav.ts,'',{nav:1});nav.rbp=$('#rbprof [data-pw]');pwDraw(nav.rbp);$('#navprof').classList.toggle('open',npOpen);rbShow(rbOn);wake(true);npPaint();navDraw();setTimeout(()=>map.invalidateSize(),300);$('#navb').classList.remove('ready');$('#navrev').hidden=!navBoth();
-if(nav.gps){map.setView(nav.mk.getLatLng(),17);return}
+navFree(0);if(nav.gps){map.setView(nav.mk.getLatLng(),17);return}
 map.fitBounds(L.latLngBounds(nav.pts.map(p=>p.ll)),{padding:[60,60]});nav.tm=setInterval(stepNav,250)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nav],[data-gps]');if(b){e.preventDefault();b.dataset.gps?startNav(b.dataset.gps.split(','),true):startNav(b.dataset.nav.split(','))}});
 $('#navx').onclick=()=>stopNav();
@@ -2324,7 +2338,7 @@ const avMap=ids=>{if(!map||!window.L)return;if(!avL)avL=L.layerGroup().addTo(map
 A.forEach(a=>L.marker(a.ll,{icon:L.divIcon({className:'',html:`<span class="avm" style="background:${AVI[a.k].c}">${AVI[a.k].i}</span>`,iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:500}).bindTooltip(`<b>${esc(AVI[a.k].n)}</b> · ${fmtD(a.at)}<br>${esc(a.txt)}`,{direction:'top',offset:[0,-14]}).addTo(avL))};
 new MutationObserver(()=>{if(avL&&!sheet.classList.contains('on'))avL.clearLayers()}).observe(sheet,{attributes:true,attributeFilter:['class']});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-avi]');if(!b)return;const pw=b.closest('.pw'),r=pw&&pw.querySelector('[data-pwr]');if(r)r.textContent=b.dataset.avi;else toast(b.dataset.avi);
-const ll=b.dataset.avll.split(',').map(Number);if(map&&pw&&pw.closest('.sheet')){map.panTo(ll,{animate:true})}});
+const ll=b.dataset.avll.split(',').map(Number);if(map&&pw&&pw.closest('.sheet')){navFree(1);map.panTo(ll,{animate:true})}});
 /* ===== capas del mapa en una hoja ===== */
 let MAPL=null;
 const capSheet=()=>{if(!map||!MAPL)return;const base=map.hasLayer(MAPL.orto)?'orto':map.hasLayer(MAPL.ignmap)?'ignmap':'topo';
