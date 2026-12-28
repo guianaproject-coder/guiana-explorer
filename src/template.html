@@ -193,7 +193,7 @@ button.ah-pill{min-height:44px;padding:0 14px;font-family:inherit}
 .ah a:not(.b),.ah-link{color:light-dark(var(--green),#8FD19E)}
 .ah-keys button{min-height:52px}
 /* mapa */
-#map{height:calc(100vh - var(--hh) - var(--ab,0px) - 76px);height:calc(100dvh - var(--hh) - var(--ab,0px) - 76px);min-height:420px;background:var(--map)}
+#mapw{position:relative;overflow:hidden;height:calc(100vh - var(--hh) - var(--ab,0px) - 76px);height:calc(100dvh - var(--hh) - var(--ab,0px) - 76px);min-height:420px;background:var(--map)}#map{height:100%;background:var(--map)}
 .leaflet-container{background:var(--map);font:inherit}
 .leaflet-control-layers-toggle{background-image:none!important;width:auto!important;height:36px!important;padding:0 12px;display:flex!important;align-items:center;text-decoration:none;color:#18232B!important;font-weight:700;font-size:13px}.leaflet-control-layers-toggle::before{content:var(--capas,"Capas")}
 .mapbar{position:absolute;left:10px;right:10px;top:calc(var(--hh) + var(--ab,0px) + 10px);z-index:900;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--card);border-radius:12px;padding:4px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
@@ -272,7 +272,7 @@ button.ah-pill{min-height:44px;padding:0 14px;font-family:inherit}
 main{padding-bottom:0}
 .app[data-env=destino] main{padding-bottom:84px}
 .app[data-v=mapa] main,.app[data-v=mapa3d] main{padding-bottom:0}
-#map{height:calc(100vh - var(--hh) - var(--ab,0px));height:calc(100dvh - var(--hh) - var(--ab,0px))}
+#mapw{height:calc(100vh - var(--hh) - var(--ab,0px));height:calc(100dvh - var(--hh) - var(--ab,0px))}
 #map3d{height:calc(100vh - var(--hh) - var(--ab,0px));height:calc(100dvh - var(--hh) - var(--ab,0px))}
 .sheet{bottom:0;max-height:72vh;overflow:auto;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 .navprof{bottom:0}
@@ -375,7 +375,7 @@ main{padding-bottom:0}
 .dbar .act{flex:1;font-weight:700;font-size:15px;color:var(--lima);white-space:nowrap;overflow:hidden}
 .dbar .act>span{overflow:hidden;text-overflow:ellipsis}
 .dbar .hlp{color:var(--ink)}.app[data-v=ayuda] .dbar .hlp{background:light-dark(#EEF0EC,#1d3040)}
-.app[data-env=destino] #map{height:calc(100vh - var(--hh) - var(--ab,0px) - 56px);height:calc(100dvh - var(--hh) - var(--ab,0px) - 56px)}
+.app[data-env=destino] #mapw{height:calc(100vh - var(--hh) - var(--ab,0px) - 56px);height:calc(100dvh - var(--hh) - var(--ab,0px) - 56px)}
 .app[data-env=destino] #map3d{height:calc(100vh - var(--hh) - var(--ab,0px) - 56px);height:calc(100dvh - var(--hh) - var(--ab,0px) - 56px)}
 .navbanner{top:calc(var(--hh) + var(--ab,0px) + 66px)}
 .zonebar{top:calc(var(--hh) + var(--ab,0px) + 66px)}
@@ -408,7 +408,11 @@ main{padding-bottom:0}
 .mapfab .fdot{position:absolute;top:4px;right:4px;width:12px;height:12px;border-radius:50%;background:#C6F432;border:2px solid #0B2233}
 .app.navmode .mapfab button{width:60px;height:60px}
 .app.navmode #filbtn,.app.navmode #to3d{display:none}
-#map .leaflet-control-layers{display:none}
+#mapw .leaflet-control-layers{display:none}
+/* mapa girado al sentido de la marcha: el mapa es un cuadrado que cubre las esquinas; los créditos y la escala salen de él y quedan quietos */
+#map.mrot{position:absolute;transition:transform .35s linear;will-change:transform}#map.mrot .leaflet-marker-icon:not(.navarr){transition:transform .35s linear}
+#mapw>.leaflet-control-container{position:absolute;inset:0;pointer-events:none;font:12px/1.5 "Helvetica Neue",Arial,Helvetica,sans-serif}
+#oribtn{display:none}.app.navmode #oribtn{display:grid;align-content:center;justify-items:center;gap:0}#oribtn svg{display:block;transition:transform .35s linear}#oribtn small{font:700 11px/1.1 Inter,system-ui,sans-serif}#oribtn[aria-pressed=true]{border-color:#C6F432}
 .avm{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;color:#fff;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.4);line-height:1}
 .pwa{position:relative;height:30px;margin:0 2px 0 40px}
 .pwa button{position:absolute;transform:translateX(-50%);top:0;width:28px;height:28px;border-radius:50%;border:2px solid #fff;color:#fff;font-size:13px;display:grid;place-items:center;padding:0;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.3)}
@@ -478,10 +482,10 @@ body:has(.rb:not([hidden])) :is(#mkfab,#pkfab){bottom:calc(env(safe-area-inset-b
 :is(#mkfab,#pkfab,#cenbtn){touch-action:manipulation}
 /* en el mapa: columna a la derecha, encima de capas y centrar (a la izquierda para zurdos); con una hoja abierta se esconden para no taparla */
 body:not(:has(.rb:not([hidden]))) :is(#mkfab,#pkfab){left:auto;right:calc(50% - min(240px,50%) + 12px);min-width:0;width:80px;min-height:60px;font-size:14px;padding:0}
-body:not(:has(.rb:not([hidden]))) #pkfab{bottom:calc(env(safe-area-inset-bottom) + 238px)}body:not(:has(.rb:not([hidden]))) #mkfab{bottom:calc(env(safe-area-inset-bottom) + 308px)}
+body:not(:has(.rb:not([hidden]))) #pkfab{bottom:calc(env(safe-area-inset-bottom) + 308px)}body:not(:has(.rb:not([hidden]))) #mkfab{bottom:calc(env(safe-area-inset-bottom) + 378px)}
 body:has(.app.zurdo):not(:has(.rb:not([hidden]))) :is(#mkfab,#pkfab){right:auto;left:calc(50% - min(240px,50%) + 12px)}
 /* pantallas bajas: la columna no cabe entera, así que va al lado de la de capas */
-@media (max-height:760px){body:not(:has(.rb:not([hidden]))) :is(#mkfab,#pkfab){right:calc(50% - min(240px,50%) + 82px)}body:has(.app.zurdo):not(:has(.rb:not([hidden]))) :is(#mkfab,#pkfab){right:auto;left:calc(50% - min(240px,50%) + 82px)}body:not(:has(.rb:not([hidden]))) #pkfab{bottom:calc(env(safe-area-inset-bottom) + 96px)}body:not(:has(.rb:not([hidden]))) #mkfab{bottom:calc(env(safe-area-inset-bottom) + 166px)}}
+@media (max-height:880px){body:not(:has(.rb:not([hidden]))) :is(#mkfab,#pkfab){right:calc(50% - min(240px,50%) + 82px)}body:has(.app.zurdo):not(:has(.rb:not([hidden]))) :is(#mkfab,#pkfab){right:auto;left:calc(50% - min(240px,50%) + 82px)}body:not(:has(.rb:not([hidden]))) #pkfab{bottom:calc(env(safe-area-inset-bottom) + 96px)}body:not(:has(.rb:not([hidden]))) #mkfab{bottom:calc(env(safe-area-inset-bottom) + 166px)}}
 body:has(.sheet.on:not(.min)) :is(#mkfab,#pkfab,#cenbtn){display:none!important}body:has(.rb:not([hidden])) #cenbtn,body:not(:has(.app[data-v=mapa])) #cenbtn{display:none!important}
 #cenbtn{display:none;position:fixed;left:calc(50% - min(240px,50%) + 12px);bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:905;min-height:60px;padding:0 20px;border-radius:30px;border:0;background:#C6F432;color:#0E2E44;font:800 17px Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 body:has(.app.navmode) #cenbtn:not([hidden]){display:block}body:has(.app.zurdo) #cenbtn{left:auto;right:calc(50% - min(240px,50%) + 12px)}
@@ -754,11 +758,11 @@ details.dl .dico{background:light-dark(#EDE7FE,#2A2350);color:var(--c-plan-t)}de
   <div class="navbanner" id="navb" role="status"><span id="navt">Navegación simulada</span><button type="button" id="navrev" hidden aria-label="Cambiar el sentido de la ruta">⇄</button><button type="button" id="navrb" hidden>Roadbook</button><button type="button" id="navx" aria-label="Salir de la ruta y volver al mapa general">✕ Salir</button></div>
   <div class="mact"><button type="button" class="rc" id="rcbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3.5 3.5 0 000-7H9a3.5 3.5 0 010-7h6.5"/></svg>Rutas cerca</button><button type="button" class="sv" id="svbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9a3 3 0 100 6M8 11h5M8 13h5"/></svg>Servicios</button></div>
   <button type="button" class="svpill" id="svpill" hidden aria-label="Servicios cercanos"></button>
-  <div class="mapfab" role="group" aria-label="Controles del mapa"><button type="button" id="capbtn" aria-label="Capas del mapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button><button type="button" id="locme" aria-label="Centrar en mi posición"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></button><button type="button" id="to3d" aria-label="Ver en 3D">3D</button><button type="button" id="filbtn" aria-label="Filtros"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><i class="fdot" hidden></i></button></div>
+  <div class="mapfab" role="group" aria-label="Controles del mapa"><button type="button" id="oribtn" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 1l6 12H7z" fill="#E9922C"/><path d="M13 25l6-12H7z" fill="#C9D6DF"/></svg><small></small></button><button type="button" id="capbtn" aria-label="Capas del mapa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button><button type="button" id="locme" aria-label="Centrar en mi posición"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></button><button type="button" id="to3d" aria-label="Ver en 3D">3D</button><button type="button" id="filbtn" aria-label="Filtros"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><i class="fdot" hidden></i></button></div>
   <div class="zonebar" id="zonebar" role="group" aria-label="Sectores de la zona"></div>
   <div class="cotochip" id="cotochip" role="status" hidden onclick="this.classList.toggle('open')"></div>
   <div id="mrmap" class="mrmap" hidden></div>
-  <div id="map" aria-label="Mapa del destino"></div>
+  <div id="mapw"><div id="map" aria-label="Mapa del destino"></div></div>
   <div class="navr" id="navr" hidden></div>
 </section>
 
@@ -1349,7 +1353,36 @@ const showRoute=(RT=ROUTE)=>{sheet.classList.remove("short");avMap(RT.trails);co
 sheet.innerHTML=`<span>${RT.prueba?`<span class="tag" style="background:#7A4FB5">🧪 ${_('RUTA DE PRUEBA')}</span> <span class="small">${_('Solo en este aparato')}</span>`:`<span class="tag" style="background:#C99A00">${_('RUTA SUGERIDA')}</span> <span class="small">${_('Lineal')}</span>`}</span><h2>${esc(RT.nombre)}</h2><span class="meta">${dec(L.toFixed(1))} km · +${up} m / −${dn} m · MTB</span>${RT.prueba?`<a href="#prueba" class="small" style="font-weight:700">✎ ${_('Cambiar segmentos y fichas en Pruebas de audioguía')} ›</a>`:'<a href="#autor" class="small" style="font-weight:700">✦ Ruta de autor · firmada por los guías de Ride Bierzo ›</a>'}<b style="font-size:13px">${_('Senderos que la componen')}</b>${ts.map(t=>`<a class="card" style="padding:8px" href="#trail-${t.id}"><span class="bar" style="background:${stripe(t)}"></span><span style="flex:1">${esc(nm(t))}</span><span class="small">${isUp(t)?_('subida'):t.prueba?'':_('▶ vídeo')}</span></a>`).join('')}<div class="btns"><a class="b ol" href="https://www.google.com/maps/dir/?api=1&destination=${ts[0].c[0][0]},${ts[0].c[0][1]}" target="_blank" rel="noopener">${_('Ir a la salida')}</a><button class="b gr" type="button" data-gps="${RT.trails.join(',')}">${_('Navegar con GPS')}</button></div><button class="b ol" type="button" style="min-height:36px;font-size:13px" data-nav="${RT.trails.join(',')}">${_('Simular llegada (sin GPS)')}</button><button class="b ol" type="button" style="min-height:36px;font-size:13px" data-gpx="${RT.trails.join(',')}" data-gpxname="${esc(RT.nombre)}">${_('⬇ Descargar ruta (GPX)')}</button>${pwHTML(ts,RT.nombre,{map:1})}`;sheet.classList.add('on');pwMount(sheet)};
 const setMode=(m,RT=ROUTE)=>{$('#mT').classList.toggle('on',m==='trails');$('#mR').classList.toggle('on',m==='rutas');if(halo){map.removeLayer(halo);halo=null}
 if(m==='rutas'){halo=L.layerGroup(RT.trails.map(i=>L.polyline(byId[i].c.map(p=>[p[0],p[1]]),{color:'#F2B705',weight:16,opacity:.55,lineCap:'round'}))).addTo(map);halo.eachLayer(l=>l.bringToBack());if(RT.prueba)map.fitBounds(halo.getLayers().flatMap(l=>l.getLatLngs()),{paddingTopLeft:[20,80],paddingBottomRight:[20,innerHeight*.5],maxZoom:17});showRoute(RT)}else sheet.classList.remove('on')};
+/* ===== Orientación del mapa al navegar: norte arriba o sentido de la marcha arriba (Marcos, 28 dic 2026) =====
+   Leaflet no gira el mapa: se gira su caja con CSS y se corrigen a mano los gestos (arrastrar, pellizcar, tocar) y los iconos, que siguen derechos.
+   ROT.a = giro CSS acumulado en grados (−rumbo). Con el mapa suelto (nav.free) el giro se queda quieto. */
+const ROT={on:false,a:0,want:(()=>{try{return localStorage.getItem('ge-orient')==='marcha'}catch(e){return false}})()};
+const rotP=(x,y,a)=>{const r=a*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return[x*c-y*s,x*s+y*c]};
+const rotTf=(el,o)=>{if(!el||!ROT.on)return;el.style.transformOrigin=o;el.style.transform+=` rotate(${-ROT.a}deg)`};
+const rotInit=()=>{const m0=map.mouseEventToContainerPoint;map.mouseEventToContainerPoint=function(e){if(!ROT.on)return m0.call(this,e);const r=this._container.getBoundingClientRect(),z=this.getSize(),q=rotP(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2,-ROT.a);return L.point(q[0]+z.x/2,q[1]+z.y/2)};
+map.dragging.disable();const d=map.dragging._draggable,dn=d._onDown,mv=d._onMove;
+d._onDown=function(e){dn.call(this,e);this._ra=ROT.on?ROT.a:null;if(this._ra!=null&&this._startPoint){this._startPoint=L.point(...rotP(this._startPoint.x,this._startPoint.y,-this._ra));this._parentScale={x:1,y:1}}};
+d._onMove=function(e){if(this._ra==null)return mv.call(this,e);const f=t=>{const q=rotP(t.clientX,t.clientY,-this._ra);return{clientX:q[0],clientY:q[1],target:t.target}};mv.call(this,Object.assign(f(e.touches&&e.touches.length?e.touches[0]:e),{type:e.type,target:e.target,touches:e.touches&&[...e.touches].map(f),cancelable:e.cancelable,preventDefault:()=>e.preventDefault(),stopPropagation:()=>e.stopPropagation()}))};
+map.dragging.enable();
+/* iconos, globos y etiquetas derechos; las flechas del recorrido giran con el mapa */
+const mine=o=>o._map===map&&ROT.on,M=L.Marker.prototype,sp=M._setPos;M._setPos=function(p){sp.call(this,p);const i=this._icon;if(i){if(mine(this)&&!i.classList.contains('navarr'))rotTf(i,`${-parseFloat(i.style.marginLeft)||0}px ${-parseFloat(i.style.marginTop)||0}px`);else i.style.transformOrigin=''}};
+const pf=function(){const c=this._container;if(!c)return;if(mine(this)){const a=L.point(this._getAnchor());rotTf(c,`${-c.offsetLeft-a.x}px ${-c.offsetTop-a.y}px`)}else c.style.transformOrigin=''},tf=function(){const c=this._container;if(!c)return;if(mine(this)){const a=map.latLngToLayerPoint(this._latlng),b=L.DomUtil.getPosition(c);rotTf(c,`${a.x-b.x}px ${a.y-b.y}px`)}else c.style.transformOrigin=''};
+[[L.Popup.prototype,pf],[L.Tooltip.prototype,tf]].forEach(([P,f])=>['_updatePosition','_animateZoom'].forEach(k=>{const o=P[k];P[k]=function(...a){const r=o.apply(this,a);f.call(this);return r}}));
+const ap=L.Popup.prototype._adjustPan;L.Popup.prototype._adjustPan=function(){if(!mine(this))return ap.call(this)};
+addEventListener('resize',()=>{if(ROT.on)rotBox()})};
+const rotIcons=()=>map.eachLayer(l=>{if(l instanceof L.Marker)l.update();else if(l instanceof L.Popup||l instanceof L.Tooltip)l._updatePosition&&l._updatePosition()});
+/* el ciclista queda algo por debajo del centro, para ver más camino por delante */
+const rotBox=()=>{const w=$('#mapw'),m=$('#map'),W=w.clientWidth,H=w.clientHeight;if(!W)return;if(ROT.on){const cy=H*.6,R=Math.ceil(Math.hypot(W/2,cy))+2;Object.assign(m.style,{width:2*R+'px',height:2*R+'px',left:W/2-R+'px',top:cy-R+'px'})}else Object.assign(m.style,{width:'',height:'',left:'',top:''});map.invalidateSize({animate:false})};
+const rotBtn=()=>{const b=$('#oribtn');b.setAttribute('aria-pressed',String(ROT.want));b.setAttribute('aria-label',ROT.want?_('Mapa según la marcha. Toca para poner el norte arriba'):_('Norte arriba. Toca para orientar el mapa según la marcha'));b.lastChild.textContent=ROT.want?_('Marcha'):_('Norte');b.firstChild.style.transform=`rotate(${ROT.on?ROT.a:0}deg)`};
+/* rumbo: el de la marcha; si aún no se ha movido, el del recorrido */
+const navHdg=()=>{if(nav.hdg!=null)return nav.hdg;const P=nav.pts,i=Math.min(nav.i,P.length-2);let j=i+1;while(j<P.length-1&&nav.d[j]-nav.d[i]<30)j++;return brg(P[i].ll,P[j].ll)};
+const rotSync=force=>{if(!map)return;const on=!!(ROT.want&&nav&&nav.stage==='run');if(on!==ROT.on){ROT.on=on;$('#map').classList.toggle('mrot',on);const cc=map._controlContainer;(on?$('#mapw'):map._container).appendChild(cc);if(!on){ROT.a=0;$('#map').style.transform=''}rotBox();force=true}
+if(on&&(force||!nav.free)){const d=((-navHdg()-ROT.a+540)%360+360)%360-180;if(force||Math.abs(d)>=4){ROT.a+=d;$('#map').style.transform=`rotate(${ROT.a}deg)`;rotIcons();rotBtn()}}else if(force){rotIcons();rotBtn()}};
+/* rumbo de la marcha con cada posición: el del GPS si va rodando o, si no lo da, el que sale de moverse */
+const hdgSet=(ll,c)=>{if(!nav)return;let h=null;if(typeof c.heading==='number'&&!isNaN(c.heading)&&c.speed>1){h=c.heading;nav.ho=ll}else if(!nav.ho)nav.ho=ll;else if(hav(nav.ho,ll)>=Math.max(8,(c.accuracy||0)*.7)){h=brg(nav.ho,ll);nav.ho=ll}
+if(h==null)return;const d=nav.hdg==null?0:dAng(nav.hdg,h);nav.hdg=nav.hdg==null||Math.abs(d)>60?h:nav.hdg+d*.6};
 const initMap=()=>{if(map||!window.L)return;const coarse=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);map=L.map('map',{zoomControl:false,attributionControl:true,renderer:L.svg(),maxZoom:19});map.on('dragstart',()=>{if(sheet.classList.contains('on'))grabSet(true)});map.attributionControl.setPrefix(false);
+rotInit();
 /* navegando, si el ciclista mueve o amplía el mapa con los dedos, deja de seguirle hasta que toque «Centrar» */
 map.on('dragstart',()=>navFree(1));{const c=map.getContainer();c.addEventListener('touchstart',e=>{if(e.touches.length>1)navFree(1)},{passive:true,capture:true});['wheel','dblclick'].forEach(k=>c.addEventListener(k,()=>navFree(1),{passive:true}))}
 const topo=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxNativeZoom:17,maxZoom:19,attribution:'© OSM · OpenTopoMap'});
@@ -1484,7 +1517,7 @@ window.addEventListener('online',altDem);
 {const ab=$('#altbox'),tap=()=>{if(ALT.st==='denied'){toast(_('Activa la ubicación en los ajustes del navegador para ver tu altitud'));return}ALT.st='';altStart();altPaint()};ab.onclick=tap;ab.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}}}
 setTimeout(altInit,0);
 const navFree=v=>{if(!nav||nav.stage!=='run')return;nav.free=v;$('#cenbtn').hidden=!v};
-const meCenter=m=>{if(m==='2d'&&map&&nav&&nav.stage==='run'){navFree(0);map.setView(nav.mk.getLatLng(),Math.max(map.getZoom(),16));return}
+const meCenter=m=>{if(m==='2d'&&map&&nav&&nav.stage==='run'){navFree(0);map.setView(nav.mk.getLatLng(),Math.max(map.getZoom(),16));rotSync();return}
 if(!ME.ll){meStart();toast(_('Buscando tu posición…'));return}
 if(m==='3d'&&m3)m3.easeTo({center:[ME.ll[1],ME.ll[0]],zoom:16,duration:800});else if(map)map.setView(ME.ll,Math.max(map.getZoom(),16))};
 
@@ -1510,6 +1543,7 @@ m3.on('load',()=>{m3.easeTo({pitch:65,bearing:-25,duration:0});meDraw()});
 m3.on('click','trl',e=>{const f=e.features[0];location.hash='#trail-'+f.properties.id});
 m3.on('mouseenter','trl',()=>m3.getCanvas().style.cursor='pointer');m3.on('mouseleave','trl',()=>m3.getCanvas().style.cursor='')}).catch(()=>toast(_('No se pudo cargar el mapa 3D. Revisa la conexión.')))};
 $('#exm').onclick=()=>setExg(EXG-.5);$('#exp').onclick=()=>setExg(EXG+.5);
+$('#oribtn').onclick=()=>{ROT.want=!ROT.want;try{localStorage.setItem('ge-orient',ROT.want?'marcha':'norte')}catch(e){}rotSync(true);toast(ROT.want?_('El mapa gira contigo'):_('Norte arriba'))};
 $('#locme').onclick=$('#cenbtn').onclick=()=>meCenter('2d');$('#locme3').onclick=()=>meCenter('3d');
 $('#to3d').onclick=()=>{location.hash='#mapa3d'};$('#to2d').onclick=()=>{location.hash='#mapa'};
 
@@ -1830,7 +1864,7 @@ navMake();
 if(gps){if(!navigator.geolocation){nav=null;TRK=null;toast(_('Este navegador no da acceso al GPS. Usa "Simular llegada".'));return}
 gpsOn();gpsT=setInterval(gpsDog,2000)}
 if(location.hash==='#mapa'&&map)runNav();else location.hash='#mapa';czAuto()};
-const stopNav=(quiet,keep)=>{agStop();clearInterval(gpsT);pkOff();$('#rb').classList.remove('stale');navClear();$('#navr').hidden=true;$('#navq').hidden=true;if(keep){trSave();TRK=null;if(TRL.g&&map)map.removeLayer(TRL.g);TRL.g=null;setTimeout(salAsk,0)}else trEnd();if(gpsW!==null){navigator.geolocation.clearWatch(gpsW);gpsW=null}$('#navprof').classList.remove('on');$('#rb').hidden=true;$('#navrb').hidden=true;wake(false);if(!nav)return;clearInterval(nav.tm);if(nav.mk&&map)map.removeLayer(nav.mk);if(nav.acc&&map)map.removeLayer(nav.acc);nav=null;slides=BASE.map(x=>x.slice());$('#navb').classList.remove('on','ready');appEl.classList.remove('navmode');sheet.classList.remove('on');if(typeof avL!=='undefined'&&avL)avL.clearLayers();map&&setTimeout(()=>{map.invalidateSize();lastFit=null;if(!nav)fitDest()},300);$('#navrev').hidden=true;$('#navb').classList.remove('ww');slide=0;paintCar();altPaint();if(!quiet)toast(_('Navegación terminada'))};
+const stopNav=(quiet,keep)=>{agStop();clearInterval(gpsT);pkOff();$('#rb').classList.remove('stale');navClear();$('#navr').hidden=true;$('#navq').hidden=true;if(keep){trSave();TRK=null;if(TRL.g&&map)map.removeLayer(TRL.g);TRL.g=null;setTimeout(salAsk,0)}else trEnd();if(gpsW!==null){navigator.geolocation.clearWatch(gpsW);gpsW=null}$('#navprof').classList.remove('on');$('#rb').hidden=true;$('#navrb').hidden=true;wake(false);if(!nav)return;clearInterval(nav.tm);if(nav.mk&&map)map.removeLayer(nav.mk);if(nav.acc&&map)map.removeLayer(nav.acc);nav=null;rotSync();slides=BASE.map(x=>x.slice());$('#navb').classList.remove('on','ready');appEl.classList.remove('navmode');sheet.classList.remove('on');if(typeof avL!=='undefined'&&avL)avL.clearLayers();map&&setTimeout(()=>{map.invalidateSize();lastFit=null;if(!nav)fitDest()},300);$('#navrev').hidden=true;$('#navb').classList.remove('ww');slide=0;paintCar();altPaint();if(!quiet)toast(_('Navegación terminada'))};
 /* perfil durante la navegación */
 let npOpen=false;
 const npBuild=()=>{const P=nav.pts;$('#npw').innerHTML=pwHTML(nav.ts,nav.ts.map(nm).join(' → '),{map:1,nav:1});nav.np=$('#npw [data-pw]');pwDraw(nav.np);$('#npl0').textContent=_('Salida')+' '+Math.round(P[0].e)+' m';$('#npl2').textContent=_('Llegada')+' '+Math.round(P[P.length-1].e)+' m';$('#navprof').classList.add('on')};
@@ -1840,7 +1874,7 @@ const ahead=P.slice(i);let up=0,dn=0;for(let j=1;j<ahead.length;j++){const dd=ah
 $('#nps').textContent=_('{e} m · quedan {d}',{e:Math.round(e??P[i].e),d:fmtD(L-D[i])});$('#npl1').textContent=_('Por delante: +{u} m / −{d} m',{u:Math.round(up),d:Math.round(dn)})};
 $('#npt').onclick=()=>{npOpen=!npOpen;$('#navprof').classList.toggle('open',npOpen);$('#npt').setAttribute('aria-expanded',npOpen);$('#npa').textContent=npOpen?_('▼ Ocultar'):_('▲ Ver perfil')};
 const paintNav=(ll,alt,off)=>{const p=nav.pts[nav.i],L=nav.d[nav.d.length-1],rem=L-nav.d[nav.i],t=nav.ts[p.k],nx=nav.ts[p.k+1];
-nav.mk.setLatLng(ll);if(!nav.gps||nav.i!==nav.ai){if(nav.gps||nav.i%8===0){nav.ai=nav.i;navArrows()}}if((nav.gps||nav.i%8===0)&&!nav.free)map.panTo(ll,{animate:true});
+nav.mk.setLatLng(ll);if(!nav.gps||nav.i!==nav.ai){if(nav.gps||nav.i%8===0){nav.ai=nav.i;navArrows()}}if((nav.gps||nav.i%8===0)&&!nav.free)map.panTo(ll,{animate:true});if(nav.stage==='run')rotSync();
 const end=nav.pts[nav.pts.length-1].e,eta=new Date(Date.now()+nav.total*1000*rem/L),e=alt??p.e;
 $('#navb').classList.toggle('ww',!!nav.ww&&!nav.both);{const al=$('#rbal');if(nav.ww&&nav.both){al.hidden=false;al.className='rbal w';al.textContent=_('⇄ Vas al revés de como está puesta la ruta')}else if(nav.ww){al.hidden=false;al.className='rbal';al.textContent=_('⛔ Sentido contrario: {n} es de sentido único ({s}). Da la vuelta',{n:nm(t),s:t.sentido||'—'})}else if(off>35){al.hidden=false;al.className='rbal w';al.textContent=_('⚠ Fuera del trazado: estás a {d} de {n}',{d:fmtD(off),n:nm(t)})}else if(huntInside){al.hidden=false;al.className='rbal';al.textContent=_('⛔ Coto {c} con cacería hoy: sal de la zona',{c:huntInside})}else al.hidden=true}
 slides[0]=nav.ww?(nav.both?[_('⇄ Vas al revés'),_('Puedes cambiar el sentido')]:[_('⛔ Sentido contrario'),_('Da la vuelta')]):off>35?[_('⚠ Fuera del trazado'),esc(_('A {d} de {n}',{d:fmtD(off),n:nm(t)}))]:['▲ '+esc(nm(t)),_('Quedan {d}',{d:fmtD(rem)})];
@@ -1849,7 +1883,7 @@ setAlt(e,(e>end?'↓ ':'↑ ')+_('{m} m al final',{m:Math.abs(Math.round(e-end))
 npPaint(alt);turnInfo();pkPaint();agTick(off);if(rem<15&&(!nav.gps||nav.far)){const id=t.id;stopNav(true);agSay({t:'dir',txt:_('Has llegado al final de la ruta.')});toast(_('Has llegado. ¿Cómo estaba la ruta?'));location.hash='#trail-'+id;return true}};
 const stepNav=()=>{if(!nav)return;const D=nav.d,P=nav.pts;if(nav.sd==null)nav.sd=D[nav.i];let v=0;if(!AG.hold&&!AG.pause){const g=agGrade(nav,nav.i);v=g<-8?24:g<-3?20:g>8?8:g>3?11:15}AG.v=v;$('#rbspd').textContent=Math.round(v);nav.sd+=v/3.6*.25*AG.mult;while(nav.i<P.length-1&&D[nav.i+1]<=nav.sd)nav.i++;paintNav(P[nav.i].ll,null,0)};
 const nearest=(ll,from,to)=>{const P=nav.pts,kx=Math.cos(ll[0]*Math.PI/180),M=111195;from=Math.max(0,from);to=Math.min(P.length-1,to);let bi=from,bd=hav(ll,P[from].ll);for(let i=from;i<to;i++){const ax=(P[i].ll[1]-ll[1])*kx*M,ay=(P[i].ll[0]-ll[0])*M,dx=(P[i+1].ll[1]-P[i].ll[1])*kx*M,dy=(P[i+1].ll[0]-P[i].ll[0])*M,q=dx*dx+dy*dy,f=q?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/q)):0,dd=Math.hypot(ax+dx*f,ay+dy*f);if(dd<bd){bd=dd;bi=f<.5?i:i+1}}return[bi,bd]};
-function onPos(pos){if(!nav||!map)return;if(pos.timestamp&&Date.now()-pos.timestamp>15000)return;/* posición vieja que el móvil tenía guardada */nav.fix=1;const gap=gpsAge(),ll=[pos.coords.latitude,pos.coords.longitude];nav.last=Date.now();if(nav.stage==='run'&&(nav.stale||gap>12000))navBack(ll);const acc=pos.coords.accuracy,alt=pos.coords.altitude;ME.ll=ll;ME.acc=acc;wpSet(ll);cotoLookup();AG.acc=acc;{const now=Date.now();let v=null;if(typeof pos.coords.speed==='number'&&pos.coords.speed>=0)v=pos.coords.speed*3.6;else if(AG.lp&&now>AG.lp.t){v=hav(AG.lp.ll,ll)/((now-AG.lp.t)/1000)*3.6}AG.lp={ll,t:now};if(v!=null){AG.v=v;$('#rbspd').textContent=Math.round(v)}}
+function onPos(pos){if(!nav||!map)return;if(pos.timestamp&&Date.now()-pos.timestamp>15000)return;/* posición vieja que el móvil tenía guardada */nav.fix=1;const gap=gpsAge(),ll=[pos.coords.latitude,pos.coords.longitude];nav.last=Date.now();if(nav.stage==='run'&&(nav.stale||gap>12000))navBack(ll);const acc=pos.coords.accuracy,alt=pos.coords.altitude;ME.ll=ll;ME.acc=acc;hdgSet(ll,pos.coords);wpSet(ll);cotoLookup();AG.acc=acc;{const now=Date.now();let v=null;if(typeof pos.coords.speed==='number'&&pos.coords.speed>=0)v=pos.coords.speed*3.6;else if(AG.lp&&now>AG.lp.t){v=hav(AG.lp.ll,ll)/((now-AG.lp.t)/1000)*3.6}AG.lp={ll,t:now};if(v!=null){AG.v=v;$('#rbspd').textContent=Math.round(v)}}
 if(!nav.mk)nav.mk=L.circleMarker(ll,{radius:9,color:'#fff',weight:3,fillColor:'#1F6FD1',fillOpacity:1}).addTo(map);
 if(!nav.acc)nav.acc=L.circle(ll,{radius:acc,color:'#1F6FD1',weight:1,fillOpacity:.1}).addTo(map);nav.acc.setLatLng(ll).setRadius(acc);
 if(nav.stage==='approach'){const n=nav.pts.length;nav.mk.setLatLng(ll);$('#navb').classList.add('on');
@@ -1874,8 +1908,8 @@ if(!NL.g)navDraw();if(nav.stage==='approach'){const m=nav.fix&&nav.am||_('Buscan
 if(nav.stage==='ready'){const P=nav.pts[nav.i],t=nav.ts[P.k],ll=navLL();if(!nav.shown){nav.shown=1;map.setView(ll,16,{animate:false});map.panBy([0,130],{animate:false});if(nav.gps&&navigator.vibrate)navigator.vibrate(200)}$('#navb').classList.add('ready');$('#navt').textContent=nav.base.map(nm).join(' → ');if(!nav.gps)nav.mk.setLatLng(P.ll);navPanel();if(nav.i>0&&!isBoth(t)&&!nav.sw){nav.sw=1;toast(_('{n} es de sentido único ({s}): síguelo en ese sentido',{n:nm(t),s:t.sentido||'—'}))}setAlt(P.e,nav.i>0?_('en el trazado'):_('en la salida'));slides[0]=[_('Listo para salir'),nav.ts.map(nm).join(' → ')];slide=0;paintCar();return}
 navPanel();$('#rbrev').hidden=!navBoth();$('#rbtr').hidden=!nav.gps;$('#rbtr').textContent='● '+fmtD(TRK?TRK.d:0);
 appEl.classList.add('navmode');npBuild();$('#rbname').textContent=nav.ts.map(nm).join(' → ');$('#rbprof').innerHTML=pwHTML(nav.ts,'',{nav:1});nav.rbp=$('#rbprof [data-pw]');pwDraw(nav.rbp);$('#navprof').classList.toggle('open',npOpen);rbShow(rbOn);wake(true);npPaint();navDraw();setTimeout(()=>map.invalidateSize(),300);$('#navb').classList.remove('ready');$('#navrev').hidden=!navBoth();
-navFree(0);if(nav.gps){map.setView(nav.mk.getLatLng(),17);return}
-map.fitBounds(L.latLngBounds(nav.pts.map(p=>p.ll)),{padding:[60,60]});nav.tm=setInterval(stepNav,250)};
+navFree(0);rotSync(true);if(nav.gps){map.setView(nav.mk.getLatLng(),17);return}
+if(ROT.on)map.setView(nav.pts[nav.i].ll,16);else map.fitBounds(L.latLngBounds(nav.pts.map(p=>p.ll)),{padding:[60,60]});nav.tm=setInterval(stepNav,250)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nav],[data-gps]');if(b){e.preventDefault();b.dataset.gps?startNav(b.dataset.gps.split(','),true):startNav(b.dataset.nav.split(','))}});
 $('#navx').onclick=()=>stopNav();
 $('#navrev').onclick=$('#rbrev').onclick=()=>{if(nav)navTurn()};
