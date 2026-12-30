@@ -144,7 +144,7 @@ const clAhorro=()=>{const w=$('#cl-cta');if(!w)return;w.textContent='';
 window.clTrasCompra=()=>{const r=$('#cf-res');if(!r||clTiene()||r.querySelector('[data-clcta]'))return;
  r.insertBefore(clCta('Guarda tus tokens: crea tu cuenta','Así no los pierdes si cambias de móvil. Tardas un minuto.','#ahorro'),r.lastElementChild)};
 const clAyuda=()=>{const p=$('#v-ayuda .pad');if(!p)return;const o=p.querySelector('[data-clcta]');if(o)o.remove();if(clTiene())return;
- const a=clCta('Tu contacto de seguridad, en tu cuenta','Crea tu cuenta para que el aviso de ayuda llegue a quien tú elijas.','#ayuda');a.style.marginTop='14px';p.appendChild(a)};
+ const a=clCta(_('Tu contacto de seguridad, en tu cuenta'),_('Crea tu cuenta para que el aviso de ayuda llegue a quien tú elijas.'),'#ayuda');a.style.marginTop='14px';p.appendChild(a)};
 const clOn=v=>{if(v==='cuenta')clRender();if(v==='ahorro')clAhorro();if(v==='ayuda')setTimeout(clAyuda,0)};
 window.clOn=clOn;clOn((location.hash.slice(1)||'explorer').split('?')[0]);
 </script>

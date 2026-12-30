@@ -113,3 +113,9 @@ Pantalla privada para probar la audioguía con tracks propios. Se abre con `…/
 - **Navegando** (`opt.nav`): sin pellizco. El botón (`npNear`) cambia entre la ruta entera y los próximos 2 km desde tu posición, en el roadbook y en el mapa a la vez. No sale en rutas de menos de 2 km.
 - **Mapa libre al navegar** (Marcos, 28 dic 2026): al arrastrar o pellizcar, `nav.free` para el centrado y sale «◎ Centrar» (`navFree`, `meCenter`); no vuelve solo. «Añadir» y «Bolsillo» van en columna a la derecha en el mapa y se esconden con una hoja abierta; en el roadbook siguen abajo.
 - **Norte o marcha arriba** (Marcos, 28 dic 2026): botón `#oribtn` al navegar, se recuerda en `ge-orient` (de entrada, norte). Leaflet no gira: `rotSync` gira `#map` con CSS dentro de `#mapw`, y `rotInit` corrige gestos, iconos, globos y etiquetas (usa métodos internos de Leaflet 1.9.4: revisar si se cambia de versión). Los nombres impresos en el mapa base giran con él.
+
+## Senderos cerrados, caza sin datos y otras actividades (30 dic 2026)
+
+- **Cerrados**: `cerrados(ts)` y `cerrH(ts)` pintan el aviso rojo en la ficha, la hoja del mapa y el panel de salida, donde «No entrar» es el botón principal y «Empezar aunque esté cerrado» el secundario. La audioguía lo dice con prioridad de seguridad (`agBuild`, `cerr`); `agCerr` lo hace sonar si empiezas dentro o si lo cierran mientras navegas. `progRender` corta el consejo de primera visita en el primer sendero cerrado.
+- **Caza**: en temporada, si `E.actualizado` tiene más de `CZ_DIAS` (4) días, el planificador no dice «no hay cacerías avisadas», sino que faltan datos recientes. Guardar en el panel del gestor renueva la fecha.
+- **Actividades sin contenido** en el Explorador: chip `.prox` con `data-toast`. Al abrir una, quitar la clase y el aviso.
