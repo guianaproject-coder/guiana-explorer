@@ -490,6 +490,9 @@ body:has(.app.zurdo):not(:has(.rb:not([hidden]))) :is(#mkfab,#pkfab){right:auto;
 /* pantallas bajas: la columna no cabe entera, así que va al lado de la de capas */
 @media (max-height:880px){body:not(:has(.rb:not([hidden]))) :is(#mkfab,#pkfab){right:calc(50% - min(240px,50%) + 82px)}body:has(.app.zurdo):not(:has(.rb:not([hidden]))) :is(#mkfab,#pkfab){right:auto;left:calc(50% - min(240px,50%) + 82px)}body:not(:has(.rb:not([hidden]))) #pkfab{bottom:calc(env(safe-area-inset-bottom) + 96px)}body:not(:has(.rb:not([hidden]))) #mkfab{bottom:calc(env(safe-area-inset-bottom) + 166px)}}
 body:has(.sheet.on:not(.min)) :is(#mkfab,#pkfab,#cenbtn){display:none!important}body:has(.rb:not([hidden])) #cenbtn,body:not(:has(.app[data-v=mapa])) #cenbtn{display:none!important}
+.slleg{display:flex;gap:10px;background:rgba(14,46,68,.92);color:#fff;border-radius:10px;padding:4px 10px;font:600 12px/1.4 Inter,system-ui,sans-serif;white-space:nowrap;pointer-events:none}.slleg i{display:inline-block;width:14px;height:5px;border-radius:3px;margin-right:4px;vertical-align:middle}.slleg[hidden]{display:none}
+#slleg{display:none;position:fixed;left:calc(50% - min(240px,50%) + 12px);bottom:calc(env(safe-area-inset-bottom) + 64px);z-index:904}body:has(.app.navmode[data-v=mapa]) #slleg:not([hidden]){display:flex}
+body:has(.app.zurdo) #slleg{left:auto;right:calc(50% - min(240px,50%) + 12px)}body:has(.navprof.on.open) #slleg,body:has(.sheet.on:not(.min)) #slleg,body:has(.rb:not([hidden])) #slleg{display:none!important}
 #cenbtn{display:none;position:fixed;left:calc(50% - min(240px,50%) + 12px);bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:905;min-height:60px;padding:0 20px;border-radius:30px;border:0;background:#C6F432;color:#0E2E44;font:800 17px Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 body:has(.app.navmode) #cenbtn:not([hidden]){display:block}body:has(.app.zurdo) #cenbtn{left:auto;right:calc(50% - min(240px,50%) + 12px)}
 @media (max-height:720px){.rbsv{display:none}.rbprof .pwc{height:56px}.rbmain svg{height:min(40vw,90px)}}
@@ -994,6 +997,7 @@ __CUENTA_VIEWS__
   <button type="button" class="rbsv" id="rbsv" hidden aria-label="Servicios cercanos"></button>
   <div class="rbprof" id="rbprof"></div>
 </div>
+<div class="slleg" id="slleg" hidden></div>
 <button type="button" id="cenbtn" hidden>◎ Centrar</button>
 <button type="button" id="pkfab">🔒<br>Bolsillo</button>
 <div class="pk" id="pk" hidden role="dialog" aria-label="Modo bolsillo"><svg id="pkarr" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 L56 30 H41 V60 H23 V30 H8 Z" fill="#79FCB0"/></svg><i class="rbico" id="pkico" hidden></i><b id="pkd">—</b><span id="pkt"></span><small>Modo bolsillo: la guía sigue por voz y la pantalla no responde a toques.</small><small id="pkw"></small><div class="pks" id="pks"><i id="pkh">›</i><em>Desliza para volver</em></div></div>
@@ -1615,7 +1619,7 @@ const fmDraw=t=>{if(!window.L)return;if(!FM.m){FM.m=L.map('fmap',{zoomControl:fa
 L.tileLayer(navigator.onLine?'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png':IGN_MTN,{maxNativeZoom:17,maxZoom:18,attribution:navigator.onLine?'© OSM · OpenTopoMap':'© IGN'}).addTo(FM.m);FM.ctx=L.layerGroup().addTo(FM.m)}
 pwHlOff();if(FM.g)FM.m.removeLayer(FM.g);if(FM.mk){FM.m.removeLayer(FM.mk);FM.mk=null}FM.ctx.clearLayers();
 TD(t.dest).filter(o=>o.id!==t.id).forEach(o=>L.polyline(o.c.map(p=>[p[0],p[1]]),{color:COL[o.dificultad],weight:3,opacity:.45}).bindTooltip(nm(o),{sticky:true}).on('click',()=>{location.hash='trail-'+o.id}).addTo(FM.ctx));
-const ll=t.c.map(p=>[p[0],p[1]]);FM.g=L.featureGroup([L.polyline(ll,{color:'#fff',weight:9,opacity:.95}),L.polyline(ll,{color:COL[t.dificultad],weight:5}),
+const ll=t.c.map(p=>[p[0],p[1]]),sp=t.prueba?t.c.map(p=>({ll:[p[0],p[1]],e:p[2]})):null,sl=sp&&slAlt(sp);if(!FM.sl){FM.sl=L.control({position:'bottomright'});FM.sl.onAdd=()=>{const e=L.DomUtil.create('div','slleg');e.innerHTML=slLeg();return e}}FM.sl.remove();if(sl)FM.sl.addTo(FM.m);FM.g=L.featureGroup([...(sl?[L.polyline(ll,{color:'#0E2E44',weight:11,opacity:.95}),...slLines(sp,6)]:[L.polyline(ll,{color:'#fff',weight:9,opacity:.95}),L.polyline(ll,{color:COL[t.dificultad],weight:5})]),
 L.circleMarker(ll[0],{radius:7,color:'#fff',weight:3,fillColor:'#17714A',fillOpacity:1}).bindTooltip(_('Salida')),L.circleMarker(ll[ll.length-1],{radius:7,color:'#fff',weight:3,fillColor:'#D23B2E',fillOpacity:1}).bindTooltip(_('Llegada'))]).addTo(FM.m);
 setTimeout(()=>{FM.m.invalidateSize();FM.m.fitBounds(FM.g.getBounds(),{paddingTopLeft:[30,56],paddingBottomRight:[30,30]})},80)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fm]');if(b)fmSet(b.dataset.fm)});
@@ -1825,9 +1829,22 @@ ${!rd&&nav.gps&&nav.fix&&ME.ll?`<a class="go" id="apgo" href="${gmTo(apDst(ME.ll
 document.addEventListener('click',e=>{const r=e.target.closest('[data-nr]'),f=e.target.closest('[data-nf]');if(!nav)return;if(r){nav.pick=1;nav.mv=0;nav.dirSet=1;if(!!+r.dataset.nr!==!!nav.rev)navRev();navRefresh()}
 else if(f){nav.fin=f.dataset.nf;nav.want=navHead(nav.i,25);nav.tg=null;nav.cut=null;navMake();navPlace(navLL());navRefresh()}else if(e.target.closest('#nrgo'))navGo()});
 /* la ruta que navegas, con flechas de sentido, y encima tu traza */
+/* color de la ruta según se sube o se baja en el sentido elegido (Marcos, 30 dic 2026). Sin sentido elegido o sin altitud, toda en lima. No usa los colores de dificultad ni el azul de la traza */
+const SLC={h:'#FF5A36',u:'#FFB02E',f:'#C6F432',d:'#4FDCFF'};
+const slAlt=P=>{let a=1e9,b=-1e9;P.forEach(p=>{const e=+p.e||0;if(e<a)a=e;if(e>b)b=e});return b-a>=5};
+const slRuns=P=>{const n=P.length,D=[0];for(let i=1;i<n;i++)D.push(D[i-1]+hav(P[i-1].ll,P[i].ll));
+/* altitud suavizada y pendiente en unos 100 m, para que el ruido del GPS no llene la línea de colores */
+const E=P.map((p,i)=>{let a=i,b=i,q=0,k=0;while(a>0&&D[i]-D[a-1]<=30)a--;while(b<n-1&&D[b+1]-D[i]<=30)b++;for(let j=a;j<=b;j++){q+=+P[j].e||0;k++}return q/k});
+const R=[];for(let i=1;i<n;i++){let a=i-1,b=i;const m=(D[i-1]+D[i])/2;while(a>0&&m-D[a]<50)a--;while(b<n-1&&D[b]-m<50)b++;const g=(E[b]-E[a])/Math.max(1,D[b]-D[a])*100,c=g>=9?'h':g>=2?'u':g<=-2?'d':'f',l=R[R.length-1];if(l&&l.c===c)l.b=i;else R.push({c,a:i-1,b:i})}
+/* un tramo de menos de 80 m toma el color de su vecino más largo */
+const len=r=>D[r.b]-D[r.a];for(;R.length>1;){let k=0;R.forEach((r,i)=>{if(len(r)<len(R[k]))k=i});if(len(R[k])>=80)break;const x=R[k-1],y=R[k+1],t=!x?y:!y?x:len(x)>=len(y)?x:y;R[k].c=t.c;for(let i=R.length-1;i>0;i--)if(R[i].c===R[i-1].c){R[i-1].b=R[i].b;R.splice(i,1)}}
+return R};
+const slLines=(P,w)=>slAlt(P)?slRuns(P).map(r=>L.polyline(P.slice(r.a,r.b+1).map(p=>p.ll),{color:SLC[r.c],weight:w,interactive:false})):[L.polyline(P.map(p=>p.ll),{color:SLC.f,weight:w,interactive:false})];
+const slLeg=()=>[['h',_('Sube fuerte')],['u',_('Sube')],['f',_('Llano')],['d',_('Baja')]].map(([k,t])=>`<span><i style="background:${SLC[k]}"></i>${t}</span>`).join('');
+$('#slleg').innerHTML=slLeg();
 const NL={g:null,ar:null};
 const navClear=()=>{if(map){if(NL.g)map.removeLayer(NL.g);if(NL.ar)map.removeLayer(NL.ar)}NL.g=NL.ar=null};
-const navDraw=()=>{if(!map||!nav)return;navClear();const ll=nav.pts.map(p=>p.ll);NL.g=L.layerGroup([L.polyline(ll,{color:'#0E2E44',weight:14,opacity:.95,interactive:false}),L.polyline(ll,{color:'#C6F432',weight:8,interactive:false})]).addTo(map);NL.ar=L.layerGroup().addTo(map);
+const navDraw=()=>{if(!map||!nav)return;navClear();const ll=nav.pts.map(p=>p.ll);NL.g=L.layerGroup([L.polyline(ll,{color:'#0E2E44',weight:14,opacity:.95,interactive:false}),...(nav.both&&!nav.pick?[L.polyline(ll,{color:'#C6F432',weight:8,interactive:false})]:slLines(nav.pts,8))]).addTo(map);$('#slleg').hidden=nav.both&&!nav.pick||!slAlt(nav.pts);NL.ar=L.layerGroup().addTo(map);
 if(!NL.on){NL.on=1;map.on('moveend zoomend',navArrows)}navArrows();trDraw();if(nav.acc)nav.acc.bringToFront();if(nav.mk)nav.mk.bringToFront()};
 const navArrows=()=>{if(!nav||!NL.ar||!map)return;NL.ar.clearLayers();if(nav.both&&!nav.pick)return;const P=nav.pts,D=nav.d,mp=40075016*Math.cos(P[0].ll[0]*Math.PI/180)/256/2**map.getZoom(),st=Math.max(12,85*mp),B=map.getBounds().pad(.1),run=nav.stage==='run',a=D[nav.i]+(run?45*mp:st/3),z=run?Math.min(nav.L,a+Math.max(1500,12*st)):nav.L;let i=nav.i,n=0;const px=[];
 for(let s=a;s<z&&n<70;s+=st){while(i<P.length-2&&D[i+1]<s)i++;if(!P[i+1])break;const f=D[i+1]>D[i]?Math.min(1,(s-D[i])/(D[i+1]-D[i])):0,p=[P[i].ll[0]+(P[i+1].ll[0]-P[i].ll[0])*f,P[i].ll[1]+(P[i+1].ll[1]-P[i].ll[1])*f];if(!B.contains(p))continue;
