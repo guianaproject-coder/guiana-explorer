@@ -291,7 +291,7 @@ body:has(.navq:not([hidden])) #mkfab{display:none}
 <script>
 /* ===== Funciones nuevas (extras) ===== */
 ['programas','programa','campos','impacto'].forEach(v=>EXPV.add(v));
-const xSpeak=t=>{try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';speechSynthesis.speak(u)}catch(e){}};
+const xSpeak=t=>{try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=LOC;speechSynthesis.speak(u)}catch(e){}};
 const xNum=n=>Math.round(n).toLocaleString('es-ES');
 
 /* Programas */
@@ -350,22 +350,22 @@ const xCalc=()=>{const v=+$('#xv1').value,g=+$('#xv2').value,d=+$('#xv3').value,
 ['#xv1','#xv2','#xv3'].forEach(s=>$(s).oninput=xCalc);xCalc();
 
 /* Seguridad ampliada en «Ayuda y emergencia»: botón de ayuda y detección de caída */
-const xSosSent=()=>{xSpeak('Aviso enviado. Tu contacto y el gestor del destino tienen tu posición.');toast('🆘 Aviso enviado con tu posición a tu contacto y al gestor del destino (demo). Si es grave, llama al 112.')};
+const xSosSent=()=>{xSpeak(_('Aviso enviado. Tu contacto y el gestor del destino tienen tu posición.'));toast(_('🆘 Aviso enviado con tu posición a tu contacto y al gestor del destino (demo). Si es grave, llama al 112.'))};
 const xAyuda=()=>{if($('#xsosbox'))return;const box=document.createElement('div');box.id='xsosbox';box.className='xv';box.style.marginTop='14px';
  box.innerHTML=`<div class="xr sp"><h2 style="font-size:19px">Más seguridad</h2><span class="xsim">Demo</span></div>
  <button type="button" class="xsos" id="xsos" aria-label="Botón de ayuda: mantén pulsado 3 segundos"><svg viewBox="0 0 170 170" aria-hidden="true"><circle id="xsosr" cx="85" cy="85" r="80" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="503" stroke-dashoffset="503" transform="rotate(-90 85 85)"/></svg>AYUDA<small>mantén 3 s</small></button>
  <div class="xc"><div class="xr sp"><div><b>Posición en directo</b><div class="small">Con tu contacto y con el gestor del destino</div></div><button type="button" class="xsw on" aria-pressed="true" aria-label="Posición en directo"></button></div>
  <div class="xr sp"><div><b>Detección de caída</b><div class="small">Si detecta un golpe fuerte y no respondes, avisa</div></div><button type="button" class="xsw on" aria-pressed="true" aria-label="Detección de caída"></button></div></div>
  <button type="button" class="b ol" id="xfall" style="flex:none">Simular una caída</button>`;
- $('#v-ayuda .pad').appendChild(box);
+ i18nDom(box);$('#v-ayuda .pad').appendChild(box);
  box.querySelectorAll('.xsw').forEach(s=>s.onclick=()=>{s.classList.toggle('on');s.setAttribute('aria-pressed',s.classList.contains('on'))});
  const b=$('#xsos'),r=$('#xsosr');let h,st;const up=()=>{cancelAnimationFrame(h);r.style.strokeDashoffset=503};
  b.onpointerdown=e=>{e.preventDefault();st=performance.now();const f=n=>{const k=Math.min(1,(n-st)/3000);r.style.strokeDashoffset=503*(1-k);if(k<1)h=requestAnimationFrame(f);else{up();xSosSent()}};h=requestAnimationFrame(f)};
  b.onpointerup=b.onpointerleave=b.onpointercancel=up;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();xSosSent()}};
  $('#xfall').onclick=()=>{let n=20,tm;const d=document.createElement('div');d.className='xov';d.innerHTML=`<div class="bx" role="alertdialog" aria-labelledby="xft"><span style="font-size:40px">🤕</span><h2 id="xft">¿Estás bien?</h2><p class="small" style="margin:0">Hemos detectado un golpe fuerte. Si no respondes, avisaremos con tu posición.</p><b class="xbig" style="font-size:56px;color:#D23B2E" id="xcd">${n}</b><button type="button" class="b gr" style="width:100%;flex:none" id="xok">Estoy bien</button><button type="button" class="b" style="width:100%;flex:none;background:var(--c-help);color:#fff" id="xnow">Pedir ayuda ya</button></div>`;
-  document.body.appendChild(d);xSpeak('¿Estás bien? Hemos detectado un golpe fuerte.');const end=()=>{clearTimeout(tm);d.remove()};
+  i18nDom(d);document.body.appendChild(d);xSpeak(_('¿Estás bien? Hemos detectado un golpe fuerte.'));const end=()=>{clearTimeout(tm);d.remove()};
   const tick=()=>{n--;$('#xcd').textContent=n;if(n<=0){end();xSosSent()}else tm=setTimeout(tick,1000)};tm=setTimeout(tick,1000);
-  $('#xok').onclick=()=>{end();toast('Perfecto. Seguimos contigo.')};$('#xnow').onclick=()=>{end();xSosSent()}}};
+  $('#xok').onclick=()=>{end();toast(_('Perfecto. Seguimos contigo.'))};$('#xnow').onclick=()=>{end();xSosSent()}}};
 
 /* Añadidos en pantallas existentes */
 const xFicha=()=>{const f=$('#ficha');if(!f||!/trail-trilobite/.test(location.hash)||f.querySelector('.xcuid'))return;const a=document.createElement('a');a.className='xcuid';a.href='#guardianes';a.innerHTML='<span style="font-size:24px">🌲</span><span style="flex:1"><small>Guardián del sendero</small><b>Cuidado por Castillete Bikes</b></span>›';const h=f.querySelector('h1,h2');(h&&h.parentNode===f?h:f.firstElementChild).after(a)};
