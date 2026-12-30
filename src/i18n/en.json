@@ -1050,5 +1050,9 @@
  "Más cercano": "Nearest",
  "Elegir punto": "Choose point",
  "en el mapa": "on the map",
- "Toca la ruta en el punto al que quieres llegar": "Tap the route where you want to join it"
+ "Toca la ruta en el punto al que quieres llegar": "Tap the route where you want to join it",
+ "Sube fuerte": "Steep up",
+ "Sube": "Up",
+ "Llano": "Flat",
+ "Baja": "Down"
 }
