@@ -1004,5 +1004,15 @@
  "Marcha": "Heading",
  "Norte": "North",
  "El mapa gira contigo": "The map turns with you",
- "Norte arriba": "North up"
+ "Norte arriba": "North up",
+ "Con el GPS eliges adónde ir: el punto más cercano de la ruta, la salida u otro punto. Fuera del parque, usa la simulación.": "With GPS you choose where to go: the nearest point of the route, the start or another point. Away from the park, use the simulation.",
+ "Ir al punto más cercano de la ruta": "Go to the nearest point of the route",
+ "Hasta el punto elegido": "To the chosen point",
+ "Hasta el punto más cercano": "To the nearest point",
+ "¿A qué punto de la ruta quieres llegar? Distancias en línea recta.": "Which point of the route do you want to reach? Straight-line distances.",
+ "Punto de llegada a la ruta": "Where to join the route",
+ "Más cercano": "Nearest",
+ "Elegir punto": "Choose point",
+ "en el mapa": "on the map",
+ "Toca la ruta en el punto al que quieres llegar": "Tap the route where you want to join it"
 }
