@@ -1040,5 +1040,15 @@
  "Tu contacto de seguridad, en tu cuenta": "Your safety contact, in your account",
  "Crea tu cuenta para que el aviso de ayuda llegue a quien tú elijas.": "Create your account so the help alert reaches the person you choose.",
  "Aviso enviado. Tu contacto y el gestor del destino tienen tu posición.": "Alert sent. Your contact and the destination manager have your location.",
- "🆘 Aviso enviado con tu posición a tu contacto y al gestor del destino (demo). Si es grave, llama al 112.": "🆘 Alert sent with your location to your contact and the destination manager (demo). If it's serious, call 112."
+ "🆘 Aviso enviado con tu posición a tu contacto y al gestor del destino (demo). Si es grave, llama al 112.": "🆘 Alert sent with your location to your contact and the destination manager (demo). If it's serious, call 112.",
+ "Con el GPS eliges adónde ir: el punto más cercano de la ruta, la salida u otro punto. Fuera del parque, usa la simulación.": "With GPS you choose where to go: the nearest point of the route, the start or another point. Away from the park, use the simulation.",
+ "Ir al punto más cercano de la ruta": "Go to the nearest point of the route",
+ "Hasta el punto elegido": "To the chosen point",
+ "Hasta el punto más cercano": "To the nearest point",
+ "¿A qué punto de la ruta quieres llegar? Distancias en línea recta.": "Which point of the route do you want to reach? Straight-line distances.",
+ "Punto de llegada a la ruta": "Where to join the route",
+ "Más cercano": "Nearest",
+ "Elegir punto": "Choose point",
+ "en el mapa": "on the map",
+ "Toca la ruta en el punto al que quieres llegar": "Tap the route where you want to join it"
 }
